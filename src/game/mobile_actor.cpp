@@ -256,7 +256,7 @@ int MobileActor::GetGoldHeld() {
     return iGold;
 }
 
-void MobileActor::RetireMagic() { g_pWorldController->m_pMagicInstanceController->RetireMagicCastByReference(m_pReference); }
+void MobileActor::RetireMagic() { g_pWorldController->m_pMagicInstanceController->RetireMagicOnReference(m_pReference); }
 
 void MobileActor::RemoveEquippedConstantEffectEnchs() {
     if (m_pReference && m_pReference->m_pBaseObject) {

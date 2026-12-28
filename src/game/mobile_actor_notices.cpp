@@ -45,7 +45,7 @@ void MobileActor::ApplyEquippedConstantEffectEnchantments() {
                 MagicSourceCombo* pCombo = new MagicSourceCombo;
                 pCombo->m_ucSourceType = 2;
                 pCombo->m_pEnchantment = pStack->m_pObject->GetEnchantment();
-                g_pWorldController->m_pMagicInstanceController->ActivateEquippedMagic(m_pReference, pStack, pCombo);
+                g_pWorldController->m_pMagicInstanceController->ActivateSpell(m_pReference, pStack, pCombo);
                 delete pCombo;
             }
         }

@@ -1186,6 +1186,7 @@ public:
     bool IsKnownWerewolf();                                    // 0x0056dd20
     void SetKnownWerewolf(unsigned char ucValue);              // 0x0056dd40
     virtual bool Is3rdPerson();                                // 0xAC (override): 0x00567940
+    bool HasTelekinesis();                                     // 0x0056b800
     void SetTelekinesis(int iDistance);                        // 0x0056b810
     int GetTelekinesis();                                      // 0x0056b820
     void SetNightEye(float fNightEye);                         // 0x0056b830: working name

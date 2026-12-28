@@ -1,45 +1,85 @@
-// TES3::MagicInstanceController: finding a cast by its serial number.
+// MagicInstanceController: finding a cast by its serial number, and ending casts.
 #include <game/magic_instance.h>
-#include <game/world_controller.h>
-#include <game/ui.h>
-#include <game/mobile.h>
-#include <game/spell_effects.h>
-#include <game/magic_effect.h>
+#include <stdlib.h>
 
-MagicSourceInstance* MagicInstanceController::GetInstanceFromSerial(unsigned int uiSerial) {
+#include <game/data_handler.h>
+#include <game/game_setting_ids.h>
+#include <game/magic_effect_map.h>
+#include <game/mobile.h>
+#include <game/reference.h>
+#include <game/spell_effects.h>
+#include <game/spell_list.h>
+#include <game/ui.h>
+#include <game/world_controller.h>
+
+void UI_RemoveSpellFromGUIList(Spell* pSpell);   // 0x005e3bd0
+void UpdateActiveMagicEffectIcons();             // 0x005e2480
+
+MagicSourceInstance* MagicInstanceController::GetInstanceFromSerial(unsigned int uiSerial) {   // 0x004553b0
     if (uiSerial) {
-        std::map<unsigned int, MagicSourceInstance*>::iterator it = m_mapSerialToInstance.find(uiSerial);
+        SerialMap::iterator it;
+        it = m_mapSerialToInstance.find(uiSerial);
         if (it != m_mapSerialToInstance.end()) return it->second;
     }
     return 0;
 }
 
-void MagicSourceInstance::OnAbsorbedMagic(MobileActor* pMobile) {
-    int iCost = 0;
-    if (m_kSourceCombo.m_ucSourceType == MAGIC_SOURCE_SPELL) iCost = m_kSourceCombo.m_pSpell->m_usMagickaCost;
-    if (m_kSourceCombo.m_ucSourceType == MAGIC_SOURCE_ENCHANTMENT) iCost = m_kSourceCombo.m_pEnchantment->m_usChargeCost;
-    pMobile->m_kMagicka.ModCurrentWithCaps((float)iCost, true, true, false);
-    if (pMobile == g_pWorldController->GetMobilePlayer()) {
-        float fBase = pMobile->m_kMagicka.GetBase();
-        float fCurrent = pMobile->m_kMagicka.GetCurrent();
-        UI_UpdateFillBar(g_idMenuStat_magic_fillbar, fCurrent, fBase);
+// NOT MATCHING YET (0x00454df0): exact with Visual C++ 6 Service Pack 5's compiler; the release
+// one reads the iterator find returns through the returned pointer, not from its own copy.
+void MagicInstanceController::RetireItemConstantEffect(ItemData* pItemData) {   // 0x00454df0
+    MagicSourceInstance* pSource = GetInstanceFromSerial(GetSerialForItem(pItemData, 0));
+    while (pSource) {
+        pSource->Retire();
+        pSource->GetStateBlock()->m_iState = MAGIC_EFFECT_STATE_ENDING;
+        pSource->Process(0.0f);
+        RetireMagicBySerial(pSource->m_uiSerialNumber);
+        pSource = GetInstanceFromSerial(GetSerialForItem(pItemData, 0));
     }
 }
 
-// NOT MATCHING YET (0x00455610): 217 bytes against 170. The original calls
-// both tree finds out of line: the multimap's (0x004571e0, which this form
-// matches) and the serial map's (0x00456290). Ours inlines the serial map's
-// find and calls lower_bound (0x004572e0) inside it; with plain field reads
-// instead of GetSourceCombo() it inlines that too and calls _Lbound. A
-// one-line static inline wrapper around the find and file-local getters for
-// the source type and spell did not push it out. The original also skips
-// the first matching entry (the loop increments before its first test).
-void MagicInstanceController::InterruptCasting(Reference* pCaster) {
-    std::multimap<Reference*, unsigned int>::iterator it = m_mapReferenceToSerial.find(pCaster);
+// NOT MATCHING YET (0x00454ec0): exact with Visual C++ 6 Service Pack 5's compiler; the release
+// one reads the iterator find returns through the returned pointer, not from its own copy.
+void MagicInstanceController::RetireMagicCastedByActor(Reference* pActor) {   // 0x00454ec0
+    MagicSourceInstance* pSource = GetInstanceFromSerial(GetSerialForReference(pActor, 0));
+    while (pSource) {
+        pSource->Retire();
+        pSource->GetStateBlock()->m_iState = MAGIC_EFFECT_STATE_ENDING;
+        pSource->Process(0.0f);
+        RetireMagicBySerial(pSource->m_uiSerialNumber);
+        pSource = GetInstanceFromSerial(GetSerialForReference(pActor, 0));
+    }
+}
+
+// The serial of the first cast at work on a reference.
+static inline unsigned int GetFirstSerialOn(MagicInstanceController* pController, Reference* pReference) {
+    MobileActor* pMobile = (MobileActor*)pReference->GetAttachedMobileObject();
+    return pMobile ? pController->GetSerialForTarget(pMobile, 0) : 0;
+}
+
+// NOT MATCHING YET (0x00454f90): 202 of 211 bytes with Service Pack 5: the original keeps a
+// separate "no actor" branch for each lookup, and compares the second one with the iterator in
+// memory.
+void MagicInstanceController::RetireMagicOnReference(Reference* pReference) {   // 0x00454f90
+    MagicSourceInstance* pSource = GetInstanceFromSerial(GetFirstSerialOn(this, pReference));
+    while (pSource) {
+        pSource->RetireEffectsOnReference(pReference);
+        pSource->Process(0.0f);
+        pSource = GetInstanceFromSerial(GetFirstSerialOn(this, pReference));
+    }
+}
+
+// Only spells and powers: the abilities, diseases and curses stay. The original
+// passes over the first cast there is.
+// NOT MATCHING YET (0x00455610): the original calls the serial map's find out of line here, ours
+// is inlined (211 of 170 bytes with Service Pack 5).
+void MagicInstanceController::InterruptCasting(Reference* pCaster) {   // 0x00455610
+    CasterMap::iterator it;
+    it = m_mapReferenceToSerial.find(pCaster);
     if (it == m_mapReferenceToSerial.end()) return;
-    for (++it; it != m_mapReferenceToSerial.end(); ++it) {
+    while (++it != m_mapReferenceToSerial.end()) {
         if (pCaster != it->first) continue;
-        std::map<unsigned int, MagicSourceInstance*>::iterator itSource = m_mapSerialToInstance.find(it->second);
+        SerialMap::iterator itSource;
+        itSource = m_mapSerialToInstance.find(it->second);
         if (itSource == m_mapSerialToInstance.end()) continue;
         MagicSourceInstance* pSource = itSource->second;
         if (pSource->m_kStateBlock.m_iState == 0 && pSource->GetSourceCombo()->m_ucSourceType == MAGIC_SOURCE_SPELL) {
@@ -51,76 +91,72 @@ void MagicInstanceController::InterruptCasting(Reference* pCaster) {
     }
 }
 
-// NOT MATCHING YET (0x00454ec0): 195 bytes against 197; the calls and the
-// loop shape match. The original keeps the first find's result in the
-// pActor argument slot and reads it from there (mov eax,[esp+0x20]); ours
-// puts it in a local and reads it through the returned pointer. Getting the
-// first find out of line took the duplicated lookup before the loop and the
-// inline GetStateBlock(). Tried: the iterator declared first and assigned,
-// scoped in a block, a for loop, and a separate iterator for the loop.
-void MagicInstanceController::RetireMagicCastedByActor(Reference* pActor) {
-    unsigned int uiSerial = GetSerialForReference(pActor, 0);
-    if (!uiSerial) return;
-    std::map<unsigned int, MagicSourceInstance*>::iterator it = m_mapSerialToInstance.find(uiSerial);
-    if (it == m_mapSerialToInstance.end()) return;
-    MagicSourceInstance* pSource = it->second;
-    while (pSource) {
-        pSource->Retire();
-        pSource->GetStateBlock()->m_iState = MAGIC_EFFECT_STATE_ENDING;
-        pSource->Process(0.0f);
-        RetireMagicBySerial(pSource->m_uiSerialNumber);
-        unsigned int uiNext = GetSerialForReference(pActor, 0);
-        if (!uiNext) return;
-        it = m_mapSerialToInstance.find(uiNext);
-        if (it == m_mapSerialToInstance.end()) return;
-        pSource = it->second;
+const short EFFECT_ID_CORPRUS = 132;
+
+static inline bool HasCorprus(Spell* pSpell) {
+    for (int i = 0; i < 8; i++) {
+        if (pSpell->m_akEffects[i].m_sEffectID == EFFECT_ID_CORPRUS) return true;
     }
+    return false;
 }
 
-// NiTMapBase's GetFirstPos: the first item in the table.
-static inline MagicEffectMap::Item* GetFirstItem(MagicEffectMap* pMap) {
-    for (unsigned int i = 0; i < pMap->m_uiHashSize; i++) {
-        if (pMap->m_ppkHashTable[i]) return pMap->m_ppkHashTable[i];
-    }
-    return 0;
-}
-
-// NiTMapBase's GetNext: copies the item's value and steps to the next item.
-static inline void GetNextItem(MagicEffectMap* pMap, MagicEffectMap::Item*& pItem, MagicEffectInstance& kValue) {
-    kValue = pItem->m_val;
-    if (pItem->m_pkNext) {
-        pItem = pItem->m_pkNext;
-        return;
-    }
-    for (unsigned int i = pMap->KeyToHashIndex(pItem->m_key) + 1; i < pMap->m_uiHashSize; i++) {
-        if (pMap->m_ppkHashTable[i]) {
-            pItem = pMap->m_ppkHashTable[i];
-            return;
+// Corprus is a blight that a cure for blight leaves alone.
+// NOT MATCHING YET (0x004556c0): exact with Visual C++ 6 Service Pack 5's compiler; the release
+// one reads the iterator find returns through the returned pointer, not from its own copy.
+void MagicInstanceController::ClearSpellEffect(Reference* pReference, int iCastType, unsigned int uiChance, bool bRemoveSpell) {   // 0x004556c0
+    if (!pReference->GetAttachedMobileObject() || !pReference->GetAttachedMobileObject()->IsActor()) return;
+    MobileActor* pMobile = (MobileActor*)pReference->GetAttachedMobileObject();
+    if (!pMobile) return;
+    ActiveMagicEffectList* pEffects = &pMobile->m_kActiveMagicEffects;
+    if (!pEffects || !pEffects->m_uiCount) return;
+    ActiveMagicEffectNode* pNode = pEffects->m_pHead->m_pNext;
+    while (pNode != pEffects->m_pHead) {
+        MagicSourceInstance* pSource = GetInstanceFromSerial(pNode->m_kData.m_uiMagicInstanceSerial);
+        if (!pSource || !pNode->m_kData.m_uiMagicInstanceSerial) {
+            pNode = pNode->m_pNext;
+            continue;
+        }
+        pNode = pNode->m_pNext;
+        if (pSource->m_kSourceCombo.m_ucSourceType != MAGIC_SOURCE_SPELL) continue;
+        if (pSource->m_kSourceCombo.m_pSpell->m_cCastType != iCastType) continue;
+        if ((unsigned int)(rand() % 100) > uiChance) continue;
+        if (iCastType == SPELL_CAST_BLIGHT && HasCorprus(pSource->m_kSourceCombo.m_pSpell)) continue;
+        pSource->RetireEffectsOnReference(pReference);
+        pNode = pEffects->m_pHead->m_pNext;
+        if (bRemoveSpell) {
+            pMobile->GetSpellList()->RemoveByObject(pSource->m_kSourceCombo.m_pSpell);
+            Actor* pActor = pMobile->GetActorBase();
+            if (pActor->IsActorInstance()) pActor->GetBaseActor()->SetObjectModified(true);
+            else pActor->SetObjectModified(true);
+            if (pMobile == g_pWorldController->GetMobilePlayer()) {
+                UI_RemoveSpellFromGUIList(pSource->m_kSourceCombo.m_pSpell);
+                UpdateActiveMagicEffectIcons();
+            }
+            pNode = pEffects->m_pHead->m_pNext;
         }
     }
-    pItem = 0;
 }
 
-// NOT MATCHING YET (0x00518380): 184 bytes against 208. Everything from the
-// first-item scan to the flag test matches. The original returns a zeroed
-// edx variable (its own epilogue) for an index out of range and for an empty
-// table, and a literal 0 when the scan finds nothing or the effect has no
-// magnitude; ours sends all four to one return 0. Tried: early returns, the
-// result variable around the in-range block, a while loop over the item, and
-// the first-item helper with a break instead of returns.
-int MagicSourceInstance::GetMagnitudeForIndex(int iIndex) {
-    int iMagnitude = 0;
-    if (iIndex >= 0 && iIndex < 8) {
-        MagicEffectMap* pMap = &m_aEffects[iIndex];
-        MagicEffectMap::Item* pItem = GetFirstItem(pMap);
-        if (pItem) {
-            MagicEffectInstance kInstance;
-            GetNextItem(pMap, pItem, kInstance);
-            if (!(g_auiEffectFlags[GetSourceCombo()->GetSourceEffects()[iIndex].m_sEffectID] & EFFECT_FLAG_NO_MAGNITUDE)) {
-                return kInstance.m_iMagnitude;
+// NOT MATCHING YET (0x00455880): 510 bytes with Service Pack 5, 4 differ: the original reloads
+// the list of effects after the jump back to the loop, ours before it.
+void MagicInstanceController::RemoveSpellsByEffect(Reference* pReference, int iEffectID, unsigned int uiChance) {   // 0x00455880
+    MobileActor* pMobile = (MobileActor*)pReference->GetAttachedMobileObject();
+    ActiveMagicEffectList* pEffects = &pMobile->m_kActiveMagicEffects;
+    for (ActiveMagicEffectNode* pNode = pEffects->m_pHead->m_pNext; pNode != pEffects->m_pHead; pNode = pNode->m_pNext) {
+        unsigned int uiEffect = pNode->m_kData.m_ucMagicInstanceEffectIndex;
+        if (pNode->m_kData.m_sMagicEffectID == iEffectID && (unsigned int)(rand() % 100) <= uiChance) {
+            MagicSourceInstance* pSource = GetInstanceFromSerial(pNode->m_kData.m_uiMagicInstanceSerial);
+            MagicEffectMap* pMap = &pSource->m_aEffects[uiEffect];
+            MagicEffectMap::Item* pItem = GetFirstItem(pMap);
+            while (pItem) {
+                const char* pcTargetID;
+                MagicEffectInstance kInstance;
+                GetNextItem(pMap, pItem, pcTargetID, kInstance);
+                if (kInstance.m_pTarget == pReference) {
+                    kInstance.m_iState = MAGIC_EFFECT_STATE_ENDING;
+                    pMap->SetAt(pcTargetID, kInstance);
+                }
             }
         }
-        return 0;
     }
-    return iMagnitude;
 }

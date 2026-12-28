@@ -53,7 +53,7 @@ void CheckDiseaseTransfer(MobileActor* pCarrier, MobileActor* pVictim) {   // 0x
                     pVictim->GetSpellList()->AddByObject(pSpell);
                     MagicSourceCombo kSource;
                     kSource.SetSpell(pSpell);
-                    g_pWorldController->m_pMagicInstanceController->ActivateEquippedMagic(pVictim->m_pReference, 0, &kSource);
+                    g_pWorldController->m_pMagicInstanceController->ActivateSpell(pVictim->m_pReference, 0, &kSource);
                     if (pVictim == (MobileActor*)g_pWorldController->GetMobilePlayer()) {
                         char* pcText = g_kThreadSafeStringBuffer.Get();
                         sprintf(pcText, (const char*)g_pWorldController->GetGameSettingValue(GMST_sMagicContractDisease), pSpell->GetName());

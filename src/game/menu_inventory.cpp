@@ -485,7 +485,7 @@ bool UI_EquipInventoryTileToPlayer(InventoryTile* pTile, int iUnknown) {   // 0x
                 MagicSourceCombo* pCombo = new MagicSourceCombo;
                 pCombo->m_ucSourceType = MAGIC_SOURCE_ALCHEMY;
                 pCombo->m_pGeneric = kStack.m_pObject;
-                g_pWorldController->m_pMagicInstanceController->ActivateEquippedMagic(GetReference(PLAYER), &kStack, pCombo);
+                g_pWorldController->m_pMagicInstanceController->ActivateSpell(GetReference(PLAYER), &kStack, pCombo);
                 GetActor(PLAYER)->GetInventory()->RemoveItemCount(PLAYER, pTile->GetItem(), pTile->GetItemData(), pTile->GetCount(), false);
                 g_pWorldController->m_pInventoryData->RemoveTile(pTile, true);
                 AudioController* pAudio = g_pWorldController->m_pAudioController;
@@ -545,7 +545,7 @@ bool UI_EquipInventoryTileToPlayer(InventoryTile* pTile, int iUnknown) {   // 0x
                     MagicSourceCombo* pCombo = new MagicSourceCombo;
                     pCombo->m_ucSourceType = MAGIC_SOURCE_ENCHANTMENT;
                     pCombo->m_pEnchantment = pItem->GetEnchantment();
-                    g_pWorldController->m_pMagicInstanceController->ActivateEquippedMagic(GetReference(PLAYER), &kStack, pCombo);
+                    g_pWorldController->m_pMagicInstanceController->ActivateSpell(GetReference(PLAYER), &kStack, pCombo);
                     SET_SCRIPT_SHORT(pTile->GetItemData(), "OnPCEquip", 1)
                 } else {
                     g_bUpdateInventoryImage = true;

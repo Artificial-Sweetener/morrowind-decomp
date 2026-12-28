@@ -107,7 +107,7 @@ bool CombatHitRoll(MobileActor* pAttacker, int bThrown, unsigned int* puiMagicSe
                 g_kStrikeSource.Set(pEnchantment, MAGIC_SOURCE_ENCHANTMENT);
                 EquipmentStack* pWeapon = pAttacker->m_pReadiedWeapon;
                 Reference* pCaster = pAttacker->m_pReference;
-                uiSerial = g_pWorldController->m_pMagicInstanceController->ActivateEquippedMagic(pCaster, pWeapon, &g_kStrikeSource);
+                uiSerial = g_pWorldController->m_pMagicInstanceController->ActivateSpell(pCaster, pWeapon, &g_kStrikeSource);
                 // The weapon's node is looked up but not used.
                 switch ((unsigned char)pAttacker->m_cActorType) {
                 case 0:
