@@ -3,12 +3,16 @@
 #include <float.h>
 #include <game/debug.h>
 #include <game/data_handler.h>
+#include <game/direction.h>
 #include <game/game.h>
 #include <math.h>
 #include <game/ai_planner.h>
 #include <game/ai_position.h>
 #include <game/mob_manager.h>
 #include <game/mobile_active.h>
+#include <game/node_velocity.h>
+#include <game/point3.h>
+#include <game/point_argument.h>
 #include <game/reference.h>
 #include <game/vector3.h>
 #include <game/world_controller.h>
@@ -16,6 +20,8 @@
 #include <ni/NiNode.h>
 #include <ni/NiPoint3.h>
 #include <ni/NiPointLight.h>
+
+#define MAX_COLLISIONS 30
 
 IteratedList* MobileObject::GetItemStacks() {
     if (!m_pReference) return 0;
@@ -40,21 +46,27 @@ float MobileObject::GetFacing() {
     return m_pReference->m_kOrientation.z;
 }
 
-void MobileObject::SetFootPoint(const NiPoint3& kPoint) {
+// Reports a foot point that is not a number, without showing a dialog. Working name.
+static inline bool IsBrokenFootPoint(MobileObject* pMobile, const NiPoint3& kPoint) {
     if (_isnan(kPoint.x)) {
         bool bSuppress = g_bSuppressWarningDialog;
         g_bSuppressWarningDialog = true;
-        ReportWarning("SetFootPoint qnan %s.", m_pReference->GetObjectID());
+        ReportWarning("SetFootPoint qnan %s.", pMobile->m_pReference->GetObjectID());
         g_bSuppressWarningDialog = bSuppress;
-        return;
+        return true;
     }
     if (!_finite(kPoint.x)) {
         bool bSuppress = g_bSuppressWarningDialog;
         g_bSuppressWarningDialog = true;
-        ReportWarning("SetFootPoint  finite %s.", m_pReference->GetObjectID());
+        ReportWarning("SetFootPoint  finite %s.", pMobile->m_pReference->GetObjectID());
         g_bSuppressWarningDialog = bSuppress;
-        return;
+        return true;
     }
+    return false;
+}
+
+void MobileObject::SetFootPoint(const NiPoint3& kPoint) {
+    if (IsBrokenFootPoint(this, kPoint)) return;
     m_pReference->m_kPosition = kPoint;
 }
 
@@ -69,6 +81,105 @@ void MobileObject::SetPosition(float* pPosition) {
     }
     SetFootPoint(*(const NiPoint3*)pPosition);
     UpdateVisuals();
+}
+
+// Answers the collisions found for this frame, the earliest first, and moves the
+// mobile as far as they let it.
+void MobileObject::ResolveCollisions() {   // 0x00561020
+    if (!IsActive(this)) return;
+    bool bHadNone = false;
+    if (IsActor() && ((MobileActor*)this)->GetLastCollision().m_ucProcessingState == COLLISION_STATE_NONE) bHadNone = true;
+    if (m_ucCountCollisionResults > MAX_COLLISIONS) m_ucCountCollisionResults = MAX_COLLISIONS;
+
+    float fEarliest = FLT_MAX;
+    bool bStopped = false;
+    unsigned char uc;
+    for (uc = 0; uc < m_ucCountCollisionResults; uc++) {
+        Collision* pCollision = &m_pCollisions[uc];
+        if (pCollision->m_bValid && pCollision->m_fTime <= fEarliest) {
+            Direction kDirection;
+            kDirection = NiPoint3::ZERO;
+            if (GetActorBit(3)) {
+                kDirection = GetNodeVelocity(m_pReference->m_spSceneNode);
+                kDirection.Unitize();
+            } else {
+                kDirection.Set(0.0f, 1.0f, 0.0f);
+                kDirection = GetOrientation() * kDirection;
+            }
+            NiPoint3 kNormal;
+            NiPoint3 kUnpacked;
+            pCollision->m_kNormal.Unpack(kUnpacked);
+            CopyPoint(&kNormal, &kUnpacked);
+            // Only what is in the way counts, and water from any side.
+            if (kDirection.Dot(kNormal) < 0.0f || pCollision->m_ucCollisionType == COLLISION_TYPE_WATER) {
+                bStopped = false;
+                switch (pCollision->m_ucCollisionType) {
+                case COLLISION_TYPE_ACTOR:
+                    OnActorCollision(uc);
+                    break;
+                case COLLISION_TYPE_OBJECT:
+                    bStopped = OnObjectCollision(uc, false);
+                    break;
+                case COLLISION_TYPE_AVOID:
+                    bStopped = OnObjectCollision(uc, true);
+                    break;
+                case COLLISION_TYPE_TERRAIN:
+                    bStopped = OnTerrainCollision(uc);
+                    break;
+                case COLLISION_TYPE_WATER:
+                    bStopped = OnWaterCollision(uc);
+                    break;
+                case COLLISION_TYPE_ACTIVATOR:
+                    bStopped = OnActivatorCollision(uc);
+                    break;
+                }
+                if (!IsActive(this)) return;
+                if (bStopped && pCollision->m_fTime < fEarliest) fEarliest = pCollision->m_fTime;
+                continue;
+            }
+        }
+        pCollision->m_bValid = false;
+    }
+
+    const NiPoint3& kVelocity = GetNodeVelocity(m_pReference->m_spSceneNode);
+    float fDeltaTime = m_fCollisionDeltaTime;
+    Direction kMove;
+    kMove.Set(kVelocity.x * fDeltaTime, kVelocity.y * fDeltaTime, kVelocity.z * fDeltaTime);
+    NiPoint3 kStart;
+    kStart = m_pReference->m_kPosition;
+    {
+        NiPoint3 kEnd(kMove.x + kStart.x, kMove.y + kStart.y, kMove.z + kStart.z);
+        if (IsBadPosition(&kStart, &kEnd)) {
+            bool bSuppress = g_bSuppressWarningDialog;
+            g_bSuppressWarningDialog = true;
+            ReportWarning("ResolveCollisions attempting to move '%s' too far.", m_pReference->m_pBaseObject->GetObjectID());
+            g_bSuppressWarningDialog = bSuppress;
+            kMove = NiPoint3::ZERO;
+        }
+    }
+    {
+        // As SetFootPoint, which copies the point itself.
+        NiPoint3 kEnd(kStart.x + kMove.x, kStart.y + kMove.y, kStart.z + kMove.z);
+        if (!IsBrokenFootPoint(this, kEnd)) CopyPoint(&m_pReference->m_kPosition, &kEnd);
+    }
+    HandleMovementCollision(false);
+    if (m_sUnknown24) bStopped = true;
+
+    {
+        const NiPoint3& kNow = m_pReference->m_kPosition;
+        Point3 kMoved(kNow.x - kStart.x, kNow.y - kStart.y, kNow.z - kStart.z);
+        *(NiPoint3*)m_afThisFrameDeltaPosition = kMoved;
+    }
+    if (!bStopped) m_fThisFrameDistanceMoved = (float)((Vector3*)m_afThisFrameDeltaPosition)->GetLength();
+    else m_fThisFrameDistanceMoved = 0.0f;
+
+    for (uc = 0; uc < m_ucCountCollisionResults; uc++) m_pCollisions[uc].m_bValid = false;
+    if (bHadNone) {
+        ((MobileActor*)this)->m_kCollision1D4.m_bValid = false;
+        m_uiActorFlags &= ~2;
+        m_sUnknown24 = 0;
+    }
+    m_ucCountCollisionResults = 0;
 }
 
 // Takes the magic light out of the scene and deletes it.

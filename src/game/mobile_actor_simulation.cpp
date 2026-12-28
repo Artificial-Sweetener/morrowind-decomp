@@ -111,7 +111,7 @@ void MobileActor::Physics8(float fDeltaTime) {   // 0x00523700
             } else if (!GetMovementBit(13) && !GetMovementBit(12)
                        && (pNPC->m_bFlagForceJump
                            || (pNPC->m_bFlagForceMoveJump && m_usMovementFlags & MOVEMENT_ANY_DIRECTION))) {
-                m_pActorAnimationController->m_iUnknown9C = 1;
+                m_pActorAnimationController->m_iShouldJump = 1;
             }
         }
         m_pActorAnimationController->VirtualSlot04(fDeltaTime);

@@ -3,6 +3,7 @@
 #include <game/cell.h>
 #include <game/data_handler.h>
 #include <game/mobile.h>
+#include <game/node_velocity.h>
 #include <game/point3.h>
 #include <game/point_argument.h>
 #include <game/pointer_assign.h>
@@ -13,13 +14,8 @@
 #include <ni/NiNode.h>
 
 #define CELL_FLAG_HAS_WATER 2
-#define COLLISION_TYPE_WATER 3
 
 extern const float g_fWaterStep;   // 0x007b1e14: 8. Working name.
-
-static inline const NiPoint3& GetNodeVelocity(NiNode* pNode) {
-    return pNode->m_pkVelocities ? *(const NiPoint3*)pNode->m_pkVelocities : NiPoint3::ZERO;
-}
 
 // As Vector3::GetLength, with the sum in another order. Working name.
 static inline float GetPointLength(const NiPoint3& kPoint) {
@@ -47,6 +43,12 @@ static inline void Scale(NiPoint3& kPoint, float fScale) {
     kPoint.y *= fScale;
     kPoint.z *= fScale;
 }
+
+// NOT MATCHING YET (0x00560150): MobileObject::CollideWithTerrain, 2681 of 2697
+// bytes. It walks the four lower corners of the box along the step and compares
+// each with the land below it. The original calls the point operators and one
+// DecRefCount near the end, as if its inline budget had run out there; no version
+// tried so far runs out in the same place.
 
 // Walks along the way of the next step, and collides wherever that is under water.
 void MobileObject::CollideWithWater(float fDeltaTime) {   // 0x00560be0

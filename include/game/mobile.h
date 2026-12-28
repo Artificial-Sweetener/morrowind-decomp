@@ -54,10 +54,29 @@ struct PackedNormal {
         kNormal.z = m_sZ * (1.0f / 32767.0f);
     }
 
+    void Pack(const NiPoint3& kNormal) {
+        m_sX = (short)(kNormal.x * 32767.0f);
+        m_sY = (short)(kNormal.y * 32767.0f);
+        m_sZ = (short)(kNormal.z * 32767.0f);
+    }
+
     short m_sX;
     short m_sY;
     short m_sZ;
 };
+
+// What was hit, which chooses the MobileObject method that deals with it.
+enum CollisionType {
+    COLLISION_TYPE_ACTOR = 0,
+    COLLISION_TYPE_OBJECT = 1,
+    COLLISION_TYPE_TERRAIN = 2,
+    COLLISION_TYPE_WATER = 3,
+    COLLISION_TYPE_ACTIVATOR = 4,
+    COLLISION_TYPE_AVOID = 5      // an object below an AvoidNode
+};
+
+// Collision::m_ucProcessingState of a cleared result. Working name.
+#define COLLISION_STATE_NONE 2
 
 // One collision result (0x40 bytes); a mobile keeps an array of 30.
 struct Collision {
@@ -70,8 +89,8 @@ struct Collision {
     Reference* m_pColliderRef;        // +0x30
     NiPointer<NiNode> m_spNode34;     // +0x34
     PackedNormal m_kNormal;           // +0x38
-    unsigned char m_ucCollisionType;  // +0x3E
-    unsigned char m_ucProcessingState;// +0x3F
+    unsigned char m_ucCollisionType;  // +0x3E (CollisionType)
+    unsigned char m_ucProcessingState;// +0x3F: which box of a union was hit, or COLLISION_STATE_NONE
 
     Collision();                                               // 0x00405350
     ~Collision();                                              // 0x00405550
@@ -265,7 +284,8 @@ public:
     // +0x04: MobileTypeTag
     unsigned short m_usMovementFlags;      // +0x08
     unsigned short m_usPrevMovementFlags;  // +0x0A
-    int m_iUnknown0C;                      // +0x0C
+    unsigned short m_usNextMovementFlags;  // +0x0C: working name; goes with MOBILE_FLAG_MOVEMENT_CHANGED
+    char m_pad0E[2];
     unsigned int m_uiActorFlags;           // +0x10 (MobileActorFlag)
     Reference* m_pReference;               // +0x14
     Collision* m_pCollisions;              // +0x18 (30 entries)
@@ -294,6 +314,7 @@ MW_ASSERT_OFFSET(MobileObject, m_pLightMagicEffectData, 0x78);
 MW_ASSERT_SIZE(MobileObject, 0x80);
 
 enum MobileActorFlag {
+    MOBILE_FLAG_MOVEMENT_CHANGED = 0x1,   // working name: started or stopped falling, sliding or swimming
     MOBILE_FLAG_ACTIVE_IN_SIMULATION = 0x4,
     MOBILE_FLAG_AFFECTED_BY_GRAVITY = 0x10,
     MOBILE_FLAG_COLLISION_ACTIVE = 0x20,
@@ -307,6 +328,7 @@ enum MobileActorFlag {
     MOBILE_FLAG_IN_COMBAT = 0x10000,
     MOBILE_FLAG_ATTACKED = 0x20000,
     MOBILE_FLAG_GROUND_COLLISION = 0x200000,
+    MOBILE_FLAG_ON_LAND = 0x400000,       // working name: neither swam nor flew before this step
     MOBILE_FLAG_PUSHED_ASIDE = 0x800000,   // working name: Physics8 moves the actor to its free corners
     MOBILE_FLAG_CRITTABLE = 0x8000000,   // unaware of its attacker (MWSE IsCrittable)
     // Whether the actor has noticed the sneaking player (MWSE PCHidden, PCDetected).
@@ -518,6 +540,7 @@ public:
     ActiveMagicEffectNode* m_pNode;          // +0x00
 };
 struct ActiveMagicEffectList {
+    ~ActiveMagicEffectList();   // 0x0055c930
     bool RemoveBySerial(unsigned int uiSerial, unsigned char ucEffectIndex);   // 0x0055c9d0
     // end() when there is none. Working name.
     ActiveMagicEffectIterator FindBySerial(unsigned int uiSerial, unsigned char ucEffectIndex);   // 0x0055ca30
@@ -622,6 +645,7 @@ public:
     virtual void SetActorFlag40(bool bSet);                    // 0x78 (override): 0x00525200
     virtual void Physics8(float fDeltaTime);                   // 0x08 (override): 0x00523700
     virtual void GatherCollisions(float fDeltaTime);           // 0x14 (override): 0x00522ae0
+    virtual void ResolveCollisions();                          // 0x18 (override): 0x00525230
     virtual void EnterLeaveSimulation(bool bEnter);            // 0x70 (override): 0x00524960
     virtual void SetFacing(float fFacing);                     // 0x44 (override): 0x00524c50
     virtual NiMatrix3 GetOrientation();                        // 0x48 (override): 0x00524ca0
@@ -644,6 +668,8 @@ public:
     void SetFriendsState224(int iState);                       // 0x00556e50
     // Working names. Back to the last good position.
     void StepBack();                                           // 0x005231e0
+    // Whether the actor, standing where it is now, runs into something on its way.
+    bool IsStillBlocked();                                     // 0x00522c00
     bool IsInDarkness();                                       // 0x00524d00
     void RecoverFatigue();                                     // 0x005272c0
     void UpdateCorpseFloatingUp();                               // 0x0052e8b0

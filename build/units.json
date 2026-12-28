@@ -83,6 +83,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0055c930",
+          "name": "??1ActiveMagicEffectList@@QAE@XZ"
+        },
+        {
           "address": "0x0055c9d0",
           "name": "?RemoveBySerial@ActiveMagicEffectList@@QAE_NIE@Z"
         },
@@ -2195,6 +2199,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0055b730",
+          "name": "??0PlayerBounty@@QAE@XZ"
+        },
+        {
           "address": "0x0055ba30",
           "name": "??1PlayerBounty@@QAE@XZ"
         },
@@ -3031,6 +3039,10 @@
         {
           "address": "0x0055ffc0",
           "name": "?EnterLeaveSimulationByDistance@MobileObject@@QAEXXZ"
+        },
+        {
+          "address": "0x00561020",
+          "name": "?ResolveCollisions@MobileObject@@UAEXXZ"
         },
         {
           "address": "0x005615a0",
@@ -120165,6 +120177,34 @@
       ]
     },
     {
+      "source": "src/game/mobile_object_collide.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0055ef30",
+          "name": "?CollideMobileActor@@YAHPAUNodeCollideRecord@@@Z"
+        },
+        {
+          "address": "0x0055f300",
+          "name": "?CollideMobileObject@@YAHPAUNodeCollideRecord@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_resolve_collisions.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00521800",
+          "name": "?IsPureSwimmer@MobileActor@@QAE_NXZ"
+        },
+        {
+          "address": "0x00525230",
+          "name": "?ResolveCollisions@MobileActor@@UAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -121407,10 +121447,6 @@
         {
           "address": "0x005217e0",
           "name": "?IsBipedCreature@MobileActor@@QAE_NXZ"
-        },
-        {
-          "address": "0x00521800",
-          "name": "?IsPureSwimmer@MobileActor@@QAE_NXZ"
         },
         {
           "address": "0x00521850",

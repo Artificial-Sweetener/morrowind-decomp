@@ -2545,3 +2545,27 @@ member again further down (0x004f1670).
 - `delete[]` on objects with a destructor is inlined while the budget lasts. A call
   to the vector deleting destructor (`push 3`) means that it ran out there, for
   example because the `delete[]` is in an inline helper.
+
+## Lessons from moving objects that collide
+
+- A direction that is made length 1 with `fdivr 1; fld st(0); fmul x`, where x is
+  multiplied the other way round than y and z, comes from member functions of one
+  class: its assignment, `Set`, `Dot` and `Unitize` (`Direction`, direction.h).
+  Static helpers with the same lines do not give it (`MobileObject::ResolveCollisions`,
+  0x00561020). Two loops that share one counter variable also fixed two stack
+  slots there.
+- VC6 copies a `default:` block to each jump that reaches it. Storing through a
+  reference (`unsigned char& rucType = ...; if (b) rucType = 5; else rucType = 1;`)
+  in an inline helper keeps one copy (`CollideMobileObject`, 0x0055f300).
+- Code placed far away, after what follows it, can mean that the original tests
+  the same condition a second time: `if (!b) {...} else {...}` and then
+  `if (!b && p) ...` (`MobileActor::ResolveCollisions`, 0x00525230).
+- Clearing a small array through a register (`xor eax,eax; lea ecx,[array];
+  mov [ecx],eax; mov [ecx+4],eax`) is `memset`, not assignments.
+- A float member pushed as an argument with `fld; fstp [esp]`, not as an integer,
+  was read into a local `float` in an inline helper.
+- The operand order of the last sum of a chain (`kMiddle.x + kSide.x` or
+  `kSide.x + kMiddle.x`) also decides which temporary gets which stack slot.
+- A wrapper around `std::list` whose destructor calls `clear()`: the loop is there
+  twice, and only the second one calls the iterator's `operator++`
+  (`ActiveMagicEffectList`, 0x0055c930).

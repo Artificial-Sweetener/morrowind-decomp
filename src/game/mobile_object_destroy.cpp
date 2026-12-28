@@ -21,7 +21,7 @@ static inline void ClearCollision(Collision* pCollision) {
     pCollision->SetNormal(NiPoint3::ZERO);
     AssignPointer(pCollision->m_spColliderRoot, 0);
     pCollision->m_pColliderRef = 0;
-    pCollision->m_ucProcessingState = 2;
+    pCollision->m_ucProcessingState = COLLISION_STATE_NONE;
     AssignPointer(pCollision->m_spNode34, 0);
 }
 
