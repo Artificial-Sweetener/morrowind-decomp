@@ -1,6 +1,7 @@
 // Menu housekeeping: sorting name lists, releasing the menu owner's parts,
 // and a few handlers. Function and member names are working
 // names unless a header already has them.
+#include <game/debug.h>
 #include <game/magic_menu.h>
 #include <game/iterated_list.h>
 #include <game/ui.h>
@@ -100,7 +101,6 @@ void MenuOwner::ReleaseParts() {
     if (m_pSecondBuffer) operator delete(m_pSecondBuffer);
 }
 
-void __cdecl DebugTrace(...);                   // 0x006e9a00: compiled to a bare ret
 extern "C" int __cdecl strcmp(const char* pcFirst, const char* pcSecond);
 #pragma intrinsic(strcmp)
 

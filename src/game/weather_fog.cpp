@@ -14,9 +14,9 @@ WeatherVector* WeatherController::GetPrecipitationTiltAxis(WeatherVector* pkResu
         if (IS_RAIN_OR_SNOW(m_pCurrentWeather)) {
             WeatherVector kNext = m_pNextWeather->m_kPrecipitationTiltAxis * m_fTransitionScalar;
             WeatherVector kCurrent = m_pCurrentWeather->m_kPrecipitationTiltAxis * (1.0f - m_fTransitionScalar);
-            pkResult->x = kCurrent.x + kNext.x;
-            pkResult->y = kCurrent.y + kNext.y;
-            pkResult->z = kCurrent.z + kNext.z;
+            pkResult->x = kNext.x + kCurrent.x;
+            pkResult->y = kNext.y + kCurrent.y;
+            pkResult->z = kNext.z + kCurrent.z;
             return pkResult;
         }
         *pkResult = m_pNextWeather->m_kPrecipitationTiltAxis;

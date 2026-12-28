@@ -153,6 +153,7 @@
     "?MakeRotation@NiMatrix3@@QAEXMMMM@Z": "0x006e7de0",
     "??DNiMatrix3@@QBE?AV0@ABV0@@Z": "0x006e80a0",
     "?DebugTrace@@YAXZZ": "0x006e9a00",
+    "?DebugTrace@@YAXPAVElement@@PBD@Z": "0x006e9a00",
     "??1MobileTypeTag@@QAE@XZ": "0x006e9a00",
     "??1Bound@@QAE@XZ": "0x006e9a00",
     "?GetProperty@NiAVObject@@QAE?AV?$NiPointer@VNiProperty@@@@H@Z": "0x006ead20",

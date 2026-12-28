@@ -3,6 +3,7 @@
 // header already has them.
 #include <stdlib.h>
 #include <string.h>
+#include <game/debug.h>
 #include <game/iterated_list.h>
 #include <game/ui.h>
 #include <game/object_type.h>
@@ -266,7 +267,6 @@ struct OpenReference {
 };
 extern UI_ID g_idMenuContents_ObjectRefr;       // 0x007d3048
 extern void* g_pContentsUnknown;                // 0x007d317c
-void __cdecl DebugTrace(...);                   // 0x006e9a00: compiled to a bare ret
 void __cdecl UI_ReportContentsTheft();                    // 0x005b7c50
 struct ContainerRecordView {
     virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
