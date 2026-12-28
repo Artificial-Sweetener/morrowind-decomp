@@ -2770,3 +2770,19 @@ is one of these is not worth more variants.
 - **A size mismatch where every byte agrees** can be the function index: a function
   with an early return may be listed as two. Look for an entry that starts right after
   a `ret` and uses registers it never sets.
+
+## Lessons from the quest list
+
+- **`mov eax,[p]; mov eax,[eax+N]; mov ecx,eax`** for a member reached through
+  another object: the first step was an accessor or a local
+  (`g_pDataHandler->GetNonDynamicData()->m_pDialogues`). The plain chain loads `ecx`
+  directly (`QuestList::QuestList`, 0x00431fc0).
+- **Accessors inside a loop's test move the saved registers.** `pNode->GetData()` and
+  `pQuest->GetQuestName()` instead of the fields fixed swapped `ebx`, `ebp` and `edi` in
+  `QuestList::FindQuest` (0x00432300) and `SortByName` (0x00432280).
+- **A constructor that never stores a vtable pointer after the base's** has a member at
+  +0, not a base class: `QuestList` holds its `IteratedList`.
+- **Counters cleared between `new` and the copy** (`xor ebx,ebx` amid an inline
+  `strcpy`) are initialised between those two statements. Moved to the top or below,
+  they change which variable gets a register for the whole function
+  (`QuestList::RebuildFromJournal`, 0x00432430).

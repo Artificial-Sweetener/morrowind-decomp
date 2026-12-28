@@ -9,8 +9,8 @@ static inline float GetDeltaTime() {
     return g_pWorldController->m_fDeltaTime;
 }
 
-bool UI_UpdateLoadingMenu(int iProgress) {
-    if (UI_SetLoadingProgress(iProgress)) {
+bool UI_UpdateLoadingMenu(float fPercent) {
+    if (UI_SetLoadingProgress(fPercent)) {
         if (g_pGame->m_pLoadScreenManager && g_pGame->m_pLoadScreenManager->m_iState == LOAD_SCREEN_SPLASH) {
             g_pWorldController->UpdateDeltaTime();
             g_fSplashTimer += GetDeltaTime();

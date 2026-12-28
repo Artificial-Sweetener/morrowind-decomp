@@ -1,27 +1,5 @@
 // More helpers over lists of records; class and member names are working names.
-#include <game/iterated_list.h>
 #include <game/object.h>
-
-// A record whose own IteratedList sits at +0x28 (after the BaseObject part).
-struct RecordWithList {
-    char m_pad00[0x14];
-    IteratedList m_kFirstList;                  // +0x14
-    IteratedList m_kList;                       // +0x28
-};
-
-class RecordList : public IteratedList {
-public:
-    void ResetAll();                            // 0x004323f0
-};
-
-void RecordList::ResetAll() {
-    for (Node* p = GetFirst(); p; p = GetNext()) {
-        BaseObject* pRecord = (BaseObject*)p->m_pData;
-        pRecord->SetFlag80(false);
-        pRecord->SetFlag100(false);
-        ((RecordWithList*)pRecord)->m_kList.RemoveAll();
-    }
-}
 
 #include <stdlib.h>
 

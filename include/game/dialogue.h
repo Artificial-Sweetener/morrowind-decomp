@@ -84,21 +84,16 @@ extern char* g_pcHyperlinkText;                   // 0x007ca5ac
 // The journal window's text (MWSE JournalHTML).
 class JournalHTML {
 public:
+    // The text, marking it as shown.
+    char* GetText();                   // 0x00415140: working name
     void Load(TES3File* pFile);        // 0x00415040: the JOUR record; working name
     void UpdateJournal(DialogueInfo* pInfo, MobileActor* pActor);   // 0x00415150 (MWSE)
+
+    bool m_bChangedSinceLastSync;      // +0x00 (MWSE name)
+    char* m_pcText;                    // +0x04
+    unsigned int m_uiTextBufferSize;   // +0x08
 };
 
-// The world controller's list of quests (MWSE Quest: a name, its topics at
-// +0x14 and the entries reached at +0x28).
-class QuestList : public IteratedList {
-public:
-    QuestList();                                         // 0x00431fc0
-    // The quest with this name, or null. Working name.
-    BaseObject* FindQuest(const char* pcName);           // 0x00432300
-    // Adds pInfo to the reached entries of the quest that holds pDialogue,
-    // and updates its started and finished flags. Working name.
-    void AddActiveInfo(Dialogue* pDialogue, DialogueInfo* pInfo);   // 0x00432350
-};
 // What the response being loaded names, before it becomes conditions.
 // Working names.
 extern Actor* g_pDialogueLoadActor;               // 0x007ca5b0
@@ -173,6 +168,13 @@ public:
     long GetFileOffset() { return m_lFileOffset; }
     // Set when a result script follows the text in the file. Working name.
     bool HasResultScript() { return (m_uiObjectFlags >> 13) & 1; }
+    // A journal entry's part in its quest: the text is the quest's name, or
+    // reaching the entry finishes or restarts the quest. Working names.
+    bool IsQuestName() { return (m_uiObjectFlags >> 6) & 1; }
+    bool IsQuestFinished() { return (m_uiObjectFlags >> 8) & 1; }
+    bool IsQuestRestart() { return (m_uiObjectFlags >> 9) & 1; }
+    // The response's id while it is loaded (LoadId to UnloadId), or null.
+    const char* GetId() { return m_pLoadLinkNode ? m_pLoadLinkNode->m_pcName : 0; }
     // Records the first actor to give this response. Working name.
     void SetFirstHeardFrom(Actor* pActor);   // 0x004b2170
     // Credits the speaker and runs the response's result script. MWSE name.

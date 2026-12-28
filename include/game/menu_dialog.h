@@ -24,7 +24,8 @@ enum DialogueResponseType {
 // Game settings only this menu uses (the others are in game_setting_ids.h).
 enum {
     GMST_sServiceRefusal = 0x24B,
-    GMST_sDialogMenu1 = 0x28D
+    GMST_sDialogMenu1 = 0x28D,
+    GMST_sCompanionShare = 0x374
 };
 
 // Entries of DIALOGUE_PERSUASION, by the names the game gives them.
