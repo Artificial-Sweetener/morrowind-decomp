@@ -59,29 +59,29 @@ void UI_BuildSetValuesMenu(Element* pMenu) {   // 0x0061a690
     pName->SetWidth(0x12C);
     pName->SetAutoHeight(true);
     Element* pRange = pMenu->CreateBlock(g_idMenuSetValues_RangeLayout, 0);
-    pRange->m_fUnknown118 = 1.0f;
+    pRange->m_fWidthProportional = 1.0f;
     pRange->SetAutoHeight(true);
     PropertyValue kRangeGap;
     kRangeGap.m_iInteger = 5;
     pRange->SetProperty(UI_PROPERTY_BORDER_TOP, kRangeGap, 1);
     Element* pMagnitude = pMenu->CreateBlock(g_idMenuSetValues_MagnitudeLayout, 0);
-    pMagnitude->m_fUnknown118 = 1.0f;
+    pMagnitude->m_fWidthProportional = 1.0f;
     pMagnitude->SetAutoHeight(true);
     Element* pDuration = pMenu->CreateBlock(g_idMenuSetValues_DurationLayout, 0);
-    pDuration->m_fUnknown118 = 1.0f;
+    pDuration->m_fWidthProportional = 1.0f;
     pDuration->SetAutoHeight(true);
     PropertyValue kDurationGap;
     kDurationGap.m_iInteger = 8;
     pDuration->SetProperty(UI_PROPERTY_BORDER_TOP, kDurationGap, 1);
     Element* pArea = pMenu->CreateBlock(g_idMenuSetValues_AreaLayout, 0);
-    pArea->m_fUnknown118 = 1.0f;
+    pArea->m_fWidthProportional = 1.0f;
     pArea->SetAutoHeight(true);
     PropertyValue kAreaGap;
     kAreaGap.m_iInteger = 8;
     pArea->SetProperty(UI_PROPERTY_BORDER_TOP, kAreaGap, 1);
     Element* pFooter = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
-    pFooter->m_fUnknown118 = 1.0f;
-    pFooter->m_fUnknown11C = 1.0f;
+    pFooter->m_fWidthProportional = 1.0f;
+    pFooter->m_fHeightProportional = 1.0f;
     PropertyValue kRight;
     kRight.m_fFloat = 1.0f;
     pFooter->SetProperty(UI_PROPERTY_ALIGN_X, kRight, 2);
@@ -149,7 +149,7 @@ void UI_BuildSpecializationMenu(Element* pMenu) {   // 0x0061f490
     SPECIALIZATION_CHOICE(pMagic, 0xE, 1)
     SPECIALIZATION_CHOICE(pStealth, 0xF, 2)
     Element* pFooter = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
-    pFooter->m_fUnknown118 = 1.0f;
+    pFooter->m_fWidthProportional = 1.0f;
     pFooter->SetAutoHeight(true);
     PropertyValue kRight;
     kRight.m_fFloat = -1.0f;

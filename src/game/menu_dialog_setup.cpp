@@ -59,15 +59,15 @@ void __cdecl UI_SetupDialogMenu(Element* pMenu) {   // 0x005bdc20
 }
 
 static inline void SetFixedWidth(Element* pElement, int iWidth) {
-    if (pElement->m_iUnknown104 != iWidth) pElement->m_bFlagSizeChanged = true;
-    pElement->m_iUnknown104 = iWidth;
+    if (pElement->m_iMaxWidth != iWidth) pElement->m_bFlagSizeChanged = true;
+    pElement->m_iMaxWidth = iWidth;
 }
 
 // A line across the list, hidden until UI_UpdateTopicsList shows it.
 #define ADD_DIVIDER(pList, id) { \
     Element* pDivider = (pList)->CreateImage(id, "Textures\\menu_divider.tga", false); \
     pDivider->m_bFlagExtendImageToBounds = true; \
-    pDivider->m_fUnknown118 = 1.0f; \
+    pDivider->m_fWidthProportional = 1.0f; \
     pDivider->m_iBorderAllSides = 8; \
     pDivider->SetVisible(false); \
 }
@@ -98,16 +98,16 @@ void UI_BuildDialogMenu(Element* pMenu) {
     Element* pMain = pMenu->FindChild(g_idPartDragMenu_main);
     UI_SetStandardProperty(pMain, UI_PROPERTY_FLOW, UI_PROPERTY_TOP_TO_BOTTOM, UI_PROPERTY_TYPE_PROPERTY);
     Element* pBlock = pMain->CreateBlock(UI_PROPERTY_NULL, false);
-    pBlock->m_fUnknown118 = 1.0f;
-    pBlock->m_fUnknown11C = 1.0f;
+    pBlock->m_fWidthProportional = 1.0f;
+    pBlock->m_fHeightProportional = 1.0f;
     Element* pScroll = pBlock->CreateWidget(g_idMenuDialog_scroll_pane, (int)UI_CreatePartHorizontalScrollPane, 0);
-    pScroll->m_fUnknown118 = 1.0f;
-    pScroll->m_fUnknown11C = 1.0f;
+    pScroll->m_fWidthProportional = 1.0f;
+    pScroll->m_fHeightProportional = 1.0f;
     pScroll->m_iBorderAllSides = 4;
     pScroll->m_iPaddingAllSides = 4;
     Element* pColumn = pBlock->CreateBlock(UI_PROPERTY_NULL, false);
     pColumn->SetAutoWidth(true);
-    pColumn->m_fUnknown11C = 1.0f;
+    pColumn->m_fHeightProportional = 1.0f;
     UI_SetStandardProperty(pColumn, UI_PROPERTY_FLOW, UI_PROPERTY_TOP_TO_BOTTOM, UI_PROPERTY_TYPE_PROPERTY);
     Element* pBar = pColumn->CreateWidget(g_idMenuDialog_disposition, (int)UI_CreatePartFillbar, 0);
     UI_SetIntegerOf(pBar, g_idPartFillbar_max, 100);
@@ -123,7 +123,7 @@ void UI_BuildDialogMenu(Element* pMenu) {
     PropertyValue kBlue;
     kBlue.m_fFloat = fBlue;
     pBar->SetProperty((Property)(unsigned short)g_idPartFillbar_blue, kBlue, 2);
-    pBar->m_fUnknown118 = 1.0f;
+    pBar->m_fWidthProportional = 1.0f;
     pBar->SetHeight(19);
     pBar->m_iBorderAllSides = 4;
     int iWidth = 166;
@@ -133,10 +133,10 @@ void UI_BuildDialogMenu(Element* pMenu) {
         iWidth = 166;
     }
     Element* pTopics = pColumn->CreateWidget(g_idMenuDialog_topics_pane, (int)UI_CreatePartHorizontalScrollPane, 0);
-    pTopics->m_fUnknown118 = -1.0f;
+    pTopics->m_fWidthProportional = -1.0f;
     pTopics->SetWidth(iWidth);
     SetFixedWidth(pTopics, iWidth);
-    pTopics->m_fUnknown11C = 1.0f;
+    pTopics->m_fHeightProportional = 1.0f;
     pTopics->m_iBorderAllSides = 4;
     pTopics->m_iPaddingAllSides = 4;
     Element* pPane = pTopics->FindChild(g_idPartScrollPane_pane);
@@ -153,7 +153,7 @@ void UI_BuildDialogMenu(Element* pMenu) {
     ADD_SERVICE(pTopics, g_idMenuDialog_service_companion, GMST_sCompanionShare, UI_DialogueShareClick)
     ADD_DIVIDER(pTopics, g_idMenuDialog_divider)
     Element* pBye = pColumn->CreateWidget(g_idMenuDialog_button_bye, (int)UI_CreatePartButton, 0);
-    pBye->m_fUnknown118 = 1.0f;
+    pBye->m_fWidthProportional = 1.0f;
     pBye->m_iBorderAllSides = 4;
     pBye->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sGoodbye));
     g_bUnknown7B2CB4 = false;

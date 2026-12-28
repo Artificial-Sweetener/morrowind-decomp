@@ -47,7 +47,7 @@ void MobileObject::Initialize() {   // 0x0055e690
     m_sCellX = 0x7FFF;
     m_sCellY = 0x7FFF;
     m_ucCountCollisionResults = 0;
-    m_sUnknown24 = 0;
+    m_sBlockingCollisions = 0;
     m_fHeight = -1.0f;
     m_fCollisionDeltaTime = -1.0f;
     m_afBoundSize[0] = 0.0f;

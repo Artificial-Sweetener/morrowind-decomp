@@ -14,20 +14,20 @@ struct CallSink {
 };
 
 static inline int GetWidthOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iWidth == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetInheritedWidth();
+    if (pElement->m_pParent && pElement->m_iWidth == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetResolvedWidth();
     return abs(pElement->m_iWidth);
 }
 static inline int GetMinWidthOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iUnknown0FC == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetUnknown0FC();
-    return pElement->m_iUnknown0FC;
+    if (pElement->m_pParent && pElement->m_iMinWidth == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetMinWidth();
+    return pElement->m_iMinWidth;
 }
 static inline int GetHeightOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iHeight == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetInheritedHeight();
+    if (pElement->m_pParent && pElement->m_iHeight == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetResolvedHeight();
     return abs(pElement->m_iHeight);
 }
 static inline int GetMinHeightOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iUnknown100 == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetUnknown100();
-    return pElement->m_iUnknown100;
+    if (pElement->m_pParent && pElement->m_iMinHeight == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetMinHeight();
+    return pElement->m_iMinHeight;
 }
 
 bool UI_MagicMenuLimitSize() {   // 0x005e2ca0

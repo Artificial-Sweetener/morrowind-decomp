@@ -14,7 +14,7 @@ static inline Object* GetBaseObject(Reference* pReference) { return pReference->
 // With no distance to wander the actor only plays idles. For a while after
 // running into a door it just runs on.
 void AIPackageWander::ChooseDestination() {   // 0x00533f10
-    if (m_pOwningActor->m_fUnknownC4 > 0.0f) {
+    if (m_pOwningActor->m_fSteerAwayTime > 0.0f) {
         Collision kCollision = m_pOwningActor->GetLastCollision();
         if (kCollision.m_pColliderRef
             && GetBaseObject(kCollision.m_pColliderRef)->m_kObjectType.Get() == OBJECT_TYPE_DOOR) {

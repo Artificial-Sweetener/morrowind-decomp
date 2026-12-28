@@ -10,22 +10,22 @@ bool __cdecl UI_MapUpdateCells(Element* pMenu);     // 0x005ec250: working name
 bool __cdecl UI_MapUpdatePlayer(Element* pMenu);    // 0x005eb8c0: working name
 
 static inline int UI_Width(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iWidth == (int)UI_PROPERTY_INHERIT) return pElement->m_pParent->GetInheritedWidth();
+    if (pElement->m_pParent && pElement->m_iWidth == (int)UI_PROPERTY_INHERIT) return pElement->m_pParent->GetResolvedWidth();
     return abs(pElement->m_iWidth);
 }
 static inline int UI_Height(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iHeight == (int)UI_PROPERTY_INHERIT) return pElement->m_pParent->GetInheritedHeight();
+    if (pElement->m_pParent && pElement->m_iHeight == (int)UI_PROPERTY_INHERIT) return pElement->m_pParent->GetResolvedHeight();
     return abs(pElement->m_iHeight);
 }
 
 static inline void UI_MoveX(Element* p, int i) {
     if (p->m_iPositionX != i) p->m_bFlagPosChanged = true;
-    p->m_iUnknown094 += i - p->m_iPositionX;
+    p->m_iCachedOffsetX += i - p->m_iPositionX;
     p->m_iPositionX = i;
 }
 static inline void UI_MoveY(Element* p, int i) {
     if (p->m_iPositionY != i) p->m_bFlagPosChanged = true;
-    p->m_iUnknown098 += i - p->m_iPositionY;
+    p->m_iCachedOffsetY += i - p->m_iPositionY;
     p->m_iPositionY = i;
 }
 

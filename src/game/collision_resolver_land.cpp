@@ -31,7 +31,7 @@ bool CollisionResolver::TerrainSwimming(MobileObject* pMobile, Collision* pColli
     bool bTooSteep = !IsWalkable(kNormal);
     NiPoint3 kOnGround(0.0f, 0.0f, 0.0f);
     if (IntersectPlane(kEnd, kNormal, kPoint, kNormal, &kOnGround)) {
-        if (bTooSteep) pMobile->m_sUnknown24++;
+        if (bTooSteep) pMobile->m_sBlockingCollisions++;
         SetDifference(kLeft, kOnGround, kPoint);
         float fLength = kTaken.Unitize();
         CopyPoint(&kTaken, &(kTaken * (fLength * STEP_FACTOR)));
@@ -65,7 +65,7 @@ bool CollisionResolver::TerrainFalling(MobileObject* pMobile, Collision* pCollis
     bool bTooSteep = !IsWalkable(kNormal);
     NiPoint3 kOnGround(0.0f, 0.0f, 0.0f);
     if (IntersectPlane(kEnd, kNormal, kPoint, kNormal, &kOnGround)) {
-        if (bTooSteep) pMobile->m_sUnknown24++;
+        if (bTooSteep) pMobile->m_sBlockingCollisions++;
         SetDifference(kLeft, kOnGround, kPoint);
         float fLength = kTaken.Unitize();
         CopyPoint(&kTaken, &(kTaken * (fLength * STEP_FACTOR)));
@@ -114,7 +114,7 @@ bool CollisionResolver::TerrainGround(MobileObject* pMobile, Collision* pCollisi
         kSlanted = kNormal;
         kNormal.z = 0.0f;
         if (IsNearZero(kNormal.UnitizeInPlace())) kNormal = kSlanted;
-        pMobile->m_sUnknown24++;
+        pMobile->m_sBlockingCollisions++;
     }
     NiPoint3 kOnGround(0.0f, 0.0f, 0.0f);
     if (IntersectPlane(kEnd, kNormal, kPoint, kNormal, &kOnGround)) {
@@ -135,6 +135,6 @@ bool CollisionResolver::TerrainGround(MobileObject* pMobile, Collision* pCollisi
         if (bTooSteep && !pMobile->GetActorBit(MOBILE_BIT_OBJECT_COLLISION_KEPT)) ((MobileActor*)pMobile)->m_kCollision1D4 = *pCollision;
         return bTooSteep;
     }
-    if (bTooSteep && !pMobile->GetMovementBit(MOVEMENT_BIT_SLIDING)) pMobile->m_sUnknown24--;
+    if (bTooSteep && !pMobile->GetMovementBit(MOVEMENT_BIT_SLIDING)) pMobile->m_sBlockingCollisions--;
     return false;
 }

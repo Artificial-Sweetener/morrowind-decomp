@@ -106,7 +106,7 @@ void UI_SetUpInventoryMenu(Element* pMenu) {   // 0x005c9ca0
     kMinWidth.m_iInteger = 0x2C;
     pPane->SetProperty(UI_PROPERTY_MIN_WIDTH, kMinWidth, 1);
     Element* pContent = WidgetScrollPane_GetContentPane(pPane);
-    pContent->m_fUnknown118 = -1.0f;
+    pContent->m_fWidthProportional = -1.0f;
     pContent->SetAutoWidth(true);
     pContent->SetAutoHeight(true);
     Element* pScroll = pMenu->Get58(g_idPartScrollPane_hor_scrollbar);

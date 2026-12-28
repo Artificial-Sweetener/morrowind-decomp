@@ -83,7 +83,7 @@ void UI_BuildMessageMenu(Element* pMenu) {   // 0x005f18c0
     PropertyValue kRow;
     kRow.m_iInteger = UI_PROPERTY_LEFT_TO_RIGHT;
     pButtons->SetProperty(UI_PROPERTY_FLOW, kRow, 0x10);
-    pButtons->m_fUnknown118 = 1.0f;
+    pButtons->m_fWidthProportional = 1.0f;
     pButtons->SetAutoWidth(true);
     pButtons->SetAutoHeight(true);
     PropertyValue kAlign;
@@ -161,7 +161,7 @@ void UI_BuildRepairMenu(Element* pMenu) {   // 0x0060d330
     pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)UI_IsConsoleEvent, 0x20);
     pMenu->SetProperty(UI_PROPERTY_UPDATE, (int)UI_RepairClearEvent, 0x20);
     Element* pHeader = pMenu->CreateBlock(UI_RegisterID("title layout"), 0);
-    pHeader->m_fUnknown118 = 1.0f;
+    pHeader->m_fWidthProportional = 1.0f;
     pHeader->SetAutoHeight(true);
     Element* pObject = pHeader->CreateBlock(g_idMenuRepair_object_layout, 0);
     PropertyValue kObjectWidth;
@@ -171,7 +171,7 @@ void UI_BuildRepairMenu(Element* pMenu) {   // 0x0060d330
     kObjectHeight.m_iInteger = 0x22;
     pObject->SetProperty(UI_PROPERTY_HEIGHT, kObjectHeight, 1);
     Element* pTitle = pHeader->CreateBlock(g_idMenuRepair_title, 0);
-    pTitle->m_fUnknown118 = 1.0f;
+    pTitle->m_fWidthProportional = 1.0f;
     pTitle->SetAutoHeight(true);
     Element* pList = pMenu->CreateWidget(g_idMenuRepair_ServiceList, (int)UI_CreatePartHorizontalScrollPane, 0);
     PropertyValue kMinWidth;
@@ -184,7 +184,7 @@ void UI_BuildRepairMenu(Element* pMenu) {   // 0x0060d330
     pContent->SetAutoWidth(true);
     pContent->SetAutoHeight(true);
     Element* pFooter = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
-    pFooter->m_fUnknown118 = 1.0f;
+    pFooter->m_fWidthProportional = 1.0f;
     pFooter->SetAutoHeight(true);
     PropertyValue kRight;
     kRight.m_fFloat = 1.0f;
@@ -221,8 +221,8 @@ void UI_BuildMapNoteEditMenu(Element* pMenu) {   // 0x005f06d0
     Element* pInput = pBox->CreateWidget(g_idMenuMapNoteEdit_text_input, (int)UI_CreatePartParagraphInput, 0);
     pInput->SetWidth(0x12C);
     pInput->SetHeight(0x96);
-    pInput->m_fUnknown118 = -1.0f;
-    pInput->m_fUnknown11C = -1.0f;
+    pInput->m_fWidthProportional = -1.0f;
+    pInput->m_fHeightProportional = -1.0f;
     pInput->SetAutoWidth(false);
     pInput->SetAutoHeight(false);
     pInput->SetText("|");
@@ -230,7 +230,7 @@ void UI_BuildMapNoteEditMenu(Element* pMenu) {   // 0x005f06d0
     pInput->m_iBorderRight = 5;
     g_pWorldController->m_pMenuController->m_pMenuInputController->m_pTextInputFocus = pInput;
     Element* pFooter = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
-    pFooter->m_fUnknown118 = 1.0f;
+    pFooter->m_fWidthProportional = 1.0f;
     pFooter->SetAutoHeight(true);
     PropertyValue kRight;
     kRight.m_fFloat = 1.0f;
@@ -292,18 +292,18 @@ void UI_BuildTopicMenu(Element* pMenu) {
     pPane->SetIcon("");
     PropertyValue kBorder;
     kBorder.m_iInteger = 4;
-    pPane->m_fUnknown118 = 1.0f;
-    pPane->m_fUnknown11C = 1.0f;
+    pPane->m_fWidthProportional = 1.0f;
+    pPane->m_fHeightProportional = 1.0f;
     pPane->SetProperty(UI_PROPERTY_BORDER, kBorder, 1);
     PropertyValue kHide;
     kHide.m_iInteger = UI_PROPERTY_TRUE;
     pPane->SetProperty((Property)(unsigned short)g_idPartScrollPane_hide_if_unneeded, kHide, 0x10);
     Element* pContent = pPane->Get58(g_idPartScrollPane_pane);
-    pContent->m_fUnknown118 = 1.0f;
+    pContent->m_fWidthProportional = 1.0f;
     pContent->SetAutoWidth(true);
     pContent->SetAutoHeight(true);
     Element* pFooter = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
-    pFooter->m_fUnknown118 = 1.0f;
+    pFooter->m_fWidthProportional = 1.0f;
     pFooter->SetAutoHeight(true);
     PropertyValue kRight;
     kRight.m_fFloat = 1.0f;

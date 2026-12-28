@@ -100,7 +100,7 @@ void UI_BuildPersuasionMenu(Element* pMenu) {   // 0x005ffaa0
     pMenu->SetMenuAlpha(1.0f);
     pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)UI_IsConsoleEvent, 0x20);
     Element* pHeader = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
-    pHeader->m_fUnknown118 = 1.0f;
+    pHeader->m_fWidthProportional = 1.0f;
     pHeader->SetAutoHeight(true);
     PropertyValue kAlign;
     kAlign.m_fFloat = 0.5f;
@@ -109,7 +109,7 @@ void UI_BuildPersuasionMenu(Element* pMenu) {   // 0x005ffaa0
     pTitle->SetPaletteColour((UI_ID)UI_PROPERTY_HEADER_COLOR);
     pTitle->m_iBorderBottom = 4;
     Element* pList = pMenu->CreateNif(g_idMenuPersuasion_ServiceList, "menu_thin_border.NIF", 0);
-    pList->m_fUnknown118 = 1.0f;
+    pList->m_fWidthProportional = 1.0f;
     pList->SetAutoHeight(true);
     pList->m_iPaddingAllSides = 4;
     pList->m_iBorderAllSides = 4;
@@ -117,7 +117,7 @@ void UI_BuildPersuasionMenu(Element* pMenu) {   // 0x005ffaa0
     kFlow.m_iInteger = UI_PROPERTY_TOP_TO_BOTTOM;
     pList->SetProperty(UI_PROPERTY_FLOW, kFlow, 0x10);
     Element* pFooter = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
-    pFooter->m_fUnknown118 = 1.0f;
+    pFooter->m_fWidthProportional = 1.0f;
     pFooter->SetAutoHeight(true);
     PropertyValue kRight;
     kRight.m_fFloat = -1.0f;

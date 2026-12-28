@@ -229,8 +229,10 @@ public:
     int AddItemCount(MobileActor* pMobile, BaseObject* pObject, int iCount, int iUnknown);   // 0x00497cd0
     // Deletes one instance's data from its stack.
     void DeleteItemData(BaseObject* pObject, ItemData* pItemData);   // 0x004997f0
-    void FUN_0049a2b0();                             // 0x0049a2b0: working name
-    void FUN_0049a4c0(Reference* pReference);        // 0x0049a4c0
+    // Gives every carried item with a script item data of its own. Working name.
+    void CreateScriptedItemData();                                   // 0x0049a2b0
+    // Runs the scripts of what pReference carries. Working name.
+    void RunItemScripts(Reference* pReference);                      // 0x0049a4c0
 
     bool GetFlagBit(int iBit) { return ((unsigned int)(signed char)m_ucFlags >> iBit) & 1; }
 

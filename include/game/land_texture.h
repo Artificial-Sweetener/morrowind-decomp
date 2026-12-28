@@ -45,7 +45,7 @@ public:
     char m_szID[32];                       // +0x10
     TextureReference m_spTexture;          // +0x30
     char m_szFilename[0x104];              // +0x34
-    int m_iUnknown138;                     // +0x138
+    int m_iIndexInTexturesList;            // +0x138 (MWSE name)
     int m_iIndex;                          // +0x13C: the INTV value
     IteratedList* m_pUsers;                // +0x140
 };

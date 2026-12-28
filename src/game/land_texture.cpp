@@ -10,7 +10,7 @@ LandTexture::LandTexture() {
     m_kObjectType.m_iType = 'XETL';
     g_pcAnimGroupListName = "LandTexture m_users list";
     m_spTexture = 0;
-    m_iUnknown138 = -1;
+    m_iIndexInTexturesList = -1;
     m_iIndex = -1;
     m_pUsers = new IteratedList;
 }
@@ -33,8 +33,8 @@ void LandTexture::CopyFrom(LandTexture* pFrom, int iUnused) {
     memcpy(m_szFilename, pFrom->m_szFilename, sizeof(m_szFilename));
     int iIndex = pFrom->m_iIndex;
     m_iIndex = iIndex;
-    int iUnknown138 = pFrom->m_iUnknown138;
-    m_iUnknown138 = iUnknown138;
+    int iIndexInList = pFrom->m_iIndexInTexturesList;
+    m_iIndexInTexturesList = iIndexInList;
     m_spTexture = pFrom->GetTexture();
 }
 

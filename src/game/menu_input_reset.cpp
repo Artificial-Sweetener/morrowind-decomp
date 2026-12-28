@@ -35,9 +35,9 @@ void MenuInputController::Reset() {
     m_aiEvent[5] = 0;
     m_aiEvent[6] = 0;
     m_aiEvent[7] = 0;
-    m_abUnknownA0[0] = false;
-    m_abUnknownA0[1] = false;
-    m_abUnknownA0[2] = false;
-    m_abUnknownA0[3] = false;
-    m_abUnknownA0[4] = false;
+    m_bChargenNameDone = false;
+    m_bUnknownA1 = false;
+    m_bChargenClassDone = false;
+    m_bChargenRaceSexDone = false;
+    m_bChargenBirthsignDone = false;
 }

@@ -178,7 +178,7 @@ void UI_OpenCreateClassMenu() {                 // 0x005ba6a0
     g_bUnknown7D32D4 = false;
     pMenu = UI_FindMenu(g_idMenuCreateClass);
     if (pMenu) {
-        if (g_pWorldController->m_pMenuController->m_pMenuInputController->m_abUnknownA0[2]) {
+        if (g_pWorldController->m_pMenuController->m_pMenuInputController->m_bChargenClassDone) {
             pMenu->TimingUpdate();
             PropertyKey kOk;
             kOk.m_id = g_idMenuCreateClass_Okbutton;

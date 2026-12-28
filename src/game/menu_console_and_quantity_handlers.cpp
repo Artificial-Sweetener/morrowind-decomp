@@ -64,8 +64,8 @@ void UI_SetupConsoleLayout(Element* pMenu) {    // 0x005b20e0
     Element* pMain = UI_GetDragMenuMain(pMenu);
     SetIntProperty(pMain, UI_PROPERTY_FLOW, UI_PROPERTY_TOP_TO_BOTTOM, 0x10);
     Element* pPane = pMenu->CreateWidget(g_idMenuConsole_scroll_pane, (int)UI_CreatePartHorizontalScrollPane, 0);
-    pPane->m_fUnknown118 = 1.0f;
-    pPane->m_fUnknown11C = 1.0f;
+    pPane->m_fWidthProportional = 1.0f;
+    pPane->m_fHeightProportional = 1.0f;
     PropertyValue kNo;
     kNo.m_iInteger = UI_PROPERTY_FALSE;
     pPane->SetProperty((Property)(unsigned short)g_idPartScrollPane_hide_if_unneeded, kNo, 0x10);

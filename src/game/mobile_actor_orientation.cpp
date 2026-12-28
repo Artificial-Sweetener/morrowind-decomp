@@ -49,7 +49,7 @@ void MobileActor::TurnToPoint(NiPoint3* pPoint) {   // 0x005265a0
 // don't turn, nor does an actor whose wait at +0xC4 isn't over.
 void MobileActor::TurnToFace(NiPoint3* pPoint) {   // 0x00526db0
     if (IsDyingOrDeadAnim()) return;
-    if (m_fUnknownC4 > 0.0f) return;
+    if (m_fSteerAwayTime > 0.0f) return;
     float fDegrees = GetViewToPointWithFacing(GetFacing(), pPoint);
     if (ABS(fDegrees) > 1.0f) {
         if (fDegrees > 15.0f) {
@@ -68,7 +68,7 @@ void MobileActor::TurnToFace(NiPoint3* pPoint) {   // 0x00526db0
 // too far, to IsActive.
 bool MobileActor::KeepFacing(NiPoint3* pPoint, float fMaxAngle) {
     bool bFacing = true;
-    if (m_fUnknownC4 > 0.0f) return bFacing;
+    if (m_fSteerAwayTime > 0.0f) return bFacing;
     if (IsDyingOrDeadAnim()) return true;
     float fDegrees = GetViewToPointWithFacing(GetFacing(), pPoint);
     float fOff = ABS(fDegrees);

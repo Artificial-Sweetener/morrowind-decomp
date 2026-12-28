@@ -19,7 +19,7 @@ static const unsigned int TAG_VNAM = 'MANV';
 // copies the node's scale through the x87 stack (fld/fstp), ours through EAX,
 // which also changes the register of the serial after it. Tried: a getter, a
 // setter and a helper that takes the float by value, a conditional expression
-// (then both branches use fld) and a local.
+// (then both branches use fld), a local, and conversions to double and back.
 //
 // Effects on a scene object, expired ones and textures are not saved. The
 // target is known by its id if it is an actor, else by its source id and cell.

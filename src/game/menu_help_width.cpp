@@ -8,7 +8,7 @@ extern UI_ID g_idMenuMulti_help_box;                // 0x007d4a60
 extern UI_ID g_idPartHelpMenu_main;                 // 0x007d7b60
 
 static inline int UI_WidthOf(Element* p) {
-    if (p->m_pParent && p->m_iWidth == UI_PROPERTY_INHERIT) return p->m_pParent->GetInheritedWidth();
+    if (p->m_pParent && p->m_iWidth == UI_PROPERTY_INHERIT) return p->m_pParent->GetResolvedWidth();
     return abs(p->m_iWidth);
 }
 static inline int UI_InnerWidth(Element* p, int iWidth) {
@@ -19,9 +19,9 @@ static inline int UI_InnerWidth(Element* p, int iWidth) {
     return iWidth - iRight - iLeft;
 }
 static inline void UI_SetMaximumWidth(Element* p, int iWidth) {
-    if (p->m_iUnknown104 != iWidth) {
+    if (p->m_iMaxWidth != iWidth) {
         p->m_bFlagSizeChanged = true;
-        p->m_iUnknown104 = iWidth;
+        p->m_iMaxWidth = iWidth;
     }
 }
 

@@ -148,15 +148,15 @@ public:
     Element* CreateImage(UI_ID id, const char* pcPath, bool bReplace);   // 0x00588630: MWSE createImage
     Element* CreateRect(UI_ID id, bool bReplace, bool bRandomColour);   // 0x00588340: MWSE createRect
     Element* CreateLabel(UI_ID id, const char* pcText, bool bBlack, bool bReplace);   // 0x00588be0: MWSE createLabel
-    int GetUnknown104();                            // 0x0058a750: working name; follows the parent chain
-    int GetUnknown108();                            // 0x0058a780: working name
+    int GetMaxWidth();                              // 0x0058a750: working name; follows the parent chain
+    int GetMaxHeight();                             // 0x0058a780: working name
     void RequestRelayout();                         // 0x00583060: working name
-    int GetInheritedWidth();                        // 0x0041d1b0: working name; absolute value
-    int GetInheritedHeight();                       // 0x0041d1e0: working name; absolute value
-    int GetUnknown0FC();                            // 0x0058a2c0: working name
-    int GetUnknown100();                            // 0x0058a2f0: working name
-    int GetUnknown10C();                            // 0x0058a7b0: working name
-    int GetUnknown110();                            // 0x0058a7e0: working name
+    int GetResolvedWidth();                         // 0x0041d1b0: working name; absolute value
+    int GetResolvedHeight();                        // 0x0041d1e0: working name; absolute value
+    int GetMinWidth();                              // 0x0058a2c0: working name
+    int GetMinHeight();                             // 0x0058a2f0: working name
+    int GetInheritedWidth();                        // 0x0058a7b0: working name
+    int GetInheritedHeight();                       // 0x0058a7e0: working name
     void SetPositionX(int iValue);                  // 0x0058a010: working name
     void MoveTowardsFront(int iUnused);             // 0x00583420: working name; swaps with the previous sibling
     void SetPositionY(int iValue);                  // 0x0058a040: working name
@@ -173,26 +173,26 @@ public:
     void MovePositionX(int iX) {                    // working name; inline
         if (m_iPositionX != iX) {
             m_bFlagPosChanged = true;
-            m_iUnknown094 += iX - m_iPositionX;
+            m_iCachedOffsetX += iX - m_iPositionX;
             m_iPositionX = iX;
         }
     }
     void MovePositionY(int iY) {                    // working name; inline
         if (m_iPositionY != iY) {
             m_bFlagPosChanged = true;
-            m_iUnknown098 += iY - m_iPositionY;
+            m_iCachedOffsetY += iY - m_iPositionY;
             m_iPositionY = iY;
         }
     }
     void SetPosition(int iX, int iY) {              // working name; inline
         if (m_iPositionX != iX) {
             m_bFlagPosChanged = true;
-            m_iUnknown094 += iX - m_iPositionX;
+            m_iCachedOffsetX += iX - m_iPositionX;
             m_iPositionX = iX;
         }
         if (m_iPositionY != iY) {
             m_bFlagPosChanged = true;
-            m_iUnknown098 += iY - m_iPositionY;
+            m_iCachedOffsetY += iY - m_iPositionY;
             m_iPositionY = iY;
         }
     }
@@ -243,8 +243,8 @@ public:
     NiAVObject* m_pSceneNode;                       // +0x088 (an NiPointer)
     void* m_pExtraData;                             // +0x08C
     char m_pad090[4];
-    int m_iUnknown094;                              // +0x094: moves with m_iPositionX (working name)
-    int m_iUnknown098;                              // +0x098: moves with m_iPositionY
+    int m_iCachedOffsetX;                           // +0x094: moves with m_iPositionX
+    int m_iCachedOffsetY;                           // +0x098: moves with m_iPositionY
     char m_pad09C[0xB4 - 0x9C];
     int m_iBorderAllSides;                          // +0x0B4: MWSE's names for these ten
     int m_iBorderLeft;                              // +0x0B8
@@ -264,23 +264,24 @@ public:
     int m_iHeight;                                  // +0x0F0
     int m_iChildOffsetX;                            // +0x0F4
     int m_iChildOffsetY;                            // +0x0F8
-    int m_iUnknown0FC;                              // +0x0FC: inherited like +0x104 (working name)
-    int m_iUnknown100;                              // +0x100: likewise
-    int m_iUnknown104;                              // +0x104: UI_PROPERTY_INHERIT means "ask the parent" (working name)
-    int m_iUnknown108;                              // +0x108: likewise
-    int m_iUnknown10C;                              // +0x10C: inherited like +0x104 (working name)
-    int m_iUnknown110;                              // +0x110: likewise
+    // UI_PROPERTY_INHERIT in one of these six means "ask the parent".
+    int m_iMinWidth;                                // +0x0FC: MWSE's names from here to +0x134
+    int m_iMinHeight;                               // +0x100
+    int m_iMaxWidth;                                // +0x104: negative for no limit
+    int m_iMaxHeight;                               // +0x108
+    int m_iInheritedWidth;                          // +0x10C
+    int m_iInheritedHeight;                         // +0x110
     bool m_bFlagAutoWidth;                          // +0x114
     bool m_bFlagAutoHeight;                         // +0x115
     char m_pad116[2];
-    float m_fUnknown118;                            // +0x118: the console's scroll pane sets 1
-    float m_fUnknown11C;                            // +0x11C: likewise
+    float m_fWidthProportional;                     // +0x118: a share of the parent's width
+    float m_fHeightProportional;                    // +0x11C
     float m_fAbsolutePositionAlignX;                // +0x120
     float m_fAbsolutePositionAlignY;                // +0x124
-    int m_iMinWidth;                                // +0x128: working names for these four
-    int m_iMaxWidth;                                // +0x12C
-    int m_iMinHeight;                               // +0x130
-    int m_iMaxHeight;                               // +0x134
+    int m_iClipMinX;                                // +0x128: the clipping rectangle
+    int m_iClipMaxX;                                // +0x12C
+    int m_iClipMinY;                                // +0x130
+    int m_iClipMaxY;                                // +0x134
     char m_pad138[0x14C - 0x138];
     float m_fRed;                                   // +0x14C: colour, 0-1
     float m_fGreen;                                 // +0x150
@@ -293,7 +294,7 @@ public:
 MW_ASSERT_OFFSET(Element, m_id, 0x14);
 MW_ASSERT_OFFSET(Element, m_vChildren, 0x18);
 MW_ASSERT_OFFSET(Element, m_pParent, 0x28);
-MW_ASSERT_OFFSET(Element, m_iUnknown104, 0x104);
+MW_ASSERT_OFFSET(Element, m_iMaxWidth, 0x104);
 MW_ASSERT_OFFSET(Element, m_mapProperties, 0x2C);
 MW_ASSERT_OFFSET(Element, m_iUpdateReqTimestamp, 0x70);
 MW_ASSERT_OFFSET(Element, m_bVisible, 0x75);
@@ -314,7 +315,9 @@ public:
     // hits nothing to put an object down on. Working name.
     bool FindDropPoint(PhysicalObject* pObject, const NiPoint3* pOrigin, const NiPoint3* pDirection, float fMaxDistance,
                        NiPoint3* pPoint, Reference** ppReference);   // 0x00590560
-    void FUN_0058e9e0(int iArg);            // 0x0058e9e0
+    // Sends the events of the mouse's position and buttons to the elements under
+    // it; bForce does so even if it has not moved. Working name.
+    void UpdateMouse(int bForce);           // 0x0058e9e0
     void DisplayObjectTooltip(void* pFirst, void* pSecond, int iThird);   // 0x00590d90
     void Reset();                           // 0x0058e0f0: working name
     // Forgets pElement wherever it is the source of a mouse event or has the text input. MWSE name.
@@ -358,7 +361,11 @@ public:
     Element* m_pTextInputFocus;             // +0x88
     char m_pad8C[0x10];
     int m_iUnknown9C;                       // +0x9C
-    bool m_abUnknownA0[5];                  // +0xA0
+    bool m_bChargenNameDone;                // +0xA0: MWSE's names for these
+    bool m_bUnknownA1;                      // +0xA1
+    bool m_bChargenClassDone;               // +0xA2
+    bool m_bChargenRaceSexDone;             // +0xA3
+    bool m_bChargenBirthsignDone;           // +0xA4
     char m_padA5[3];
     int m_iUnknownA8;                       // +0xA8
 };
@@ -655,7 +662,7 @@ bool UI_VideoAskConfirm(Element* pOwner, int iEvent, int iData0, int iData1, int
 void UI_OpenGameMenu(int iUnknown);            // 0x005fc540: the options menu
 // The death message's answer: load the last game or return to the menu.
 // Working name.
-void UI_OnDeathMessageAnswer();                // 0x005fb5c0
+bool UI_OnDeathMessageAnswer();                // 0x005fb5c0
 bool UI_EquipInventoryItemToPlayer(BaseObject* pItem, ItemData* pItemData);   // 0x005d1190 (MWSE)
 void UI_CloseSwimFillBar();                    // 0x006300b0
 void ShowSkillRaisedNotification(int iSkill, int iUnknown);   // 0x00629fc0 (MWSE)

@@ -30,8 +30,8 @@ void ActorAnimationController::Reset() {
     m_spAlphaProperty = 0;
     m_spMaterialProperty = 0;
     m_iUnknownA0 = 0;
-    m_ucUnknown98 = 0xFF;
-    m_ucUnknown99 = 0xFF;
+    m_ucAnimGroupMovement = 0xFF;
+    m_ucAnimGroupIdle = 0xFF;
     m_ucAttackAnimGroup = 0xFF;
     m_iPlaybackType = 0;
     m_fAttackFollowTiming = -1.0f;
@@ -51,7 +51,7 @@ void ActorAnimationController::StopTurning() {
         m_pMobileActor->m_kActionData.m_ucAnimGroupCurrentAction = 0xFF;
     }
     m_bTurning = false;
-    m_ucUnknown99 = -1;
+    m_ucAnimGroupIdle = -1;
 }
 
 void ActorAnimationController::UpdateSounds() {   // 0x0053e160

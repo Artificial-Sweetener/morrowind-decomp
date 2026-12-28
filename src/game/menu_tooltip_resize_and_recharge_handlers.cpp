@@ -91,12 +91,12 @@ bool UI_SizeHelpToCorner(Element* pElement) {   // 0x0063f8b0
     Element* pMain = pTop->Get58(g_idPartHelpMenu_main);
     pTop->SetAutoWidth(false);
     pTop->SetAutoHeight(false);
-    pTop->m_fUnknown118 = -1.0f;
-    pTop->m_fUnknown11C = -1.0f;
+    pTop->m_fWidthProportional = -1.0f;
+    pTop->m_fHeightProportional = -1.0f;
     pMain->SetAutoWidth(false);
     pMain->SetAutoHeight(false);
-    pMain->m_fUnknown118 = -1.0f;
-    pMain->m_fUnknown11C = -1.0f;
+    pMain->m_fWidthProportional = -1.0f;
+    pMain->m_fHeightProportional = -1.0f;
     int iWidth = (int)(g_pWorldController->m_iViewWidth * 0.6666f);
     int iHeight = (int)(g_pWorldController->m_iViewHeight * 0.6666f);
     Element* pMulti = UI_FindMenu(g_idMenuMulti);
@@ -104,7 +104,7 @@ bool UI_SizeHelpToCorner(Element* pElement) {   // 0x0063f8b0
         Element* pBox = pMulti->Get58(g_idMenuMulti_help_box);
         if (pBox) {
             if (pBox->m_pParent && pBox->m_iWidth == (int)UI_PROPERTY_INHERIT) {
-                iWidth = pBox->m_pParent->GetInheritedWidth();
+                iWidth = pBox->m_pParent->GetResolvedWidth();
             } else {
                 iWidth = abs(pBox->m_iWidth);
             }

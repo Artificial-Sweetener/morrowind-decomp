@@ -135,7 +135,7 @@ void UI_OpenBirthSignMenu() {                   // 0x005aaa20
     pMenu->TimingUpdate();
     pMenu->PerformLayout(1);
     pMenu = UI_FindMenu(g_idMenuBirthSign);
-    if (pMenu && g_pWorldController->m_pMenuController->m_pMenuInputController->m_abUnknownA0[4]) {
+    if (pMenu && g_pWorldController->m_pMenuController->m_pMenuInputController->m_bChargenBirthsignDone) {
         pMenu->TimingUpdate();
         PropertyKey kOk = *(PropertyKey*)&g_idMenuBirthSign_Okbutton;
         Element* pOk = (Element*)pMenu->GetProperty(kOk, 8, 0, 0).m_pPointer;

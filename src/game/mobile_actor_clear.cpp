@@ -36,7 +36,7 @@ void MobileActor::ClearFields() {   // 0x0051fd20
     memset(&m_kCurrentSpell, 0, sizeof(m_kCurrentSpell));
     memset(&m_kCurrentEnchantedItem, 0, sizeof(m_kCurrentEnchantedItem));
     m_pCollidingReference = 0;
-    m_iUnknown230 = 1;
+    m_iSettleFrames = 1;
     memset(m_apMoreCollidingReferences, 0, sizeof(m_apMoreCollidingReferences));
     m_kLastGoodPosition = NiPoint3::ZERO;
     m_ucGroundCorners = 0;

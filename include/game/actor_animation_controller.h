@@ -91,8 +91,8 @@ public:
     NiMatrix3 m_kRotation;                       // +0x4C
     NiMatrix3 m_kUnknown70;                      // +0x70
     char m_pad94[0x98 - 0x94];
-    unsigned char m_ucUnknown98;                 // +0x98: 0xFF when reset
-    unsigned char m_ucUnknown99;                 // +0x99
+    unsigned char m_ucAnimGroupMovement;         // +0x98: 0xFF for none
+    unsigned char m_ucAnimGroupIdle;             // +0x99
     bool m_bTurning;                             // +0x9A: working name
     char m_pad9B;
     int m_iShouldJump;                           // +0x9C: 1 to jump, 2 once it has

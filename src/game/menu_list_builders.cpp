@@ -71,7 +71,7 @@ void UI_FillControlsList() {
                 PropertyValue kWidth;
                 kWidth.m_iInteger = 0xC8;
                 pLine->SetProperty(UI_PROPERTY_WIDTH, kWidth, 1);
-                pLine->m_fUnknown118 = 1.0f;
+                pLine->m_fWidthProportional = 1.0f;
                 pLine->SetAutoHeight(true);
                 pLine->SetProperty(UI_PROPERTY_ALIGN_X, kLeft, 2);
                 pLine->SetProperty(UI_PROPERTY_CLICK, (int)UI_BeginRebind, 0x20);

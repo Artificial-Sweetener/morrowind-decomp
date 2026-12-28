@@ -163,7 +163,7 @@ void MobileObject::ResolveCollisions() {   // 0x00561020
         if (!IsBrokenFootPoint(this, kEnd)) CopyPoint(&m_pReference->m_kPosition, &kEnd);
     }
     HandleMovementCollision(false);
-    if (m_sUnknown24) bStopped = true;
+    if (m_sBlockingCollisions) bStopped = true;
 
     {
         const NiPoint3& kNow = m_pReference->m_kPosition;
@@ -177,7 +177,7 @@ void MobileObject::ResolveCollisions() {   // 0x00561020
     if (bHadNone) {
         ((MobileActor*)this)->m_kCollision1D4.m_bValid = false;
         m_uiActorFlags &= ~2;
-        m_sUnknown24 = 0;
+        m_sBlockingCollisions = 0;
     }
     m_ucCountCollisionResults = 0;
 }

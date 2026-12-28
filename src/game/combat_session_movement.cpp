@@ -59,8 +59,8 @@ int CombatSession::Dodge(MobileActor* pActor) {
 int CombatSession::Aim(MobileActor* pActor) {
     MobileActor* pTarget = pActor->m_kActionData.m_pTarget;
     float fRange = 0.0f;
-    if (IsInStrikingRange(pActor, pTarget, &fRange, 0)) pActor->m_fUnknownC4 = 0.0f;
-    if (pActor->m_fUnknownC4 <= 0.0f) {
+    if (IsInStrikingRange(pActor, pTarget, &fRange, 0)) pActor->m_fSteerAwayTime = 0.0f;
+    if (pActor->m_fSteerAwayTime <= 0.0f) {
         pActor->GetAnimationController()->FaceActor(pTarget, false);
     }
     return 1;
@@ -71,7 +71,7 @@ int CombatSession::CheckVerticalReach(MobileActor* pActor) {
     if ((pActor->GetMovementSwimming() && pTarget->GetMovementSwimming()) || pActor->GetMovementBit(MOVEMENT_BIT_FLYING)) {
         float fRange = 0.0f;
         if (!IsInStrikingRange(pActor, pTarget, &fRange, 0) && !pActor->m_cUnknown226) {
-            if (pActor->m_fUnknownC4 <= 0.0f) {
+            if (pActor->m_fSteerAwayTime <= 0.0f) {
                 float fHeight = GetHeightDifference(pActor->GetReferencePosition(), pTarget->GetReferencePosition());
                 if (pActor->AdjustHeightToActor(pTarget) || !(fRange - fHeight < fHeight)) return 1;
             }

@@ -295,7 +295,7 @@ public:
     short m_sCellY;                        // +0x1E
     short m_sCollisionSubCellX;            // +0x20
     short m_sCollisionSubCellY;            // +0x22
-    short m_sUnknown24;                    // +0x24
+    short m_sBlockingCollisions;           // +0x24: collisions in the way, with slopes too steep; working name
     char m_pad26[2];
     float m_fCollisionDeltaTime;           // +0x28
     float m_fHeight;                       // +0x2C
@@ -1030,7 +1030,7 @@ public:
     NiPoint3 m_kTurnTarget;                // +0xB4: the point StartCombat turns towards
     char m_cReturnStage;                   // +0xC0: CombatReturnStage; working name
     char m_padC1[0xC4 - 0xC1];
-    float m_fUnknownC4;                    // +0xC4: nothing is attacked while above zero
+    float m_fSteerAwayTime;                // +0xC4: time left on the heading taken after running into something; working name
     AIPlanner* m_pAIPlanner;               // +0xC8
     ActionData m_kActionData;              // +0xCC
     ActionData m_kActionBeforeCombat;      // +0x13C
@@ -1050,7 +1050,7 @@ public:
     unsigned char m_ucGroundCorners;       // +0x229: ACTOR_CORNER_* bits; working name
     char m_pad22A[2];
     float m_fLastGroundZ;                  // +0x22C
-    int m_iUnknown230;                     // +0x230
+    int m_iSettleFrames;                   // +0x230: above zero until the actor is put on the ground; working name
     Reference* m_pCollidingReference;      // +0x234
     Reference* m_apMoreCollidingReferences[2];   // +0x238
     int m_iUnknown240;                     // +0x240

@@ -43,7 +43,7 @@ void MobileActor::GatherCollisions(float fDeltaTime) {   // 0x00522ae0
         }
     } else {
         m_fCollisionDeltaTime = fDeltaTime;
-        m_sUnknown24 = 0;
+        m_sBlockingCollisions = 0;
     }
 }
 

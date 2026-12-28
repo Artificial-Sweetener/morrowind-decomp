@@ -11,11 +11,11 @@
 #pragma intrinsic(abs, memset)
 
 static inline int WidthOf(Element* p) {
-    if (p->m_pParent && p->m_iWidth == UI_PROPERTY_INHERIT) return p->m_pParent->GetInheritedWidth();
+    if (p->m_pParent && p->m_iWidth == UI_PROPERTY_INHERIT) return p->m_pParent->GetResolvedWidth();
     return abs(p->m_iWidth);
 }
 static inline int HeightOf(Element* p) {
-    if (p->m_pParent && p->m_iHeight == UI_PROPERTY_INHERIT) return p->m_pParent->GetInheritedHeight();
+    if (p->m_pParent && p->m_iHeight == UI_PROPERTY_INHERIT) return p->m_pParent->GetResolvedHeight();
     return abs(p->m_iHeight);
 }
 

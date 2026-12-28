@@ -48,7 +48,7 @@ static inline void RememberPosition(MobileActor* pActor) {
 // bForce: also when nothing moved the actor, however far it is from the ground.
 void MobileActor::HandleMovementCollision(bool bForce) {   // 0x005259f0
     if (g_pDataHandler->m_pNonDynamicData->m_bIsSavingOrLoading) {
-        m_iUnknown230 = 0;
+        m_iSettleFrames = 0;
         return;
     }
     if (!bForce) {

@@ -218,7 +218,7 @@ void CollisionResolver::ClampWalking(MobileActor* pActor, bool bAnyHeight) {   /
                 pActor->m_kCollision1D4.m_bValid = true;
                 kNormal = NiPoint3(kVelocity.x * -1.0f, kVelocity.y * -1.0f, kVelocity.z * -1.0f);
                 pActor->m_kCollision1D4.m_kNormal.Pack(kNormal);
-                ++pActor->m_sUnknown24;
+                ++pActor->m_sBlockingCollisions;
                 return;
             }
         }
@@ -334,7 +334,7 @@ void CollisionResolver::ClampSwimming(MobileActor* pActor, bool bAnyHeight) {   
         pActor->SetFootHeight(fFeet);
         return;
     }
-    ++pActor->m_sUnknown24;
+    ++pActor->m_sBlockingCollisions;
     pActor->SetFootHeight(fSwimHeight);
     if (pActor->IsPureSwimmer()) {
         if (!pActor->m_kCollision1D4.m_bValid) {

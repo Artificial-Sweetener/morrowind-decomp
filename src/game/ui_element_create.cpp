@@ -43,16 +43,16 @@ static inline void RegisterElement(Element* pThis, UI_ID id, Element* pElement) 
 // The inherited size limits; UI_PROPERTY_INHERIT means "ask the parent", and a
 // negative maximum means none.
 static inline int MinWidthOf(Element* p) {
-    if (p->m_pParent && p->m_iUnknown0FC == (int)UI_PROPERTY_INHERIT) return p->m_pParent->GetUnknown0FC();
-    return p->m_iUnknown0FC;
+    if (p->m_pParent && p->m_iMinWidth == (int)UI_PROPERTY_INHERIT) return p->m_pParent->GetMinWidth();
+    return p->m_iMinWidth;
 }
 static inline int MinHeightOf(Element* p) {
-    if (p->m_pParent && p->m_iUnknown100 == (int)UI_PROPERTY_INHERIT) return p->m_pParent->GetUnknown100();
-    return p->m_iUnknown100;
+    if (p->m_pParent && p->m_iMinHeight == (int)UI_PROPERTY_INHERIT) return p->m_pParent->GetMinHeight();
+    return p->m_iMinHeight;
 }
 static inline int MaxWidthOf(Element* p) {
-    return (p->m_pParent && p->m_iUnknown104 == (int)UI_PROPERTY_INHERIT) ? p->m_pParent->GetUnknown104()
-        : (p->m_iUnknown104 >= 0 ? p->m_iUnknown104 : 0x3FFFFFFF);
+    return (p->m_pParent && p->m_iMaxWidth == (int)UI_PROPERTY_INHERIT) ? p->m_pParent->GetMaxWidth()
+        : (p->m_iMaxWidth >= 0 ? p->m_iMaxWidth : 0x3FFFFFFF);
 }
 
 // SetWidth and SetHeight as the creators inline them.
@@ -65,7 +65,7 @@ static inline void ClampWidth(Element* p, int iWidth) {
 static inline void ClampHeight(Element* p, int iHeight) {
     if (p->m_iHeight != iHeight) p->m_bFlagSizeChanged = true;
     if (iHeight < MinHeightOf(p)) iHeight = MinHeightOf(p);
-    if (iHeight > p->GetUnknown108()) iHeight = p->GetUnknown108();
+    if (iHeight > p->GetMaxHeight()) iHeight = p->GetMaxHeight();
     p->m_iHeight = iHeight;
 }
 
@@ -73,14 +73,14 @@ static inline void ClampHeight(Element* p, int iHeight) {
 // so only the first test of each minimum is expanded.
 static inline void ImageWidth(Element* p, int iWidth) {
     if (p->m_iWidth != iWidth) p->m_bFlagSizeChanged = true;
-    if (iWidth < MinWidthOf(p)) iWidth = p->GetUnknown0FC();
-    if (iWidth > p->GetUnknown104()) iWidth = p->GetUnknown104();
+    if (iWidth < MinWidthOf(p)) iWidth = p->GetMinWidth();
+    if (iWidth > p->GetMaxWidth()) iWidth = p->GetMaxWidth();
     p->m_iWidth = iWidth;
 }
 static inline void ImageHeight(Element* p, int iHeight) {
     if (p->m_iHeight != iHeight) p->m_bFlagSizeChanged = true;
-    if (iHeight < MinHeightOf(p)) iHeight = p->GetUnknown100();
-    if (iHeight > p->GetUnknown108()) iHeight = p->GetUnknown108();
+    if (iHeight < MinHeightOf(p)) iHeight = p->GetMinHeight();
+    if (iHeight > p->GetMaxHeight()) iHeight = p->GetMaxHeight();
     p->m_iHeight = iHeight;
 }
 

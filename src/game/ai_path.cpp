@@ -82,7 +82,7 @@ static inline void StopActor(MobileActor* pActor) {
 // Turns and moves the actor towards the point. The path ends when the target
 // can be reached directly, when the actor cannot get on, and at the last point
 // of a path to a place. In combat, or after a target, the actor runs. It does
-// not move while m_fUnknownC4 is above zero.
+// not move while m_fSteerAwayTime is above zero.
 void AIPath::WalkToNextPoint(NiPoint3* pPoint) {   // 0x005464e0
     if (!(m_pActor->m_kActionData.m_kWalkDestination.x == pPoint->x &&
           m_pActor->m_kActionData.m_kWalkDestination.y == pPoint->y &&
@@ -104,14 +104,14 @@ void AIPath::WalkToNextPoint(NiPoint3* pPoint) {   // 0x005464e0
             m_bFinished = true;
             return;
         }
-        if (m_pActor->m_fUnknownC4 <= 0.0f && (m_pTarget || m_pActor->GetFlagInCombat())) {
+        if (m_pActor->m_fSteerAwayTime <= 0.0f && (m_pTarget || m_pActor->GetFlagInCombat())) {
             m_pActor->m_usMovementFlags |= MOVE_RUNNING | MOVE_FORWARD;
         } else {
             m_pActor->m_usMovementFlags &= ~MOVE_RUNNING;
             SetMovement(m_pActor, MOVE_WALKING | MOVE_FORWARD);
         }
-        if (m_pActor->GetFlagInCombat() && m_bInterior && m_pActor->m_fUnknownC4 <= 0.2f) StopActor(m_pActor);
-        if (m_pActor->m_fUnknownC4 <= 0.0f) m_pActor->GetAnimationController()->FacePoint(pPoint, false);
+        if (m_pActor->GetFlagInCombat() && m_bInterior && m_pActor->m_fSteerAwayTime <= 0.2f) StopActor(m_pActor);
+        if (m_pActor->m_fSteerAwayTime <= 0.0f) m_pActor->GetAnimationController()->FacePoint(pPoint, false);
     }
     if (m_pActor->GetAnimationController()->TurnToward(m_pActor->GetReferencePosition(), pPoint, bMorePoints)) {
         m_bHasNextPoint = false;

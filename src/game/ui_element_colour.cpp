@@ -6,8 +6,8 @@
 void Element::SetSceneNodeCulled(bool bShown) {
     NiAVObject* pNode = m_pSceneNode;
     Element* pParent = m_pParent;
-    if (pNode && pParent && pParent->m_iMinWidth < pParent->m_iMaxWidth &&
-        pParent->m_iMinHeight < pParent->m_iMaxHeight) {
+    if (pNode && pParent && pParent->m_iClipMinX < pParent->m_iClipMaxX &&
+        pParent->m_iClipMinY < pParent->m_iClipMaxY) {
         pNode->SetAppCulled(!bShown);
         return;
     }
