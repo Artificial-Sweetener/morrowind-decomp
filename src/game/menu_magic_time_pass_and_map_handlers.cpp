@@ -25,9 +25,6 @@ struct CallSink {
     void Push(DeferredCall kCall);              // 0x0058e560
     void Remove(DeferredCall kCall);            // 0x0058e7d0
 };
-struct ShadowState {
-    void Unmark();                              // 0x004350a0
-};
 
 extern UI_ID g_idMenuTimePass;                  // 0x007d7448
 extern UI_ID g_idMenuTimePass_scrollbar;        // 0x007d74a4
@@ -47,7 +44,7 @@ void UI_EndTimePass() {                         // 0x00634fa0
         kCall.m_pElement = pMenu;
         kCall.m_pfnHandler = UI_UpdateTimePass;
         if (g_pWorldController->m_bShadows) {
-            ((ShadowState*)g_pWorldController->m_pShadowManager)->Unmark();
+            ((ShadowManager*)g_pWorldController->m_pShadowManager)->Unmark();
             ((ShadowManager*)g_pWorldController->m_pShadowManager)->SetUseRealtimeShadows(true);
         }
         ((CallSink*)g_pWorldController->m_pMenuController->m_pMenuInputController)->Remove(kCall);
