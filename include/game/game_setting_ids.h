@@ -26,6 +26,7 @@ enum GameSettingID {
     GMST_sSaveGameFailed = 0x05A,
     GMST_sForward = 0x078,
     GMST_sBack = 0x079,
+    GMST_sKeyName_00 = 0x09A,                   // the first; one per scan code
     GMST_sKeyUsed = 0x1CE,                      // "used to open lock."
     GMST_fRepairAmountMult = 0x1D1,
     GMST_fSpellValueMult = 0x1D2,
@@ -90,6 +91,11 @@ enum GameSettingID {
     GMST_sLevelUpMsg = 0x2AA,
     GMST_sNone = 0x2C1,
     GMST_sPersuasionMenuTitle = 0x2CC,
+    GMST_sMouseWheelUpShort = 0x2D7,
+    GMST_sMouseWheelDownShort = 0x2D8,
+    GMST_sMouse = 0x2D9,
+    GMST_sJoystickShort = 0x2DA,
+    GMST_sJoystickHatShort = 0x2DB,
     GMST_sNoName = 0x2DE,
     GMST_fRestMagicMult = 0x2EB,
     GMST_sSaveMenu1 = 0x2EC,
