@@ -24,6 +24,7 @@
 #include <game/reference.h>
 #include <game/static.h>
 #include <game/string_buffer.h>
+#include <game/texture_effect.h>
 #include <game/util.h>
 #include <game/world_controller.h>
 #include <ni/NiCollisionGroup.h>
@@ -322,7 +323,7 @@ NiNode* PhysicalObject::CloneModelForReference(Reference* pReference, bool bOwnG
             NODE_TRANSFORM(pNode)->SetLocalRotation(g_kIdentityMatrix);
             NODE_TRANSFORM(pNode)->SetLocalPosition(NiPoint3::ZERO);
         }
-        if (FindEffect(&((NodeEffects*)pNode)->m_kEffects, g_pWorldController->m_pKeptLight)) ClearGlowColor(pNode);
+        if (FindEffect(&((NodeEffects*)pNode)->m_kEffects, g_pWorldController->m_spEnchantedItemEffect)) ClearGlowColor(pNode);
         g_pWorldController->RemoveEffectTexture(pNode);
         if (GetEnchantment()) g_pWorldController->AddEnchantmentGlow(pNode, GetEnchantment());
         return pNode;

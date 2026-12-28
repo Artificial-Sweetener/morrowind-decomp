@@ -39,7 +39,7 @@ void AudioController::Shutdown() {
     }
 }
 
-bool AudioController::IsDirectSoundAvailable() { return (m_uiFlags & 2) == 0; }
+int AudioController::IsDirectSoundAvailable() { return (m_uiFlags & 2) == 0; }
 
 void AudioController::ReleaseSoundBuffer(SoundBuffer* pBuffer) {
     if (pBuffer) {

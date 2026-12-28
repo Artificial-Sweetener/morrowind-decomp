@@ -3,6 +3,7 @@
 #include <game/cell.h>
 #include <game/data_handler.h>
 #include <game/reference.h>
+#include <game/texture_effect.h>
 #include <game/world_controller.h>
 #include <game/node_effects.h>
 #include <ni/NiDynamicEffect.h>
@@ -100,7 +101,7 @@ void DataHandler::UpdateLightingForReference(Reference* pReference) {
     NiNode* pNode = pReference->m_spSceneNode;
     if (!pNode) return;
     NodeEffects* pEffects = (NodeEffects*)pNode;
-    NiDynamicEffect* pKept = g_pWorldController->m_pKeptLight;
+    NiDynamicEffect* pKept = g_pWorldController->m_spEnchantedItemEffect;
     DynamicEffectLink* pList = &pEffects->m_kEffects;
     DynamicEffectLink* pItem;
     for (pItem = pList; pItem; pItem = pItem->m_pNext) {
@@ -110,7 +111,7 @@ void DataHandler::UpdateLightingForReference(Reference* pReference) {
         if (pList->m_pNext || pList->m_pEffect) {
             pItem = pList;
             while (pItem) {
-                if (pItem->m_pEffect != g_pWorldController->m_pKeptLight) {
+                if (pItem->m_pEffect != g_pWorldController->m_spEnchantedItemEffect) {
                     pEffects->DetachEffect(pItem->m_pEffect);
                     pItem = pList;
                 } else {

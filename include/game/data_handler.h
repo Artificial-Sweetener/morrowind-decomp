@@ -283,6 +283,12 @@ struct SoundEvent {
 
 class DataHandler {
 public:
+    DataHandler(const char* pcDataFiles, NiNode* pA, NiNode* pB, NiNode* pC, NiNode* pD, NiNode* pE);   // 0x00483620
+    void SetShowActorDrawBounds(unsigned char ucShow);   // 0x0048dcb0 (folded): working name
+    // Goes on making the map pictures of the cells, one a frame, or with iMode
+    // set starts it (the console's CreateMaps). Working name.
+    void CreateMaps(int iMode, const char* pcFile);   // 0x0048cfb0
+    void DisplayCells(float fTime);            // 0x00486ff0: the interior, or the nine exterior cells; working name
     bool GetCellChanged();                     // 0x0050e4d0: m_bCellChanged
     void UpdateWater();                        // 0x0048a540: working name
     NiNode* CloneNode(NiNode* pNode);          // 0x0048eb00: working name

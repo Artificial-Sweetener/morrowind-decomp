@@ -17,7 +17,8 @@ struct FaderNode {
 
 class Fader {
 public:
-    Fader(int iUnknown1, int iUnknown2);          // 0x004091b0
+    // fDepth is the distance from the camera.
+    Fader(float fDepth, int iUnknown);            // 0x004091b0
     ~Fader();                                     // 0x00409210
     void Activate();                              // 0x00409890
     void Deactivate();                            // 0x004098d0
@@ -36,9 +37,12 @@ public:
     void UpdateMaterialProperty(float fAlpha);    // 0x004098f0: sets m_fCurrentAlpha
     // Moves the alpha by fDelta, at once when fDuration is 0. Working name.
     void ModAlpha(float fDelta, float fDuration);   // 0x004099c0
-    void SetUpSceneGraph(int iUnknown1, int iUnknown2);   // sets up the scene graph
+    void SetUpSceneGraph(float fDepth, int iUnknown);   // 0x00409ae0: working name
+    void SetDepth(float fDepth);                  // 0x0040a660: working name
+    void SetTexture(const char* pcPath);          // 0x0040a3e0 (MWSE)
     // Gives the quad its colour. Working name for bAdditive.
     void SetColor(struct Vector3 kColor, bool bAdditive);   // 0x0040a230 (MWSE setColor)
+    float GetCurrentAlpha() { return m_fCurrentAlpha; }
     void Destroy();                               // 0x0040a0b0: detaches from the scene, frees the queue
 
     bool m_bActive;                               // +0x00

@@ -10,7 +10,9 @@
 #include <mw/common.h>
 #include <game/ui_id.h>
 #include <game/ui_property.h>
+#include <ni/NiRefObject.h>
 
+class NiNode;
 class NiPoint3;
 class PhysicalObject;
 class BaseObject;
@@ -492,6 +494,11 @@ enum GameplayFlag {
 
 class MenuController {
 public:
+    MenuController();                               // 0x00593ac0
+    // Working names for these three.
+    void UpdateViewSize();                          // 0x00596c50: after a change of resolution
+    NiPointer<NiNode> GetMainNode();                // 0x00412820 (folded)
+    NiPointer<NiNode> GetHelpNode();                // 0x00439790 (folded)
     void PlayMenuClick();                           // 0x005984c0
     void LeaveLoadingMenuMode();                    // closes the loading screen's menu mode
     // 1 when the menu is enabled, or the character generation state is below 0. Working names.
@@ -529,8 +536,10 @@ public:
     UI_ID m_idMenuModeRequest;              // +0x3C: the menu that asked for menu mode
     char m_pad3E[2];
     FontColor m_akFontColors[FONT_COLOR_NUM];   // +0x40
+    char m_pad28C[0x2A4 - 0x28C];
 };
 MW_ASSERT_OFFSET(MenuController, m_akFontColors, 0x40);
+MW_ASSERT_SIZE(MenuController, 0x2A4);
 MW_ASSERT_OFFSET(MenuController, m_pMenuInputController, 0x10);
 MW_ASSERT_OFFSET(MenuController, m_uiGameplayFlags, 0x24);
 MW_ASSERT_OFFSET(MenuController, m_idMenuModeRequest, 0x3C);

@@ -205,7 +205,7 @@ VisualEffect* VFXManager::CreateForSource(MagicSourceInstance* pSource, Referenc
     return pEffect;
 }
 
-VisualEffect* VFXManager::CreateForMagicEffect(void* pMagicEffect, Reference* pReference, float fLifespan) {   // 0x004696a0
+VisualEffect* VFXManager::CreateForMagicEffect(int iEffectID, Reference* pReference, float fLifespan) {   // 0x004696a0
     VisualEffect* pEffect = new VisualEffect;
     pEffect->m_uiSourceSerial = 0;
     pEffect->m_fBeginKeyTime = 0.0f;
@@ -220,7 +220,7 @@ VisualEffect* VFXManager::CreateForMagicEffect(void* pMagicEffect, Reference* pR
     TakeSerial(pEffect);
     if (pReference->m_spSceneNode) {
         NiNode* pNode = CastToNode(pReference->m_spSceneNode);
-        g_pWorldController->ApplyEffectTexture(pNode, pMagicEffect);
+        g_pWorldController->ApplyEffectTexture(pNode, iEffectID);
         pNode->UpdateEffects();
     }
     m_kEffects.push_back(pEffect);

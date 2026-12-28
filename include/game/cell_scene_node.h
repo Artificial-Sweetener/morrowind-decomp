@@ -6,7 +6,7 @@ class NiCamera;
 
 class CellSceneNode {
 public:
-    void Display(void* pTarget, NiCamera* pCamera);   // 0x006ee690
+    void Display(float fTime, NiCamera* pCamera);   // 0x006ee690
 };
 
 #endif // GAME_CELL_SCENE_NODE_H
