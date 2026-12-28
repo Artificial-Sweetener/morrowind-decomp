@@ -120349,6 +120349,34 @@
       ]
     },
     {
+      "source": "src/game/collision_resolver_object.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0054f940",
+          "name": "?ObjectGround@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@_N@Z"
+        },
+        {
+          "address": "0x0054ffe0",
+          "name": "?ObjectFalling@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@_N@Z"
+        },
+        {
+          "address": "0x005509a0",
+          "name": "?ObjectSwimming@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_drop_tests.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00525ee0",
+          "name": "?DropObjectRayTests@MobileActor@@UAE_NMPAVNiNode@@PAMPAVNiPoint3@@PAE@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -122526,6 +122554,10 @@
       "source": "src/game/mobile_collision_actor_object.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00550df0",
+          "name": "?ActorHitObjectGround@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
+        },
         {
           "address": "0x00551150",
           "name": "?ActorHitObjectFalling@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
