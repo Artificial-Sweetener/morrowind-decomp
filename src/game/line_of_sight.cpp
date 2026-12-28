@@ -38,16 +38,12 @@ static inline void ResetPick(NiPick& kPick) {
     kPick.m_spRoot = 0;
 }
 
-// NOT MATCHING YET (0x0053b200): all 567 bytes but 3: the outer loop counter
-// is spilled at [esp+0x48], the original has it at [esp+0x4c]. Tried: loop
-// shapes and counter scopes, the cell test as a function, a macro and in
-// place, other ways to build the points and the line, other pick resets.
 // The heights are those of the eyes above each point. Nothing further away
 // than the view distance is seen.
 bool CanSee(const NiPoint3* pFrom, float fFromHeight, const NiPoint3* pTo, float fToHeight) {   // 0x0053b200
     Vector3 kFrom = *pFrom;
-    kFrom.z = kFrom.z + fFromHeight + 5.0f;
     NiPoint3 kTo = *pTo;
+    kFrom.z = kFrom.z + fFromHeight + 5.0f;
     kTo.z = kTo.z + fToHeight + 5.0f;
     Vector3 kHit = NiPoint3::ZERO;
     g_kFloorPick.m_ePickType = NiPick::FIND_FIRST;

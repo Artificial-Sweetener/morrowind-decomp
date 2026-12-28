@@ -6122,10 +6122,6 @@
           "name": "?SetMode@FlagWord14@@QAEXH@Z"
         },
         {
-          "address": "0x004f3120",
-          "name": "?ToFloats@TripleInit@@QAEXPAM@Z"
-        },
-        {
           "address": "0x0050e000",
           "name": "?SetValue@Vec3Holder@@QAEXPBM@Z"
         },
@@ -118879,6 +118875,10 @@
           "name": "?EndPicking@WorldControllerRenderTarget@@QAEXXZ"
         },
         {
+          "address": "0x00430610",
+          "name": "?DetachProperty@NodeProperties@@QAEXPAVNiProperty@@@Z"
+        },
+        {
           "address": "0x00430890",
           "name": "?GetPickedPart@WorldControllerRenderTarget@@QAEFMM@Z"
         }
@@ -120071,6 +120071,10 @@
           "name": "??1PathGridNode@@QAE@XZ"
         },
         {
+          "address": "0x004f3120",
+          "name": "?GetPosition@PathGridNode@@QBEPAVNiPoint3@@PAV2@@Z"
+        },
+        {
           "address": "0x004f31a0",
           "name": "?Hide@PathGridNode@@QAEXXZ"
         },
@@ -120321,6 +120325,26 @@
         {
           "address": "0x0054f560",
           "name": "?TerrainSwimming@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_pick.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053baa0",
+          "name": "?PickNearbyReferences@@YA_NPAUNiPick@@UVector3@@1M@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/line_of_sight.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053b200",
+          "name": "?CanSee@@YA_NPBVNiPoint3@@M0M@Z"
         }
       ]
     },
@@ -122113,6 +122137,10 @@
         {
           "address": "0x00538850",
           "name": "?ConsiderTargetPotions@CombatSession@@QAEXXZ"
+        },
+        {
+          "address": "0x00539ce0",
+          "name": "?CopyFrom@ActiveMagicEffect@@QAEXABU1@@Z"
         }
       ]
     },
@@ -123829,14 +123857,6 @@
         {
           "address": "0x00657cc0",
           "name": "?Release@SampleBuffers@@QAEXXZ"
-        },
-        {
-          "address": "0x00539ce0",
-          "name": "?Set@PackedSettings@@QAEXABU1@@Z"
-        },
-        {
-          "address": "0x00430610",
-          "name": "?Pass@SharedReceiverOwner@@QAEXPAVNiRefObject@@@Z"
         },
         {
           "address": "0x00427780",

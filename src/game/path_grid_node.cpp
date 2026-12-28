@@ -5,6 +5,7 @@
 #include <game/node_properties.h>
 #include <game/string_buffer.h>
 #include <ni/NiNode.h>
+#include <ni/NiPoint3.h>
 
 PathGridNode::~PathGridNode() {   // 0x004f30c0
     for (IteratedList::Node* pNode = m_pConnections->GetFirst(); pNode; pNode = m_pConnections->GetNext()) {
@@ -14,6 +15,11 @@ PathGridNode::~PathGridNode() {   // 0x004f30c0
     delete m_pConnections;
     m_pConnections = 0;
     Hide();
+}
+
+NiPoint3* PathGridNode::GetPosition(NiPoint3* pResult) const {   // 0x004f3120
+    pResult->NiPoint3::NiPoint3((float)m_iX, (float)m_iY, (float)m_iZ);
+    return pResult;
 }
 
 void PathGridNode::Hide() {   // 0x004f31a0

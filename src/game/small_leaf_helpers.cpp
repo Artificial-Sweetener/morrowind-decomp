@@ -56,23 +56,12 @@ struct TripleInit {
     int m_iB;                                   // +0x04
     int m_iC;                                   // +0x08
     TripleInit();                               // 0x0042e260
-    void ToFloats(float* pfOut);                // 0x004f3120
 };
 
 TripleInit::TripleInit() {
     m_iA = 5;
     m_iB = 2;
     m_iC = 3;
-}
-
-static void SetXYZ(float* pfOut, float fX, float fY, float fZ) {
-    pfOut[0] = fX;
-    pfOut[1] = fY;
-    pfOut[2] = fZ;
-}
-
-void TripleInit::ToFloats(float* pfOut) {
-    SetXYZ(pfOut, (float)m_iA, (float)m_iB, (float)m_iC);
 }
 
 struct TypedByte {

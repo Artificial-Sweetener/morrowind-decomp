@@ -5,6 +5,17 @@
 #include <game/reference.h>
 #include <game/util.h>
 
+void ActiveMagicEffect::CopyFrom(const ActiveMagicEffect& kOther) {   // 0x00539ce0
+    m_uiMagicInstanceSerial = kOther.m_uiMagicInstanceSerial;
+    m_ucMagicInstanceEffectIndex = kOther.m_ucMagicInstanceEffectIndex;
+    m_sMagicEffectID = kOther.m_sMagicEffectID;
+    m_bIsHarmful = kOther.m_bIsHarmful;
+    m_bIsIllegalSummon = kOther.m_bIsIllegalSummon;
+    m_usDuration = kOther.m_usDuration;
+    m_usUnresistedMagnitude = kOther.m_usUnresistedMagnitude;
+    m_cSkillOrAttributeID = kOther.m_cSkillOrAttributeID;
+}
+
 // Only fully drained statistics pass the second test, and the effect id is
 // never filled in, so nothing comes of the result.
 ActiveMagicEffect* CombatSession::FindDrainedStatistic(ActiveMagicEffect* pResult) {

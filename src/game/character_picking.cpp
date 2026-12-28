@@ -27,6 +27,10 @@ void WorldControllerRenderTarget::BeginPicking() {   // 0x00430130
     }
 }
 
+void NodeProperties::DetachProperty(NiProperty* pProperty) {   // 0x00430610
+    m_kProperties.Remove(pProperty);
+}
+
 void WorldControllerRenderTarget::EndPicking() {   // 0x00430540
     BodyPartManager* pParts = (BodyPartManager*)g_pWorldController->GetMobilePlayer()->m_pReference->GetAttachedBodyPartManager();
     for (int iPart = 0; iPart < BODY_PART_COUNT; iPart++) {

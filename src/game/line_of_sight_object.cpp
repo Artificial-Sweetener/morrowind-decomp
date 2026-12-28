@@ -3,62 +3,18 @@
 #include <game/object.h>
 #include <game/object_type.h>
 #include <game/reference.h>
+#include <game/reference_extra_data.h>
+#include <game/world_bound.h>
 #include <ni/NiNode.h>
 
-// NetImmerse classes with the fields used here, which ni/ does not lay out yet.
-struct RTTIView {
-    const char* m_pcName;             // +0x00
-    const RTTIView* m_pBase;          // +0x04
-};
-
-class ReferenceExtraData {
-public:
-    virtual ~ReferenceExtraData();
-    virtual const RTTIView* GetRTTI() const;
-
-    bool IsKindOf(const RTTIView* pRTTI) const {
-        for (const RTTIView* p = GetRTTI(); p; p = p->m_pBase) {
-            if (p == pRTTI) return true;
-        }
-        return false;
-    }
-
-    char m_pad04[0x0C];
-    ReferenceExtraData* m_pNext;      // +0x10
-    Reference* m_pReference;          // +0x14
-};
-
-class ReferenceSceneNode {
-public:
-    ReferenceExtraData* GetFirstExtraData();   // 0x004eee40 (folded)
-};
-
-// NiBound, what NiAVObject::GetWorldBound returns.
-struct WorldBound {
-    NiPoint3 m_kCenter;   // +0x00
-    float m_fRadius;      // +0x0C
-};
-
-extern const RTTIView g_kReferenceExtraDataRTTI;   // 0x007ce280: TES3ObjectExtraData's
 extern NiPick g_kFloorPick;                        // 0x007cfbf0
-
-static inline WorldBound* GetBound(NiAVObject* pObject) { return (WorldBound*)pObject->GetWorldBound(); }
-
-static inline ReferenceExtraData* AsReferenceData(ReferenceExtraData* pData) {
-    return pData->IsKindOf(&g_kReferenceExtraDataRTTI) ? pData : 0;
-}
-
-static inline ReferenceExtraData* GetReferenceData(NiAVObject* pObject) {
-    ReferenceExtraData* pData = ((ReferenceSceneNode*)pObject)->GetFirstExtraData();
-    return pData ? AsReferenceData(pData) : 0;
-}
 
 // Actors, whatever can be picked up and markers never block the view. The rest
 // does when it is near enough and the pick hits it, or its collision node when
 // it has one, though that is hidden. Working name.
 bool IsLineBlockedByObject(NiAVObject* pObject, const NiPoint3* pFrom, const NiPoint3* pLine, float fLength) {   // 0x0053af90
     if (!pObject) return false;
-    ReferenceExtraData* pData = GetReferenceData(pObject);
+    ReferenceExtraData* pData = AsReferenceData(FIRST_EXTRA_DATA(pObject));
     if (!pData) return false;
     Reference* pReference = pData->m_pReference;
     if (!pReference || pReference->IsLocationMarker()) return false;

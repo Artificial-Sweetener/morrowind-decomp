@@ -151,44 +151,6 @@ void SampleBuffers::Release() {
     m_iKind = 4;
 }
 
-struct PackedSettings {
-    void Set(const PackedSettings& kOther);     // 0x00539ce0
-    int m_iField0;
-    char m_cField4;
-    short m_sField6;
-    char m_cField8;
-    char m_cField9;
-    short m_sFieldA;
-    short m_sFieldC;
-    char m_cFieldE;
-};
-
-void PackedSettings::Set(const PackedSettings& kOther) {
-    m_iField0 = kOther.m_iField0;
-    m_cField4 = kOther.m_cField4;
-    m_sField6 = kOther.m_sField6;
-    m_cField8 = kOther.m_cField8;
-    m_cField9 = kOther.m_cField9;
-    m_sFieldA = kOther.m_sFieldA;
-    m_sFieldC = kOther.m_sFieldC;
-    m_cFieldE = kOther.m_cFieldE;
-}
-
-struct SharedReceiver {
-    void Receive(NiPointer<NiRefObject> spObject);   // 0x00413910
-};
-
-class SharedReceiverOwner {
-public:
-    void Pass(NiRefObject* pObject);            // 0x00430610
-    char m_pad00[0x88];
-    SharedReceiver m_kReceiver;                 // +0x88
-};
-
-void SharedReceiverOwner::Pass(NiRefObject* pObject) {
-    m_kReceiver.Receive(pObject);
-}
-
 struct LoadedFile {
     void Init(const char* pcName);              // 0x00427800
     bool Load();                                // 0x004278c0

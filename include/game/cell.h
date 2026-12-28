@@ -221,8 +221,9 @@ struct PathGridNode {
     ~PathGridNode();                                  // 0x004f30c0
     void Hide();                                      // 0x004f31a0: takes its scene node away
     void SetNodeName(int iIndex);                     // 0x004f3240: names the scene nodes, for the editor
-    // Relative to the cell. Working name.
-    class NiPoint3 GetPosition() const;               // 0x004f3120
+    // Relative to the cell. Returns pResult. Working name.
+    class NiPoint3* GetPosition(class NiPoint3* pResult) const;   // 0x004f3120
+    class NiPoint3 GetPosition() const;               // 0x004f3120 (the same function)
 
     int m_iX;                          // +0x00
     int m_iY;                          // +0x04
