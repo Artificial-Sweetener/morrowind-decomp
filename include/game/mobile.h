@@ -249,6 +249,7 @@ public:
     // infinite x.
     void SetFootPoint(const NiPoint3& kPoint);                 // 0x00561960
     void SetFootHeight(float fHeight);                         // 0x00561a10: working name
+    void SetLastCollidePointZ(float fZ) { m_fLastCollidePointZ = fZ; }
     IteratedList* GetItemStacks();                                 // 0x00521620
     bool GetFlagWerewolf() { return (m_uiActorFlags >> 10) & 1; }   // 0x0050f6a0 out of line
     bool GetFlagInCombat() { return (m_uiActorFlags >> 16) & 1; }   // 0x0050f710 out of line
@@ -316,6 +317,7 @@ MW_ASSERT_SIZE(MobileObject, 0x80);
 
 enum MobileActorFlag {
     MOBILE_FLAG_MOVEMENT_CHANGED = 0x1,   // working name: started or stopped falling, sliding or swimming
+    MOBILE_FLAG_OBJECT_COLLISION_KEPT = 0x2,   // see MOBILE_BIT_OBJECT_COLLISION_KEPT
     MOBILE_FLAG_ACTIVE_IN_SIMULATION = 0x4,
     MOBILE_FLAG_AFFECTED_BY_GRAVITY = 0x10,
     MOBILE_FLAG_COLLISION_ACTIVE = 0x20,
@@ -342,6 +344,7 @@ enum MobileActorFlag {
 
 // The numbers of some of these bits, for GetActorBit (MWSE FlagBit).
 enum MobileActorFlagBit {
+    MOBILE_BIT_OBJECT_COLLISION_KEPT = 1,   // working name: m_kCollision1D4 is with an object; the land does not replace it
     MOBILE_BIT_ACTIVE_IN_SIMULATION = 2,
     MOBILE_BIT_STUNTED_MAGICKA = 18,
     MOBILE_BIT_GROUND_COLLISION = 21,
@@ -372,6 +375,12 @@ enum MobileMovementFlag {
     MOVEMENT_FLYING = 0x2000,
     MOVEMENT_FALLING = 0x4000,
     MOVEMENT_SLIDING = 0x8000
+};
+
+// The numbers of some of these bits, for GetMovementBit.
+enum MobileMovementBit {
+    MOVEMENT_BIT_FALLING = 14,
+    MOVEMENT_BIT_SLIDING = 15
 };
 
 // Indices into MobileActor::m_akAttributes (MWSE Attribute).
@@ -592,11 +601,11 @@ public:
     bool Object2000(MobileObject* pMobile, Collision* pCollision, bool b);   // 0x005504c0
     bool ObjectFalling(MobileObject* pMobile, Collision* pCollision, bool b);   // 0x0054ffe0
     bool Object8000(MobileObject* pMobile, Collision* pCollision, bool b);   // 0x0054ffe0
-    void ActorGround(MobileObject* pMobile, Collision* pCollision);   // 0x005511d0
+    bool ActorGround(MobileObject* pMobile, Collision* pCollision);   // 0x005511d0
     void ActorSwimming(MobileObject* pMobile, Collision* pCollision);   // 0x005516f0
     void Actor1000(MobileObject* pMobile, Collision* pCollision);   // 0x005516f0
     void Actor2000(MobileObject* pMobile, Collision* pCollision);   // 0x005516f0
-    void ActorFalling(MobileObject* pMobile, Collision* pCollision);   // 0x00551710
+    bool ResolveMovingFalling(MobileObject* pMobile, Collision* pCollision);   // 0x00551710: an actor; the name is in its messages
     // An actor against an object: the object's response, then the actor's
     // own. Working names.
     bool ActorHitObjectFalling(MobileObject* pMobile, Collision* pCollision);   // 0x00551150
@@ -607,9 +616,23 @@ public:
     // Turns a door back that hits the mobile, and passes the velocity of any
     // other object on to it.
     void PropTransferVelocity(MobileObject* pMobile, Collision* pCollision);   // 0x00551af0
+    // How far an actor has to go to get out of a box that it starts out in, by the
+    // nearest side; along the ground when bFlat is set. Working name.
+    void GetPushApart(MobileObject* pMobile, Collision* pCollision, NiPoint3* pPush, bool bFlat);   // 0x005536a0
     // Whether a point is on the side of the door that its panel faces.
     // pNormal, if given, gets that direction. Working name.
     bool IsInFrontOfDoor(Reference* pDoor, Vector3 kPoint, NiPoint3* pNormal);   // 0x00551df0
+    // Where the line from pOrigin along pDirection, either way, meets the plane through
+    // pOnPlane. False when there is no direction or it runs along the plane. The
+    // name is in a message of ResolveMovingFalling, which has it expanded.
+    bool IntersectRayPlane(const NiPoint3* pOrigin, const NiPoint3* pDirection, const NiPoint3* pOnPlane,
+                           const NiPoint3* pNormal, NiPoint3* pResult);   // 0x00553560
+    // What is under the actor, seen from fRise above its feet: the reference, or
+    // none for the land; its height, by the middle or a corner of the actor; the
+    // height under the middle alone; the normal; and the corners that found it
+    // (ACTOR_CORNER_*). Working name.
+    bool FindGround(MobileActor* pActor, float fRise, Reference** ppGround, float* pfHeight, float* pfMiddleHeight,
+                    NiPoint3* pNormal, unsigned char* pucCorners);   // 0x00553180
     // Put an actor that is off the ground, or in it, back on what is below, by
     // how it moves. bAnyHeight: however far down that is. Working names.
     void ClampWalking(MobileActor* pActor, bool bAnyHeight);    // 0x00552290
@@ -688,6 +711,7 @@ public:
     void SetFriendsState224(int iState);                       // 0x00556e50
     // Working names. Back to the last good position.
     void StepBack();                                           // 0x005231e0
+    void SetFreeCorners(unsigned char ucCorners);              // 0x00526490: ACTOR_CORNER_*
     // Whether the actor, standing where it is now, runs into something on its way.
     bool IsStillBlocked();                                     // 0x00522c00
     bool IsInDarkness();                                       // 0x00524d00
@@ -800,7 +824,10 @@ public:
     virtual void OnNewProjectile();                            // 0xF8
     virtual void ResolveArrowBone();                           // 0xFC
     virtual void SetArrowBone(int iUnknown);                   // 0x100
-    virtual bool DropObjectRayTests();                         // 0x104
+    // Looks for ground under each corner of the actor and gives the highest, its
+    // normal, and the corners that found it (ACTOR_CORNER_*). MWSE's name.
+    virtual bool DropObjectRayTests(float fRise, NiNode* pCollider, float* pfHeight, NiPoint3* pNormal,
+                                    unsigned char* pucCorners);   // 0x104: 0x00525ee0
 
     bool IsActive();                                           // 0x0050f5f0
     // Starts casting at pTarget (if given), first saving the position,

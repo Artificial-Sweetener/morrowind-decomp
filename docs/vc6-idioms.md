@@ -2596,3 +2596,40 @@ member again further down (0x004f1670).
 - Two registers swapped through a whole function: count the uses of each
   variable. One use of the item data fewer, or one read through a helper and not
   directly, turned them around in `MobileActor::PickUpItem`.
+
+## Lessons from the collision resolver
+
+- **All of a vector and its length on the FPU stack.** Where x, y, z and the
+  length stay on the stack across the join after a normalisation (the other
+  branch loads zero four times), the length comes from an inline member that
+  returns `double` and is stored with a cast: `double GetLength() const { return
+  sqrt(x * x + y * y + z * z); }`, `float fLength = (float)GetLength();`. A free
+  function with the same body does not give it. The caller keeps the returned
+  length in a local before testing it, or VC6 skips the test.
+- **The body of an inline function counts even where its result is not used.** In
+  `IntersectRayPlane` the normalised direction is thrown away, yet writing the
+  scaling as `x *= f` instead of `x = GetX() * f` changes the order of a sum
+  further down.
+- **`fld a; fmul b` or `fld b; fmul a`.** An inline getter on one side
+  (`x = GetX() * f`) settles it. So does doing the whole product in a member that
+  passes the parts on (`SetScaled(kPoint, f)`, `SetSum(kA, kB)`): the operands and
+  the `lea` between them come out in the original's order.
+- **A chain of operators that return by value** (`(a + b) / t`, assigned through
+  the out-of-line copy) is best written with operators declared on a type of the
+  file's own, each with its address. The hidden results then get the right slots.
+  A named local for the last one costs 12 bytes of frame.
+- **Slots tell scopes apart.** Two vectors that share a slot were in scopes that do
+  not overlap: an inline function's local and a later block's local. A slot that a
+  value goes back into (the way left, then the push back) is one variable used
+  twice.
+- **Read a product's factor into a local first.** `f = v.Unitize(); v = v * (f *
+  0.99f);` puts the `lea ecx` for `this` after the push; with the call inside the
+  argument it comes before.
+- **A loop whose early exits each step the list themselves** (`p = GetNext();
+  continue;`) gives other register priorities than one step at the end: VC6 merges
+  the copies only later.
+- **An `unsigned char` parameter** passed from memory is `xor ecx, ecx; mov cl,
+  [..]; push ecx`. With an `int` parameter the same call uses another register, and
+  the registers after it shift.
+- **Messages name inlined functions too.** The text of `ResolveMovingFalling`
+  names `IntersectRayPlane`, which is expanded there and called elsewhere.
