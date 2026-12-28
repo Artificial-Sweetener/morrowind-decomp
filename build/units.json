@@ -120273,8 +120273,54 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00552a40",
+          "name": "?ClampFalling@CollisionResolver@@QAEXPAVMobileActor@@_N@Z"
+        },
+        {
           "address": "0x00552de0",
           "name": "?ClampFlying@CollisionResolver@@QAEXPAVMobileActor@@_N@Z"
+        },
+        {
+          "address": "0x00552e00",
+          "name": "?ClampSwimming@CollisionResolver@@QAEXPAVMobileActor@@_N@Z"
+        },
+        {
+          "address": "0x00553180",
+          "name": "?FindGround@CollisionResolver@@QAE_NPAVMobileActor@@MPAPAVReference@@PAM2PAVNiPoint3@@PAE@Z"
+        },
+        {
+          "address": "0x005539b0",
+          "name": "?IsWalkableSlope@@YA_NPBVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/collision_resolver_plane.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00553560",
+          "name": "?IntersectRayPlane@CollisionResolver@@QAE_NPBVNiPoint3@@000PAV2@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/collision_resolver_moving.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00551710",
+          "name": "?ResolveMovingFalling@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/collision_resolver_land.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0054f560",
+          "name": "?TerrainSwimming@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
         }
       ]
     },

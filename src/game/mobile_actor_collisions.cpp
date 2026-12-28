@@ -48,7 +48,7 @@ void MobileActor::OnActorCollision(int iCollision) {
     case 0x2000: HANDLER.Actor2000(this, pCollision); return;
     default: HANDLER.ActorGround(this, pCollision); return;
     case 0x4000:
-    case 0x8000: HANDLER.ActorFalling(this, pCollision); return;
+    case 0x8000: HANDLER.ResolveMovingFalling(this, pCollision); return;
     }
 }
 
