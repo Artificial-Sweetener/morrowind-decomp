@@ -6,6 +6,7 @@
 #include <string.h>
 #include <game/body_part.h>
 #include <game/body_part_manager.h>
+#include <game/texture_effect.h>
 #include <game/util.h>
 #include <stdio.h>
 #include <game/debug.h>
@@ -235,7 +236,7 @@ NiNode* BodyPart::CreateNode(Reference* pReference, int* piSkinned, int iSide, N
             NODE_PROPERTIES(m_spMirroredNode)->SetName(pcName);
             NiNode* pMirrored = m_spMirroredNode;
             if (pMirrored) {
-                if (FindEffect(&((NodeEffects*)pMirrored)->m_kEffects, g_pWorldController->m_pKeptLight)) ClearGlowColor(pMirrored);
+                if (FindEffect(&((NodeEffects*)pMirrored)->m_kEffects, g_pWorldController->m_spEnchantedItemEffect.m_pObject)) ClearGlowColor(pMirrored);
                 g_pWorldController->RemoveEffectTexture(pMirrored);
             }
         }

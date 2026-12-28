@@ -81,9 +81,6 @@ bool UI_ShowControlsMenu() {                    // 0x005bc620
 
 extern UI_ID g_idMenuContents_ObjectRefr;       // 0x007d3048
 void __cdecl UI_TakeAllContents(int iA, int iB, int iC, int iD, int iE);   // 0x005b7040
-struct ReferenceOpener {
-    bool Open(bool bA, bool bB, bool bC);       // 0x004ebcf0
-};
 
 bool UI_OpenContentsReference(int iA, int iB, int iC, int iD, int iE) {   // 0x005b7b60
     Element* pMenu = UI_FindMenu(g_idMenuContents);
@@ -91,11 +88,11 @@ bool UI_OpenContentsReference(int iA, int iB, int iC, int iD, int iE) {   // 0x0
     if (pMenu) {
         if (((ShadowManager*)g_pWorldController->m_pShadowManager)->m_bUseRealtimeShadows) bShadows = true;
         PropertyKey kReference = *(PropertyKey*)&g_idMenuContents_ObjectRefr;
-        ReferenceOpener* pReference = (ReferenceOpener*)pMenu->GetProperty(kReference, 8, 0, 0).m_pPointer;
+        Reference* pReference = (Reference*)pMenu->GetProperty(kReference, 8, 0, 0).m_pPointer;
         UI_TakeAllContents(iA, iB, iC, iD, iE);
         if (pReference) {
             if (bShadows) ((ShadowManager*)g_pWorldController->m_pShadowManager)->SetUseRealtimeShadows(false);
-            if (!pReference->Open(true, true, true)) {
+            if (!pReference->Dispose(true, true, true)) {
                 UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sDisposeCorpseFail), 0, true);
             }
             if (bShadows) {

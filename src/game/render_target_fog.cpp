@@ -43,7 +43,7 @@ static inline void UnlockMovie() {
 // camera, polygon and movie lock, and every mix of forms for the four corners.
 void WorldControllerRenderTarget::DrawFogSquare(RenderedTexturePointer spTexture, short sX, short sY, float fSize) {
     if (g_pGame->m_pLoadScreenManager) g_pGame->m_pLoadScreenManager->LockMovie();
-    m_spRenderer->SetRenderTarget((RenderedTexture*)spTexture);
+    m_pRenderer->SetRenderTarget((RenderedTexture*)spTexture);
     ScreenPolygon* pSquare = (ScreenPolygon*)m_pScreenPolygon;
     AddScreenPolygon(m_kCameraData.GetCamera(), pSquare);
 
@@ -62,17 +62,17 @@ void WorldControllerRenderTarget::DrawFogSquare(RenderedTexturePointer spTexture
     CAMERA->Click(false);
     ScreenPolygon* pDrawn = (ScreenPolygon*)m_pScreenPolygon;
     CAMERA->RemoveScreenPolygon(pDrawn);
-    m_spRenderer->SetRenderTarget(0);
+    m_pRenderer->SetRenderTarget(0);
     UnlockMovie();
 }
 
 void WorldControllerRenderTarget::DrawFogOfWar(RenderedTexturePointer spTexture, const unsigned int* puiSeen,
     bool bSmallSquares) {   // 0x0042fc60
     if (g_pGame->m_pLoadScreenManager) g_pGame->m_pLoadScreenManager->LockMovie();
-    m_spRenderer->SetRenderTarget((RenderedTexture*)spTexture);
+    m_pRenderer->SetRenderTarget((RenderedTexture*)spTexture);
     NiColor kOldBackground;
-    ((BackgroundRenderer*)(NiRenderer*)m_spRenderer)->GetBackgroundColor(kOldBackground);
-    m_spRenderer->SetBackgroundColor(g_kPaletteBlack);
+    ((BackgroundRenderer*)(NiRenderer*)m_pRenderer)->GetBackgroundColor(kOldBackground);
+    m_pRenderer->SetBackgroundColor(g_kPaletteBlack);
     CAMERA->Clear(DrawingCamera::CLEAR_ALL);
     ((ToggleGroup*)g_pWorldController->m_pMapController)->SaveAndEnableAll();
 
@@ -89,7 +89,7 @@ void WorldControllerRenderTarget::DrawFogOfWar(RenderedTexturePointer spTexture,
     }
 
     ((ToggleGroup*)g_pWorldController->m_pMapController)->RestoreAll();
-    m_spRenderer->SetBackgroundColor(kOldBackground);
-    m_spRenderer->SetRenderTarget(0);
+    m_pRenderer->SetBackgroundColor(kOldBackground);
+    m_pRenderer->SetRenderTarget(0);
     if (g_pGame->m_pLoadScreenManager) g_pGame->m_pLoadScreenManager->UnlockMovie();
 }

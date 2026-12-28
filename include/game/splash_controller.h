@@ -18,6 +18,7 @@ struct Splash {
 
 class SplashController {
 public:
+    SplashController();                                  // 0x0054b390
     ~SplashController();                                 // 0x0054b750
     void Spawn(const NiPoint3* pPosition, int iTexture, int iUnused);   // 0x0054bac0
     void SpawnBloodSplash(MobileActor* pDefender, MobileActor* pAttacker);   // a hit that drew blood

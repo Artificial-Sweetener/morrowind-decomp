@@ -71,8 +71,9 @@ MW_ASSERT_SIZE(SoundBuffer, 0x58);
 class AudioController {
 public:
     AudioController(HWND hWnd);
+    ~AudioController() { Shutdown(); }
     void Shutdown();
-    bool IsDirectSoundAvailable();
+    int IsDirectSoundAvailable();
     unsigned char GetUnknown018();               // 0x00403c70
     void ReleaseSoundBuffer(SoundBuffer* pBuffer);
     float GetMusicVolume();

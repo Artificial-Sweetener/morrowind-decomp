@@ -6,7 +6,7 @@
 #include <ni/NiRenderer.h>
 
 void WorldControllerRenderTarget::UnlockRenderTarget(D3DLockedRect* pLocked, bool bWriteBack) {   // 0x0042f620
-    NiRenderer* pRenderer = m_spRenderer;
+    NiRenderer* pRenderer = GetRenderer();
     Direct3DDevice* pDevice =
         ((DX8RendererView*)(pRenderer ? (IsKindOf(pRenderer, &NiDX8Renderer::m_RTTI) ? pRenderer : 0) : 0))->m_pDevice;
     if (m_pMemorySurface) {
@@ -39,7 +39,7 @@ D3DLockedRect* WorldControllerRenderTarget::LockRenderTarget(NiPointer<RenderedT
     if (!spTexture) Assign(spTexture, m_spRenderedTexture);
     unsigned int uiWidth = spTexture->GetWidth();
     unsigned int uiHeight = spTexture->GetHeight();
-    NiRenderer* pRenderer = m_spRenderer;
+    NiRenderer* pRenderer = GetRenderer();
     Direct3DDevice* pDevice =
         ((DX8RendererView*)(pRenderer ? (IsKindOf(pRenderer, &NiDX8Renderer::m_RTTI) ? pRenderer : 0) : 0))->m_pDevice;
 

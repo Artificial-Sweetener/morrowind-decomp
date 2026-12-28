@@ -336,7 +336,7 @@ public:
     // references it touched.
     int UpdateCorpses();                                      // 0x004e29b0: working name
     // Draws the cell's object roots from the camera in use. Working name.
-    void DisplayObjects(void* pTarget);                       // 0x004e3490
+    void DisplayObjects(float fTime);                       // 0x004e3490
     // Puts the loot bag where the object was, resting on the same ground.
     Reference* CreateLootBag(Reference* pReference);          // 0x004ddc70: working name
     void AddMapNote(const float* pfPosition, int iUnknown08, const char* pcText);   // 0x004e3730

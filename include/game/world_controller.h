@@ -36,6 +36,10 @@ class Object;
 class Enchantment;
 class Reference;
 class NiNode;
+class MagicSourceInstance;
+class SourceTexture;
+class TextureEffect;
+struct PackedColor;
 
 // An enchanted item regaining charge.
 struct RechargingItem {
@@ -47,8 +51,20 @@ MW_ASSERT_SIZE(RechargingItem, 0x0C);
 
 // Days in the year before each month starts.
 extern short g_asCumulativeMonthDays[];   // 0x00775e56
+// The days in each month, counted from 1.
+extern short g_asDaysInMonth[];           // 0x00775e3e
 
-// A camera and the scene it renders (MWSE WorldControllerRenderCamera).
+// What a camera draws to. Working name.
+struct RenderView {
+    NiRenderer* m_pRenderer;                 // +0x00
+    int m_aiUnknown04[2];                    // +0x04
+    int m_iWidth;                            // +0x0C
+    int m_iHeight;                           // +0x10
+    int m_iUnknown14;                        // +0x14
+};
+
+// A camera and the scene it renders (MWSE WorldControllerRenderCamera). The
+// virtual functions are working names.
 struct WorldControllerRenderCamera {
     struct CameraData {
         NiPointer<NiCamera> m_spCamera;      // +0x00
@@ -63,12 +79,18 @@ struct WorldControllerRenderCamera {
         void UpdateFrustum();                // 0x00404960
         void SetFOV(float fDegrees);         // 0x0050f8c0 (MWSE name)
     };
-    void* m_pVTable;                         // +0x00
-    NiPointer<NiRenderer> m_spRenderer;      // +0x04
+    virtual void CreateSceneRoot();          // 0x00: 0x00433260
+    virtual void Virtual04();                // 0x04: 0x00433320
+    virtual void Virtual08();                // 0x08
+    virtual void Virtual0C();                // 0x0C: 0x00433030
+    virtual void SetView(const RenderView* pView);   // 0x10: 0x00433810
+
+    NiRenderer* m_pRenderer;                 // +0x04
     NiPointer<NiNode> m_spRoot;              // +0x08
     NiPointer<NiNode> m_spCameraRoot;        // +0x0C
     CameraData m_kCameraData;                // +0x10
 
+    NiRenderer* GetRenderer() { return m_pRenderer; }
     CameraData* GetCameraData();             // 0x004c9560: &m_kCameraData
 };
 MW_ASSERT_SIZE(WorldControllerRenderCamera, 0x2C);
@@ -85,6 +107,8 @@ public:
     // Lights a model in the colour of the enchantment's first effect. Working name.
     void AddEnchantmentGlow(NiNode* pNode, class Enchantment* pEnchantment);   // 0x00410b00
     float GetDeltaTime() { return m_fDeltaTime; }  // 0x0050f590 out of line
+    float GetProjectionDistance() { return m_fProjectionDistance; }
+    NiNode* GetCursorNode() { return m_pNodeCursor; }
     bool GetMenuMode();                            // 0x0050f900: m_bFlagMenuMode
     bool GetShowSubtitles();                       // 0x0050f8f0: m_bShowSubtitles
     Fader* GetTransitionFader();                   // 0x0050f780: m_pTransitionFader
@@ -99,10 +123,11 @@ public:
     void FlashHitFader(float fUnused);             // 0x004117d0: working name; flashes the hit fader (the player was hurt)
     void UpdateScreenFaders();                     // 0x00411750: working name
     void RefreshMapMenu();                         // 0x00420400: working name
+    void CreateFilters();                          // 0x00411400 (MWSE)
     void InitializePlayer();                       // 0x0040f130: working name
     // Give an effect's node the textures of a magic effect or a source. Working names.
-    void ApplyEffectTexture(class NiNode* pNode, void* pMagicEffect);      // 0x00410a70
-    void ApplySourceTexture(class NiNode* pNode, void* pSource);           // 0x00410b90
+    void ApplyEffectTexture(NiNode* pNode, int iEffectID);                // 0x00410a70
+    void ApplySourceTexture(NiNode* pNode, MagicSourceInstance* pSource); // 0x00410b90
     void RemoveEffectTexture(class NiNode* pNode);                         // 0x00410c30
     // The cursor stays hidden while m_bCursorOff is set.
     void SetCursorHidden(bool bHidden);            // 0x004106c0
@@ -116,6 +141,34 @@ public:
     // The sound an item makes when it is picked up (0) or put down (1), at
     // pReference if there is one (MWSE playItemUpDownSound).
     void PlayItemUpDownSound(BaseObject* pItem, int iState, Reference* pReference);   // 0x00411050
+    // Working names for those below, unless MWSE has them.
+    // Starts everything that does not need the game's data: input, menus,
+    // cursors, sound.
+    void Initialize(int iUnused, int iViewWidth);  // 0x0040e4b0
+    void InitializeAudio();                        // 0x0040e6d0
+    // Creates the data handler, and what needs it. The nodes go to its constructor.
+    void InitDataHandler(NiNode* pA, NiNode* pB, NiNode* pC, NiNode* pD, NiNode* pE);   // 0x0040e790 (MWSE)
+    // Tells the cameras and menus how large the view is.
+    void SetViewWidth(int iViewWidth);             // 0x0040f2a0
+    // Detaches everything below a node, leaves first.
+    static void DetachAllChildren(NiNode* pNode);  // 0x0040f4f0
+    void LoadFonts();                              // 0x0040f190: the three fonts named in Morrowind.ini
+    void LoadSoundsAndEffects();                   // 0x0040eec0: those the code itself uses
+    void EnterFrame();                             // 0x0040f610 (MWSE: mainLoopBeforeInput)
+    void UpdateEventMusic();                       // 0x0040f7c0: picks title, explore or battle music
+    void ResolveScriptReferences();                // 0x0040fc40: after loading a game
+    void TickClock();                              // 0x0040ff50 (MWSE)
+    void UpdateRechargingItems(float fSeconds);    // 0x004107f0
+    void AnimateEnchantedItemEffect();             // 0x00410960
+    void LoadEnchantedItemEffect();                // 0x00410c60
+    // Turns the faders off while something else covers the screen; calls nest.
+    void SuspendFaders(bool bSuspend);             // 0x004117f0
+    // Removes the corpses whose time is up, or with bAll every corpse. Returns whether there were any.
+    bool RemoveExpiredCorpses(bool bAll);          // 0x004119c0
+    void DeactivateAllMobiles();                   // 0x00411b10
+    // Adds to or replaces the vertex colours of every mesh under a node.
+    void SetVertexColors(NiNode* pNode, PackedColor kColor, bool bSetColor, bool bSetAlpha, bool bAdd);   // 0x0040fcd0
+
     WorldController* InitTiming();                 // 0x004535d0: working name; clears and sets the frame timing fields
     void UpdateDeltaTime();                        // 0x00453630 (MWSE: updateDeltaTime)
 
@@ -192,7 +245,7 @@ public:
     WorldControllerRenderCamera m_kWorldCamera;          // +0x124
     WorldControllerRenderCamera m_kArmCamera;            // +0x150
     WorldControllerRenderCamera m_kMenuCamera;           // +0x17C
-    char m_aCharacterRenderTarget[0x84];                 // +0x1A8: a render target, not declared yet
+    char m_aCharacterRenderTarget[0x84];                 // +0x1A8: a WorldControllerRenderTarget (render_target.h)
     char m_aMapRenderTargetHead[0x40];                   // +0x22C: a render target, not declared yet
     int m_iMapImageWidth;                                // +0x26C
     int m_iMapImageHeight;                               // +0x270
@@ -236,11 +289,13 @@ public:
     Fader* m_pSunglareFader;                 // +0x35C
     Fader* m_pHitFader;                      // +0x360
     Fader* m_pWerewolfFader;                 // +0x364
-    int m_iUnknown368;                       // +0x368
-    // The one dynamic light a reference's node keeps when its lighting is
-    // rebuilt (DataHandler::UpdateLightingForReference). Working name.
-    NiDynamicEffect* m_pKeptLight;           // +0x36C
+    bool m_bEnchantedItemEffectCreated;      // +0x368
+    // The moving shine of enchanted items. It stays on a reference's node when
+    // its lighting is rebuilt (DataHandler::UpdateLightingForReference).
+    NiPointer<TextureEffect> m_spEnchantedItemEffect;                  // +0x36C
+    NiPointer<SourceTexture>* m_pEnchantedItemEffectTextures;          // +0x370: ENCHANTED_ITEM_FRAMES of them
 };
+MW_ASSERT_SIZE(WorldController, 0x374);
 MW_ASSERT_OFFSET(WorldController, m_fDeltaTime, 0x2C);
 MW_ASSERT_OFFSET(WorldController, m_pInputController, 0x4C);
 MW_ASSERT_OFFSET(WorldController, m_pMagicInstanceController, 0x70);
@@ -251,7 +306,7 @@ MW_ASSERT_OFFSET(WorldController, m_bFlagMenuMode, 0xD6);
 MW_ASSERT_OFFSET(WorldController, m_pMenuController, 0x2E4);
 MW_ASSERT_OFFSET(WorldController, m_pGlobalScripts, 0x338);
 MW_ASSERT_OFFSET(WorldController, m_iMusicSituation, 0x350);
-MW_ASSERT_OFFSET(WorldController, m_pKeptLight, 0x36C);
+MW_ASSERT_OFFSET(WorldController, m_spEnchantedItemEffect, 0x36C);
 
 extern WorldController* g_pWorldController;   // 0x007c67dc
 

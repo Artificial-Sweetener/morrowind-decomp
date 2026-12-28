@@ -2822,3 +2822,28 @@ is one of these is not worth more variants.
   (`InputController::GetBindingName`, 0x00407260).
 - **An `out` parameter copied to a second local** right after the call (`pDevice =
   pCreated;`) keeps the pointer in a register; the variable itself is reloaded on each use.
+
+## Lessons from the world controller
+
+- **`and reg,0FFh` on whole ints that were all loaded first**: the ints are copied to
+  locals and passed to an inline helper that takes `unsigned char`. Without the locals
+  VC6 loads single bytes; with `& 0xFF` written out it folds the mask of the first one
+  into the `or` (`WorldController::ApplyEffectTexture`, 0x00410a70).
+- **`fcos` in both branches instead of once before the test**: the two expressions differ
+  in type, one with `(float)cos(x)` and one with `cos(x)`. Equal ones are hoisted
+  (`WorldController::SetViewWidth`, 0x0040f2a0).
+- **A useless `fxch / fxch` before `fdivp`**: the int was first converted to a `float`
+  local, and the divisor is `(float)sin(x)` (same function).
+- **`fsub st,st(1); fst [x]; fmul` straight after each other**: the value is loaded into a
+  local and subtracted from in a second statement (`f = p->y; f -= g;`). In one
+  expression the `fmul` is scheduled later (`WorldController::CreateFilters`, 0x00411400).
+- **The register of a first float argument (`eax` or `edx`)** changed when the values
+  before it were read through inline getters instead of the fields (same function).
+- **`mov edi,[m]; test edi; je; mov ecx,edi; call Shutdown; push edi; call delete`** is
+  `delete m;` with an inline destructor that calls `Shutdown`, not a written-out test
+  (`WorldController::InitializeAudio`, 0x0040e6d0).
+- **An `IsKindOf` that is called although others in the function are inlined** sits inside
+  another inline function, a cast helper; the calls written directly in the function are
+  inlined (`WorldController::SetVertexColors`, 0x0040fcd0).
+- **A second `jbe` right after the loop's own test** is a bounds check inside the element
+  getter, merged with the test on every later pass (same function).

@@ -76,7 +76,7 @@ public:
                                      float fVerticalOffset);                                           // 0x00468620
     // Put a texture on the reference's own model for a time.
     VisualEffect* CreateForSource(MagicSourceInstance* pSource, Reference* pReference, float fLifespan);              // 0x00469570
-    VisualEffect* CreateForMagicEffect(void* pMagicEffect, Reference* pReference, float fLifespan);    // 0x004696a0
+    VisualEffect* CreateForMagicEffect(int iEffectID, Reference* pReference, float fLifespan);         // 0x004696a0
 
     void Remove(VisualEffect* pEffect);                                                                // 0x00468d00
     void RemoveForReference(Reference* pReference);                                                    // 0x00468ea0

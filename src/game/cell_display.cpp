@@ -6,11 +6,11 @@
 #include <game/mobile.h>
 #include <game/world_controller.h>
 
-void Cell::DisplayObjects(void* pTarget) {
+void Cell::DisplayObjects(float fTime) {
     NiCamera* pCamera = g_pWorldController->m_kArmCamera.m_kCameraData.GetCamera();
     if (g_pWorldController->GetMobilePlayer()->Is3rdPerson()) {
         pCamera = g_pWorldController->m_kWorldCamera.m_kCameraData.GetCamera();
     }
-    if (m_pStaticObjectsRoot) ((CellSceneNode*)(NiNode*)m_pStaticObjectsRoot)->Display(pTarget, pCamera);
-    if (m_pPickObjectsRoot) ((CellSceneNode*)(NiNode*)m_pPickObjectsRoot)->Display(pTarget, pCamera);
+    if (m_pStaticObjectsRoot) ((CellSceneNode*)(NiNode*)m_pStaticObjectsRoot)->Display(fTime, pCamera);
+    if (m_pPickObjectsRoot) ((CellSceneNode*)(NiNode*)m_pPickObjectsRoot)->Display(fTime, pCamera);
 }

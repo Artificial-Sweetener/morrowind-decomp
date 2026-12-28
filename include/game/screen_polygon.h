@@ -29,6 +29,18 @@ struct PackedColor {
         m_uiColor = (((((uiAlpha << 8) | uiRed) << 8) | uiGreen) << 8) | uiBlue;
     }
 
+    PackedColor(const PackedColor& kColor) { m_uiColor = kColor.m_uiColor; }   // 0x00411b00 out of line (folded)
+
+    unsigned char GetAlpha() const { return (unsigned char)(m_uiColor >> 24); }
+    unsigned char GetRed() const { return (unsigned char)(m_uiColor >> 16); }
+    unsigned char GetGreen() const { return (unsigned char)(m_uiColor >> 8); }
+    unsigned char GetBlue() const { return (unsigned char)m_uiColor; }
+    // Working names.
+    void SetRed(unsigned char ucRed);                      // 0x006ecff0
+    void SetGreen(unsigned int uiGreen);                   // 0x006ed020
+    void SetBlue(unsigned int uiBlue);                     // 0x006ed040
+    void SetAlpha(unsigned int uiAlpha);                   // 0x006ed070
+
     PackedColor& operator=(const PackedColor& kColor) {
         m_uiColor = kColor.m_uiColor;
         return *this;

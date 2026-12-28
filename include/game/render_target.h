@@ -19,6 +19,7 @@ struct RenderedTexturePointer : public NiPointer<RenderedTexture> {
 
 class WorldControllerRenderTarget : public WorldControllerRenderCamera {
 public:
+    void SetView(const RenderView* pView, int iSize);                                 // 0x0042eb30: working name
     // Copies a texture to memory; null for this target's own. MWSE names.
     D3DLockedRect* LockRenderTarget(NiPointer<RenderedTexture> spTexture);            // 0x0042f3f0
     void UnlockRenderTarget(D3DLockedRect* pLocked, bool bWriteBack);                 // 0x0042f620

@@ -200,6 +200,9 @@ public:
     // Takes down the offhand model: clears the torch (and its sound) and the
     // readied shield, removes the shield body part and the light attachment.
     void UpdateShield();                            // 0x004e9390: working name
+    // Clears away a corpse or an emptied reference, for good with bDelete;
+    // bForce does so even when its cell is not loaded. Working names.
+    bool Dispose(bool bIsDead, bool bForce, bool bDelete);   // 0x004ebcf0
     // Opens, reads, loots, talks to or picks up what the reference is; bUse is
     // false when a book being read is taken. Working name.
     void Activate(Reference* pActivator, bool bUse);      // 0x004e9610

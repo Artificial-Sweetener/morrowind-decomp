@@ -342,7 +342,7 @@
         },
         {
           "address": "0x00401da0",
-          "name": "?IsDirectSoundAvailable@AudioController@@QAE_NXZ"
+          "name": "?IsDirectSoundAvailable@AudioController@@QAEHXZ"
         },
         {
           "address": "0x00402730",
@@ -1678,7 +1678,7 @@
       "functions": [
         {
           "address": "0x004091b0",
-          "name": "??0Fader@@QAE@HH@Z"
+          "name": "??0Fader@@QAE@MH@Z"
         },
         {
           "address": "0x00409210",
@@ -8248,6 +8248,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0040f610",
+          "name": "?EnterFrame@WorldController@@QAEXXZ"
+        },
+        {
           "address": "0x0040fa80",
           "name": "?AddGlobalScript@WorldController@@QAEXPAVScript@@PAVReference@@@Z"
         },
@@ -8264,12 +8268,20 @@
           "name": "?ProcessGlobalScripts@WorldController@@QAEXXZ"
         },
         {
+          "address": "0x0040fc40",
+          "name": "?ResolveScriptReferences@WorldController@@QAEXXZ"
+        },
+        {
           "address": "0x0040ff20",
           "name": "?GetMobilePlayer@WorldController@@QAEPAVMobilePlayer@@XZ"
         },
         {
           "address": "0x0040ff30",
           "name": "?GetGameHoursPassed@WorldController@@QAEMXZ"
+        },
+        {
+          "address": "0x0040ff50",
+          "name": "?TickClock@WorldController@@QAEXXZ"
         },
         {
           "address": "0x004106c0",
@@ -8284,12 +8296,24 @@
           "name": "?RechargerAddItem@WorldController@@QAEXPAVObject@@PAVEnchantment@@PAVItemData@@@Z"
         },
         {
+          "address": "0x004107f0",
+          "name": "?UpdateRechargingItems@WorldController@@QAEXM@Z"
+        },
+        {
           "address": "0x00410fa0",
           "name": "?PlayEventMusic@WorldController@@QAEXPBD_N@Z"
         },
         {
           "address": "0x00411000",
           "name": "?GetSimulationTimestamp@WorldController@@QAEMXZ"
+        },
+        {
+          "address": "0x004119c0",
+          "name": "?RemoveExpiredCorpses@WorldController@@QAE_N_N@Z"
+        },
+        {
+          "address": "0x00411b10",
+          "name": "?DeactivateAllMobiles@WorldController@@QAEXXZ"
         },
         {
           "address": "0x00453610",
@@ -120697,6 +120721,114 @@
       ]
     },
     {
+      "source": "src/game/world_controller_effects.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00410960",
+          "name": "?AnimateEnchantedItemEffect@WorldController@@QAEXXZ"
+        },
+        {
+          "address": "0x00410a70",
+          "name": "?ApplyEffectTexture@WorldController@@QAEXPAVNiNode@@H@Z"
+        },
+        {
+          "address": "0x00410b00",
+          "name": "?AddEnchantmentGlow@WorldController@@QAEXPAVNiNode@@PAVEnchantment@@@Z"
+        },
+        {
+          "address": "0x00410b90",
+          "name": "?ApplySourceTexture@WorldController@@QAEXPAVNiNode@@PAVMagicSourceInstance@@@Z"
+        },
+        {
+          "address": "0x00410c60",
+          "name": "?LoadEnchantedItemEffect@WorldController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/world_controller_setup.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040e4b0",
+          "name": "?Initialize@WorldController@@QAEXHH@Z"
+        },
+        {
+          "address": "0x0040e6d0",
+          "name": "?InitializeAudio@WorldController@@QAEXXZ"
+        },
+        {
+          "address": "0x0040e790",
+          "name": "?InitDataHandler@WorldController@@QAEXPAVNiNode@@0000@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/world_controller_sounds.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040eec0",
+          "name": "?LoadSoundsAndEffects@WorldController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/world_controller_fonts.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040f190",
+          "name": "?LoadFonts@WorldController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/world_controller_view.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040f2a0",
+          "name": "?SetViewWidth@WorldController@@QAEXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/render_camera_view.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00433810",
+          "name": "?SetView@WorldControllerRenderCamera@@UAEXPBURenderView@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/world_controller_nodes.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040f4f0",
+          "name": "?DetachAllChildren@WorldController@@SAXPAVNiNode@@@Z"
+        },
+        {
+          "address": "0x0040fcd0",
+          "name": "?SetVertexColors@WorldController@@QAEXPAVNiNode@@UPackedColor@@_N22@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/world_controller_filters.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00411400",
+          "name": "?CreateFilters@WorldController@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -121612,7 +121744,7 @@
       "functions": [
         {
           "address": "0x004e3490",
-          "name": "?DisplayObjects@Cell@@QAEXPAX@Z"
+          "name": "?DisplayObjects@Cell@@QAEXM@Z"
         }
       ]
     },
@@ -125267,6 +125399,10 @@
           "name": "?FlashHitFader@WorldController@@QAEXM@Z"
         },
         {
+          "address": "0x004117f0",
+          "name": "?SuspendFaders@WorldController@@QAEX_N@Z"
+        },
+        {
           "address": "0x00420400",
           "name": "?RefreshMapMenu@WorldController@@QAEXXZ"
         }
@@ -125902,7 +126038,7 @@
         },
         {
           "address": "0x004696a0",
-          "name": "?CreateForMagicEffect@VFXManager@@QAEPAUVisualEffect@@PAXPAVReference@@M@Z"
+          "name": "?CreateForMagicEffect@VFXManager@@QAEPAUVisualEffect@@HPAVReference@@M@Z"
         },
         {
           "address": "0x004697c0",

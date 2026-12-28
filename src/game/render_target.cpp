@@ -44,12 +44,12 @@ void WorldControllerRenderTarget::CopyToReadback(D3DLockedRect* pLocked) {   // 
 }
 
 NiPointer<RenderedTexture> WorldControllerRenderTarget::CreateFogTexture() {   // 0x0042f9d0
-    if (m_spRenderer) {
+    if (m_pRenderer) {
         TextureFormatPreferences kPreferences;
         kPreferences.m_iPixelLayout = 5;
         kPreferences.m_iMipmaps = 0;
         kPreferences.m_iAlpha = 0;
-        NiPointer<RenderedTexture> spTexture = CreateRenderedTexture(64, 64, m_spRenderer, &kPreferences);
+        NiPointer<RenderedTexture> spTexture = CreateRenderedTexture(64, 64, m_pRenderer, &kPreferences);
         return spTexture.m_pObject;
     }
     return (RenderedTexture*)0;

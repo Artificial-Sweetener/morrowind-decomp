@@ -2,8 +2,8 @@
 #include <game/fader.h>
 #include <game/world_controller.h>
 
-Fader::Fader(int iUnknown1, int iUnknown2) {
-    SetUpSceneGraph(iUnknown1, iUnknown2);
+Fader::Fader(float fDepth, int iUnknown) {
+    SetUpSceneGraph(fDepth, iUnknown);
 }
 
 Fader::~Fader() {
