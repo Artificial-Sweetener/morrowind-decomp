@@ -8,6 +8,10 @@
 #include <game/world_controller.h>
 #include <ni/NiNode.h>
 
+static inline void SetSum(CollisionVector& kResult, const NiPoint3& kA, const NiPoint3& kB) {
+    kResult.Set(kA.x + kB.x, kA.y + kB.y, kA.z + kB.z);
+}
+
 // All three go up to the land and are put back on it; the return value says that the
 // slope is too steep to walk on. Such a hit is kept in m_kCollision1D4, unless what
 // is there is from an object.
@@ -80,9 +84,9 @@ bool CollisionResolver::TerrainFalling(MobileObject* pMobile, Collision* pCollis
     return bTooSteep;
 }
 
-// NOT MATCHING YET (0x0054ec30): 1271 bytes for 1261. With the point put back made
-// in a scope of its own, the end point made by an inline function and Unitize written
-// with *=, 49 bytes are left: which scratch register the last two flag tests use.
+// NOT MATCHING YET (0x0054ec30): right size, 49 bytes. Only which scratch register
+// the last two flag tests use, and that the first early return goes to the end that
+// returns false. Loops, gotos and one condition around the rest give the same.
 bool CollisionResolver::TerrainGround(MobileObject* pMobile, Collision* pCollision) {   // 0x0054ec30
     NiNode* pNode = pMobile->m_pReference->m_spSceneNode;
     NiPoint3 kVelocity;
@@ -95,21 +99,29 @@ bool CollisionResolver::TerrainGround(MobileObject* pMobile, Collision* pCollisi
     CollisionVector kLeft(kStep.x - kTaken.x, kStep.y - kTaken.y, kStep.z - kTaken.z);
     float fLength = (float)kLeft.GetLength();
     const NiPoint3& kPoint = pCollision->m_kPoint;
-    CollisionVector kEnd(kPoint.x + kLeft.x, kPoint.y + kLeft.y, kPoint.z + kLeft.z);
+    CollisionVector kEnd;
+    SetSum(kEnd, kPoint, kLeft);
     CollisionVector kNormal;
-    UnpackNormal(kNormal, pCollision->m_kNormal);
+    {
+        NiPoint3 kUnpacked;
+        pCollision->m_kNormal.Unpack(kUnpacked);
+        CopyPoint(&kNormal, &kUnpacked);
+    }
     bool bTooSteep = !IsWalkable(kNormal);
     if (!bTooSteep && !pMobile->GetMovementBit(MOVEMENT_BIT_SLIDING)) return bTooSteep;
     if (!pMobile->GetMovementBit(MOVEMENT_BIT_SLIDING)) {
         CollisionVector kSlanted;
         kSlanted = kNormal;
         kNormal.z = 0.0f;
-        if (IsNearZero(kNormal.Unitize())) kNormal = kSlanted;
+        if (IsNearZero(kNormal.UnitizeInPlace())) kNormal = kSlanted;
         pMobile->m_sUnknown24++;
     }
     NiPoint3 kOnGround(0.0f, 0.0f, 0.0f);
     if (IntersectPlane(kEnd, kNormal, kPoint, kNormal, &kOnGround)) {
-        CopyPoint(&kLeft, &CollisionVector(kOnGround.x - kPoint.x, kOnGround.y - kPoint.y, kOnGround.z - kPoint.z));
+        {
+            CollisionVector kDifference(kOnGround.x - kPoint.x, kOnGround.y - kPoint.y, kOnGround.z - kPoint.z);
+            CopyPoint(&kLeft, &kDifference);
+        }
         if (!bTooSteep) {
             kLeft.Normalize();
             CopyPoint(&kLeft, &(kLeft * fLength));

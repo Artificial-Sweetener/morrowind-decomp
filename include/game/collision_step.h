@@ -5,6 +5,7 @@
 
 #include <game/collision_vector.h>
 #include <game/mob_manager.h>
+#include <game/pointer_assign.h>
 #include <game/world_controller.h>
 #include <ni/NiAVObject.h>
 
@@ -24,6 +25,21 @@ static inline bool IsWalkable(const NiPoint3& kNormal) {
     float fDot = kUnit * g_kVfxUpAxis;
     float fMaxClimbable = g_pWorldController->m_pMobManager->m_fDotProductOfMaxClimbableSlope;
     return fDot > fMaxClimbable;
+}
+
+// Collision::operator= with the copies of its members out of line.
+static inline void StoreCollision(Collision& kTo, const Collision& kFrom) {
+    kTo.m_bValid = kFrom.m_bValid;
+    kTo.m_fTime = kFrom.m_fTime;
+    CopyPoint(&kTo.m_kPoint, &kFrom.m_kPoint);
+    CopyPoint(&kTo.m_kObjectPosition, &kFrom.m_kObjectPosition);
+    CopyPoint(&kTo.m_kVelocity, &kFrom.m_kVelocity);
+    (ObjectPointer&)kTo.m_spColliderRoot = (const ObjectPointer&)kFrom.m_spColliderRoot;
+    kTo.m_pColliderRef = kFrom.m_pColliderRef;
+    (ObjectPointer&)kTo.m_spNode34 = (const ObjectPointer&)kFrom.m_spNode34;
+    kTo.m_kNormal = kFrom.m_kNormal;
+    kTo.m_ucCollisionType = kFrom.m_ucCollisionType;
+    kTo.m_ucProcessingState = kFrom.m_ucProcessingState;
 }
 
 #endif // GAME_COLLISION_STEP_H

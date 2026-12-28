@@ -60,6 +60,22 @@ public:
         }
         return fLength;
     }
+    // The same, with each part multiplied in place: a different instruction order.
+    float UnitizeInPlace() {
+        float fLength = Length();
+        if (fLength > 0.000001f) {
+            float fInverse = 1.0f / fLength;
+            x *= fInverse;
+            y *= fInverse;
+            z *= fInverse;
+        } else {
+            x = 0.0f;
+            y = 0.0f;
+            z = 0.0f;
+            fLength = 0.0f;
+        }
+        return fLength;
+    }
 };
 
 CollisionVector operator*(float f, const NiPoint3& kPoint);    // 0x00476820

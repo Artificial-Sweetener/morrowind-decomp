@@ -2634,6 +2634,32 @@ member again further down (0x004f1670).
 - **Messages name inlined functions too.** The text of `ResolveMovingFalling`
   names `IntersectRayPlane`, which is expanded there and called elsewhere.
 
+- **Two equal ends of a function: a `do { ... } while (false)` picks the first.**
+  With `if (hit) { ... } else { bResult = false; } return bResult;` VC6 writes the
+  end twice and sends the conditional jumps to the second. When the original's jumps
+  go to the first, the source has one way out: `do { if (hit) { ...; break; }
+  bResult = false; } while (false); return bResult;` (`ObjectSwimming`,
+  `ObjectFalling`, `ObjectGround`).
+- **Scaling a point in place** with `fld x; fmul st(1)` for all three parts, and an
+  `fstp st(0)` at the end, copies the parts first: `float fX = k.x, fY = k.y, fZ =
+  k.z;` and then multiplies. `k.x * f` in the call gives another order.
+- **Test a named `bool`.** `cmp al, bl` on a call's result instead of `test al, al`,
+  in a function that keeps 0 in `ebx`, is `bool bBehind = IsInFrontOfDoor(...); if
+  (bBehind)` (`ActorHitObjectGround`).
+- **An inline setter holds back what comes after it.** When a store of a constant
+  byte stays in front of a load or an `or` that VC6 could move above it, it was made
+  through a setter (`ActionData::SetAnimStateAttack`), not to the field.
+- **A `DecRefCount` that is called at the end of a long function** shows how much of
+  the inlining budget the original had used. The budget is twice the size of the
+  function's own code, so moving code into helpers both lowers it and uses it. In
+  `DropObjectRayTests` moving two pieces (the box and the corner bits) was enough.
+  Dummy calls to an inline function, as a probe, show how much is missing.
+- **Inline vector operators that return the result they were given** can be nested
+  like the original's expression. One more local reference in such a helper changes
+  the numbers of all temporaries after it, and with them which of two equal stack
+  slots each gets and the order of the operands of `+`. When only that is left, vary
+  the helpers, not the function.
+
 ## Lessons from retrying parked functions
 
 - **Brackets round a whole difference count.** `float fDeltaX = (a.x - b->m_kCenter.x);`

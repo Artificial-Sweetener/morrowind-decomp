@@ -59,34 +59,34 @@ static inline bool IsWaterWalking(MobileActor* pActor) {
 // Just under the surface, where one that walks on water stands.
 static inline float GetWaterSurface(MobileActor* pActor) { return pActor->GetCell()->GetWaterLevel() - 2.5f; }
 
-// Which way the corners with ground under them lie, in the actor's own axes: x to
-// the right, y forwards. False for any other combination.
-static inline bool GetFreeDirection(unsigned char ucCorners, UnitVector& kFree) {
+// Which way leads off the ground when only these corners stand on it, in the
+// actor's own axes: x to the right, y forwards. False for any other combination.
+static inline bool GetDirectionOffGround(unsigned char ucCorners, UnitVector& kOff) {
     switch (ucCorners) {
-    case ACTOR_CORNER_BACK_LEFT | ACTOR_CORNER_BACK_RIGHT:
-        kFree.x = 0.0f; kFree.y = -1.0f; kFree.z = 0.0f;
+    case ACTOR_CORNER_FRONT_RIGHT | ACTOR_CORNER_FRONT_LEFT:
+        kOff.x = 0.0f; kOff.y = -1.0f; kOff.z = 0.0f;
         break;
-    case ACTOR_CORNER_FRONT_LEFT | ACTOR_CORNER_FRONT_RIGHT:
+    case ACTOR_CORNER_BACK_RIGHT | ACTOR_CORNER_BACK_LEFT:
     case ACTOR_CORNERS_MARK:
-        kFree.x = 0.0f; kFree.y = 1.0f; kFree.z = 0.0f;
+        kOff.x = 0.0f; kOff.y = 1.0f; kOff.z = 0.0f;
         break;
-    case ACTOR_CORNER_BACK_RIGHT | ACTOR_CORNER_FRONT_RIGHT:
-        kFree.x = 1.0f; kFree.y = 0.0f; kFree.z = 0.0f;
+    case ACTOR_CORNER_FRONT_LEFT | ACTOR_CORNER_BACK_LEFT:
+        kOff.x = 1.0f; kOff.y = 0.0f; kOff.z = 0.0f;
         break;
-    case ACTOR_CORNER_BACK_LEFT | ACTOR_CORNER_FRONT_LEFT:
-        kFree.x = -1.0f; kFree.y = 0.0f; kFree.z = 0.0f;
-        break;
-    case ACTOR_CORNER_BACK_LEFT:
-        kFree.x = -1.0f; kFree.y = -1.0f; kFree.z = 0.0f;
-        break;
-    case ACTOR_CORNER_BACK_RIGHT:
-        kFree.x = 1.0f; kFree.y = -1.0f; kFree.z = 0.0f;
-        break;
-    case ACTOR_CORNER_FRONT_LEFT:
-        kFree.x = -1.0f; kFree.y = 1.0f; kFree.z = 0.0f;
+    case ACTOR_CORNER_FRONT_RIGHT | ACTOR_CORNER_BACK_RIGHT:
+        kOff.x = -1.0f; kOff.y = 0.0f; kOff.z = 0.0f;
         break;
     case ACTOR_CORNER_FRONT_RIGHT:
-        kFree.x = 1.0f; kFree.y = 1.0f; kFree.z = 0.0f;
+        kOff.x = -1.0f; kOff.y = -1.0f; kOff.z = 0.0f;
+        break;
+    case ACTOR_CORNER_FRONT_LEFT:
+        kOff.x = 1.0f; kOff.y = -1.0f; kOff.z = 0.0f;
+        break;
+    case ACTOR_CORNER_BACK_RIGHT:
+        kOff.x = -1.0f; kOff.y = 1.0f; kOff.z = 0.0f;
+        break;
+    case ACTOR_CORNER_BACK_LEFT:
+        kOff.x = 1.0f; kOff.y = 1.0f; kOff.z = 0.0f;
         break;
     default:
         return false;
@@ -207,9 +207,9 @@ void CollisionResolver::ClampWalking(MobileActor* pActor, bool bAnyHeight) {   /
                 pActor->StepBack();
                 if (pActor->m_kCollision1D4.m_bValid) return;
                 // As if there were a wall over the drop.
-                unsigned char ucFree = pActor->m_ucFreeCorners;
-                if (ucFree > ACTOR_CORNERS_MARK) ucFree -= ACTOR_CORNERS_MARK;
-                if (!GetFreeDirection(ucFree, kVelocity)) return;
+                unsigned char ucCorners = pActor->m_ucGroundCorners;
+                if (ucCorners > ACTOR_CORNERS_MARK) ucCorners -= ACTOR_CORNERS_MARK;
+                if (!GetDirectionOffGround(ucCorners, kVelocity)) return;
                 kVelocity.Unitize();
                 Reference* pReference = pActor->m_pReference;
                 kVelocity = pReference->GetRotationMatrix(false) * kVelocity;
@@ -446,6 +446,6 @@ bool CollisionResolver::FindGround(MobileActor* pActor, float fRise, Reference**
         pReferences->m_pCursor = pCursor;
     }
     pActor->SetLastCollidePointZ(*pfHeight);
-    pActor->SetFreeCorners(*pucCorners);
+    pActor->SetGroundCorners(*pucCorners);
     return bFound;
 }

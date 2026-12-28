@@ -333,7 +333,7 @@ enum MobileActorFlag {
     MOBILE_FLAG_STUNTED_MAGICKA = 0x40000,   // rest does not restore magicka
     MOBILE_FLAG_GROUND_COLLISION = 0x200000,
     MOBILE_FLAG_ON_LAND = 0x400000,       // working name: neither swam nor flew before this step
-    MOBILE_FLAG_PUSHED_ASIDE = 0x800000,   // working name: Physics8 moves the actor to its free corners
+    MOBILE_FLAG_PUSHED_ASIDE = 0x800000,   // working name: Physics8 pushes the actor off what only some of its corners stand on
     MOBILE_FLAG_STATS_LOADED = 0x4000000,   // a save game set the statistics, so the record does not
     MOBILE_FLAG_CRITTABLE = 0x8000000,   // unaware of its attacker (MWSE IsCrittable)
     // Whether the actor has noticed the sneaking player (MWSE PCHidden, PCDetected).
@@ -346,6 +346,8 @@ enum MobileActorFlag {
 enum MobileActorFlagBit {
     MOBILE_BIT_OBJECT_COLLISION_KEPT = 1,   // working name: m_kCollision1D4 is with an object; the land does not replace it
     MOBILE_BIT_ACTIVE_IN_SIMULATION = 2,
+    MOBILE_BIT_USES_UNION_BV = 8,
+    MOBILE_BIT_IN_COMBAT = 16,
     MOBILE_BIT_STUNTED_MAGICKA = 18,
     MOBILE_BIT_GROUND_COLLISION = 21,
     MOBILE_BIT_STATS_LOADED = 26
@@ -379,6 +381,7 @@ enum MobileMovementFlag {
 
 // The numbers of some of these bits, for GetMovementBit.
 enum MobileMovementBit {
+    MOVEMENT_BIT_BACK = 1,
     MOVEMENT_BIT_FALLING = 14,
     MOVEMENT_BIT_SLIDING = 15
 };
@@ -564,13 +567,13 @@ struct ActiveMagicEffectList {
     unsigned int m_uiCount;                  // +0x08
 };
 
-// Which corners around a blocked actor are free. Two together are a side.
-// Working names.
+// Which corners of an actor have ground under them (DropObjectRayTests). Two
+// together are a side. Working names.
 enum ActorCorner {
-    ACTOR_CORNER_BACK_LEFT = 0x1,
-    ACTOR_CORNER_BACK_RIGHT = 0x2,
-    ACTOR_CORNER_FRONT_LEFT = 0x4,
-    ACTOR_CORNER_FRONT_RIGHT = 0x8,
+    ACTOR_CORNER_FRONT_RIGHT = 0x1,
+    ACTOR_CORNER_FRONT_LEFT = 0x2,
+    ACTOR_CORNER_BACK_RIGHT = 0x4,
+    ACTOR_CORNER_BACK_LEFT = 0x8,
     ACTOR_CORNERS_ALL = 0xF,
     ACTOR_CORNERS_MARK = 0x10   // added to the bits at times; taken off before they are used
 };
@@ -701,7 +704,7 @@ public:
     void SetFriendsState224(int iState);                       // 0x00556e50
     // Working names. Back to the last good position.
     void StepBack();                                           // 0x005231e0
-    void SetFreeCorners(unsigned char ucCorners);              // 0x00526490: ACTOR_CORNER_*
+    void SetGroundCorners(unsigned char ucCorners);            // 0x00526490: ACTOR_CORNER_*
     // Whether the actor, standing where it is now, runs into something on its way.
     bool IsStillBlocked();                                     // 0x00522c00
     bool IsInDarkness();                                       // 0x00524d00
@@ -1018,7 +1021,7 @@ public:
     char m_cUnknown226;                    // +0x226
     signed char m_cNextActionWeight;       // +0x227
     signed char m_cActorType;              // +0x228: 0 creature, 1 NPC, 2 player
-    unsigned char m_ucFreeCorners;         // +0x229: ACTOR_CORNER_* bits; working name
+    unsigned char m_ucGroundCorners;       // +0x229: ACTOR_CORNER_* bits; working name
     char m_pad22A[2];
     float m_fLastGroundZ;                  // +0x22C
     int m_iUnknown230;                     // +0x230

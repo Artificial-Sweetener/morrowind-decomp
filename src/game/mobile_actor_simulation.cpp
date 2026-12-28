@@ -58,36 +58,37 @@ static inline const NiPoint3& GetVelocity(NiNode* pNode) {
 void MobileActor::Physics8(float fDeltaTime) {   // 0x00523700
     if (m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DEAD || !IsActiveInline()) return;
     if (GetActorBit(23)) {
-        // The push, in the actor's own axes: x to the right, y forwards.
+        // The push, away from the corners that stand on something, in the actor's own
+        // axes: x to the right, y forwards.
         NiPoint3 kPush;
         kPush = NiPoint3::ZERO;
-        if (m_ucFreeCorners > ACTOR_CORNERS_MARK) m_ucFreeCorners -= ACTOR_CORNERS_MARK;
-        switch (m_ucFreeCorners) {
-        case ACTOR_CORNER_BACK_LEFT | ACTOR_CORNER_BACK_RIGHT:
+        if (m_ucGroundCorners > ACTOR_CORNERS_MARK) m_ucGroundCorners -= ACTOR_CORNERS_MARK;
+        switch (m_ucGroundCorners) {
+        case ACTOR_CORNER_FRONT_RIGHT | ACTOR_CORNER_FRONT_LEFT:
             kPush.x = 0.0f; kPush.y = -1.0f; kPush.z = 0.0f;
             break;
         case 0:
-        case ACTOR_CORNER_FRONT_LEFT | ACTOR_CORNER_FRONT_RIGHT:
+        case ACTOR_CORNER_BACK_RIGHT | ACTOR_CORNER_BACK_LEFT:
         case ACTOR_CORNERS_ALL:
         case ACTOR_CORNERS_MARK:
             kPush.x = 0.0f; kPush.y = 1.0f; kPush.z = 0.0f;
             break;
-        case ACTOR_CORNER_BACK_RIGHT | ACTOR_CORNER_FRONT_RIGHT:
+        case ACTOR_CORNER_FRONT_LEFT | ACTOR_CORNER_BACK_LEFT:
             kPush.x = 1.0f; kPush.y = 0.0f; kPush.z = 0.0f;
             break;
-        case ACTOR_CORNER_BACK_LEFT | ACTOR_CORNER_FRONT_LEFT:
+        case ACTOR_CORNER_FRONT_RIGHT | ACTOR_CORNER_BACK_RIGHT:
             kPush.x = -1.0f; kPush.y = 0.0f; kPush.z = 0.0f;
             break;
-        case ACTOR_CORNER_BACK_LEFT:
+        case ACTOR_CORNER_FRONT_RIGHT:
             kPush.x = -1.0f; kPush.y = -1.0f; kPush.z = 0.0f;
             break;
-        case ACTOR_CORNER_BACK_RIGHT:
+        case ACTOR_CORNER_FRONT_LEFT:
             kPush.x = 1.0f; kPush.y = -1.0f; kPush.z = 0.0f;
             break;
-        case ACTOR_CORNER_FRONT_LEFT:
+        case ACTOR_CORNER_BACK_RIGHT:
             kPush.x = -1.0f; kPush.y = 1.0f; kPush.z = 0.0f;
             break;
-        case ACTOR_CORNER_FRONT_RIGHT:
+        case ACTOR_CORNER_BACK_LEFT:
             kPush.x = 1.0f; kPush.y = 1.0f; kPush.z = 0.0f;
             break;
         }
