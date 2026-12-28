@@ -70,15 +70,16 @@ extern int g_aiScriptParamValues[10];        // 0x007ce9a4: working name
 extern const char* g_apcScriptMessageButtons[10];   // 0x007ce9f0: working name
 extern int DAT_007cebc8;                     // 0x007cebc8
 extern char DAT_007cebdc;                    // 0x007cebdc: running from the console
-// The first dword of DAT_007ce6f8 when the operand is an object: the
-// Sound, Reference or record named in the script.
+// One buffer, read in three ways: as text (a format, a file or a cell name),
+// as the Sound, Reference or record that the script names, and as a typed
+// reference with the type at +5 and the (unaligned) object at +7.
+extern char g_acScriptParamText[0x200];      // 0x007ce6f8: working name
 extern void* g_pScriptParamObject;           // 0x007ce6f8: working name
-// The parameter buffer read as a typed object reference: the type at +5 and
-// the (unaligned) object at +7.
-extern char DAT_007ce6fd;                    // 0x007ce6fd
-extern Weapon* DAT_007ce6ff;                 // 0x007ce6ff
+extern char g_cScriptParamRefType;           // 0x007ce6fd: working name
+extern Weapon* g_pScriptParamRefObject;      // 0x007ce6ff: working name
 // The position and orientation operands of Position, PositionCell,
-// PlaceItem and their kin.
+// PlaceItem and their kin. Other commands take their floats from here: the
+// sound commands the volume (x) and the pitch (y).
 extern NiPoint3 g_kScriptParamPosition;      // 0x007cea48: working name
 extern NiPoint3 g_kScriptParamOrientation;   // 0x007ceb08: working name
 extern int DAT_007cebb8;                     // 0x007cebb8: grid x operand
@@ -257,7 +258,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     int iFunction = uiOpCode - 0x1000;
     switch (iFunction + 0x1000) {
     case 0x1000: {   // MessageBox
-        sprintf(pcBuffer, DAT_007ce6f8, GetFloatParam(0), GetFloatParam(1), GetFloatParam(2),
+        sprintf(pcBuffer, g_acScriptParamText, GetFloatParam(0), GetFloatParam(1), GetFloatParam(2),
                 GetFloatParam(3), GetFloatParam(4), GetFloatParam(5), GetFloatParam(6),
                 GetFloatParam(7), GetFloatParam(8), GetFloatParam(9));
         MobileNPC* pPlayer = (MobileNPC*)g_pWorldController->GetMobilePlayer();
@@ -372,7 +373,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // PlaySoundVP
         Sound* pSound = (Sound*)g_pScriptParamObject;
         if (!pSound) break;
-        pSound->Play(0, g_pWorldController->m_pAudioController->GetEffectsVolume(0), DAT_007cea4c, true);
+        pSound->Play(0, g_pWorldController->m_pAudioController->GetEffectsVolume(0), g_kScriptParamPosition.y, true);
         break;
     }
     case 0x112D: {   // 0x005060af
@@ -381,7 +382,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (!pTarget) break;
         Sound* pSound = (Sound*)g_pScriptParamObject;
         if (!pSound) break;
-        g_pDataHandler->AddSound(pSound, pTarget, 0, g_pWorldController->m_pAudioController->GetEffectsVolume(0), DAT_007cea4c, false, 0);
+        g_pDataHandler->AddSound(pSound, pTarget, 0, g_pWorldController->m_pAudioController->GetEffectsVolume(0), g_kScriptParamPosition.y, false, 0);
         break;
     }
     case 0x112F: {   // 0x0050612d
@@ -398,14 +399,14 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             float fDistance = kDelta.Length();
             if (fDistance < 2048.0f) {
                 g_pDataHandler->AddSound(pSound, pTarget, 1,
-                    (int)((unsigned char)g_pWorldController->m_pAudioController->GetEffectsVolume(0) * DAT_007cea48), DAT_007cea4c, false, 0);
+                    (int)((unsigned char)g_pWorldController->m_pAudioController->GetEffectsVolume(0) * g_kScriptParamPosition.x), g_kScriptParamPosition.y, false, 0);
             }
         }
         break;
     }
     case 0x1003: {   // 0x0050621a
         // StreamMusic
-        PlayMusicFile(DAT_007ce6f8);
+        PlayMusicFile(g_acScriptParamText);
         break;
     }
     case 0x1162: {   // 0x0050622c
@@ -443,12 +444,12 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // PositionCell
         if (!DAT_007cebec) break;
         if (pMobile && pMobile == (MobileActor*)g_pWorldController->GetMobilePlayer()) {
-            CellChangeToName(g_kScriptParamPosition, g_kScriptParamOrientation, DAT_007ce6f8);
+            CellChangeToName(g_kScriptParamPosition, g_kScriptParamOrientation, g_acScriptParamText);
             break;
         }
         Cell* pCell = DAT_007cebec->GetCell();
-        if (!pCell || _stricmp(pCell->GetObjectID(), DAT_007ce6f8)) {
-            pCell = g_pDataHandler->GetNonDynamicData()->GetCellByName(DAT_007ce6f8);
+        if (!pCell || _stricmp(pCell->GetObjectID(), g_acScriptParamText)) {
+            pCell = g_pDataHandler->GetNonDynamicData()->GetCellByName(g_acScriptParamText);
         }
         if (!pCell) break;
         if (!pCell->IsInterior() &&
@@ -463,13 +464,13 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     }
     case 0x10D6: {   // 0x005064e5
         // CenterOnCell
-        CenterOnCell(DAT_007ce6f8, 0);
+        CenterOnCell(g_acScriptParamText, 0);
         break;
     }
     case 0x112A: {   // 0x005064f9
         // CenterOnExterior
         NonDynamicData* pNonDynamicData = g_pDataHandler->GetNonDynamicData();
-        CenterOnCell(DAT_007ce6f8, pNonDynamicData->GetCellByGrid(DAT_007cebb8, DAT_007cebbc));
+        CenterOnCell(g_acScriptParamText, pNonDynamicData->GetCellByGrid(DAT_007cebb8, DAT_007cebbc));
         break;
     }
     case 0x1006: {   // 0x00506526
@@ -858,8 +859,8 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // ScriptRunning
         Script* pScript = (Script*)pObjectParam;
         if (!pScript) {
-            if (DAT_007ce6f8[5] != 'M') break;
-            pScript = *(Script**)&DAT_007ce6f8[7];
+            if (g_acScriptParamText[5] != 'M') break;
+            pScript = *(Script**)&g_acScriptParamText[7];
             if (!pScript) break;
         }
         fResult = g_pWorldController->IsGlobalScriptRunning(pScript);
@@ -1185,8 +1186,8 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (pMobile->GetHealthStatistic()->GetCurrent() <= 1.0f && !pMobile->IsDyingOrDeadAnim()) {
             if (pMobile->IsActive()) pMobile->GetAnimationController()->OnActorDeath();
             pMobile->RetireMagic();
-            ((ShadowManager*)g_pWorldController->m_pShadowManager)->FUN_004350a0();
-            ((ShadowManager*)g_pWorldController->m_pShadowManager)->FUN_00435110();
+            ((ShadowManager*)g_pWorldController->m_pShadowManager)->Unmark();
+            ((ShadowManager*)g_pWorldController->m_pShadowManager)->Update();
             pMobile->Simulate();
             pMobile->m_kActionData.SetAnimStateAttack(ATTACK_STATE_DYING);
             pMobile->GetHealthStatistic()->SetCurrentCapped(0.0f, true);
@@ -2656,8 +2657,8 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         }
         Weapon* pWeapon = (Weapon*)pObjectParam;
         if (!pWeapon) {
-            if (DAT_007ce6fd != 'O') break;
-            pWeapon = DAT_007ce6ff;
+            if (g_cScriptParamRefType != 'O') break;
+            pWeapon = g_pScriptParamRefObject;
             if (!pWeapon) break;
         }
         WeaponHitFlags* pFlags = g_pScriptLocalVariables->FindHitFlags(pWeapon);
@@ -2754,8 +2755,8 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (g_pScriptLocalVariables->m_pHitWeapons) {
             Weapon* pWeapon = (Weapon*)pObjectParam;
             if (!pWeapon) {
-                if (DAT_007ce6fd != 'O') break;
-                pWeapon = DAT_007ce6ff;
+                if (g_cScriptParamRefType != 'O') break;
+                pWeapon = g_pScriptParamRefObject;
                 if (!pWeapon) break;
             }
             WeaponHitFlags* pFlags = g_pScriptLocalVariables->FindHitFlags(pWeapon);
@@ -2775,8 +2776,8 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         }
         Weapon* pWeapon = (Weapon*)pObjectParam;
         if (!pWeapon) {
-            if (DAT_007ce6fd != 'O') break;
-            pWeapon = DAT_007ce6ff;
+            if (g_cScriptParamRefType != 'O') break;
+            pWeapon = g_pScriptParamRefObject;
             if (!pWeapon) break;
         }
         WeaponHitFlags* pFlags = g_pScriptLocalVariables->FindHitFlags(pWeapon);

@@ -22,8 +22,10 @@
 #include <game/world_controller.h>
 #include <game/object_type.h>
 
-// The applied-once flag is tested in the argument itself: through a helper VC6
-// keeps it in a stack temporary.
+// Whether the effect is applied once and not every frame. A macro, tested in the
+// argument itself: through a helper VC6 keeps it in a stack temporary.
+#define APPLIED_ONCE ((g_auiEffectFlags[pSource->m_kSourceCombo.GetSourceEffects()[iEffectIndex].m_sEffectID] >> 12) & 1)
+
 namespace {
 inline MobileActor* Target(MagicEffectInstance* pInstance) {
     return (MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject();
@@ -32,10 +34,10 @@ inline MobileActor* Target(MagicEffectInstance* pInstance) {
 
 // Raises or lowers one of the actor's effect attributes.
 #define CHANGE_ATTRIBUTE(bIncreases, eAttribute, eResist) \
-    SpellEffectEvent(pSource, fDeltaTime, pInstance, iEffectIndex, bIncreases, (g_auiEffectFlags[pSource->m_kSourceCombo.GetSourceEffects()[iEffectIndex].m_sEffectID] >> 12) & 1, \
+    SpellEffectEvent(pSource, fDeltaTime, pInstance, iEffectIndex, bIncreases, APPLIED_ONCE, \
                      &Target(pInstance)->m_aiEffectAttributes[eAttribute], typeid(int), eResist, 0)
 #define CHANGE_HEALTH(bIncreases, eResist) \
-    SpellEffectEvent(pSource, fDeltaTime, pInstance, iEffectIndex, bIncreases, (g_auiEffectFlags[pSource->m_kSourceCombo.GetSourceEffects()[iEffectIndex].m_sEffectID] >> 12) & 1, \
+    SpellEffectEvent(pSource, fDeltaTime, pInstance, iEffectIndex, bIncreases, APPLIED_ONCE, \
                      &Target(pInstance)->m_kHealth, typeid(Statistic), eResist, 0)
 
 #define SPELL_EFFECT(name) \
@@ -83,7 +85,7 @@ SPELL_EFFECT(SpellEffectFortifyAttack) { CHANGE_ATTRIBUTE(true, EFFECT_ATTRIBUTE
 // The AI effects work on creatures or on the others, and end at once on the
 // wrong kind of actor.
 #define CHANGE_SETTING(bIncreases, iSetting) \
-    SpellEffectEvent(pSource, fDeltaTime, pInstance, iEffectIndex, bIncreases, (g_auiEffectFlags[pSource->m_kSourceCombo.GetSourceEffects()[iEffectIndex].m_sEffectID] >> 12) & 1, \
+    SpellEffectEvent(pSource, fDeltaTime, pInstance, iEffectIndex, bIncreases, APPLIED_ONCE, \
                      &pMobile->iSetting, typeid(int), EFFECT_ATTRIBUTE_RESIST_MAGICKA, 0)
 
 #define AI_EFFECT(name, condition, bIncreases, iSetting) \
@@ -117,7 +119,7 @@ AI_EFFECT(SpellEffectRallyCreature, pMobile->m_cActorType != 0, false, m_iFlee)
 AI_EFFECT(SpellEffectDemoralizeCreature, pMobile->m_cActorType != 0, true, m_iFlee)
 
 #define GATHER_VALUE(iValue) \
-    SpellEffectEvent(pSource, fDeltaTime, pInstance, iEffectIndex, true, (g_auiEffectFlags[pSource->m_kSourceCombo.GetSourceEffects()[iEffectIndex].m_sEffectID] >> 12) & 1, \
+    SpellEffectEvent(pSource, fDeltaTime, pInstance, iEffectIndex, true, APPLIED_ONCE, \
                      &iValue, typeid(int), NO_RESIST_ATTRIBUTE, 0)
 
 SPELL_EFFECT(SpellEffectCureCommonDisease) {
@@ -192,13 +194,12 @@ ELEMENTAL_SHIELD(SpellEffectLightningShield, EFFECT_ATTRIBUTE_RESIST_SHOCK)
 
 SPELL_EFFECT(SpellEffectRestoreHealth) {
     Statistic* pHealth = &Target(pInstance)->m_kHealth;
-    if (SpellEffectEvent(pSource, fDeltaTime, pInstance, iEffectIndex, true, (g_auiEffectFlags[pSource->m_kSourceCombo.GetSourceEffects()[iEffectIndex].m_sEffectID] >> 12) & 1,
+    if (SpellEffectEvent(pSource, fDeltaTime, pInstance, iEffectIndex, true, APPLIED_ONCE,
                          pHealth, typeid(Statistic), NO_RESIST_ATTRIBUTE, 0)
         && pInstance->m_pTarget->GetAttachedMobileObject())
         ((MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject())->CalcDerivedStats(pHealth);
 }
 
-#define APPLIED_ONCE ((g_auiEffectFlags[pSource->m_kSourceCombo.GetSourceEffects()[iEffectIndex].m_sEffectID] >> 12) & 1)
 #define CHANGE_VALUE(bIncreases, pValue, kType, eResist) \
     SpellEffectEvent(pSource, fDeltaTime, pInstance, iEffectIndex, bIncreases, APPLIED_ONCE, pValue, kType, eResist, 0)
 // Inline helpers keep the original's evaluation order: the player is asked for
@@ -872,7 +873,7 @@ SPELL_EFFECT(SpellEffectCharm) {
     static Statistic s_kDisposition((float)((MobileNPC*)Target(pInstance))->GetDisposition());
     int iDelta = 0;
     if (!SpellEffectEvent(pSource, fDeltaTime, pInstance, iEffectIndex, true,
-                          (g_auiEffectFlags[pSource->m_kSourceCombo.GetSourceEffects()[iEffectIndex].m_sEffectID] >> 12) & 1,
+                          APPLIED_ONCE,
                           &iDelta, typeid(int), EFFECT_ATTRIBUTE_RESIST_MAGICKA, 0))
         return;
     int iDisposition = ((MobileNPC*)Target(pInstance))->GetDisposition() + iDelta;

@@ -85,9 +85,6 @@ bool UI_ShowControlsMenu() {                    // 0x005bc620
 
 extern UI_ID g_idMenuContents_ObjectRefr;       // 0x007d3048
 void __cdecl UI_TakeAllContents(int iA, int iB, int iC, int iD, int iE);   // 0x005b7040
-struct ShadowState {
-    void Unmark();                              // 0x004350a0
-};
 struct ReferenceOpener {
     bool Open(bool bA, bool bB, bool bC);       // 0x004ebcf0
 };
@@ -106,7 +103,7 @@ bool UI_OpenContentsReference(int iA, int iB, int iC, int iD, int iE) {   // 0x0
                 UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sDisposeCorpseFail), 0, true);
             }
             if (bShadows) {
-                ((ShadowState*)g_pWorldController->m_pShadowManager)->Unmark();
+                ((ShadowManager*)g_pWorldController->m_pShadowManager)->Unmark();
                 ((ShadowManager*)g_pWorldController->m_pShadowManager)->SetUseRealtimeShadows(true);
             }
         }

@@ -23,8 +23,10 @@ public:
     NiPointer<NiAVObject> GetWeaponShadow(int iWeaponType);   // 0x00439760
     NiPointer<NiAVObject> GetShieldShadow();                  // 0x00473910
     NiPointer<NiAVObject> GetLightShadow();                   // 0x00473c60
-    void FUN_004350a0();                     // 0x004350a0
-    void FUN_00435110();                     // 0x00435110
+    // Clears the marks of all shadows and of what they hold. Working name.
+    void Unmark();                           // 0x004350a0
+    // Unmarks the shadows and brings them up to date every few frames. Working name.
+    void Update();                           // 0x00435110
     void SetUseRealtimeShadows(bool bUse);   // 0x004360f0
     // Makes a hidden quad, for darkening what a shadow falls on. Working name.
     NiNode* CreateOverlay();                 // 0x004357a0
