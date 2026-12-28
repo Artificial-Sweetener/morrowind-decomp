@@ -16,8 +16,8 @@
 // Detaches and deletes the player's reference, the first-person reference
 // and NPC, and everything the player owns, then clears the fields.
 MobilePlayer::~MobilePlayer() {
-    ::operator delete(m_pUnknown66C);
-    m_pUnknown66C = 0;
+    ::operator delete(m_pSavedAnimationState);
+    m_pSavedAnimationState = 0;
     if (m_pReference) m_pReference->SetMobile(0);
     if (m_pFirstPersonReference) m_pFirstPersonReference->SetMobile(0);
     if (m_pReference) {

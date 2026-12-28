@@ -61,12 +61,12 @@ void MobilePlayer::SpendLevelUpProgress() {
 }
 
 bool MobilePlayer::IsKnownWerewolf() {
-    if (m_pKnownWerewolf && ((GlobalVariable*)m_pKnownWerewolf)->GetFloatValue() != 0.0f) return true;
+    if (m_pKnownWerewolf && m_pKnownWerewolf->GetFloatValue() != 0.0f) return true;
     return false;
 }
 
 void MobilePlayer::SetKnownWerewolf(unsigned char ucValue) {
-    if (m_pKnownWerewolf) ((GlobalVariable*)m_pKnownWerewolf)->m_fValue = ucValue;
+    if (m_pKnownWerewolf) m_pKnownWerewolf->m_fValue = ucValue;
 }
 
 bool MobileActor::HasUsableAmmo() {

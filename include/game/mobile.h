@@ -248,6 +248,7 @@ public:
     // Moves the reference to a point, refusing (with a warning) a NaN or
     // infinite x.
     void SetFootPoint(const NiPoint3& kPoint);                 // 0x00561960
+    void SetFootHeight(float fHeight);                         // 0x00561a10: working name
     IteratedList* GetItemStacks();                                 // 0x00521620
     bool GetFlagWerewolf() { return (m_uiActorFlags >> 10) & 1; }   // 0x0050f6a0 out of line
     bool GetFlagInCombat() { return (m_uiActorFlags >> 16) & 1; }   // 0x0050f710 out of line
@@ -327,13 +328,24 @@ enum MobileActorFlag {
     MOBILE_FLAG_COMMANDED = 0x8000,   // working name: set and cleared by the Command effects
     MOBILE_FLAG_IN_COMBAT = 0x10000,
     MOBILE_FLAG_ATTACKED = 0x20000,
+    MOBILE_FLAG_STUNTED_MAGICKA = 0x40000,   // rest does not restore magicka
     MOBILE_FLAG_GROUND_COLLISION = 0x200000,
     MOBILE_FLAG_ON_LAND = 0x400000,       // working name: neither swam nor flew before this step
     MOBILE_FLAG_PUSHED_ASIDE = 0x800000,   // working name: Physics8 moves the actor to its free corners
+    MOBILE_FLAG_STATS_LOADED = 0x4000000,   // a save game set the statistics, so the record does not
     MOBILE_FLAG_CRITTABLE = 0x8000000,   // unaware of its attacker (MWSE IsCrittable)
     // Whether the actor has noticed the sneaking player (MWSE PCHidden, PCDetected).
+    MOBILE_FLAG_IDLE_ANIM = 0x10000000,   // MWSE IdleAnim
     MOBILE_FLAG_PLAYER_HIDDEN = 0x20000000,
     MOBILE_FLAG_PLAYER_DETECTED = 0x40000000
+};
+
+// The numbers of some of these bits, for GetActorBit (MWSE FlagBit).
+enum MobileActorFlagBit {
+    MOBILE_BIT_ACTIVE_IN_SIMULATION = 2,
+    MOBILE_BIT_STUNTED_MAGICKA = 18,
+    MOBILE_BIT_GROUND_COLLISION = 21,
+    MOBILE_BIT_STATS_LOADED = 26
 };
 
 // How a mobile moves (MWSE ActorMovement).
@@ -598,6 +610,13 @@ public:
     // Whether a point is on the side of the door that its panel faces.
     // pNormal, if given, gets that direction. Working name.
     bool IsInFrontOfDoor(Reference* pDoor, Vector3 kPoint, NiPoint3* pNormal);   // 0x00551df0
+    // Put an actor that is off the ground, or in it, back on what is below, by
+    // how it moves. bAnyHeight: however far down that is. Working names.
+    void ClampWalking(MobileActor* pActor, bool bAnyHeight);    // 0x00552290
+    void ClampJumping(MobileActor* pActor, bool bAnyHeight);    // 0x00552a20
+    void ClampFalling(MobileActor* pActor, bool bAnyHeight);    // 0x00552a40
+    void ClampFlying(MobileActor* pActor, bool bAnyHeight);     // 0x00552de0
+    void ClampSwimming(MobileActor* pActor, bool bAnyHeight);   // 0x00552e00
 };
 extern CollisionResolver g_kCollisionResolver;   // 0x007cf5b8: working name
 
@@ -646,6 +665,7 @@ public:
     virtual void Physics8(float fDeltaTime);                   // 0x08 (override): 0x00523700
     virtual void GatherCollisions(float fDeltaTime);           // 0x14 (override): 0x00522ae0
     virtual void ResolveCollisions();                          // 0x18 (override): 0x00525230
+    virtual void HandleMovementCollision(bool bForce);         // 0x28 (override): 0x005259f0
     virtual void EnterLeaveSimulation(bool bEnter);            // 0x70 (override): 0x00524960
     virtual void SetFacing(float fFacing);                     // 0x44 (override): 0x00524c50
     virtual NiMatrix3 GetOrientation();                        // 0x48 (override): 0x00524ca0
@@ -875,6 +895,8 @@ public:
     float GetActionWeightFight(MobileActor* pTarget);          // 0x00530a20
     // Takes a placed item into the inventory, reporting the theft of an owned
     // one; hands the number of items back. Working name.
+    // What an hour of rest gives back; waiting only gives back fatigue. Working name.
+    void RestHour(bool bWaiting);                              // 0x0052b610
     void PickUpItem(Reference* pReference, int* piCount);      // 0x0052c010
     bool IsValidCombatTarget(MobileActor* pTarget, bool bMustDetect);  // 0x005588f0: working name
     void RetireMagic();                                        // 0x0052c990
@@ -914,7 +936,7 @@ public:
     void SetHello(int iHello);                                 // 0x0050f800
     void SetAlarm(int iAlarm);                                 // 0x0050f810
     // MWSE dropItem and wearItem.
-    void DropItem(BaseObject* pItem, ItemData* pItemData, int iCount, bool bMatchExact);   // 0x0052c460
+    void DropItem(BaseObject* pItem, ItemData* pItemData, int iCount, bool bIgnoreItemData);   // 0x0052c460
     void WearItem(BaseObject* pItem, ItemData* pItemData, bool bAddItem, bool bUpdateGUI);   // 0x0052c770
     void ModFlee(int iDelta);                                  // 0x0054dce0
     // Does what the actor is up to, while it can act. Working names.
@@ -1106,7 +1128,9 @@ public:
 MW_ASSERT_OFFSET(MobileNPC, m_pNPCInstance, 0x560);
 MW_ASSERT_SIZE(MobileNPC, 0x56C);
 
+class GlobalVariable;
 class PlayerBounty;
+struct AnimationStateAttachment;
 
 // Where Recall takes the player. Working names.
 struct MarkLocation {
@@ -1204,7 +1228,7 @@ public:
     int m_aiLevelupPerSpecialization[3];   // +0x58C
     PlayerBounty* m_pBounty;               // +0x598
     void* m_apLastUsedApparatus[4];        // +0x59C: mortar, alembic, calcinator, retort
-    void* m_pClawMultiplier;               // +0x5AC: a GlobalVariable
+    GlobalVariable* m_pClawMultiplier;     // +0x5AC: "WereWolfClawMult"
     bool m_bControlsDisabled;              // +0x5B0
     bool m_bJumpingDisabled;               // +0x5B1
     bool m_bMouseLookDisabled;             // +0x5B2
@@ -1223,7 +1247,8 @@ public:
     char m_pad5BF;                         // +0x5BF
     bool m_bInJail;                        // +0x5C0: set by ServeJailTime; read by GetPCInJail
     bool m_bTraveling;                     // +0x5C1: read by GetPCTraveling
-    char m_pad5C2[0x5C8 - 0x5C2];
+    char m_pad5C2[2];
+    int m_iTelekinesis;                    // +0x5C4: distance
     float m_fNightEye;                     // +0x5C8: 0 to 1
     int m_iDetectKeyDistance;              // +0x5CC
     int m_iDetectEnchantmentDistance;      // +0x5D0
@@ -1238,14 +1263,14 @@ public:
     NPC* m_pFirstPerson;                   // +0x664: the first-person NPC
     bool m_bBountySuspended;               // +0x668
     char m_acUnknown669[3];                // +0x669
-    void* m_pUnknown66C;                   // +0x66C
+    AnimationStateAttachment* m_pSavedAnimationState;   // +0x66C: for the first-person body, until Initialize; working name
     void* m_pBirthsign;                    // +0x670
     IteratedList* m_pDialogueList;         // +0x674
     MarkLocation* m_pMarkLocation;         // +0x678
     float m_afLastPositionOfFogOfWarUpdate[3];   // +0x67C
     int m_iInactivityTime;                 // +0x688: reset when vanity mode ends (MWSE: a float at 0x684)
     float* m_pfHumanStatsBackup;           // +0x68C
-    void* m_pKnownWerewolf;                // +0x690: a GlobalVariable
+    GlobalVariable* m_pKnownWerewolf;      // +0x690: "PCKnownWerewolf"
 };
 MW_ASSERT_OFFSET(MobilePlayer, m_bSleeping, 0x5B9);
 MW_ASSERT_OFFSET(MobilePlayer, m_iRestHoursRemaining, 0x5EC);

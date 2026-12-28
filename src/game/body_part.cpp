@@ -3,7 +3,6 @@
 // changes how it lays out the loop and the endings. An alphabetical include order
 // does too.
 #include <windows.h>
-#include <game/tes3_file.h>
 #include <string.h>
 #include <game/body_part.h>
 #include <game/body_part_manager.h>
@@ -22,6 +21,7 @@
 #include <game/node_queries.h>
 #include <game/node_skin.h>
 #include <game/string_buffer.h>
+#include <game/tes3_file.h>
 #include <game/world_controller.h>
 #include <ni/NiClasses.h>
 

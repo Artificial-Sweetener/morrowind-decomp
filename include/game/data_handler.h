@@ -78,6 +78,7 @@ public:
     bool IsSavingOrLoading() { return m_bIsSavingOrLoading; }
     StlList* GetGameFiles() { return m_pGameFiles; }
     MeshData* GetMeshData() { return m_pMeshData; }
+    IteratedList* GetGlobals() { return m_pGlobals; }
     void DeleteObject(Object* pObject);                        // 0x004b8b20
     // Working name.
     Reference* CreateReference(Object* pObject, class NiPoint3* pPosition, class NiPoint3* pOrientation);   // 0x004c1320

@@ -10,6 +10,7 @@ public:
     virtual bool LoadObjectSpecific(TES3File* pFile);   // 0x04 (override): 0x004ada60
     void CopyFrom(GlobalVariable* pFrom);               // 0x004adb80: working name
     float GetFloatValue() { return m_fValue; }          // 0x0050f570 out of line
+    void SetFloatValue(float fValue) { m_fValue = fValue; }
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004ada00
 
     char m_szName[32];        // +0x10

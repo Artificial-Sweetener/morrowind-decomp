@@ -8,8 +8,8 @@ int MobileNPC::GetWeaponAttackMin() {
     if (m_kActionData.m_ucPhysicalAttackType) {
         if (!m_pReadiedWeapon) {
             if (GetFlagWerewolf()
-                && ((GlobalVariable*)g_pWorldController->GetMobilePlayer()->m_pClawMultiplier)->GetFloatValue() != 0.0f) {
-                float fClaw = ((GlobalVariable*)g_pWorldController->GetMobilePlayer()->m_pClawMultiplier)->GetFloatValue();
+                && g_pWorldController->GetMobilePlayer()->m_pClawMultiplier->GetFloatValue() != 0.0f) {
+                float fClaw = g_pWorldController->GetMobilePlayer()->m_pClawMultiplier->GetFloatValue();
                 return (int)(m_akSkills[26].GetCurrent() * g_pWorldController->GetFloatGameSetting(GMST_fMinHandToHandMult) * fClaw);
             }
             return (int)(m_akSkills[26].GetCurrent() * g_pWorldController->GetFloatGameSetting(GMST_fMinHandToHandMult));
@@ -24,7 +24,7 @@ int MobileNPC::GetWeaponAttackMax() {
     if (m_kActionData.m_ucPhysicalAttackType) {
         if (!m_pReadiedWeapon) {
             if (GetFlagWerewolf() && g_pWorldController->GetMobilePlayer()->m_pClawMultiplier) {
-                float fClaw = ((GlobalVariable*)g_pWorldController->GetMobilePlayer()->m_pClawMultiplier)->GetFloatValue();
+                float fClaw = g_pWorldController->GetMobilePlayer()->m_pClawMultiplier->GetFloatValue();
                 return (int)(m_akSkills[26].GetCurrent() * g_pWorldController->GetFloatGameSetting(GMST_fMaxHandToHandMult) * fClaw);
             }
             return (int)(m_akSkills[26].GetCurrent() * g_pWorldController->GetFloatGameSetting(GMST_fMaxHandToHandMult));

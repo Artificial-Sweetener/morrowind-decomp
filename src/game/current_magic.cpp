@@ -1,15 +1,23 @@
-// Choosing and clearing the current magic from an enchanted item, and using
-// items.
+// Choosing and clearing the current magic from an enchanted item, and using and
+// dropping items.
 #include <string.h>
+#include <game/actor.h>
 #include <game/alchemy.h>
+#include <game/body_part_manager.h>
 #include <game/data_handler.h>
+#include <game/item_data.h>
 #include <game/magic.h>
 #include <game/magic_instance.h>
+#include <game/mobile.h>
 #include <game/mobile_actor_base.h>
 #include <game/object_type.h>
+#include <game/point_argument.h>
+#include <game/reference.h>
 #include <game/ui.h>
 #include <game/util.h>
 #include <game/world_controller.h>
+#include <ni/NiCamera.h>
+#include <ni/NiNode.h>
 
 // SetCurrentMagicFromSourceCombo, inlined with a plain object.
 inline void MobileActor::SetCurrentMagicFromObject(BaseObject* pSource) {
@@ -79,4 +87,60 @@ void MobileActor::UseItem(BaseObject* pObject, ItemData* pItemData) {   // 0x005
             SetCurrentMagicFromEquipmentStack(pStack);
         }
     }
+}
+
+// NiCamera's part that NetImmerse's own header does not declare yet.
+class PickCamera {
+public:
+    // The ray through a pixel of the window.
+    bool WindowPointToRay(int iX, int iY, NiPoint3& kOrigin, NiPoint3& kDirection);   // 0x006cda70
+};
+
+// Working name.
+static inline void HideBodyFromPicking(bool bHide) {
+    if (g_pWorldController->GetMobilePlayer()->Is3rdPerson()) {
+        g_pWorldController->GetMobilePlayer()->GetReference()->GetSceneGraphNode()->SetAppCulled(bHide);
+    }
+}
+
+// Puts something from the inventory down where the camera looks, or at the
+// actor's feet.
+void MobileActor::DropItem(BaseObject* pItem, ItemData* pItemData, int iCount, bool bIgnoreItemData) {   // 0x0052c460
+    NiPoint3 kDirection;
+    kDirection.x = m_pReference->m_kOrientation.x;
+    kDirection.y = m_pReference->m_kOrientation.y;
+    kDirection.z = m_pReference->m_kOrientation.z;
+    NiPoint3 kPosition = *GetReferencePosition();
+    Reference* pHit = 0;
+    HideBodyFromPicking(true);
+    NiPoint3 kOrigin;
+    ((PickCamera*)(NiCamera*)g_pWorldController->m_kWorldCamera.m_kCameraData.GetCamera())
+        ->WindowPointToRay((int)(g_pWorldController->m_iViewWidth * 0.5f), (int)(g_pWorldController->m_iViewHeight * 0.5f), kOrigin, kDirection);
+    MenuInputController* pInput = g_pWorldController->m_pMenuController->m_pMenuInputController;
+    pInput->FindDropPoint((PhysicalObject*)pItem, &kOrigin, &kDirection,
+        (float)g_pWorldController->GetGameSettingValue(GMST_iMaxActivateDist), &kPosition, &pHit);
+    // The direction was the camera's; the item lies the way the actor faces.
+    kDirection = m_pReference->m_kOrientation;
+    HideBodyFromPicking(false);
+
+    EquipmentStack* pEnchanted = &m_kCurrentEnchantedItem;
+    if (pEnchanted && pEnchanted->m_pObject == pItem) {
+        SetCurrentMagicFromEquipmentStack(0);
+        SetCurrentMagicFromObject(0);
+        m_uiActorFlags &= ~MOBILE_FLAG_SPELL_READIED;
+    }
+
+    if (!m_pReference) return;
+    Actor* pActor = (Actor*)m_pReference->m_pBaseObject;
+    if (!pActor) return;
+    bool bEquipped = bIgnoreItemData ? pActor->GetEquippedItem(pItem) != 0 : pActor->GetEquippedItemExact(pItem, pItemData) != 0;
+    if (bEquipped) {
+        if (IsItemDataStackable(pItemData, pItem, false)) pItemData = 0;
+        pActor->UnequipItem(pItem, true, this, true, pItemData);
+        if (m_cActorType) {
+            ActiveBodyPart* pPart = ((BodyPartManager*)m_pReference->GetAttachedBodyPartManager())->GetActiveBodyPartForItem(pItem);
+            if (pPart && pPart->m_pNode) m_pReference->UpdateBipedParts();
+        }
+    }
+    pActor->GetInventory()->DropItem(this, pItem, pItemData, iCount, kPosition, kDirection, bIgnoreItemData);
 }
