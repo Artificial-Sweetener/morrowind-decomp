@@ -65,7 +65,7 @@ void MobileActor::Resurrect(bool bResetPosition) {
             }
         }
         g_pWorldController->m_pMobManager->AddMob(m_pReference);
-        m_uiActorFlags &= ~0x4000000;
+        m_uiActorFlags &= ~MOBILE_FLAG_STATS_LOADED;
         SetReference(m_pReference);
         break;
     }

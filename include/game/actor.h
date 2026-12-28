@@ -164,6 +164,7 @@ struct ItemStack {
 };
 
 class MobileActor;
+class PointArgument;
 class Reference;
 
 class TES3File;
@@ -208,6 +209,9 @@ public:
     // Takes iCount away, or the one holding pItemData; returns the count taken. Working name.
     int RemoveItemCount(MobileActor* pMobile, BaseObject* pObject, ItemData* pItemData, int iCount,
                         bool bDeleteItemData);       // 0x00499550
+    // Takes iCount out and puts them down as a reference. Working name.
+    void DropItem(MobileActor* pMobile, BaseObject* pObject, ItemData* pItemData, int iCount, PointArgument kPosition,
+                  PointArgument kOrientation, bool bIgnoreItemData);   // 0x0049b090
     // Adds what a placed reference stands for. Working name.
     ItemData* AddItemByReference(MobileActor* pMobile, Reference* pReference, int* piCount);   // 0x00497bc0
     // Lights the best carried light, if the actor has no light effect. Working name.

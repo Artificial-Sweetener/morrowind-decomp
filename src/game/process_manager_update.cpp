@@ -6,6 +6,7 @@
 #include <game/game_setting_ids.h>
 #include <game/mob_manager.h>
 #include <game/mobile_active.h>
+#include <game/player_detection.h>
 #include <game/world_controller.h>
 
 float GetDistance(const NiPoint3* pFrom, const NiPoint3* pTo);   // 0x0053ad70: working name
@@ -63,17 +64,6 @@ void ProcessManager::Update() {   // 0x0056f4d0
         if (pPlanner && pPlanner->m_pMobileActor && pPlanner->m_pMobileActor->IsActiveInline()) pPlanner->Simulate();
     }
     m_kCriticalSection.Leave();
-}
-
-enum PlayerDetection {
-    PLAYER_NOT_LOOKED_FOR = -1,
-    PLAYER_HIDDEN = 0,
-    PLAYER_DETECTED = 1
-};
-
-// From MOBILE_FLAG_PLAYER_HIDDEN and MOBILE_FLAG_PLAYER_DETECTED.
-static inline short GetPlayerDetection(const MobileActor* pMobile) {
-    return ((pMobile->m_uiActorFlags >> 29) & 3) - 1;
 }
 
 bool ProcessManager::IsPlayerNoticed(int* piUnaware) {   // 0x0056f8b0

@@ -120205,6 +120205,80 @@
       ]
     },
     {
+      "source": "src/game/mobile_instance_setup.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0054ccc0",
+          "name": "?InitializeFromInstance@MobileNPC@@QAEXXZ"
+        },
+        {
+          "address": "0x0055a510",
+          "name": "?SetReference@MobileCreature@@UAEXPAVBaseObject@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_player_create.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00565b80",
+          "name": "??0MobilePlayer@@QAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_saved_data.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005213c0",
+          "name": "?LoadActorData@MobileActor@@UAEXPBX@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_player_initialize.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00565f70",
+          "name": "?Initialize@MobilePlayer@@QAEXPAVObject@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_rest.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052b610",
+          "name": "?RestHour@MobileActor@@QAEX_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_movement_collision.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005259f0",
+          "name": "?HandleMovementCollision@MobileActor@@UAEX_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/collision_resolver_clamp.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00552de0",
+          "name": "?ClampFlying@CollisionResolver@@QAEXPAVMobileActor@@_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -122625,6 +122699,10 @@
         {
           "address": "0x00521eb0",
           "name": "?ProcessCommittedCrimes@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x0052c010",
+          "name": "?PickUpItem@MobileActor@@QAEXPAVReference@@PAH@Z"
         }
       ]
     },
@@ -122709,6 +122787,10 @@
         {
           "address": "0x0052b2a0",
           "name": "?SetCurrentMagicFromEquipmentStack@MobileActor@@QAEXPAUEquipmentStack@@@Z"
+        },
+        {
+          "address": "0x0052c460",
+          "name": "?DropItem@MobileActor@@QAEXPAVBaseObject@@PAVItemData@@H_N@Z"
         },
         {
           "address": "0x0052ccb0",

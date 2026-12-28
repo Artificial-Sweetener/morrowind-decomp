@@ -2569,3 +2569,30 @@ member again further down (0x004f1670).
 - A wrapper around `std::list` whose destructor calls `clear()`: the loop is there
   twice, and only the second one calls the iterator's `operator++`
   (`ActiveMagicEffectList`, 0x0055c930).
+
+## Lessons from setting up mobile actors
+
+- A byte member that travels through the stack before a call (`mov dl,[x]`,
+  `mov [esp+n],dl`, `mov eax,[esp+n]`, `push eax`) went through an inline helper
+  with an `unsigned char` parameter: `HasAnimGroup(pReference, ucGroup)`.
+- An int written to a char field as `mov ecx,[..]; mov [..],cl` comes from an
+  inline setter with an int parameter.
+- Two flag bits replaced by a number: `uiFlags &= ~mask; uiFlags |= (n & 3) << 29;`
+  in two statements. A bitfield, or one expression, gives other code
+  (`MobileActor::LoadActorData`).
+- Four pointers cleared one by one through a register that is already zero: a
+  `for` loop over the array, not `memset`.
+- `or dword ptr [eax+29Ch],1` where ours loads, sets and stores: put the object in
+  a local first, `Faction* pFaction = pPlayer->GetFaction();`
+  (`MobilePlayer::Initialize`).
+- `Function() > pObject->m_f` loads `pObject` before the call and shares that load
+  with later uses; `pObject->m_f < Function()` does not
+  (`MobileActor::HandleMovementCollision`).
+- `jg` and not `ja` in a `switch` on what an unsigned function returned: the value
+  sits in an `int` local.
+- A destructor that is expanded in one place and called in others: the function
+  sits in the file that defines the destructor, after it
+  (`MobileActor::PickUpItem`).
+- Two registers swapped through a whole function: count the uses of each
+  variable. One use of the item data fewer, or one read through a helper and not
+  directly, turned them around in `MobileActor::PickUpItem`.

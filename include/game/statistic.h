@@ -37,6 +37,7 @@ public:
     // 0 major, 1 minor, 2 misc. Out of line (0x004eee40, shared by identical
     // getters elsewhere).
     unsigned int GetSkillType();
+    void SetSkillType(unsigned int uiType);             // 0x004eee50 (folded)
     unsigned int m_uiSkillType;   // +0x0C
 };
 
