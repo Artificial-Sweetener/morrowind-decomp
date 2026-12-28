@@ -1,17 +1,17 @@
 // A dialog event filter: events from outside the dialog menu pass; inside it,
-// they pass unless the answer block is shown without the flag set.
+// they pass unless an answer other than "Goodbye" has to be chosen first.
 #include <game/ui.h>
 
 extern UI_ID g_idMenuDialog_answer_block;       // 0x007d3430
 extern UI_ID g_idMenuSave;                      // 0x007d5c20
 extern UI_ID g_idMenuInputSave;                 // 0x007d381c
 extern UI_ID g_idMenuPersuasion;                // 0x007d5050
-extern bool g_bUnknown7D3568;                   // 0x007d3568
+extern bool g_bGoodbyeChoice;                   // 0x007d3568
 
 bool UI_DialogEventFilter(Element* pSource, int iB, int iC, int iD, Element* pTarget) {
     if (pSource) {
         if (pSource->m_id != g_idMenuDialog) return true;
-        if (!pSource->FindChild(g_idMenuDialog_answer_block) || g_bUnknown7D3568) {
+        if (!pSource->FindChild(g_idMenuDialog_answer_block) || g_bGoodbyeChoice) {
             if (UI_FindMenu(g_idMenuPersuasion)) return true;
             if (pTarget == pSource) return true;
         }
@@ -43,4 +43,5 @@ bool UI_SaveEventFilter(Element* pSource, int iB, int iC, int iD, Element* pTarg
 // NOT MATCHING YET (0x005e1910): void wrapper that calls 0x005e6020 with its five
 // arguments when MenuInputController::m_iUnknown9C & 4. The original builds an ebp
 // frame and reads the arguments through ebp; the plain C++ form uses esp-relative reads
-// and no frame (57 vs 56 bytes).
+// and no frame (57 vs 56 bytes). build/function_index.json also seems to cut it in two,
+// at 0x005e1948, so there is probably more to it than the wrapper.

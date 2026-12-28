@@ -1,9 +1,8 @@
 // Handlers that read two object pointers from an element's properties and
 // hand them to the input controller.
+#include <game/menu_dialog.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
-
-void UI_SelectDialogueLink(void* pFirst, void* pSecond);   // 0x005c0960
 
 extern UI_ID g_idMenuEnchantment_Item;          // 0x007d358c
 extern UI_ID g_idMenuEnchantment_SoulGem;       // 0x007d35a6
@@ -48,10 +47,10 @@ bool UI_InventorySelectEvent(int iA, int iB, int iC, int iD, Element* pElement) 
 bool UI_HyperTextActorEvent(Element* pFirst, int iB, int iC, int iD, Element* pSecond) {
     PropertyKey kActor;
     kActor.m_id = g_idPartHyperText_actor;
-    void* pActor = pFirst->GetProperty(kActor, 8, (int)pFirst, 0).m_pPointer;
+    MobileActor* pActor = (MobileActor*)pFirst->GetProperty(kActor, 8, (int)pFirst, 0).m_pPointer;
     PropertyKey kDialog;
     kDialog.m_id = g_idPartHyperText_dialog;
-    void* pDialog = pSecond->GetProperty(kDialog, 8, 0, 0).m_pPointer;
+    Dialogue* pDialog = (Dialogue*)pSecond->GetProperty(kDialog, 8, 0, 0).m_pPointer;
     UI_SelectDialogueLink(pActor, pDialog);
     return true;
 }

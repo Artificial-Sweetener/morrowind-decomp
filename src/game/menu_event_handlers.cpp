@@ -11,12 +11,6 @@
 struct MenuCursor {
     void UI_ShowCursorAndRestoreMenus();            // 0x00596790
 };
-// What the dialogue menu's target pointer refers to (working layout).
-struct DialogueTarget {
-    char m_pad00[0x14];
-    void* m_pReference;                             // +0x14
-};
-
 extern UI_ID g_idPartScrollBar_flow;                // 0x007d7ff0
 extern UI_ID g_idPartScrollBar_align;               // 0x007d8008
 extern UI_ID g_idPartScrollBar_last_current;        // 0x007d7ffc
@@ -25,13 +19,11 @@ extern UI_ID g_idMenuDialog_answer_block;           // 0x007d3430
 extern UI_ID g_idMenuPersuasion;                    // 0x007d5050
 extern UI_ID g_idMenuMessage_button_num;            // 0x007d48d4
 extern UI_ID g_idMenuMulti_last_menu;               // 0x007d4a72
-extern bool g_bUnknown7D3568;                       // 0x007d3568
+extern bool g_bGoodbyeChoice;                       // 0x007d3568
 extern bool g_bMessageKeepMenuMode;                 // 0x007d49e8
-extern DialogueTarget* g_iTargetOwner;              // 0x007d356c
 extern int g_g007b88c0;                             // 0x007b88c0
 
 void __cdecl UI_SetDialogueActor(void* pActor);     // 0x005ffcf0: working name
-void __cdecl TES3_UI_showContentsMenu(void* pActor, void* pReference, void* pOwner, int iMode);   // 0x005b4220
 
 // NOT MATCHING YET (0x00647130): 133 bytes against 138; the original masks the
 // event into bl before reading the property. Tried: a local, masking the
@@ -56,14 +48,16 @@ bool __cdecl UI_ScrollBarEvent(Element* pElement, int iA, int iB, unsigned char 
     return true;
 }
 
-bool UI_DialogueCloseClick() {   // 0x005bef00
+// The "Persuasion" entry of the dialogue menu: opens the persuasion menu, or
+// closes it if it is open. Working name.
+bool UI_DialoguePersuasionClick() {   // 0x005bef00
     Element* pMenu = UI_FindMenu(g_idMenuDialog);
     if (pMenu) {
         if (pMenu->m_id == g_idMenuDialog) {
-            if (pMenu->Get58(g_idMenuDialog_answer_block) && !g_bUnknown7D3568) return true;
+            if (pMenu->Get58(g_idMenuDialog_answer_block) && !g_bGoodbyeChoice) return true;
             UI_FindMenu(g_idMenuPersuasion);
         }
-        if (pMenu->Get58(g_idMenuDialog_answer_block) && g_bUnknown7D3568) return true;
+        if (pMenu->Get58(g_idMenuDialog_answer_block) && g_bGoodbyeChoice) return true;
         if (UI_FindMenu(g_idMenuPersuasion)) {
             UI_ClosePersuasionMenu();
             return true;
@@ -71,33 +65,6 @@ bool UI_DialogueCloseClick() {   // 0x005bef00
         PropertyKey kActor;
         kActor.m_id = g_idPartHyperText_actor;
         UI_SetDialogueActor(pMenu->GetProperty(kActor, 8, 0, 0).m_pPointer);
-    }
-    return true;
-}
-
-// NOT MATCHING YET (0x005bf6f0): 3 bytes, the reference is in ecx in the
-// original and edx here. Tried locals and member types for the target, a base
-// record local before the call, passing the member without a local, and the
-// call wrapped in an inline helper taking the reference as an argument.
-bool __cdecl UI_DialogueShareClick(Element* pElement) {   // 0x005bf6f0
-    Element* pTop = pElement->GetTopLevelParent();
-    if (pTop->Get58(g_idMenuDialog_answer_block) && g_bUnknown7D3568) return true;
-    if (g_iTargetOwner->m_pReference) {
-        void* pActor = UI_FindMenu(g_idMenuDialog);
-        if (pActor) {
-            PropertyKey kActor;
-            kActor.m_id = g_idPartHyperText_actor;
-            pActor = ((Element*)pActor)->GetProperty(kActor, 8, 0, 0).m_pPointer;
-        }
-        void* pReference = g_iTargetOwner->m_pReference;
-        TES3_UI_showContentsMenu(((Reference*)pReference)->m_pBaseObject, pReference, pActor, 0);
-        Element* pMenu = UI_FindMenu(g_idMenuDialog);
-        if (pMenu) {
-            bool bPending = pMenu->m_iUpdateReqTimestamp != 0;
-            pMenu->TimingUpdate();
-            pMenu->SetVisible(false);
-            if (!bPending) pMenu->PerformLayout(1);
-        }
     }
     return true;
 }

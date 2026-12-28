@@ -53,6 +53,7 @@ public:
     Element* GetTopLevelParent();
     Element* Get58(UI_ID iId);                      // 0x00582de0: working name
     Element* FindChild(UI_ID id);
+    Element* FindChild(PropertyKey kId);            // the same function, for an id read as a whole dword
     void TimingUpdate();                            // 0x00583b60
     void UpdateSceneGraph();
     void UpdateLayoutContent();
@@ -82,6 +83,7 @@ public:
     // The element's text; with text_inherit set, the first text found going
     // up to its menu (or the main root's).
     const char* GetText();                          // 0x00580bb0
+    std::string GetTextString();                    // 0x00580c50: working name; GetText as a string object
     void SetUnknown15C(void* pUnknown);              // 0x00580B90: stores it at +0x15C
     void SetText(const char* pcText);               // 0x0058ad30
     void SetEventHandler(int iEvent, void* pfnHandler);   // 0x005b03e0: working name; SetProperty with the callback type
@@ -315,6 +317,8 @@ public:
     void FUN_0058e9e0(int iArg);            // 0x0058e9e0
     void DisplayObjectTooltip(void* pFirst, void* pSecond, int iThird);   // 0x00590d90
     void Reset();                           // 0x0058e0f0: working name
+    // Forgets pElement wherever it is the source of a mouse event or has the text input. MWSE name.
+    void InvalidateElementReferences(Element* pElement);   // 0x0058ee90
     void FlushBufferedTextEvents();         // 0x0058e9c0
     // Turns a key read from the input controller into a pending text event
     // for the focused text input, with key repeat while the input repeats.
@@ -846,17 +850,20 @@ extern UI_ID g_idMenuDialog;                    // 0x007d3442
 // The dialogue menu.
 extern UI_ID g_idPartHyperText_actor;           // 0x007d7c78
 extern UI_ID g_idPartHyperText_dialog;          // 0x007d7c80
-void UI_CreateResponseText(Element* pMenu, const char* pcText, int iUnknown1, int iUnknown2);   // 0x005c00d0
-void ShowDialogueMessage(const char* pcText, int iUnknown1, int iUnknown2);
+// Adds a line to the dialogue menu; iType is a DialogueResponseType (menu_dialog.h)
+// and iAnswer the number of an answer.
+void UI_CreateResponseText(Element* pMenu, const char* pcText, int iType, int iAnswer);   // 0x005c00d0
+void ShowDialogueMessage(const char* pcText, int iType, int iAnswer);
 // ShowDialogueMessage, first storing pDialogue in the menu's dialog property.
-void ShowDialogueTopicMessage(const char* pcText, void* pDialogue, int iUnknown1, int iUnknown2);   // 0x005c0050
-// Opens the dialogue menu on an actor (it becomes g_iTargetOwner). Working name.
+void ShowDialogueTopicMessage(const char* pcText, void* pDialogue, int iType, int iAnswer);   // 0x005c0050
+// Opens the dialogue menu on an actor (it becomes g_pDialogueActor). Working name.
 void UI_OpenDialogueMenu(MobileActor* pActor);   // 0x005be3d0
 // Refreshes the topic list of the open dialogue menu. Working name.
 void UI_RefreshTopicMenu();                      // 0x00636270
 extern UI_ID g_idMenuTopic;                      // 0x007d75c4
-void UI_SelectDialogueTopic(Element* pMenu, const char* pcText);   // looks pcText up as a topic
-void UI_SelectDialogueMenuTopic(const char* pcText);          // UI_SelectDialogueTopic on the dialogue menu
+// Show the answers to choose from in a Choice command's text. Working names.
+void UI_AddDialogueChoices(Element* pMenu, const char* pcText);   // 0x005bff00
+void UI_AddDialogueMenuChoices(const char* pcText);              // 0x005bfee0: on the dialogue menu
 bool UI_WasDialogMenuVisible();                 // 0x005c0840: at its last update
 extern UI_ID g_idMenuMagicSelect;               // 0x007d4570
 void UI_ShowMagicSelectMenu();

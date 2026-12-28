@@ -26,9 +26,9 @@ MobileActor* UI_GetServiceActor() {
     return (MobileActor*)pMenu->GetProperty(kProperty, 8, 0, 0).m_pPointer;
 }
 
-void UI_SelectDialogueMenuTopic(const char* pcText) {
+void UI_AddDialogueMenuChoices(const char* pcText) {
     Element* pMenu = UI_FindMenu(g_idMenuDialog);
-    UI_SelectDialogueTopic(pMenu, pcText);
+    UI_AddDialogueChoices(pMenu, pcText);
 }
 
 bool UI_WasDialogMenuVisible() {
@@ -37,17 +37,17 @@ bool UI_WasDialogMenuVisible() {
     return pMenu->m_bVisibleAtLastUpdate;
 }
 
-void ShowDialogueMessage(const char* pcText, int iUnknown1, int iUnknown2) {
+void ShowDialogueMessage(const char* pcText, int iType, int iAnswer) {
     Element* pMenu = UI_FindMenu(g_idMenuDialog);
-    UI_CreateResponseText(pMenu, pcText, iUnknown1, iUnknown2);
+    UI_CreateResponseText(pMenu, pcText, iType, iAnswer);
 }
 
-void ShowDialogueTopicMessage(const char* pcText, void* pDialogue, int iUnknown1, int iUnknown2) {
+void ShowDialogueTopicMessage(const char* pcText, void* pDialogue, int iType, int iAnswer) {
     Element* pMenu = UI_FindMenu(g_idMenuDialog);
     PropertyValue kValue;
     kValue.m_pPointer = pDialogue;
     pMenu->SetProperty(g_idPartHyperText_dialog, kValue, 8);
-    UI_CreateResponseText(pMenu, pcText, iUnknown1, iUnknown2);
+    UI_CreateResponseText(pMenu, pcText, iType, iAnswer);
 }
 
 // Clamps the delta to +-100, adds it to the menu property and returns it.

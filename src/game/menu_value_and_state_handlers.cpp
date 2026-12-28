@@ -3,6 +3,7 @@
 // header already has them.
 #include <stdlib.h>
 #include <string.h>
+#include <game/menu_dialog.h>
 #include <game/iterated_list.h>
 #include <game/ui.h>
 #include <game/object_type.h>
@@ -321,15 +322,12 @@ void UI_CloseContentsMenu() {                   // 0x005b46b0
     }
 }
 
-extern int g_iTargetOwner;                      // 0x007d356c
-void __cdecl UI_SelectDialogueLink(int iOwner, void* pTarget);   // 0x005c0960
-
 bool UI_ClickDialogTopic(const char* pcOwner, int iFirst, int iSecond, int iThird, Element* pSource) {   // 0x005bfab0
     if (*pcOwner == 'X' && pSource->m_cTag == 'X') {
         PropertyKey kKey;
         kKey.m_id = g_idPartHyperText_dialog;
-        void* pTarget = pSource->GetProperty(kKey, 8, 0, 0).m_pPointer;
-        UI_SelectDialogueLink(g_iTargetOwner, pTarget);
+        Dialogue* pTopic = (Dialogue*)pSource->GetProperty(kKey, 8, 0, 0).m_pPointer;
+        UI_SelectDialogueLink(g_pDialogueActor, pTopic);
     } else {
         DebugTrace("@#$ DANGER WILL ROBINSON! Bad target pointer in MenuDialog::OnClickTopic!");
     }

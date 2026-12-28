@@ -1443,13 +1443,13 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     }
     case 0x10C9: {   // 0x00508814
         // Choice
-        UI_SelectDialogueMenuTopic((const char*)&g_pScriptParamObject);
+        UI_AddDialogueMenuChoices((const char*)&g_pScriptParamObject);
         break;
     }
     case 0x10CA: {   // 0x00508826
         // Goodbye
         sprintf(pcBuffer, "%s, 1", (const char*)g_pWorldController->GetGameSettingValue(GMST_sGoodbye));
-        UI_SelectDialogueMenuTopic(pcBuffer);
+        UI_AddDialogueMenuChoices(pcBuffer);
         break;
     }
     case 0x10CB: {   // 0x00508852

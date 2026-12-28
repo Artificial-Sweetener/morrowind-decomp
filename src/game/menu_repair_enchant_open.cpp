@@ -5,7 +5,7 @@
 
 extern UI_ID g_idMenuRepair;                    // 0x007d596c
 extern InventoryTile* g_pEnchantTile;           // 0x007d3b68
-extern bool g_bUnknown7D36F0;                   // 0x007d36f0
+extern bool g_bEnchantingService;                   // 0x007d36f0
 
 int UI_GetMessageBoxButton();                             // 0x005f2160
 void UI_ShowRepairMenu(InventoryTile* pTile);   // 0x0060d580: working name
@@ -19,7 +19,7 @@ bool UI_OpenRepairOrEnchant() {
         }
     } else if (UI_GetMessageBoxButton() != 0) {
         if (!g_pWorldController->m_bFlagMenuMode) UI_RequestMenuModeOn(g_idMenuRepair);
-        g_bUnknown7D36F0 = false;
+        g_bEnchantingService = false;
         UI_OpenEnchantmentMenu(g_pEnchantTile);
     }
     return true;

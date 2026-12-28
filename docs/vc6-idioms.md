@@ -2747,3 +2747,26 @@ Service Pack 5. Seen so far:
 
 The notes of the functions concerned say so. A parked function whose only difference
 is one of these is not worth more variants.
+
+## Lessons from the dialogue menu
+
+- **Small inline property setters keep `vector::insert` a call.** With
+  `PropertyValue kValue; kValue.m_iInteger = iValue; pElement->SetProperty(id, kValue, 1)`
+  in an inline helper, each use is one more inline site in the budget, and
+  `mov eax,imm / push eax` comes out as in the original
+  (`UI_AddDialogueTopic`, 0x005bed90).
+- **An early `return true` has its own `mov al,1 / ret` only if it is the only one.**
+  When the original leaves early at the top and later paths share the end, write the
+  rest as `if (!Refused()) { ... } return true;`. A second `return true` in the middle
+  merges them (`UI_DialogueBarterClick`, 0x005befd0).
+- **A colour stored before or after the next id is loaded.** `fstp` ahead of the id
+  needs a float local (`float fGreen = UI_GetColorGreen(...); kGreen.m_fFloat =
+  fGreen;`); assigned directly, it comes after. One function can mix both
+  (`UI_BuildDialogMenu`, 0x005bdd90).
+- **`c > '/' && c <= '9'`** gives `cmp al,2Fh / jle`; `c >= '0'` gives `cmp al,30h / jl`
+  (`UI_AddDialogueChoices`, 0x005bff00).
+- **`while (true)` with a `break` in the middle keeps the jump back to the top.**
+  `for (;;)` and a condition in the loop head are rotated.
+- **A size mismatch where every byte agrees** can be the function index: a function
+  with an early return may be listed as two. Look for an entry that starts right after
+  a `ret` and uses registers it never sets.

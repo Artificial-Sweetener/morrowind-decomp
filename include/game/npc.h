@@ -21,6 +21,16 @@ struct NPCLinkedObjectIDs {
     const char* m_pcHairID;            // +0x10
 };
 
+// Bits of AIConfig::m_uiMerchantFlags: what the actor offers (MWSE ServiceFlag).
+enum ServiceFlag {
+    SERVICE_BARTER_MASK = 0x27FF,      // any of the kinds of goods
+    SERVICE_SPELLS = 0x800,
+    SERVICE_TRAINING = 0x4000,
+    SERVICE_SPELLMAKING = 0x8000,
+    SERVICE_ENCHANTING = 0x10000,
+    SERVICE_REPAIRS = 0x20000
+};
+
 struct AIConfig {
     short m_sHello;                    // +0x00
     unsigned char m_ucFight;           // +0x02
