@@ -1,4 +1,4 @@
-// The keyboard character tables and the device object enumeration. Function
+// The keyboard character tables and the enumeration of the gamepads. Function
 // names are working names.
 #include <string.h>
 #include <windows.h>
@@ -20,20 +20,6 @@ struct CharacterTable {
 };
 extern CharacterTable g_akCharacterTables[3];      // 0x00775148
 
-// DirectInput's DIDEVICEOBJECTINSTANCE, as far as read.
-struct DeviceObjectInstance {
-    DWORD dwSize;
-    GUID guidType;          // +0x04
-    DWORD dwOfs;            // +0x14
-    DWORD dwType;           // +0x18: bits 2 and 3 buttons, bits 8 up the number
-};
-
-// The axes (bits 0 to 5) and buttons a gamepad has.
-struct JoystickObjects {
-    DWORD dwAxes;
-    DWORD dwButtons;
-};
-
 int __stdcall TranslateScanCode(int iScanCode, int iShift) {   // 0x004069b0
     if (iScanCode < 0 || iScanCode > 255) {
         return -1;
@@ -48,7 +34,8 @@ int __stdcall TranslateScanCode(int iScanCode, int iShift) {   // 0x004069b0
     }
 }
 
-BOOL __stdcall EnumJoystickObjectCallback(const DeviceObjectInstance* pObject, JoystickObjects* pObjects) {   // 0x004071b0
+BOOL __stdcall EnumJoystickObjectCallback(const DirectInputObjectInstance* pObject, void* pRef) {   // 0x004071b0
+    JoystickObjects* pObjects = (JoystickObjects*)pRef;
     if (!memcmp(&pObject->guidType, &GUID_XAxis, sizeof(GUID))) {
         pObjects->dwAxes |= 1;
     }
@@ -71,4 +58,30 @@ BOOL __stdcall EnumJoystickObjectCallback(const DeviceObjectInstance* pObject, J
         pObjects->dwButtons |= 1 << (pObject->dwType >> 8);
     }
     return TRUE;
+}
+
+// Opens a gamepad; pRef is the InputController.
+BOOL __stdcall EnumJoystickCallback(const DirectInputDeviceInstance* pInfo, void* pRef) {   // 0x00407010
+    unsigned char ucType = (unsigned char)pInfo->dwDevType;
+    if (ucType != DI8DEVTYPE_JOYSTICK && ucType != DI8DEVTYPE_GAMEPAD) {
+        return TRUE;
+    }
+    InputController* pInput = (InputController*)pRef;
+    DirectInputDevice8* pCreated;
+    pInput->m_akGamepadInfo[pInput->m_iGamepadCount] = *pInfo;
+    pInput->m_pDirectInput->CreateDevice(pInfo->guidInstance, &pCreated, 0);
+    DirectInputDevice8* pDevice = pCreated;
+    pDevice->SetCooperativeLevel(GetActiveWindow(), DISCL_NONEXCLUSIVE | DISCL_FOREGROUND);
+    pDevice->SetDataFormat(&c_dfDIJoystick);
+    memset(&pInput->m_akGamepadCaps[pInput->m_iGamepadCount], 0, sizeof(DirectInputDeviceCaps));
+    pInput->m_akGamepadCaps[pInput->m_iGamepadCount].dwSize = sizeof(DirectInputDeviceCaps);
+    pDevice->GetCapabilities(&pInput->m_akGamepadCaps[pInput->m_iGamepadCount]);
+    pInput->m_akGamepadObjects[pInput->m_iGamepadCount].dwAxes = 0;
+    pInput->m_akGamepadObjects[pInput->m_iGamepadCount].dwButtons = 0;
+    pDevice->EnumObjects(EnumJoystickObjectCallback, &pInput->m_akGamepadObjects[pInput->m_iGamepadCount], 0);
+    pInput->m_appGamepads[pInput->m_iGamepadCount] = pDevice;
+    pInput->SetAxisRange(pInput->m_iGamepadCount, -100, 100);
+    pInput->SetDeadZone(pInput->m_iGamepadCount, 1000);
+    pInput->m_iGamepadCount++;
+    return pInput->m_iGamepadCount != InputController::MAX_GAMEPADS;
 }

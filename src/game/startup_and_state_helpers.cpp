@@ -54,43 +54,6 @@ void FilterSetter::SetFilters() {
     }
 }
 
-struct DeviceThing;
-struct DeviceThingVtbl {
-    void* m_apSlots00[2];
-    unsigned long (__stdcall* Release)(DeviceThing*);   // 0x08
-    void* m_apSlots0C[5];
-    long (__stdcall* Unacquire)(DeviceThing*);          // 0x20
-};
-struct DeviceThing { DeviceThingVtbl* m_pVtbl; };
-
-class InputDevices {
-public:
-    void ReleaseAll();                          // 0x004063c0
-    void* m_pField00;
-    DeviceThing* m_pInput;                      // +0x04
-    DeviceThing* m_apSticks[8];                 // +0x08
-    DeviceThing* m_pKeyboard;                   // +0x28
-    DeviceThing* m_pMouse;                      // +0x2C
-    char m_pad30[0x18C0];
-    int m_iStickCount;                          // +0x18F0
-};
-
-void InputDevices::ReleaseAll() {
-    for (int i = 0; i < m_iStickCount; i++) {
-        m_apSticks[i]->m_pVtbl->Unacquire(m_apSticks[i]);
-        m_apSticks[i]->m_pVtbl->Release(m_apSticks[i]);
-    }
-    if (m_pKeyboard) {
-        m_pKeyboard->m_pVtbl->Unacquire(m_pKeyboard);
-        m_pKeyboard->m_pVtbl->Release(m_pKeyboard);
-    }
-    if (m_pMouse) {
-        m_pMouse->m_pVtbl->Unacquire(m_pMouse);
-        m_pMouse->m_pVtbl->Release(m_pMouse);
-    }
-    m_pInput->m_pVtbl->Release(m_pInput);
-}
-
 class CountedWriter {
 public:
     int WriteRaw(const void* pData, int iSize); // 0x006942c0

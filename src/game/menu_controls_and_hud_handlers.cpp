@@ -51,17 +51,13 @@ void UI_FadeHealthBar() {                       // 0x005f74c0
 extern UI_ID g_idMenuCtrls;                     // 0x007d33e8
 int __cdecl UI_GetMessageBoxButton();                     // 0x005f2160
 Element* __cdecl CreateSkillsMenu(short sID);   // 0x00595400: creates a menu; working name
-struct JoystickInput {
-    void SelectDevice(int iDevice);             // 0x004073b0
-};
-
 bool UI_ShowControlsMenu() {                    // 0x005bc620
     if (UI_GetMessageBoxButton() == 0) {
         InputController* pInput = g_pWorldController->m_pInputController;
-        if (pInput->m_iUnknown18F0) {
-            ((JoystickInput*)pInput)->SelectDevice(2);
+        if (pInput->m_iGamepadCount) {
+            pInput->SetDefaultBindings(InputController::GAMEPAD_BINDINGS);
         } else {
-            ((JoystickInput*)pInput)->SelectDevice(1);
+            pInput->SetDefaultBindings(InputController::KEYBOARD_BINDINGS);
         }
         if (g_pGame) g_pGame->SaveOptions();
         Element* pMenu = UI_FindMenu(g_idMenuCtrls);

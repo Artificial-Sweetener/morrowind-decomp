@@ -1,4 +1,4 @@
-// Small helpers for the DirectInput device, files and a few lists. Class and
+// Small helpers for files and a few lists. Class and
 // member names are working names unless a header already has the class.
 #include <game/object_type.h>
 #include <ni/NiRefObject.h>
@@ -10,52 +10,6 @@ __declspec(dllimport) long __cdecl ftell(FILE* pFile);
 __declspec(dllimport) int __cdecl fseek(FILE* pFile, long lOffset, int iOrigin);
 __declspec(dllimport) int __cdecl rand();
 __declspec(dllimport) void __cdecl free(void* pBlock);
-}
-
-struct DeviceObjectData {
-    unsigned long m_uiOffset;
-    unsigned long m_uiData;
-    unsigned long m_uiTimeStamp;
-    unsigned long m_uiSequence;
-    void* m_pAppData;
-};
-
-struct InputDevice;
-struct InputDeviceVtbl {
-    void* m_apSlots00[10];
-    long (__stdcall* GetDeviceData)(InputDevice*, unsigned long, DeviceObjectData*, unsigned long*, unsigned long);   // 0x28
-};
-struct InputDevice { InputDeviceVtbl* m_pVtbl; };
-
-class InputReader {
-public:
-    void Flush();                               // 0x00406920
-    int ReadKey(unsigned long* puiOffset);      // 0x00406950
-    char m_pad00[0x28];
-    InputDevice* m_pDevice;                     // +0x28
-};
-
-void InputReader::Flush() {
-    if (m_pDevice) {
-        unsigned long uiCount = 0xFFFFFFFF;
-        m_pDevice->m_pVtbl->GetDeviceData(m_pDevice, sizeof(DeviceObjectData), 0, &uiCount, 0);
-    }
-}
-
-// NOT MATCHING YET (0x00406950): (retried: dropping the data local and using a
-// byte or masked local made no difference) the offset pointer and the key data are
-// loaded in the other order.
-int InputReader::ReadKey(unsigned long* puiOffset) {
-    if (m_pDevice) {
-        DeviceObjectData kData;
-        unsigned long uiCount = 1;
-        if (!m_pDevice->m_pVtbl->GetDeviceData(m_pDevice, sizeof(DeviceObjectData), &kData, &uiCount, 0) && uiCount) {
-            unsigned long uiData = kData.m_uiData;
-            *puiOffset = kData.m_uiOffset;
-            return (uiData & 0x80) ? 1 : 2;
-        }
-    }
-    return 0;
 }
 
 class SizedFile {

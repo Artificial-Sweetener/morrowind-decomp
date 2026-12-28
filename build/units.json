@@ -7979,7 +7979,7 @@
       "functions": [
         {
           "address": "0x00406a50",
-          "name": "?GetUnknown1AF4@InputController@@QAEHH@Z"
+          "name": "?GetMouseMovement@InputController@@QAEHH@Z"
         },
         {
           "address": "0x00407610",
@@ -7988,6 +7988,10 @@
         {
           "address": "0x00407720",
           "name": "?SetBinding@InputController@@QAEXHHH@Z"
+        },
+        {
+          "address": "0x00407790",
+          "name": "?CaptureBinding@InputController@@QAE_NH@Z"
         }
       ]
     },
@@ -120631,6 +120635,68 @@
       ]
     },
     {
+      "source": "src/game/input_setup.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004061d0",
+          "name": "??0InputController@@QAE@PAUHINSTANCE__@@H@Z"
+        },
+        {
+          "address": "0x004063c0",
+          "name": "??1InputController@@QAE@XZ"
+        },
+        {
+          "address": "0x00406ba0",
+          "name": "?SetBackgroundMouse@InputController@@QAEX_N@Z"
+        },
+        {
+          "address": "0x004078b0",
+          "name": "?SetUseJoystick@InputController@@QAEXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/input_bindings_registry.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00406430",
+          "name": "?SaveBindings@InputController@@QAEXXZ"
+        },
+        {
+          "address": "0x00406510",
+          "name": "?LoadBindings@InputController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/input_bindings.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00406ce0",
+          "name": "?SimulateAction@InputController@@QAEXH@Z"
+        },
+        {
+          "address": "0x00406dc0",
+          "name": "?TestBinding@InputController@@QAEHUInputCode@@H@Z"
+        },
+        {
+          "address": "0x00407260",
+          "name": "?GetBindingName@InputController@@QAEPBDH@Z"
+        },
+        {
+          "address": "0x004073b0",
+          "name": "?SetDefaultBindings@InputController@@QAEXD@Z"
+        },
+        {
+          "address": "0x00407650",
+          "name": "?SetPackedBinding@InputController@@QAEXHI@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -124155,10 +124221,6 @@
       "module": "game",
       "functions": [
         {
-          "address": "0x00406920",
-          "name": "?Flush@InputReader@@QAEXXZ"
-        },
-        {
           "address": "0x00475670",
           "name": "?GetLength@SizedFile@@QAEJXZ"
         },
@@ -124249,10 +124311,6 @@
         {
           "address": "0x00653ca0",
           "name": "?SetFilters@FilterSetter@@QAEXXZ"
-        },
-        {
-          "address": "0x004063c0",
-          "name": "?ReleaseAll@InputDevices@@QAEXXZ"
         },
         {
           "address": "0x00475830",
@@ -125289,8 +125347,12 @@
           "name": "?TranslateScanCode@@YGHHH@Z"
         },
         {
+          "address": "0x00407010",
+          "name": "?EnumJoystickCallback@@YGHPBUDirectInputDeviceInstance@@PAX@Z"
+        },
+        {
           "address": "0x004071b0",
-          "name": "?EnumJoystickObjectCallback@@YGHPBUDeviceObjectInstance@@PAUJoystickObjects@@@Z"
+          "name": "?EnumJoystickObjectCallback@@YGHPBUDirectInputObjectInstance@@PAX@Z"
         }
       ]
     },
@@ -125317,16 +125379,32 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004065e0",
+          "name": "?ReadState@InputController@@QAEXXZ"
+        },
+        {
           "address": "0x00406780",
           "name": "?GetJoystickAxis@InputController@@QAEHHH@Z"
         },
         {
-          "address": "0x00406c30",
-          "name": "?TestKey@InputController@@QAEHHH@Z"
+          "address": "0x004067f0",
+          "name": "?TestJoystickButton@InputController@@QAEHHHH@Z"
         },
         {
-          "address": "0x004078b0",
-          "name": "?SetUseJoystick@InputController@@QAEXH@Z"
+          "address": "0x00406920",
+          "name": "?FlushKeyboardInput@InputController@@QAEXXZ"
+        },
+        {
+          "address": "0x00406950",
+          "name": "?ReadButtonPressed@InputController@@QAEHPAK@Z"
+        },
+        {
+          "address": "0x00406a80",
+          "name": "?TestMouseButton@InputController@@QAEHHH@Z"
+        },
+        {
+          "address": "0x00406c30",
+          "name": "?TestKey@InputController@@QAEHHH@Z"
         }
       ]
     },

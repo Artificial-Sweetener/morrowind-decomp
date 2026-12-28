@@ -14,7 +14,7 @@ bool UI_ToggleJoystick(Element* pButton) {      // 0x005bce70
     if (pButton) {
         Element* pMenu = pButton->GetTopLevelParent();
         pMenu->TimingUpdate();
-        if (g_pWorldController->m_pInputController->m_iUnknown18F0 > 0) {
+        if (g_pWorldController->m_pInputController->m_iGamepadCount > 0) {
             pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOff));
             WritePrivateProfileStringA("General", "Use Joystick", "0", ".\\Morrowind.ini");
             g_pWorldController->m_pInputController->SetUseJoystick(0);
@@ -22,7 +22,7 @@ bool UI_ToggleJoystick(Element* pButton) {      // 0x005bce70
             pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOn));
             WritePrivateProfileStringA("General", "Use Joystick", "1", ".\\Morrowind.ini");
             g_pWorldController->m_pInputController->SetUseJoystick(1);
-            if (g_pWorldController->m_pInputController->m_iUnknown18F0 == 0) {
+            if (g_pWorldController->m_pInputController->m_iGamepadCount == 0) {
                 pButton->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOff));
                 WritePrivateProfileStringA("General", "Use Joystick", "0", ".\\Morrowind.ini");
                 UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sJoystickNotFound), 0, true);

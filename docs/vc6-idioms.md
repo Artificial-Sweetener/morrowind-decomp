@@ -2800,3 +2800,25 @@ is one of these is not worth more variants.
 - **One result from two paths: `if (found) count++; else p = new ...; return p;`**
   keeps the pointer in a register. An early return for the first path keeps it on the
   stack (`MeshData::LoadKeyframes`, 0x004ee200).
+
+## Lessons from the input controller
+
+- **Two results, then a store, then the return: use `if`/`else` on a local.**
+  `if (x & 0x80) r = 1; else r = 2; *p = v; return r;` starts the test before the store.
+  `*p = v; return (x & 0x80) ? 1 : 2;` stores first, and so does a `?:` in the local
+  (`InputController::ReadButtonPressed`, 0x00406950).
+- **Offsets kept whole after `add ecx,eax`** (`[ecx+edx+60h]` and `[ecx+edx+0B0h]`): the
+  source has one pointer per member of the array element, set before the other locals.
+  A single pointer to the element folds its offset into the register
+  (`InputController::TestJoystickButton`, 0x004067f0).
+- **`else` after a `return` can matter.** In `if (a == b) { return 1; } else { switch ... }`
+  the `else` decides which of several equal `return 1` tails the jumps share
+  (`InputController::TestBinding`, 0x00406dc0).
+- **A vtable load after the stores that fill an argument struct**: the inline helper takes
+  the index and reads the pointer itself. Passing the pointer loads the vtable before
+  the stores (`EnumJoystickCallback`, 0x00407010).
+- **Tails merge into the first copy or the last.** `break` to one shared `return` merged
+  backwards as in the original; a `return` in every case merged forwards
+  (`InputController::GetBindingName`, 0x00407260).
+- **An `out` parameter copied to a second local** right after the call (`pDevice =
+  pCreated;`) keeps the pointer in a register; the variable itself is reloaded on each use.
