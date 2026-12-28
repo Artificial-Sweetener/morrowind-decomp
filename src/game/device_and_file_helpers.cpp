@@ -1,13 +1,11 @@
 // Small helpers for the DirectInput device, files and a few lists. Class and
 // member names are working names unless a header already has the class.
-#include <game/iterated_list.h>
 #include <game/object_type.h>
 #include <ni/NiRefObject.h>
 
 typedef struct _iobuf FILE;
 
 extern "C" {
-__declspec(dllimport) int __cdecl _stricmp(const char* pcFirst, const char* pcSecond);
 __declspec(dllimport) long __cdecl ftell(FILE* pFile);
 __declspec(dllimport) int __cdecl fseek(FILE* pFile, long lOffset, int iOrigin);
 __declspec(dllimport) int __cdecl rand();
@@ -56,25 +54,6 @@ int InputReader::ReadKey(unsigned long* puiOffset) {
             *puiOffset = kData.m_uiOffset;
             return (uiData & 0x80) ? 1 : 2;
         }
-    }
-    return 0;
-}
-
-struct NamedEntry {
-    const char* GetName() { return m_pcName; }
-    char m_pad00[0x10];
-    const char* m_pcName;                       // +0x10
-};
-
-class NamedList : public IteratedList {
-public:
-    NamedEntry* FindByName(const char* pcName);   // 0x00432300
-};
-
-NamedEntry* NamedList::FindByName(const char* pcName) {
-    for (Node* p = GetFirst(); p; p = GetNext()) {
-        NamedEntry* pEntry = (NamedEntry*)p->GetData();
-        if (!_stricmp(pcName, pEntry->GetName())) return pEntry;
     }
     return 0;
 }

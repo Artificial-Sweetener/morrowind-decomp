@@ -794,8 +794,8 @@ extern bool g_bJournalShowsAllQuests;           // 0x007d3e15
 // Set once a saved game is picked: the save list then shows no tooltips. Working name.
 extern bool g_bSaveTooltipOff;                  // 0x007d5dd4
 // Advances the loading bar; redraws the screen. Working names.
-bool UI_UpdateLoadingMenu(int iProgress);       // 0x004c7d90
-bool UI_SetLoadingProgress(int iProgress);      // 0x005def50
+bool UI_UpdateLoadingMenu(float fPercent);      // 0x004c7d90
+bool UI_SetLoadingProgress(float fPercent);     // 0x005def50
 extern float g_fSplashTimer;                // 0x007ca9b0: working name
 extern UI_ID g_idMenuMulti_magic_layout;   // 0x007d4a74
 extern UI_ID g_idMenuMulti_weapon_icon;    // 0x007d4aa8

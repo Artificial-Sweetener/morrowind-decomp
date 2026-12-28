@@ -34,6 +34,7 @@
 #include <game/npc.h>
 #include <game/probe.h>
 #include <game/projectile_manager.h>
+#include <game/quest.h>
 #include <game/race.h>
 #include <game/reference.h>
 #include <game/region.h>
@@ -939,7 +940,7 @@ int NonDynamicData::ConstructObject(TES3File* pFile, bool bCheck, IteratedList* 
         if (!g_pWorldController->m_pJournalController) g_pWorldController->m_pJournalController = new QuestList;
         if (pFile->GetNextSubrecord() == 0x454D414E /* NAME */) {
             pFile->ReadChunkData(pcBuffer, 0);
-            BaseObject* pQuest = g_pWorldController->m_pJournalController->FindQuest(pcBuffer);
+            Quest* pQuest = g_pWorldController->m_pJournalController->FindQuest(pcBuffer);
             pFile->HasNextSubrecord();
             if (pQuest) pQuest->LoadObjectSpecific(pFile);
         }

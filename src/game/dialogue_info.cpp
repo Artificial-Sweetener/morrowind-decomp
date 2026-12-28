@@ -14,6 +14,7 @@
 #include <game/mobile.h>
 #include <game/reference.h>
 #include <game/object_type.h>
+#include <game/quest.h>
 
 DialogueInfo::DialogueInfo() {
     m_pLoadLinkNode = new DialogueLoadLinkNode;

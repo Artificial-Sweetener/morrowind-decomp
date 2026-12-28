@@ -6420,10 +6420,6 @@
           "name": "?FreeBuffers@TwoBuffers@@QAEXXZ"
         },
         {
-          "address": "0x004323f0",
-          "name": "?ResetAll@RecordList@@QAEXXZ"
-        },
-        {
           "address": "0x00436500",
           "name": "?Reset@ResettableBuffers@@QAEX_N@Z"
         },
@@ -120547,6 +120543,64 @@
       ]
     },
     {
+      "source": "src/game/quest.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00431de0",
+          "name": "??1Quest@@UAE@XZ"
+        },
+        {
+          "address": "0x00431e70",
+          "name": "?SaveRecordSpecific@Quest@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x00431f10",
+          "name": "?LoadObjectSpecific@Quest@@UAE_NPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/quest_list.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00431fc0",
+          "name": "??0QuestList@@QAE@XZ"
+        },
+        {
+          "address": "0x00432200",
+          "name": "??1QuestList@@QAE@XZ"
+        },
+        {
+          "address": "0x00432280",
+          "name": "?SortByName@QuestList@@QAEXXZ"
+        },
+        {
+          "address": "0x00432300",
+          "name": "?FindQuest@QuestList@@QAEPAVQuest@@PBD@Z"
+        },
+        {
+          "address": "0x00432350",
+          "name": "?AddActiveInfo@QuestList@@QAEXPAVDialogue@@PAVDialogueInfo@@@Z"
+        },
+        {
+          "address": "0x004323f0",
+          "name": "?ResetAll@QuestList@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/quest_list_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00432430",
+          "name": "?RebuildFromJournal@QuestList@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -120984,7 +121038,7 @@
       "functions": [
         {
           "address": "0x004c7d90",
-          "name": "?UI_UpdateLoadingMenu@@YA_NH@Z"
+          "name": "?UI_UpdateLoadingMenu@@YA_NM@Z"
         }
       ]
     },
@@ -124070,10 +124124,6 @@
       "source": "src/game/device_and_file_helpers.cpp",
       "module": "game",
       "functions": [
-        {
-          "address": "0x00432300",
-          "name": "?FindByName@NamedList@@QAEPAUNamedEntry@@PBD@Z"
-        },
         {
           "address": "0x00406920",
           "name": "?Flush@InputReader@@QAEXXZ"

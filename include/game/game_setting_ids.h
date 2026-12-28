@@ -62,6 +62,7 @@ enum GameSettingID {
     GMST_sWerewolfRefusal = 0x24E,              // "You cannot do this as a werewolf."
     GMST_sWerewolfRestMessage = 0x250,
     GMST_sLoadingMessage3 = 0x255,
+    GMST_sLoadingMessage5 = 0x257,
     GMST_sLoadLastSaveMsg = 0x262,
     GMST_sMessage2 = 0x264,
     GMST_sBarterDialog6 = 0x270,
@@ -128,7 +129,6 @@ enum GameSettingID {
     GMST_sQuickMenu4 = 0x35B,
     GMST_sBreath = 0x36F,
     GMST_sDifficulty = 0x370,
-    GMST_sCompanionShare = 0x374,
     GMST_sAttributeStrength = 0x378,
     GMST_sSkillBlock = 0x380,
     GMST_sSkillHandtohand = 0x39A,
