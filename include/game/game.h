@@ -29,7 +29,7 @@ public:
     virtual void VirtualSlot18(bool bSet);                // 0x18: 0x004f5330
     virtual void SetMultisamples(unsigned int uiCount);   // 0x1C: 0x004f53b0
     virtual void VirtualSlot20(bool bSet);
-    virtual void VirtualSlot24(bool bSet);
+    virtual void SetPixelShader(bool bSet);               // 0x24: 0x004f5350
     virtual void VirtualSlot28(bool bSet);
     virtual void VirtualSlot2C(bool bSet);
     virtual void VirtualSlot30(bool bSet);

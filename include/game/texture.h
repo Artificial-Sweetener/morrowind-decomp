@@ -42,6 +42,8 @@ struct TextureFormatPreferences {
     int m_iAlpha;
 };
 
+extern TextureFormatPreferences g_kDefaultTexturePreferences;   // 0x007de3b4: working name
+
 struct Direct3DTexture;
 
 // What the renderer keeps for a texture (NiDX8TextureData). Working names.

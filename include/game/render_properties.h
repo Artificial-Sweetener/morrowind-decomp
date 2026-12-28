@@ -152,7 +152,7 @@ MW_ASSERT_SIZE(VertexColorProperty, 0x20);
 class TextureMap {
 public:
     enum ClampMode { CLAMP_WRAP_S_WRAP_T = 3 };
-    enum FilterMode { FILTER_BILINEAR = 1 };
+    enum FilterMode { FILTER_BILINEAR = 1, FILTER_BILINEAR_MIP_NEAREST = 5 };
 
     TextureMap() {                                         // 0x0042dcd0 out of line
         m_spTexture = 0;
@@ -194,6 +194,7 @@ struct TextureMapArray {
 class TexturingProperty : public FlagProperty {
 public:
     enum MapType { MAP_BASE = 0 };
+    enum ApplyMode { APPLY_MODULATE = 2 };
 
     TexturingProperty();                                   // 0x006e16c0
 
@@ -206,8 +207,16 @@ public:
         }
         pMap->m_spTexture = pTexture;
     }
+    void SetBaseFilterMode(TextureMap::FilterMode eMode) {
+        TextureMap* pMap = GetMaps().m_ppMaps[MAP_BASE];
+        if (!pMap) {
+            pMap = new TextureMap;
+            GetMaps().SetAt(MAP_BASE, pMap);
+        }
+        pMap->m_eFilterMode = eMode;
+    }
 
-    int m_iUnknown18;                                      // +0x18
+    ApplyMode m_eApplyMode;                                // +0x18
     TextureMapArray m_kMaps;                               // +0x1C: by MapType
     char m_pad30[0x38 - 0x30];
 };
