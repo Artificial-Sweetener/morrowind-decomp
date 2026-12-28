@@ -6,6 +6,7 @@
 #include <game/ai_package.h>
 #include <game/ai_planner.h>
 #include <game/cell.h>
+#include <game/collision_step.h>
 #include <game/data_handler.h>
 #include <game/debug.h>
 #include <game/iterated_list.h>
@@ -15,12 +16,12 @@
 #include <game/object_type.h>
 #include <game/reference.h>
 #include <game/unit_vector.h>
+#include <game/world_bound.h>
 #include <game/world_controller.h>
 #include <ni/NiNode.h>
 
 extern float g_fStepHeight;       // 0x007b1e1c: 32. Working name, after the message in ClampWalking
 extern float g_fMaxClampDrop;     // 0x007b1e18: 64. Working name
-extern const NiPoint3 g_kVfxUpAxis;   // 0x007de6c0
 
 #define CELL_FLAG_HAS_WATER 2
 // Kept between the feet and the ground.
@@ -107,13 +108,11 @@ static inline float GetDepth(Reference* pReference) {
 // Keeps an actor that walks on the ground: up steps, down small drops, and off
 // slopes that are too steep. A bigger drop starts a fall.
 // The message about the step height gives a string to its %2f, as in the original.
-// NOT MATCHING YET (0x00552290): the original calls the three functions that
-// IsWalkableSlope uses here (0x0040a7e0, Vector3::Normalize, 0x00438880), where
-// ours expands them. With those as calls the size is right, and what differs is
-// inside the two inlined Unitize calls: the original adds up the squares, and
-// multiplies x, in another order. A Unitize with (x * x) + y * y + z * z that
-// copies x to a local leaves 2 bytes, x in the second call, but does not fit the
-// other functions here; about 600 variants tried.
+// NOT MATCHING YET (0x00552290): right size; what differs is inside the two Unitize
+// calls. One that adds up (x * x) + y * y + z * z and copies x to a local leaves 2
+// bytes: the order of the product for x in the second call. With that call written
+// as x = GetX() * f all bytes are right, so the original may have two such functions;
+// no single one was found that fits both (about 750 variants).
 void CollisionResolver::ClampWalking(MobileActor* pActor, bool bAnyHeight) {   // 0x00552290
     pActor->m_uiActorFlags &= ~MOBILE_FLAG_GROUND_COLLISION;
     pActor->m_pCollidingReference = 0;
@@ -124,10 +123,11 @@ void CollisionResolver::ClampWalking(MobileActor* pActor, bool bAnyHeight) {   /
     float fMiddleHeight = -FLT_MAX;
     Reference* pGround = 0;
     unsigned char ucCorners = 0;
-    bool bFound = FindGround(pActor, g_fStepHeight, &pGround, &fHeight, &fMiddleHeight, &kNormal, &ucCorners);
+    float fRise = g_fStepHeight;
+    bool bFound = FindGround(pActor, fRise, &pGround, &fHeight, &fMiddleHeight, &kNormal, &ucCorners);
     bool bClamp = false;
     bool bFalls = false;
-    bool bTooSteep = !IsWalkableSlope(&kNormal);
+    bool bTooSteep = !IsWalkable(kNormal);
     float fFeet = pActor->m_pReference->m_kPosition.z;
     float fWaterLevel = pActor->GetCell()->GetWaterLevel();
     if (IsWaterWalking(pActor) && fHeight < fWaterLevel) {
@@ -350,14 +350,6 @@ void CollisionResolver::ClampSwimming(MobileActor* pActor, bool bAnyHeight) {   
         if (pActor->m_kLastGoodPosition.z < fSwimHeight) pActor->StepBack();
     }
 }
-
-// NiBound, what NiAVObject::GetWorldBound returns.
-struct WorldBound {
-    NiPoint3 m_kCenter;   // +0x00
-    float m_fRadius;      // +0x0C
-};
-
-static inline WorldBound* GetBound(NiAVObject* pObject) { return (WorldBound*)pObject->GetWorldBound(); }
 
 // What the actor stands on or falls towards is among the references near it
 // and, outdoors, the land. The references are first tried under the middle of

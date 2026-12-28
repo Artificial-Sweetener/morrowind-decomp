@@ -2,6 +2,7 @@
 #include <float.h>
 #include <game/ai_package.h>
 #include <game/ai_planner.h>
+#include <game/collision_step.h>
 #include <game/collision_vector.h>
 #include <game/debug.h>
 #include <game/mobile.h>
@@ -9,8 +10,6 @@
 #include <game/world_controller.h>
 #include <ni/NiNode.h>
 
-// Of the part of a step up to the collision, what is really taken.
-#define STEP_FACTOR 0.99f
 // The cosine between the normal and the way there, when it is walked into head on.
 #define HEAD_ON -0.7f
 
@@ -19,10 +18,6 @@ class MovingNode : public NiNode {
 public:
     const NiPoint3* GetVelocity();   // 0x0050e100: NiPoint3::ZERO when it has none
 };
-
-static inline const NiPoint3& GetNodeVelocity(NiAVObject* pNode) {
-    return pNode->m_pkVelocities ? *(const NiPoint3*)pNode->m_pkVelocities : NiPoint3::ZERO;
-}
 
 // One in the air: it goes up to the other mobile and is put back in front of it,
 // and stops falling. Always returns false. The name is in the messages.

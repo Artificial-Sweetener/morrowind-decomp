@@ -5,23 +5,12 @@
 #include <game/ni_pick.h>
 #include <game/reference.h>
 #include <game/vector3.h>
+#include <game/world_bound.h>
 #include <ni/NiNode.h>
-
-// NiBound, what NiAVObject::GetWorldBound returns.
-struct WorldBound {
-    NiPoint3 m_kCenter;   // +0x00
-    float m_fRadius;      // +0x0C
-};
-
-static inline WorldBound* GetBound(NiAVObject* pObject) { return (WorldBound*)pObject->GetWorldBound(); }
 
 // Whether a reference is near enough is judged from above. One that has a
 // collision node is picked by that, though it is hidden.
-// NOT MATCHING YET (0x0053baa0): 5 bytes; before the second GetWorldBound the
-// original loads the vtable after subtracting the first centre, ours before.
-// Tried the differences in locals, in a point and through helpers, and the
-// centre and radius through getters (about 600 variants).
-bool PickNearbyReferences(NiPick* pPick, Vector3 kOrigin, Vector3 kDirection, float fDistance) {
+bool PickNearbyReferences(NiPick* pPick, Vector3 kOrigin, Vector3 kDirection, float fDistance) {   // 0x0053baa0
     bool bResult = false;
     float fMaxSquared = fDistance * fDistance;
     pPick->ClearResults();
@@ -41,8 +30,8 @@ bool PickNearbyReferences(NiPick* pPick, Vector3 kOrigin, Vector3 kDirection, fl
                     pPick->m_bObserveAppCullFlag = true;
                     pRoot = pReference->m_spSceneNode.m_pObject;
                 }
-                float fDeltaX = kOrigin.x - GetBound(pRoot)->m_kCenter.x;
-                float fDeltaY = kOrigin.y - GetBound(pRoot)->m_kCenter.y;
+                float fDeltaX = (kOrigin.x - GetBound(pRoot)->m_kCenter.x);
+                float fDeltaY = (kOrigin.y - GetBound(pRoot)->m_kCenter.y);
                 float fRadius = GetBound(pRoot)->m_fRadius;
                 if (fDeltaY * fDeltaY + fDeltaX * fDeltaX - fRadius * fRadius <= fMaxSquared) {
                     pPick->m_spRoot = pRoot;

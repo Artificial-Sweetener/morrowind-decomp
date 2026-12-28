@@ -512,17 +512,7 @@ struct ActiveMagicEffect {
         m_cSkillOrAttributeID = -1;
     }
 
-    // Working name: member by member (out of line at 0x00539ce0).
-    void CopyFrom(const ActiveMagicEffect& kOther) {
-        m_uiMagicInstanceSerial = kOther.m_uiMagicInstanceSerial;
-        m_ucMagicInstanceEffectIndex = kOther.m_ucMagicInstanceEffectIndex;
-        m_sMagicEffectID = kOther.m_sMagicEffectID;
-        m_bIsHarmful = kOther.m_bIsHarmful;
-        m_bIsIllegalSummon = kOther.m_bIsIllegalSummon;
-        m_usDuration = kOther.m_usDuration;
-        m_usUnresistedMagnitude = kOther.m_usUnresistedMagnitude;
-        m_cSkillOrAttributeID = kOther.m_cSkillOrAttributeID;
-    }
+    void CopyFrom(const ActiveMagicEffect& kOther);   // 0x00539ce0: member by member. Working name
 
     unsigned int m_uiMagicInstanceSerial;    // +0x00
     unsigned char m_ucMagicInstanceEffectIndex;   // +0x04

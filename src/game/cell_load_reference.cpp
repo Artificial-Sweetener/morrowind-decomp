@@ -25,6 +25,7 @@
 #include <game/npc.h>
 #include <game/object.h>
 #include <game/reference.h>
+#include <game/saved_actor_data.h>
 #include <game/script.h>
 #include <game/string_buffer.h>
 #include <game/tes3_file.h>
@@ -51,10 +52,6 @@ struct SavedPlaceOld {                 // DATA of any size but 24
     int m_iUnknown00;
     float m_afOrientation[3];
     float m_afPosition[3];
-};
-
-struct SavedActorData {                // ACDT
-    char m_acData[0x108];
 };
 
 struct SavedActivatePackage {          // AI_A

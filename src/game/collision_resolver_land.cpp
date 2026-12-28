@@ -1,29 +1,12 @@
 // CollisionResolver: an actor that runs into the land.
 #include <game/ai_behavior.h>
+#include <game/collision_step.h>
 #include <game/collision_vector.h>
 #include <game/mob_manager.h>
 #include <game/mobile.h>
 #include <game/reference.h>
 #include <game/world_controller.h>
 #include <ni/NiNode.h>
-
-// Of the part of a step up to the collision, what is really taken.
-#define STEP_FACTOR 0.99f
-
-extern const NiPoint3 g_kVfxUpAxis;   // 0x007de6c0
-
-static inline const NiPoint3& GetNodeVelocity(NiAVObject* pNode) {
-    return pNode->m_pkVelocities ? *(const NiPoint3*)pNode->m_pkVelocities : NiPoint3::ZERO;
-}
-
-// IsWalkableSlope, with its three calls left out of line.
-static inline bool IsWalkable(const CollisionVector& kNormal) {
-    CollisionVector kUnit(kNormal);
-    if (kUnit.Normalize() == 0.0f) return true;
-    float fDot = kUnit * g_kVfxUpAxis;
-    float fMaxClimbable = g_pWorldController->m_pMobManager->m_fDotProductOfMaxClimbableSlope;
-    return fDot > fMaxClimbable;
-}
 
 // All three go up to the land and are put back on it; the return value says that the
 // slope is too steep to walk on. Such a hit is kept in m_kCollision1D4, unless what

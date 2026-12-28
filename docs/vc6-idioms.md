@@ -2633,3 +2633,21 @@ member again further down (0x004f1670).
   the registers after it shift.
 - **Messages name inlined functions too.** The text of `ResolveMovingFalling`
   names `IntersectRayPlane`, which is expanded there and called elsewhere.
+
+## Lessons from retrying parked functions
+
+- **Brackets round a whole difference count.** `float fDeltaX = (a.x - b->m_kCenter.x);`
+  and the same line without the brackets give different code when a later line
+  calls through a vtable: with them the subtraction is finished before the next
+  object's vtable is loaded, without them the load comes first. This was all that
+  `PickNearbyReferences` needed, after about 600 other variants.
+- **The order of two independent lines at the top** can decide the stack slots much
+  further down. In `CanSee` the second point is copied before the first one is
+  raised; the other order moves the outer loop counter by one slot.
+- **A member that is expanded in one file and called in another** is declared in
+  the header without a body and defined in the file that expands it, before its
+  callers (`ActiveMagicEffect::CopyFrom`, `NodeProperties::DetachProperty`).
+- **A function that fills a point for its caller** and takes the integers from last
+  to first is `pResult->NiPoint3::NiPoint3((float)x, (float)y, (float)z); return
+  pResult;`. Returning a point by value goes through a temporary
+  (`PathGridNode::GetPosition`).
