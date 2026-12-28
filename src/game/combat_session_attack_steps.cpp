@@ -129,7 +129,7 @@ int CombatSession::CastWithinReach(MobileActor* pActor) {   // 0x0054a500
                 if (IsInStrikingRange(pActor, pActor->m_kActionData.GetTarget(), &fRange, 0) && !(m_fAttackTimer < m_fAttackDelay)) {
                     m_fAttackTimer = 0.0f;
                     pActor->GetAnimationController()->StartCastAnimation();
-                    g_pWorldController->m_pMagicInstanceController->ActivateEquippedMagic(
+                    g_pWorldController->m_pMagicInstanceController->ActivateSpell(
                         pActor->m_pReference, &pActor->m_kCurrentEnchantedItem, pSource);
                     g_pWorldController->m_pMagicInstanceController->ProcessInstances(0.0f);
                 }
@@ -152,7 +152,7 @@ int CombatSession::Cast(MobileActor* pActor) {   // 0x0054a670
                 if (!(m_fAttackTimer < m_fAttackDelay)) {
                     m_fAttackTimer = 0.0f;
                     pActor->GetAnimationController()->StartCastAnimation();
-                    g_pWorldController->m_pMagicInstanceController->ActivateEquippedMagic(
+                    g_pWorldController->m_pMagicInstanceController->ActivateSpell(
                         pActor->m_pReference, &pActor->m_kCurrentEnchantedItem, pSource);
                 }
             }

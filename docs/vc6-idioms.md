@@ -760,7 +760,9 @@ the sizes 8, 12 and 16; the game's vector bodies are shared between types.
 The game's `_Tree` functions (rotate, `_Min`, `_Lbound`, iterator `_Inc`/`_Dec`)
 contain no `_Lockit` calls, while our `/MD` build emits them. Put `#undef _MT`
 as the first line of the source, before any include, and the bodies match.
-Instantiate the tree base explicitly as well as the map:
+(New code should include `game/tree_map.h` instead, see "Maps in ordinary code";
+`#undef _MT` leaves out the locks the original does have, in the constructor and
+destructor.) Instantiate the tree base explicitly as well as the map:
 `template class std::_Tree<K, std::pair<const K, V>, std::map<K, V>::_Kfn,
 std::less<K>, std::allocator<V> >;`. The `_Nil` global in each body is a
 per-type static, so it must be named in symbols.json at the address the
@@ -1076,6 +1078,9 @@ keeps the two offsets apart (`add eax,0xcc` and then `+0x11`), where the lookup
 through the helper folds them into one (Invisibility).
 
 ## A map find called out of line
+
+Superseded for new code: with `game/tree_map.h` an ordinary `map::find` is called
+out of line by itself (see "Maps in ordinary code"). The older notes:
 
 The game has out-of-line copies of `_Tree::find` with `_Lbound` folded in
 (0x004571e0, 0x00456290), where an ordinary `map::find` inlines and calls
@@ -2703,3 +2708,35 @@ destructors too, where a `delete` comes before the members are let go.
   and one more level inside `SetTimingType`.
 - An `x <= 0` test of an unsigned value compiles to `test`/`ja`, where `x < 1`
   gives `cmp 1`/`jae` and `x == 0` gives `jne`.
+
+## Maps in ordinary code
+
+- **Include `game/tree_map.h` in place of `<map>`.** The game's `<xtree>` was a
+  later version than Visual C++ 6's own: its trees take the library lock only when
+  they are made or destroyed. Without the lock lines `_Tree::find`, `lower_bound`,
+  `_Lbound` and the iterators' `_Inc` all come out exact, and `find` is a call in its
+  callers as in the original (0x00456290, 0x00456a10, 0x004571e0). `insert`, `erase`,
+  the constructor and the destructor differ in more than the lock in that version.
+- **A walk that starts after the entry found** is `while (++it != map.end())`: the end
+  is read before the step. `for (++it; it != map.end(); ++it)` reads it after.
+- **`fld [value]` and then `fdivr [constant]`** is a division by a named local:
+  `float fTimescale = ...; f(3600.0f / fTimescale);`. In one expression the constant is
+  loaded first (`MagicInstanceController::ProcessHour`, 0x00455240).
+- **The first node read once in each branch** (`if (!uiPrevious) pNode = first; else {
+  loop }`) is two assignments in the source; one before the `if` is not split
+  (`GetSerialForTarget`, 0x004555b0).
+
+## Code that only Service Pack 5's compiler gives
+
+Some functions differ from the release compiler's output in ways no source change
+removes, and come out exact, from the same source, with the compiler of Visual C++ 6
+Service Pack 5. Seen so far:
+
+- An iterator that a call returns through a hidden pointer is read from the caller's
+  own copy (`mov eax,[esp+N]`), where the release compiler reads it through the
+  pointer (`mov eax,[eax]`): `RetireMagicCastedByActor` (0x00454ec0),
+  `ClearSpellEffect` (0x004556c0), `GetSerialForItem` (0x004554e0).
+- `cmp eax,[edi+0xc]` for a loop's end, where the release compiler loads the end into
+  a register first: `ProcessInstances` (0x00455290).
+
+A parked function whose only difference is one of these is not worth more variants.

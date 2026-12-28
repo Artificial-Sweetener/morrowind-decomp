@@ -2509,8 +2509,8 @@
           "name": "?GetInstanceFromSerial@MagicInstanceController@@QAEPAVMagicSourceInstance@@I@Z"
         },
         {
-          "address": "0x00519900",
-          "name": "?OnAbsorbedMagic@MagicSourceInstance@@QAEXPAVMobileActor@@@Z"
+          "address": "0x00456290",
+          "name": "?find@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@QAE?AViterator@12@ABI@Z"
         }
       ]
     },
@@ -120449,6 +120449,62 @@
         {
           "address": "0x0051f1b0",
           "name": "??0RotationKey@@QAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/magic_source_magnitude.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00519900",
+          "name": "?OnAbsorbedMagic@MagicSourceInstance@@QAEXPAVMobileActor@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/magic_instance_serials.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004555b0",
+          "name": "?GetSerialForTarget@MagicInstanceController@@QAEIPAVMobileActor@@I@Z"
+        },
+        {
+          "address": "0x00456a10",
+          "name": "?find@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@QAE?AViterator@12@ABQAVItemData@@@Z"
+        },
+        {
+          "address": "0x004571e0",
+          "name": "?find@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$multimap@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@QAE?AViterator@12@ABQAVReference@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/magic_instance_process.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00455240",
+          "name": "?ProcessHour@MagicInstanceController@@QAEXXZ"
+        },
+        {
+          "address": "0x00455a80",
+          "name": "?RetireAll@MagicInstanceController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/magic_instance_record.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004544e0",
+          "name": "?Save@MagicInstanceController@@QAEXPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004545b0",
+          "name": "?Load@MagicInstanceController@@QAEXPAVTES3File@@@Z"
         }
       ]
     },

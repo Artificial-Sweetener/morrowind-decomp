@@ -149,7 +149,7 @@ void MobileActor::EnterLeaveSimulation(bool bEnter) {   // 0x00524960
             }
         } else {
             if (g_pWorldController->m_pMagicInstanceController)
-                g_pWorldController->m_pMagicInstanceController->RetireMagicCastByReference(m_pReference);
+                g_pWorldController->m_pMagicInstanceController->RetireMagicOnReference(m_pReference);
             if (m_pActorAnimationController) {
                 delete m_pActorAnimationController;
                 m_pActorAnimationController = 0;

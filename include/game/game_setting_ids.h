@@ -255,6 +255,7 @@ enum GameSettingID {
     GMST_iWereWolfFleeMod = 0x4E0,
     GMST_fWereWolfAcrobatics = 0x4E2,
     GMST_fCombatDistanceWerewolfMod = 0x501,
+    GMST_sPowerAlreadyUsed = 0x5A8,
     GMST_sMagicInvalidTarget = 0x5A9,
     GMST_sMagicLockSuccess = 0x5AA,
     GMST_sMagicTargetResistsWeapons = 0x5AC,

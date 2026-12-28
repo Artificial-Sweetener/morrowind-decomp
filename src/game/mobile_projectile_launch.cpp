@@ -122,7 +122,7 @@ void MobileProjectile::CastAreaEnchantment(Collision* pCollision) {   // 0x00573
         EquipmentStack* pStack = new EquipmentStack;
         pStack->m_pObject = m_pReference->m_pBaseObject;
         pStack->m_pItemData = CreateItemData(GetReference()->m_pBaseObject);
-        unsigned int uiSerial = g_pWorldController->m_pMagicInstanceController->ActivateEquippedMagic(
+        unsigned int uiSerial = g_pWorldController->m_pMagicInstanceController->ActivateSpell(
             m_pFiringActor->GetReference(), pStack, &g_kProjectileMagicSource);
         delete pStack;
         MagicSourceInstance* pInstance = g_pWorldController->m_pMagicInstanceController->GetInstanceFromSerial(uiSerial);
