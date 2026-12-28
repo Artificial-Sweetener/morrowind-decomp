@@ -143,7 +143,7 @@ void CombatSession::DetermineNextAction() {   // 0x00538f00
         }
         if ((fFlee > fWeapon && fFlee > fSpell)
             || (fFlee > 100.0f
-                && ((g_pWorldController->GetMobilePlayer()->IsKnownWerewolf() && m_pActor->m_cActorType != 0)
+                && ((g_pWorldController->GetMobilePlayer()->IsKnownWerewolf() && m_pActor->m_cActorType != ACTOR_TYPE_CREATURE)
                     || g_pWorldController->GetMobilePlayer()->GetFlagWerewolf()))) {
             iAction = COMBAT_ACTION_FLEE;
         } else {

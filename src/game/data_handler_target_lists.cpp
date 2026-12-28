@@ -20,7 +20,7 @@ void DataHandler::RemoveFromAllTargetLists(MobileActor* pActor) {
             if (!pTargets) continue;
             for (IteratedList::Node* pNode = pTargets->GetFirst(); pNode; pNode = pTargets->GetNext()) {
                 if (pNode->m_pData == pActor
-                    && (pActor->m_cActorType != 2 || !g_pWorldController->GetMobilePlayer()->IsKnownWerewolf())) {
+                    && (pActor->m_cActorType != ACTOR_TYPE_PLAYER || !g_pWorldController->GetMobilePlayer()->IsKnownWerewolf())) {
                     pTargets->RemoveNode(pNode);
                 }
             }

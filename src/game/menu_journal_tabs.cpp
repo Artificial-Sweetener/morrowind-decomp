@@ -2,7 +2,6 @@
 #include <game/ui.h>
 
 extern UI_ID g_idMenuJournal;                   // 0x007d3dc0
-extern bool g_bUnknown7D3E14;                   // 0x007d3e14
 extern UI_ID g_idMenuJournal_button_bookmark_topics_idle;      // 0x007d3cee
 extern UI_ID g_idMenuJournal_button_bookmark_topics_over;      // 0x007d3cb4
 extern UI_ID g_idMenuJournal_button_bookmark_topics_pressed;   // 0x007d3dfa
@@ -11,7 +10,7 @@ extern UI_ID g_idMenuJournal_button_bookmark_quests_over;      // 0x007d3d98
 extern UI_ID g_idMenuJournal_button_bookmark_quests_pressed;   // 0x007d3d14
 
 bool UI_JournalTopicsBookmarkState(int iUnused, short sEvent) {
-    if (!g_bUnknown7D3E14) return true;
+    if (!g_bJournalShowsQuests) return true;
     Element* pMenu = UI_FindMenu(g_idMenuJournal);
     bool bHadRequest = pMenu->m_iUpdateReqTimestamp != 0;
     pMenu->TimingUpdate();
@@ -26,7 +25,7 @@ bool UI_JournalTopicsBookmarkState(int iUnused, short sEvent) {
 }
 
 bool UI_JournalQuestsBookmarkState(int iUnused, short sEvent) {
-    if (g_bUnknown7D3E14) return true;
+    if (g_bJournalShowsQuests) return true;
     Element* pMenu = UI_FindMenu(g_idMenuJournal);
     bool bHadRequest = pMenu->m_iUpdateReqTimestamp != 0;
     pMenu->TimingUpdate();

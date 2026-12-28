@@ -5,7 +5,6 @@
 
 extern UI_ID g_idMenuSpecialization;            // 0x007d6878
 extern UI_ID g_idMenuInput;                     // 0x007d37e0
-extern IteratedList DAT_007d3b30;               // 0x007d3b30
 
 void UI_BuildStatMenu(Element* pMenu);              // 0x006241c0
 void UI_LayoutStatMenu();                            // 0x00628de0
@@ -56,7 +55,7 @@ void UI_OpenMagicMenu() {
 
 void UI_TraceInventoryMenu(Element* pMenu) {
     if (pMenu) DebugTrace(pMenu, UI_GetIDName(g_idMenuInventory));
-    DAT_007d3b30.RemoveAll();
+    g_kPlayerWeapons.RemoveAll();
 }
 
 // NOT MATCHING YET (0x005fa950, 0x006095f0, 0x00609640, 0x00609690, 0x006096e0,

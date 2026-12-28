@@ -16,6 +16,7 @@ static inline bool CanCast(SpellData* pData) {
 // pointer locals, inline helpers for the tests, other cost expressions; and,
 // with the data block, seven ways to look for the effect and six loops.
 // Also with the list holding CombatSpell: copies, references and loop forms.
+// Exact with Visual C++ 6 Service Pack 5's compiler, from this same source.
 float CombatSession::WeighSpellsWithEffect(short sEffectID) {
     if (!m_kSpells.size()) return 0.0f;
     float fMagicka = m_pActor->m_kMagicka.GetCurrent();

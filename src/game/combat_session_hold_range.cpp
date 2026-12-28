@@ -21,7 +21,7 @@ int CombatSession::HoldRange(MobileActor* pActor) {   // 0x00549a40
             if (fReach < fCombatDistance) fReach *= fCombatDistance;
             if (fReach >= 1000.0f) return 1;
             // The second test never passes: the range is not below the reach here.
-            if (fRange < fReach || (pActor->GetPrevMovementBit(9) && fReach * 0.8f > fRange)) {
+            if (fRange < fReach || (pActor->GetPrevMovementBit(MOVEMENT_BIT_RUNNING) && fReach * 0.8f > fRange)) {
                 pActor->m_usMovementFlags = (pActor->m_usMovementFlags & ~1) | 0x202;
             }
             return 1;

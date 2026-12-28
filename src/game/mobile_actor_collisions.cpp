@@ -94,10 +94,10 @@ bool MobileActor::OnActivatorCollision(int iCollision) {
 
 SpellList* MobileActor::GetSpellList() {
     SpellList* pResult = 0;
-    if (m_cActorType == 0) {
+    if (m_cActorType == ACTOR_TYPE_CREATURE) {
         CreatureInstance* pInstance = (CreatureInstance*)((MobileCreature*)this)->m_pCreatureInstance;
         if (pInstance) pResult = pInstance->m_pCreature->m_pSpellList;
-    } else if (m_cActorType == 2) {
+    } else if (m_cActorType == ACTOR_TYPE_PLAYER) {
         Actor* pActor = ((MobileNPC*)this)->m_pNPCInstance;
         if (pActor) {
             if (pActor->IsActorInstance()) {
@@ -120,7 +120,7 @@ void MobileActor::ApplyShieldWear(float fDamage) {
         m_pReadiedShield->m_pItemData->m_iCondition -= (int)fDamage;
         if (m_pReadiedShield->m_pItemData->m_iCondition <= 0) {
             m_pReadiedShield->m_pItemData->m_iCondition = 0;
-            if (m_cActorType == 0) {
+            if (m_cActorType == ACTOR_TYPE_CREATURE) {
                 ((Actor*)m_pReference->m_pBaseObject)->UnequipItem(m_pReadiedShield->m_pObject, true, this, true, m_pReadiedShield->m_pItemData);
             } else {
                 ((Actor*)m_pReference->m_pBaseObject)->UnequipItem(m_pReadiedShield->m_pObject, true, this, true, m_pReadiedShield->m_pItemData);

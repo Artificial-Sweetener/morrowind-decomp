@@ -21,7 +21,7 @@ void MobileActor::UpdateHeldBreath(float fDeltaTime) {
         m_fHoldBreathTime = -1.0f;
     }
     m_fHoldBreathTime -= fDeltaTime;
-    if (m_cActorType == 2) UI_UpdateSwimFill(m_fHoldBreathTime);
+    if (m_cActorType == ACTOR_TYPE_PLAYER) UI_UpdateSwimFill(m_fHoldBreathTime);
     if (m_fHoldBreathTime < 0.0f) {
         float fDamage = g_pWorldController->GetFloatGameSetting(GMST_fSuffocationDamage) * fDeltaTime;
         ApplyHealthDamage(fDamage, false, false, false);

@@ -45,7 +45,7 @@ void ProcessManager::ForgetActor(Reference* pReference) {
             switch (pBase->m_kObjectType.Get()) {
             case OBJECT_TYPE_CREATURE:
             case OBJECT_TYPE_NPC:
-                if (pActor->m_cActorType != 2) {
+                if (pActor->m_cActorType != ACTOR_TYPE_PLAYER) {
                     pActor->SetCorpseHourstamp(g_pWorldController->m_pGvarDaysPassed->m_fValue * 24.0f
                         + g_pWorldController->m_pGvarGameHour->m_fValue);
                 }

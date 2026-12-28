@@ -45,7 +45,7 @@ void MobileProjectile::UpdateVisuals() {   // 0x005731c0
     }
     NiPoint3& kVelocity = *(NiPoint3*)m_afVelocity;
     SetConstantVelocity(kVelocity);
-    if (GetActorBit(4)) {
+    if (GetActorBit(MOBILE_BIT_AFFECTED_BY_GRAVITY)) {
         float fDeltaTime = g_pWorldController->m_fDeltaTime;
         NiPoint3 kFall(0.0f, 0.0f, PROJECTILE_GRAVITY * fDeltaTime);
         Add(kVelocity, kFall);
@@ -92,7 +92,7 @@ void MobileSpellProjectile::UpdateVisuals() {   // 0x00574ba0
 void MobileProjectile::GatherCollisions(float fDeltaTime) {   // 0x005735e0
     m_fCollisionDeltaTime = fDeltaTime;
     m_sUnknown24 = 0;
-    if (IsActive(this) && GetActorBit(5) && g_pWorldController->m_bCollisionEnabled
+    if (IsActive(this) && GetActorBit(MOBILE_BIT_COLLISION_ACTIVE) && g_pWorldController->m_bCollisionEnabled
         && m_pCollisionGroup && GetActorBit(3) && m_usMovementFlags > MOVEMENT_ANY_DIRECTION) {
         UpdateVisuals();
         CollideWithTerrain(m_fCollisionDeltaTime);

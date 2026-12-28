@@ -16,15 +16,15 @@ void MobileObject::WaterImpact(bool bEntered) {
         m_usMovementFlags |= 0x800;
         ClearUseAirPhysicsFlag();
         SetConstantVelocity(NiPoint3::ZERO);
-        if (GetMovementBit(14)) {
+        if (GetMovementBit(MOVEMENT_BIT_FALLING)) {
             JumpingFalling(false);
             PlayWaterLanding(m_pReference);
         }
-        if (GetMovementBit(12)) {
+        if (GetMovementBit(MOVEMENT_BIT_JUMPING)) {
             SetJumping(false);
             PlayWaterLanding(m_pReference);
         }
-        if (GetMovementBit(15)) SetSlopeSliding(false);
+        if (GetMovementBit(MOVEMENT_BIT_SLIDING)) SetSlopeSliding(false);
     } else {
         m_usMovementFlags &= ~0x800;
     }

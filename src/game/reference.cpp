@@ -232,7 +232,7 @@ Attachment* Reference::SetMobileActorAttachment(MobileObject* pMobile) {
         case OBJECT_TYPE_NPC:
             break;
         default:
-            ReportWarning(DAT_007a874c, m_pBaseObject->GetObjectID());
+            ReportWarning("Trying to assign mobile object to non-mobile reference '%s'.", m_pBaseObject->GetObjectID());
             return 0;
         }
     }
@@ -261,7 +261,7 @@ MobileObject* Reference::SetMobile(MobileObject* pMobile) {
         case OBJECT_TYPE_NPC:
             break;
         default:
-            ReportWarning(DAT_007a874c, m_pBaseObject->GetObjectID());
+            ReportWarning("Trying to assign mobile object to non-mobile reference '%s'.", m_pBaseObject->GetObjectID());
             return 0;
         }
     }
@@ -770,7 +770,7 @@ void Reference::UpdateEquippedModel() {
         }
         break;
     case OBJECT_TYPE_NPC:
-        if (pMobile->m_cActorType == 2 && this == pMobile->GetReference()) ((MobilePlayer*)pMobile)->m_pFirstPersonReference->UpdateEquippedModel();
+        if (pMobile->m_cActorType == ACTOR_TYPE_PLAYER && this == pMobile->GetReference()) ((MobilePlayer*)pMobile)->m_pFirstPersonReference->UpdateEquippedModel();
         if (pBodyParts) {
             EquipmentStack* pShield = pMobile->m_pReadiedShield;
             if (pShield) {
@@ -819,7 +819,7 @@ void Reference::UpdateShield() {
     case OBJECT_TYPE_NPC: {
         Attachment* p = GetAttachment(ATTACHMENT_BODY_PART_MANAGER);
         if (p) ((BodyPartManager*)p->m_pData)->RemoveActiveBodyPart(2, 10, true, 0);
-        if (pMobile && pMobile->m_cActorType == 2 && this == pMobile->m_pReference) ((MobilePlayer*)pMobile)->m_pFirstPersonReference->UpdateShield();
+        if (pMobile && pMobile->m_cActorType == ACTOR_TYPE_PLAYER && this == pMobile->m_pReference) ((MobilePlayer*)pMobile)->m_pFirstPersonReference->UpdateShield();
         break;
     }
     }
@@ -851,7 +851,7 @@ void Reference::DetachWeaponNodes(bool bUpdateOffhand) {
     case OBJECT_TYPE_NPC: {
         Attachment* p = GetAttachment(ATTACHMENT_BODY_PART_MANAGER);
         if (p) ((BodyPartManager*)p->m_pData)->RemoveThrownWeapon();
-        if (pMobile->m_cActorType == 2 && this == pMobile->m_pReference) ((MobilePlayer*)pMobile)->m_pFirstPersonReference->DetachWeaponNodes(true);
+        if (pMobile->m_cActorType == ACTOR_TYPE_PLAYER && this == pMobile->m_pReference) ((MobilePlayer*)pMobile)->m_pFirstPersonReference->DetachWeaponNodes(true);
         break;
     }
     default:
@@ -881,7 +881,7 @@ void Reference::AttachWeaponNodes() {
         }
         break;
     case OBJECT_TYPE_NPC:
-        if (pMobile->m_cActorType == 2 && this == pMobile->m_pReference) ((MobilePlayer*)pMobile)->m_pFirstPersonReference->AttachWeaponNodes();
+        if (pMobile->m_cActorType == ACTOR_TYPE_PLAYER && this == pMobile->m_pReference) ((MobilePlayer*)pMobile)->m_pFirstPersonReference->AttachWeaponNodes();
         if (pBodyParts && pMobile->m_pReadiedWeapon && pMobile->GetFlagWeaponDrawn()) ((BodyPartManager*)pBodyParts->m_pData)->ShowWeapon(pMobile->m_pReadiedWeapon->m_pObject);
         break;
     }
@@ -1374,7 +1374,7 @@ void Reference::Activate(Reference* pActivator, bool bUse) {
                 UI_ShowMessageBox(GAME_SETTING_STRING(GMST_sActorInCombat), 0, true);
                 return;
             }
-            if (!((MobileActor*)g_pWorldController->GetMobilePlayer())->GetMovementBit(10) && !pMobile->IsKnockedOut()) {
+            if (!((MobileActor*)g_pWorldController->GetMobilePlayer())->GetMovementBit(MOVEMENT_BIT_SNEAKING) && !pMobile->IsKnockedOut()) {
                 pMobile->StartDialogue();
                 return;
             }

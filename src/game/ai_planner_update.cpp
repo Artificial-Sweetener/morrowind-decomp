@@ -85,7 +85,7 @@ void AIPlanner::UpdatePackages() {   // 0x00565090
         case AI_BEHAVIOR_FORCED_CAST:
             return;
         }
-        if (m_pMobileActor->GetActorBit(16)) return;
+        if (m_pMobileActor->GetActorBit(MOBILE_BIT_IN_COMBAT)) return;
     }
     if (m_iNextOpenPackageIndex && m_iCurrentPackageIndex > -1) {
         if (!m_apPackages[m_iCurrentPackageIndex]) {

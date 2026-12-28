@@ -53,4 +53,8 @@ struct StandaloneNode : public IteratedList::Node {
     ~StandaloneNode();                            // 0x0047e1a0: unlinks itself
 };
 
+// The stacks of weapons in the player's inventory: what the next and previous weapon
+// keys go through. Working name.
+extern IteratedList g_kPlayerWeapons;   // 0x007d3b30
+
 #endif // GAME_ITERATED_LIST_H

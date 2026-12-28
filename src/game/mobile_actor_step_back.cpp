@@ -15,7 +15,7 @@ static inline bool IsSamePoint(const NiPoint3& kFirst, const NiPoint3& kSecond) 
 // Goes back to the last good position and stops. When that does not get the
 // player anywhere, the next call goes back one further.
 void MobileActor::StepBack() {   // 0x005231e0
-    if (m_cActorType == 2 && g_uiPlayerPositionCount > 0) {
+    if (m_cActorType == ACTOR_TYPE_PLAYER && g_uiPlayerPositionCount > 0) {
         NiPoint3 kOldPosition;
         kOldPosition = m_pReference->m_kPosition;
         SetFootPoint(g_akPlayerPositions[g_uiPlayerPositionCount % 30]);
@@ -30,6 +30,6 @@ void MobileActor::StepBack() {   // 0x005231e0
     SetConstantVelocity(NiPoint3::ZERO);
     m_fThisFrameDistanceMoved = 0.0f;
     *(NiPoint3*)m_afThisFrameDeltaPosition = NiPoint3::ZERO;
-    if (GetMovementBit(14)) JumpingFalling(false);
-    if (GetMovementBit(12)) SetJumping(false);
+    if (GetMovementBit(MOVEMENT_BIT_FALLING)) JumpingFalling(false);
+    if (GetMovementBit(MOVEMENT_BIT_JUMPING)) SetJumping(false);
 }

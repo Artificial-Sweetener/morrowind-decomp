@@ -63,6 +63,7 @@ void AIPackageFollow::Update() {
 // NOT MATCHING YET (0x005349b0): 12 bytes, eax, ecx and edx rotated from the
 // read of the list on. Tried the path or its list in a local, other emptiness
 // tests, getters, and helpers for more or less of the block.
+// Exact with Visual C++ 6 Service Pack 5's compiler, from this same source.
 static inline void TakeNextPoint(AIPackageTravel* pPackage) {
     pPackage->m_kTargetPosition = GetFirstPoint(pPackage->m_pPath->m_kPoints);
     pPackage->m_pPath->m_kPoints.pop_front();

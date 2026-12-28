@@ -64,7 +64,7 @@ struct NodeCollision {
 
 // The box of a mobile. Actors that lie down have a union whose second volume is it.
 static inline NiBoxBV* GetBoxBV(MobileObject* pMobile) {
-    if (pMobile->GetActorBit(8)) {   // MOBILE_FLAG_USES_UNION_BV
+    if (pMobile->GetActorBit(MOBILE_BIT_USES_UNION_BV)) {   // MOBILE_FLAG_USES_UNION_BV
         NodeCollision* pNode = (NodeCollision*)(NiNode*)pMobile->m_pReference->m_spSceneNode;
         return (NiBoxBV*)((NiUnionBV*)pNode->m_pModelVolume)->GetAt(1);
     }

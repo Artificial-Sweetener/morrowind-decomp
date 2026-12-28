@@ -2739,4 +2739,11 @@ Service Pack 5. Seen so far:
 - `cmp eax,[edi+0xc]` for a loop's end, where the release compiler loads the end into
   a register first: `ProcessInstances` (0x00455290).
 
-A parked function whose only difference is one of these is not worth more variants.
+- `eax`, `ecx` and `edx` rotated, or two saved registers swapped, in code that is
+  otherwise the same: `AIPackageTravel::Update` (0x005349b0), `AIPath::Follow`
+  (0x00546370), `Element::RemoveProperty` (0x00582a70).
+- The stack cleaned up after one more call than the release compiler does it:
+  `UI_OpenMapMenu` (0x005e95a0).
+
+The notes of the functions concerned say so. A parked function whose only difference
+is one of these is not worth more variants.

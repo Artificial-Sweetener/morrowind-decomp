@@ -40,7 +40,7 @@ void ActorAnimationController::StartCastAnimation() {
         pMobile->m_kActionData.m_ucPhysicalAttackType = 10;
         iReleaseAction = 13;
         iStartAction = 12;
-        if (m_pMobileActor->m_cActorType == 1 && m_pMobileActor->m_kActionData.m_pTarget->m_cActorType != 0) {
+        if (m_pMobileActor->m_cActorType == ACTOR_TYPE_NPC && m_pMobileActor->m_kActionData.m_pTarget->m_cActorType != ACTOR_TYPE_CREATURE) {
             if (TES3_Rand(0) % 100 < g_pWorldController->GetGameSettingValue(GMST_iVoiceAttackOdds)) m_pMobileActor->PlayVoiceover(5);
         }
         break;

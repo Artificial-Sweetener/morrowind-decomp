@@ -23,7 +23,7 @@ void MobileActor::ScanForTargets() {   // 0x00558bc0
         if (!pOldTarget->IsActiveInline() || pOldTarget->IsDyingOrDeadAnim()) m_kActionData.SetTarget(0, 0);
         int iBehavior = m_kActionData.m_cAIBehaviorState;
         if (iBehavior == AI_BEHAVIOR_ATTACK) {
-            if (GetActorBit(16)) return;
+            if (GetActorBit(MOBILE_BIT_IN_COMBAT)) return;
         } else if (iBehavior == AI_BEHAVIOR_ALARMED) {
             if (GetActorBit(20)) return;
         } else if (iBehavior == AI_BEHAVIOR_FLEE || iBehavior == AI_BEHAVIOR_PURSUE || iBehavior == AI_BEHAVIOR_FORCED_CAST) {

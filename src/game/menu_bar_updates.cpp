@@ -37,7 +37,7 @@ void UI_UpdateDialogDisposition() {
     bool bUpdating = pMenu->m_iUpdateReqTimestamp != 0;
     pMenu->TimingUpdate();
     int iDisposition = 0;
-    if (pActor->m_cActorType == 1) {
+    if (pActor->m_cActorType == ACTOR_TYPE_NPC) {
         iDisposition = ((MobileNPC*)pActor)->GetDisposition();
         if (iDisposition > 100) iDisposition = 100;
         else if (iDisposition < 0) iDisposition = 0;

@@ -15,7 +15,7 @@ static inline bool NeedsCollisions(MobileActor* pActor) {
         || pActor->m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_CORPSE_FLOATING_UP
         || pActor->IsAttackingOrCasting()
         || pActor->m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_ATTACK
-        || pActor->GetMovementBit(12) || pActor->GetMovementBit(14)   // jumping, falling
+        || pActor->GetMovementBit(MOVEMENT_BIT_JUMPING) || pActor->GetMovementBit(MOVEMENT_BIT_FALLING)   // jumping, falling
         || pActor->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_KNOCKED_DOWN
         || pActor->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_KNOCKED_OUT
         || pActor->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DYING
@@ -26,7 +26,7 @@ static inline bool NeedsCollisions(MobileActor* pActor) {
 void MobileObject::GatherCollisions(float fDeltaTime) {   // 0x00560ee0
     m_fCollisionDeltaTime = fDeltaTime;
     m_sUnknown24 = 0;
-    if (IsActive(this) && GetActorBit(5) && g_pWorldController->m_bCollisionEnabled && m_pCollisionGroup) {
+    if (IsActive(this) && GetActorBit(MOBILE_BIT_COLLISION_ACTIVE) && g_pWorldController->m_bCollisionEnabled && m_pCollisionGroup) {
         if ((GetActorBit(3) && m_usMovementFlags > MOVEMENT_ANY_DIRECTION)
             || (IsActor() && NeedsCollisions((MobileActor*)this))) {
             m_pReference->m_spSceneNode->Update(0.0f, false, false);

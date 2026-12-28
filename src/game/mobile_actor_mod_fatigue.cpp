@@ -13,17 +13,17 @@ void MobileActor::ModFatigue(float fDelta, bool bCapped) {   // 0x00527680
     } else if (-fDelta < 0.001f) {
         return;
     }
-    if (m_cActorType == 2 && (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_GOD_MODE)) return;
+    if (m_cActorType == ACTOR_TYPE_PLAYER && (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_GOD_MODE)) return;
     m_kFatigue.ModCurrentWithCaps(fDelta, bCapped, false, false);
     if (!bCapped && m_kFatigue.GetCurrent() <= 0.0f && !IsDyingOrDeadAnim() && m_kActionData.m_ucAnimStateAttack != ATTACK_STATE_KNOCKED_OUT
         && !(m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_READY && m_kActionData.m_ucAnimGroupCurrentAction == 0x23)) {
         unsigned char& ucState = m_kActionData.m_ucAnimStateAttack;
         ucState = ATTACK_STATE_KNOCKED_OUT;
         m_pReference->SetActionFlag(0x20);
-        if (GetMovementBit(11)) {
+        if (GetMovementBit(MOVEMENT_BIT_SWIMMING)) {
             m_kActionData.m_cAIBehaviorState = 14;
             m_sGreetDuration = (short)g_pWorldController->GetGameSettingValue(GMST_iGreetDuration);
-            if (m_cActorType == 2) {
+            if (m_cActorType == ACTOR_TYPE_PLAYER) {
                 MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer();
                 pPlayer->m_uiActorFlags |= 0x8000;
             }
@@ -31,7 +31,7 @@ void MobileActor::ModFatigue(float fDelta, bool bCapped) {   // 0x00527680
     } else if (m_sGreetDuration) {
         m_sGreetDuration = 0;
     }
-    if (UI_FindMenu(g_idMenuStat) && m_cActorType == 2) {
+    if (UI_FindMenu(g_idMenuStat) && m_cActorType == ACTOR_TYPE_PLAYER) {
         float fMax = m_kFatigue.GetBase();
         float fCurrent = m_kFatigue.GetCurrent();
         UI_UpdateFillBar(g_idMenuStat_fatigue_fillbar, fCurrent, fMax);

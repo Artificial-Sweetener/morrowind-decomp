@@ -6,9 +6,9 @@ static inline float CalculateCurrentSpeed(MobileActor* pActor) {
     bool bFlying = false;
     bool bSwimming = false;
     bool bRunning = false;
-    if (pActor->GetPrevMovementBit(13)) bFlying = true;
-    else if (pActor->GetPrevMovementBit(11)) bSwimming = true;
-    if (pActor->GetPrevMovementBit(9)) bRunning = true;
+    if (pActor->GetPrevMovementBit(MOVEMENT_BIT_FLYING)) bFlying = true;
+    else if (pActor->GetPrevMovementBit(MOVEMENT_BIT_SWIMMING)) bSwimming = true;
+    if (pActor->GetPrevMovementBit(MOVEMENT_BIT_RUNNING)) bRunning = true;
     if (bFlying) pActor->CalculateFlySpeed();
     if (bSwimming) {
         if (bRunning) return pActor->CalculateSwimRunSpeed();

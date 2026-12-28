@@ -106,8 +106,8 @@ void MobileActor::StartPathTo(Vector3 kPoint) {   // 0x00530040
 
 // Taking part in the simulation, and its reference not disabled.
 static inline bool IsInPlay(MobileActor* pActor) {
-    if (pActor->GetActorBit(2) && pActor->m_pReference && pActor->m_pReference->GetDisabled()) return false;
-    return pActor->GetActorBit(2);
+    if (pActor->GetActorBit(MOBILE_BIT_ACTIVE_IN_SIMULATION) && pActor->m_pReference && pActor->m_pReference->GetDisabled()) return false;
+    return pActor->GetActorBit(MOBILE_BIT_ACTIVE_IN_SIMULATION);
 }
 
 static inline int GetEffect(MobileActor* pActor, int iAttribute) {

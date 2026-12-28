@@ -11,7 +11,7 @@ void MobileActor::UpdateCorpseFalling() {
         const float* pfGravity = g_pWorldController->m_pMobManager->m_afGravity;
         NiPoint3 kFall(pfGravity[0] * fDeltaTime, pfGravity[1] * fDeltaTime, pfGravity[2] * fDeltaTime);
         UpdateConstantVelocity(kFall);
-        if (!(GetActorBit(21) && m_pReference) && !IsUnderwater(64.0f)) return;
+        if (!(GetActorBit(MOBILE_BIT_GROUND_COLLISION) && m_pReference) && !IsUnderwater(64.0f)) return;
         if (m_kActionData.m_ucAnimStateAttack != ATTACK_STATE_DEAD) return;
         g_pWorldController->m_pMobManager->RemoveMob(m_pReference);
     }

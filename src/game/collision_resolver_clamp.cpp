@@ -174,7 +174,7 @@ void CollisionResolver::ClampWalking(MobileActor* pActor, bool bAnyHeight) {   /
         pActor->m_uiActorFlags |= MOBILE_FLAG_GROUND_COLLISION;
         pActor->m_pCollidingReference = pGround;
         fFeet = fHeight + GROUND_GAP;
-        if (pActor->GetActorBit(22)) {
+        if (pActor->GetActorBit(MOBILE_BIT_ON_LAND)) {
             if (bTooSteep) {
                 if (!pActor->GetMovementBit(MOVEMENT_BIT_SLIDING)) pActor->SetSlopeSliding(true);
             } else {
@@ -192,7 +192,7 @@ void CollisionResolver::ClampWalking(MobileActor* pActor, bool bAnyHeight) {   /
             bool bPush = false;
             if (pActor->m_cActorType == ACTOR_TYPE_PLAYER || pActor->m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_FLEE) {
                 bPush = true;
-            } else if (!pActor->GetActorBit(16) || !pActor->GetActorBit(20)) {
+            } else if (!pActor->GetActorBit(MOBILE_BIT_IN_COMBAT) || !pActor->GetActorBit(20)) {
                 AIPackage* pPackage = pActor->m_pAIPlanner->GetActivePackage();
                 if (pPackage && !pPackage->m_bDone && (pPackage->m_cUnknown04 || pPackage->m_iPackageType == AI_PACKAGE_FOLLOW) &&
                     pPackage->m_iPackageType != AI_PACKAGE_WANDER) {
@@ -257,7 +257,7 @@ void CollisionResolver::ClampFalling(MobileActor* pActor, bool bAnyHeight) {   /
     float fFeet = pActor->m_pReference->m_kPosition.z;
     NiPoint3 kNodeVelocity;
     kNodeVelocity = *GetNodeLocalVelocity(pActor->m_pReference->m_spSceneNode);
-    if (pActor->GetCell() && !pActor->GetMovementBit(13) && pActor->m_aiEffectAttributes[EFFECT_ATTRIBUTE_WATER_WALKING] > 0) {
+    if (pActor->GetCell() && !pActor->GetMovementBit(MOVEMENT_BIT_FLYING) && pActor->m_aiEffectAttributes[EFFECT_ATTRIBUTE_WATER_WALKING] > 0) {
         float fWaterLevel = pActor->GetCell()->GetWaterLevel();
         if ((pActor->GetCell()->m_uiCellFlags & CELL_FLAG_HAS_WATER) &&
             (pActor->m_pReference->m_kPosition.z <= fWaterLevel || fHeight < fWaterLevel)) {
@@ -281,7 +281,7 @@ void CollisionResolver::ClampFalling(MobileActor* pActor, bool bAnyHeight) {   /
         pActor->m_uiActorFlags |= MOBILE_FLAG_GROUND_COLLISION;
         pActor->m_pCollidingReference = pGround;
         fFeet = fHeight + GROUND_GAP;
-        if (pActor->GetActorBit(22)) pActor->SetSlopeSliding(!IsWalkableSlope(&kNormal));
+        if (pActor->GetActorBit(MOBILE_BIT_ON_LAND)) pActor->SetSlopeSliding(!IsWalkableSlope(&kNormal));
         pActor->SetFootHeight(fFeet);
     }
 }
@@ -301,7 +301,7 @@ void CollisionResolver::ClampSwimming(MobileActor* pActor, bool bAnyHeight) {   
             return;
         }
     }
-    if (!pActor->GetMovementBit(11) && pActor->m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_CORPSE_FLOATING_UP) {
+    if (!pActor->GetMovementBit(MOVEMENT_BIT_SWIMMING) && pActor->m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_CORPSE_FLOATING_UP) {
         DebugTrace("actor %s is not swimming, but is trying to use clampswimming, clamping to max height to still be swimming",
             pActor->m_pReference->m_pBaseObject->GetObjectID());
         return;

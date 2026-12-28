@@ -2,13 +2,11 @@
 #include <stdlib.h>
 #include <game/actor.h>
 #include <game/item_data.h>
+#include <game/iterated_list.h>
 #include <game/mobile.h>
 #include <game/object.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
-
-// The stacks the player has picked out (not identified yet).
-extern IteratedList DAT_007d3b30;
 
 
 // The alchemy menu must not keep apparatus that is gone.
@@ -82,7 +80,7 @@ ItemData* Inventory::RemoveItem(MobileActor* pMobile, BaseObject* pObject, unsig
         if (pStack->m_pObject == pObject) {
             if (abs(pStack->m_iCount) <= 1) {
                 m_kItemStacks.RemoveData(pStack);
-                if (pMobile == g_pWorldController->GetMobilePlayer()) DAT_007d3b30.RemoveData(pStack);
+                if (pMobile == g_pWorldController->GetMobilePlayer()) g_kPlayerWeapons.RemoveData(pStack);
                 if (pStack->m_pVariables) {
                     pResult = pStack->m_pVariables->TakeAndFill(uiIndex);
                     if (pStack->m_pVariables) delete pStack->m_pVariables;
@@ -142,7 +140,7 @@ int Inventory::RemoveItemCount(MobileActor* pMobile, BaseObject* pObject, ItemDa
                     && this == &g_pWorldController->GetMobilePlayer()->m_pNPCInstance->m_kInventory) {
                     UI_UpdateContainerContents(0);
                 }
-                if (pMobile == g_pWorldController->GetMobilePlayer()) DAT_007d3b30.RemoveData(pStack);
+                if (pMobile == g_pWorldController->GetMobilePlayer()) g_kPlayerWeapons.RemoveData(pStack);
                 if (bDeleteItemData && pStack->m_pVariables) {
                     delete pStack->m_pVariables;
                     pStack->m_pVariables = 0;

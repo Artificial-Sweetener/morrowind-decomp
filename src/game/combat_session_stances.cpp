@@ -4,13 +4,13 @@
 #include <game/world_controller.h>
 
 int CombatSession::ReadyWeapon(MobileActor* pActor) {
-    if (pActor->GetActorBit(14)) {
+    if (pActor->GetActorBit(MOBILE_BIT_SPELL_READIED)) {
         pActor->m_kActionData.m_ucAnimStateAttack = ATTACK_STATE_UNREADYING_MAGIC;
         return 0;
     }
     if (pActor->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_UNREADYING_MAGIC) return 0;
     if (pActor->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_READYING_WEAPON) return 0;
-    if (pActor->IsWeaponAnimNotCreatureAttack() && !pActor->GetActorBit(13) && pActor->m_pReadiedWeapon) {
+    if (pActor->IsWeaponAnimNotCreatureAttack() && !pActor->GetActorBit(MOBILE_BIT_WEAPON_DRAWN) && pActor->m_pReadiedWeapon) {
         pActor->m_kActionData.m_ucAnimStateAttack = ATTACK_STATE_READYING_WEAPON;
         return 0;
     }
@@ -29,17 +29,17 @@ int CombatSession::DrinkPotion(MobileActor* pActor) {
 }
 
 int CombatSession::ReadyMagic(MobileActor* pActor) {
-    if (pActor->GetActorBit(13)) {
+    if (pActor->GetActorBit(MOBILE_BIT_WEAPON_DRAWN)) {
         pActor->m_kActionData.m_ucAnimStateAttack = ATTACK_STATE_UNREADYING_WEAPON;
         return 0;
     }
     if (pActor->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_UNREADYING_WEAPON) return 0;
-    if (!pActor->GetActorBit(14)) pActor->m_kActionData.m_ucAnimStateAttack = ATTACK_STATE_READYING_MAGIC;
+    if (!pActor->GetActorBit(MOBILE_BIT_SPELL_READIED)) pActor->m_kActionData.m_ucAnimStateAttack = ATTACK_STATE_READYING_MAGIC;
     return pActor->m_kActionData.m_ucAnimStateAttack != ATTACK_STATE_READYING_MAGIC;
 }
 
 int CombatSession::PutAwayWeaponAndShield(MobileActor* pActor) {
-    if (pActor->GetActorBit(13)) {
+    if (pActor->GetActorBit(MOBILE_BIT_WEAPON_DRAWN)) {
         pActor->m_kActionData.m_ucAnimStateAttack = ATTACK_STATE_UNREADYING_WEAPON;
         pActor->SetReadiedWeapon(0);
         return 0;
@@ -53,7 +53,7 @@ int CombatSession::PutAwayWeaponAndShield(MobileActor* pActor) {
 }
 
 int CombatSession::ReadyFists(MobileActor* pActor) {
-    bool bSwitch = pActor->m_pReadiedWeapon || (pActor->IsWeaponAnimNotCreatureAttack() && !pActor->GetActorBit(13));
+    bool bSwitch = pActor->m_pReadiedWeapon || (pActor->IsWeaponAnimNotCreatureAttack() && !pActor->GetActorBit(MOBILE_BIT_WEAPON_DRAWN));
     if (bSwitch) {
         pActor->SetReadiedWeapon(0);
         pActor->m_kActionData.m_ucAnimStateAttack = ATTACK_STATE_READYING_WEAPON;

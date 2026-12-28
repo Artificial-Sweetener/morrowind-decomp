@@ -132,6 +132,7 @@ void AIPath::WalkToNextPoint(NiPoint3* pPoint) {   // 0x005464e0
 // address into eax; ours has the two the other way round. pop_front by helper
 // or reference, erase(begin()), and all mixes of getters for the flags were
 // tried.
+// Exact with Visual C++ 6 Service Pack 5's compiler, from this same source.
 void AIPath::Follow() {
     if (!m_bStarted) {
         if (!m_bFinished) {
@@ -149,7 +150,7 @@ void AIPath::Follow() {
         if (m_kPoints.size()) {
             m_kNextPoint = GetFirstPoint(m_kPoints);
             m_kPoints.pop_front();
-            if (m_pActor->GetMovementBit(13)) m_kNextPoint.z = m_pActor->GetReferencePosition()->z;
+            if (m_pActor->GetMovementBit(MOVEMENT_BIT_FLYING)) m_kNextPoint.z = m_pActor->GetReferencePosition()->z;
             m_pActor->m_kActionData.m_kWalkDestination = m_kNextPoint;
             SetHasNextPoint(true);
         } else {

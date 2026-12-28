@@ -12,7 +12,7 @@ void PlayerAnimationController::SetVanityCameraState(int iState) {
 
 NiMatrix3* PlayerAnimationController::GetPlayerRotation(NiMatrix3* pResult) {
     if (!m_bAllowVerticalAirControl && g_pWorldController->m_bCollisionEnabled
-        && !m_pMobileActor->GetMovementSwimming() && !m_pMobileActor->GetMovementBit(13)) {
+        && !m_pMobileActor->GetMovementSwimming() && !m_pMobileActor->GetMovementBit(MOVEMENT_BIT_FLYING)) {
         *pResult = m_kRotation;
         return pResult;
     }

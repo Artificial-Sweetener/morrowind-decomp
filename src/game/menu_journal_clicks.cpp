@@ -17,7 +17,6 @@ extern UI_ID g_idMenuJournal_page;                  // 0x007d7ce0: working name
 extern int g_iUnknown7D3E18;                        // 0x007d3e18
 extern UI_ID g_idMenuJournal_selecttopics;          // 0x007d3dc8
 extern UI_ID g_idMenuJournal_button_bookmark_quests_idle;   // 0x007d3d50
-extern bool g_bUnknown7D3E14;                       // 0x007d3e14
 extern UI_ID g_idMenuJournal_button_bookmark_quests_all_idle;   // 0x007d3ce2
 extern UI_ID g_idMenuJournal_button_bookmark_quests_all_over;   // 0x007d3cde
 extern UI_ID g_idMenuJournal_button_bookmark_quests_all_pressed;   // 0x007d3de0
@@ -29,7 +28,6 @@ extern UI_ID g_idMenuJournal_button_bookmark_topics_over;   // 0x007d3cb4
 extern UI_ID g_idMenuJournal_button_bookmark_topics_pressed;   // 0x007d3dfa
 extern UI_ID g_idMenuJournal_button_bookmark_quests_over;   // 0x007d3d98
 extern UI_ID g_idMenuJournal_button_bookmark_quests_pressed;   // 0x007d3d14
-extern bool g_bUnknown7D3E15;                       // 0x007d3e15
 extern int g_iBookPage;                             // 0x007d2b20
 extern IteratedList* g_pMagicEntries;               // 0x007d2b14: the book menus' page list
 extern UI_ID g_idMenuBook_journal_idle;              // 0x007d2aac: working name
@@ -47,7 +45,7 @@ void __cdecl UI_BuildJournalQuestText(const char* pcQuest);     // 0x005d84d0
 void __cdecl UI_LayOutBookText(int iA, int iB);          // 0x005aca60
 void __cdecl UI_SplitBookPages(int iA);                  // 0x005ad340
 void UI_ShowJournalTopicLetters();                                // 0x005d76e0
-void UI_ShowJournalTopics(int iA, int iB, int iC, int iD, int iE);   // 0x005d7cd0
+void UI_ShowJournalQuests(int iA, int iB, int iC, int iD, int iE);   // 0x005d7cd0
 void __cdecl UI_JournalOpenQuest(const char* pcTopic);   // 0x005d8360: working name
 
 inline void UI_PlayPageSound() {
@@ -90,14 +88,14 @@ bool UI_JournalBookmarkClick() {   // 0x005d6cc0
     Element* pLeft = pMenu->Get58(g_idMenuBook_buttons_left);
     Element* pRight = pMenu->Get58(g_idMenuBook_buttons_right);
     Element* pPressed = 0;
-    if (!g_bUnknown7D3E14) pPressed = pMenu->Get58(g_idMenuJournal_selecttopics);
+    if (!g_bJournalShowsQuests) pPressed = pMenu->Get58(g_idMenuJournal_selecttopics);
     if (pBookmark->m_bVisibleAtLastUpdate && !pPressed) {
         pBookmark->SetVisible(false);
         pLeft->SetVisible(true);
         pRight->SetVisible(true);
     } else {
         pBookmark->SetVisible(true);
-        if (g_bUnknown7D3E14) UI_ShowJournalTopics(0, 0, 0, 0, 0);
+        if (g_bJournalShowsQuests) UI_ShowJournalQuests(0, 0, 0, 0, 0);
         else UI_ShowJournalTopicLetters();
         pBookmark->MoveToParent(pBookmark->m_pParent, 0);
         pLeft->SetVisible(false);
@@ -105,7 +103,7 @@ bool UI_JournalBookmarkClick() {   // 0x005d6cc0
     }
     pMenu->PerformLayout(1);
     pMenu->Get58(g_idMenuJournal_button_bookmark_quests_idle);
-    if (!g_bUnknown7D3E14 || !pBookmark->m_bVisibleAtLastUpdate) UI_PlayPageSound();
+    if (!g_bJournalShowsQuests || !pBookmark->m_bVisibleAtLastUpdate) UI_PlayPageSound();
     return true;
 }
 
@@ -284,10 +282,10 @@ void UI_JournalShowBookmarkButtons() {   // 0x005d8130
     UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_quests_idle, false);
     UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_quests_over, false);
     UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_quests_pressed, false);
-    if (g_bUnknown7D3E14) {
+    if (g_bJournalShowsQuests) {
         UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_quests_pressed, true);
         UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_topics_idle, true);
-        if (g_bUnknown7D3E15) {
+        if (g_bJournalShowsAllQuests) {
             UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_quests_all_idle, true);
         } else {
             UI_SetChildVisible(pMenu, g_idMenuJournal_button_bookmark_quests_active_idle, true);

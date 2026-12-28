@@ -30,6 +30,7 @@ int UI_FillInventorySelectMenu();                        // 0x005d3e70: working 
 // own block. TES3_ShowScrollMenu (0x006138a0) pops the same way.
 // Opens the menu on pObject's inventory; pfnPicked runs when an item is
 // chosen. With nothing to choose the menu closes again and says so.
+// Exact with Visual C++ 6 Service Pack 5's compiler, from this same source.
 void __cdecl TES3_UI_showInventorySelectMenu(void* pObject, void (*pfnPicked)(), const char* pcTitle) {   // 0x005d35b0
     Element* pMenu = UI_FindMenu(g_idMenuInventorySelect);
     if (!pMenu) {

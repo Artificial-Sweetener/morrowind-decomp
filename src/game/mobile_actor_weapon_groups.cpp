@@ -4,7 +4,7 @@
 
 int MobileActor::GetWeaponTypeOffset() {
     int iResult = 0;
-    if (!GetActorBit(13)) return 0;
+    if (!GetActorBit(MOBILE_BIT_WEAPON_DRAWN)) return 0;
     switch (GetReadiedWeaponAnimationGroup()) {
     case ANIM_GROUP_HAND_TO_HAND:
         iResult = 15;
@@ -28,7 +28,7 @@ int MobileActor::GetWeaponTypeOffset() {
 
 int MobileActor::GetWeaponTypeGroup() {
     int iResult = 0;
-    if (!GetActorBit(13)) return 0;
+    if (!GetActorBit(MOBILE_BIT_WEAPON_DRAWN)) return 0;
     switch (GetReadiedWeaponAnimationGroup()) {
     case ANIM_GROUP_HAND_TO_HAND:
         iResult = 9;

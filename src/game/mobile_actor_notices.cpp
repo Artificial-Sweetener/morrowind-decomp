@@ -59,7 +59,7 @@ float MobileNPC::CalculateWalkSpeed() {             // 0x00526f70
     fSpeed += fRange * (pSpeed->GetCurrent() * 0.01f);
     float fEncumbrance = m_kEncumbrance.GetNormalized();
     fSpeed *= 1.0f - g_pWorldController->GetFloatGameSetting(GMST_fEncumberedMoveEffect) * fEncumbrance;
-    if (GetMovementBit(10)) fSpeed *= g_pWorldController->GetFloatGameSetting(GMST_fSneakSpeedMultiplier);
+    if (GetMovementBit(MOVEMENT_BIT_SNEAKING)) fSpeed *= g_pWorldController->GetFloatGameSetting(GMST_fSneakSpeedMultiplier);
     if (fSpeed < 0.0f) fSpeed = 0.0f;
     return fSpeed;
 }

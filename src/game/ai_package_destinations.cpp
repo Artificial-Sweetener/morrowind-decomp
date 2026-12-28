@@ -75,6 +75,7 @@ void AIPackageWander::ChooseIdle() {   // 0x00533be0
 // instruction later, which rotates eax and edx for the rest of the block. Tried
 // early return and nesting, setters for each store, the path in a local and
 // other ways to take the first point off (about 1300 variants).
+// Exact with Visual C++ 6 Service Pack 5's compiler, from this same source.
 void AIPackageEscort::ChooseDestination() {
     if (m_bMoving) return;
     if (m_pPath) {
@@ -106,8 +107,8 @@ void AIPackageFollow::ChooseDestination() {   // 0x00535a20
         m_bMoving = true;
     } else {
         float fDistance;
-        if (!m_pOwningActor->GetMovementBit(13) && !m_pOwningActor->GetMovementBit(11)
-            && !m_pTargetActor->GetMovementBit(13) && !m_pTargetActor->GetMovementBit(11)) {
+        if (!m_pOwningActor->GetMovementBit(MOVEMENT_BIT_FLYING) && !m_pOwningActor->GetMovementBit(MOVEMENT_BIT_SWIMMING)
+            && !m_pTargetActor->GetMovementBit(MOVEMENT_BIT_FLYING) && !m_pTargetActor->GetMovementBit(MOVEMENT_BIT_SWIMMING)) {
             fDistance = GetDistanceToActorBounds(m_pOwningActor, m_pTargetActor, 1);
         } else {   // one of them is flying or swimming
             fDistance = GetDistanceToActorBounds(m_pOwningActor, m_pTargetActor, 0);

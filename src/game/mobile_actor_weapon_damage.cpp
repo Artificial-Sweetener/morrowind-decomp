@@ -76,7 +76,7 @@ float MobileActor::ApplyFatigueDamage(float fDamage, float fSwing, bool bAlwaysP
         if ((unsigned char)GetAnimationAttachment()->m_acCurrentAnimGroup[0] < 0x13
             || (unsigned char)GetAnimationAttachment()->m_acCurrentAnimGroup[0] > 0x1A) {
             if (bAlwaysPlayHitVoice || TES3_Rand(0) % 100 < g_pWorldController->GetGameSettingValue(GMST_iVoiceHitOdds)) PlayVoiceover(4);
-            if (m_cActorType == 0) {
+            if (m_cActorType == ACTOR_TYPE_CREATURE) {
                 switch (m_kActionData.m_ucAnimStateAttack) {
                 case 2: case 3: case 4: case 5: case 6: case 7: case 10: case 11: case 16:
                     return fSwing;
@@ -107,7 +107,7 @@ static inline bool HasTargetEffect(Spell* pSpell) {
 float MobileActor::GetAttackReach() {
     float fReach = 1.0f;
     int iAction = 0;
-    if (m_cActorType != 2 && m_pCombatSession) iAction = m_pCombatSession->m_iSelectedAction;
+    if (m_cActorType != ACTOR_TYPE_PLAYER && m_pCombatSession) iAction = m_pCombatSession->m_iSelectedAction;
     bool bArmed = (m_pReadiedWeapon && m_pReadiedWeapon->m_pObject) || m_kCurrentSpell.m_pSpell;
     if (!bArmed && iAction != 5) {
         fReach = g_pWorldController->GetFloatGameSetting(GMST_fHandToHandReach);

@@ -14,6 +14,7 @@ void MobileActor::SetFacing(float fFacing) {
 // GetRotation write straight into the caller's result; ours goes through a
 // temporary. With an empty destructor on NiMatrix3 it writes in place, but VC6
 // then also counts the constructed result on the stack (106 bytes).
+// Exact with Visual C++ 6 Service Pack 5's compiler, from this same source.
 NiMatrix3 MobileActor::GetOrientation() {
     if (IsActiveInline() && !IsDyingOrDeadAnim() && m_pActorAnimationController)
         return m_pActorAnimationController->GetRotation();
@@ -72,7 +73,7 @@ bool MobileActor::KeepFacing(NiPoint3* pPoint, float fMaxAngle) {
     float fDegrees = GetViewToPointWithFacing(GetFacing(), pPoint);
     float fOff = ABS(fDegrees);
     bool bTurn = false;
-    if (GetPrevMovementBit(5) || GetPrevMovementBit(4) || fOff >= fMaxAngle) bTurn = true;   // was turning already
+    if (GetPrevMovementBit(MOVEMENT_BIT_TURN_RIGHT) || GetPrevMovementBit(MOVEMENT_BIT_TURN_LEFT) || fOff >= fMaxAngle) bTurn = true;   // was turning already
     if (fOff > 1.0f && bTurn) {
         if (fDegrees > 15.0f) {
             m_usMovementFlags |= MOVEMENT_TURN_RIGHT;

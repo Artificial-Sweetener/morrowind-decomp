@@ -97,9 +97,9 @@ void MobileActor::ApplySwimFatigueCost() {   // 0x00527870
         ModFatigue(-m_kFatigue.GetCurrent(), true);
         return;
     }
-    if (!GetMovementBit(11) && m_usMovementFlags >= 0x200) {
+    if (!GetMovementBit(MOVEMENT_BIT_SWIMMING) && m_usMovementFlags >= 0x200) {
         float fCost;
-        if (GetMovementBit(9)) {
+        if (GetMovementBit(MOVEMENT_BIT_RUNNING)) {
             fCost = g_pWorldController->GetFloatGameSetting(GMST_fFatigueSwimWalkBase);
             float fEncumbrance = m_kEncumbrance.GetNormalized();
             fCost += g_pWorldController->GetFloatGameSetting(GMST_fFatigueSwimWalkMult) * fEncumbrance;

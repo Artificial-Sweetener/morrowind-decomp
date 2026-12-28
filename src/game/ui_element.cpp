@@ -49,6 +49,7 @@ void Element::SetAutoHeight(bool bAuto) {
 // difference left. Tried: early return, late declaration of the iterator,
 // the end iterator first, a map pointer and reference (81 bytes), a copy of
 // the key (94) and a two-iterator erase (87).
+// Exact with Visual C++ 6 Service Pack 5's compiler, from this same source.
 void Element::RemoveProperty(Property eProperty) {
     std::map<Property, PropertyEntry>::iterator it = m_mapProperties.find(eProperty);
     if (it != m_mapProperties.end()) m_mapProperties.erase(it);

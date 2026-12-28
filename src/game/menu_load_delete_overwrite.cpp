@@ -17,7 +17,6 @@ extern UI_ID g_idMenuSave_file;                     // 0x007d5bd2
 extern UI_ID g_idMenuSave_SaveScroll;               // 0x007d5c0c
 extern UI_ID g_idMenuSave;                          // 0x007d5c20
 extern UI_ID g_idMenuSave_savegame;                 // 0x007d5d94
-extern bool g_bUnknown7D5DD4;                       // 0x007d5dd4
 extern char g_acUnknown7D5C44[];                    // 0x007d5c44
 
 struct SaveFileEntry {
@@ -126,6 +125,6 @@ bool UI_OverwriteChosenSave() {   // 0x00611a60
             return true;
         }
     }
-    g_bUnknown7D5DD4 = false;
+    g_bSaveTooltipOff = false;
     return true;
 }

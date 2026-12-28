@@ -277,7 +277,6 @@ void __cdecl SortColumnByName(IteratedList* pList) {   // 0x005dfbd0
     }
 }
 
-extern bool g_bUnknown7D5DD4;                   // 0x007d5dd4
 extern UI_ID g_idMenuSave_savegame;                // 0x007d5d94
 extern UI_ID g_idMenuSave;                     // 0x007d5c20
 void __cdecl UI_RequestClearHelpMenu();                    // 0x00595e20
@@ -291,7 +290,7 @@ bool UI_PickSaveGame(int iFirst, int iSecond, int iThird, int iFourth, Element* 
     Element* pMenu = UI_FindMenu(g_idMenuSave);
     if (pMenu) {
         pMenu->TimingUpdate();
-        g_bUnknown7D5DD4 = true;
+        g_bSaveTooltipOff = true;
         UI_RequestClearHelpMenu();
         PropertyKey kKey = *(PropertyKey*)&g_idMenuSave_savegame;
         void* pItem = pMenu->GetProperty(kKey, 8, 0, 0).m_pPointer;

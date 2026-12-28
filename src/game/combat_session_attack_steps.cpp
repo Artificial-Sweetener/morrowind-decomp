@@ -20,7 +20,7 @@
 // no more than 0.9.
 static inline void ChooseAttackDelay(CombatSession* pSession, MobileActor* pActor) {
     float fDelay;
-    if (pActor->m_cActorType == 1) fDelay = g_pWorldController->GetFloatGameSetting(GMST_fCombatDelayNPC);
+    if (pActor->m_cActorType == ACTOR_TYPE_NPC) fDelay = g_pWorldController->GetFloatGameSetting(GMST_fCombatDelayNPC);
     else fDelay = g_pWorldController->GetFloatGameSetting(GMST_fCombatDelayCreature);
     float fChosen = TES3_Rand(0) % 100 * 0.01f + fDelay;
     pSession->m_fAttackDelay = fChosen;
@@ -36,7 +36,7 @@ int CombatSession::Flee(MobileActor* pActor) {   // 0x00549da0
     MobileActor* pTarget = pActor->m_kActionData.m_pTarget;
     float fDistance = GetDistanceToActorBounds(pActor, pTarget, true);
     float fCombatDistance = g_pWorldController->GetFloatGameSetting(GMST_fCombatDistance);
-    if (pTarget->GetActorBit(10)) fCombatDistance *= g_pWorldController->GetFloatGameSetting(GMST_fCombatDistanceWerewolfMod) + 1.0f;
+    if (pTarget->GetActorBit(MOBILE_BIT_WEREWOLF)) fCombatDistance *= g_pWorldController->GetFloatGameSetting(GMST_fCombatDistanceWerewolfMod) + 1.0f;
     float fReach = pTarget->GetAttackReach();
     if (fReach < fCombatDistance) fReach *= fCombatDistance;
     if (fReach >= 1000.0f) fReach = FLT_MAX;
@@ -95,7 +95,7 @@ int CombatSession::Attack(MobileActor* pActor) {   // 0x0054a290
                         else pActor->m_kActionData.m_ucPhysicalAttackType = 7;
                         break;
                     case ATTACK_KIND_PROJECTILE:
-                        if (!pActor->GetMovementBit(11)) pActor->m_kActionData.m_ucPhysicalAttackType = 4;
+                        if (!pActor->GetMovementBit(MOVEMENT_BIT_SWIMMING)) pActor->m_kActionData.m_ucPhysicalAttackType = 4;
                         break;
                     case ATTACK_KIND_MELEE:
                         pActor->m_kActionData.m_ucPhysicalAttackType = ChooseAttackDirection();

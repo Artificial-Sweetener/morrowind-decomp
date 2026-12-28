@@ -11,7 +11,7 @@ bool MobileActor::AdjustHeightToActor(MobileActor* pTarget) {   // 0x00526ac0
     bool bResult = true;
     if (m_fUnknownC4 > 0.0f) return bResult;
     if (IsDyingOrDeadAnim()) return true;
-    if (!GetMovementBit(11) && !GetMovementBit(13)) return true;
+    if (!GetMovementBit(MOVEMENT_BIT_SWIMMING) && !GetMovementBit(MOVEMENT_BIT_FLYING)) return true;
     float fOffset = 0.0f;
     if (GetActorOf(this)->CanSwim()) fOffset = pTarget->m_fHeight * 0.33f;
     if (GetActorOf(this)->CanFly()) fOffset = pTarget->m_fHeight * 0.66f;

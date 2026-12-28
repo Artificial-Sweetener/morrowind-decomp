@@ -67,7 +67,7 @@ void AIPlanner::RemoveMobileActor(MobileActor* pMobile) {
                 if (!pList->m_uiCount) pPlayer->m_uiActorFlags &= ~0x10000;
             }
         }
-        if (m_pMobileActor->m_cActorType != 2) m_pMobileActor->m_pAIPlanner = 0;
+        if (m_pMobileActor->m_cActorType != ACTOR_TYPE_PLAYER) m_pMobileActor->m_pAIPlanner = 0;
         m_pMobileActor = 0;
         m_iRefCount--;
     }

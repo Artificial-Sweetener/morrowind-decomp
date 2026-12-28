@@ -17,7 +17,7 @@ bool ShouldBodyFloat(MobileActor* pMobile);   // 0x0053b4c0
 void MobileActor::OnDeath() {   // 0x00523aa0
     ProcessCommittedCrimes();
     if (ShouldBodyFloat(this)) WaterImpact(true);
-    if (!GetMovementSwimming() && !GetMovementBit(13)) g_pWorldController->m_pMobManager->RemoveMob(m_pReference);
+    if (!GetMovementSwimming() && !GetMovementBit(MOVEMENT_BIT_FLYING)) g_pWorldController->m_pMobManager->RemoveMob(m_pReference);
     if (m_cUnknown224 == 3) {
         m_pReference->SetActionFlag(ACTION_FLAG_ON_MURDER);
         m_cUnknown224 = -1;
@@ -25,10 +25,10 @@ void MobileActor::OnDeath() {   // 0x00523aa0
     if (GetMovementSwimming() && m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_CORPSE_FLOATING_UP) {
         m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_CORPSE_FLOATING_UP);
         m_sGreetDuration = (short)g_pWorldController->GetGameSettingValue(GMST_iGreetDuration);
-        if (m_cActorType == 2) { MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer(); pPlayer->m_uiActorFlags |= 0x8000; }
-    } else if (GetMovementBit(13) && m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_CORPSE_FALLING) {
+        if (m_cActorType == ACTOR_TYPE_PLAYER) { MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer(); pPlayer->m_uiActorFlags |= 0x8000; }
+    } else if (GetMovementBit(MOVEMENT_BIT_FLYING) && m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_CORPSE_FALLING) {
         m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_CORPSE_FALLING);
-        if (m_cActorType == 2) { MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer(); pPlayer->m_uiActorFlags |= 0x8000; }
+        if (m_cActorType == ACTOR_TYPE_PLAYER) { MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer(); pPlayer->m_uiActorFlags |= 0x8000; }
     }
     for (unsigned short i = 0; i < m_kListTargetActors.m_uiCount; i++) {
         IteratedList::Node* pNode = m_kListTargetActors.GetAt(i);
