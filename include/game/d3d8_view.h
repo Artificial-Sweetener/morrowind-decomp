@@ -3,6 +3,8 @@
 #ifndef GAME_D3D8_VIEW_H
 #define GAME_D3D8_VIEW_H
 
+#include <mw/common.h>
+
 #define D3D_UNUSED(n) virtual long __stdcall Unused##n();
 
 struct D3DLockedRect {
@@ -30,9 +32,24 @@ struct Direct3DTexture {
     virtual long __stdcall GetSurfaceLevel(unsigned int uiLevel, Direct3DSurface** ppSurface);     // 0x3C
 };
 
+// What a device can do (D3DCAPS8). The versions hold the major number in the
+// second byte and the minor in the first.
+struct D3DCapabilities {
+    int m_aiUnused00[37];
+    unsigned int MaxTextureBlendStages;     // +0x94
+    unsigned int MaxSimultaneousTextures;   // +0x98
+    int m_aiUnused9C[10];
+    unsigned int VertexShaderVersion;       // +0xC4
+    int MaxVertexShaderConst;               // +0xC8
+    unsigned int PixelShaderVersion;        // +0xCC
+    float MaxPixelShaderValue;              // +0xD0
+};
+MW_ASSERT_SIZE(D3DCapabilities, 0xD4);
+
 struct Direct3DDevice {
     D3D_UNUSED(00) D3D_UNUSED(04) D3D_UNUSED(08) D3D_UNUSED(0C) D3D_UNUSED(10) D3D_UNUSED(14) D3D_UNUSED(18)
-    D3D_UNUSED(1C) D3D_UNUSED(20) D3D_UNUSED(24) D3D_UNUSED(28) D3D_UNUSED(2C) D3D_UNUSED(30) D3D_UNUSED(34)
+    virtual long __stdcall GetDeviceCaps(D3DCapabilities* pCaps);                                 // 0x1C
+    D3D_UNUSED(20) D3D_UNUSED(24) D3D_UNUSED(28) D3D_UNUSED(2C) D3D_UNUSED(30) D3D_UNUSED(34)
     D3D_UNUSED(38) D3D_UNUSED(3C) D3D_UNUSED(40) D3D_UNUSED(44) D3D_UNUSED(48) D3D_UNUSED(4C) D3D_UNUSED(50)
     D3D_UNUSED(54) D3D_UNUSED(58) D3D_UNUSED(5C) D3D_UNUSED(60) D3D_UNUSED(64) D3D_UNUSED(68)
     virtual long __stdcall CreateImageSurface(unsigned int uiWidth, unsigned int uiHeight, int iFormat, Direct3DSurface** ppSurface);   // 0x6C

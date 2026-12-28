@@ -7,8 +7,13 @@
 #include <ni/NiPoint3.h>
 
 struct Quaternion {
+    Quaternion() {}
+    Quaternion(float fW, float fX, float fY, float fZ);                // 0x006fb5b0
+    Quaternion& operator=(const Quaternion& kOther);                   // 0x006ed100 (folded)
     Quaternion* FromAngleAxis(float fAngle, const NiPoint3& kAxis);    // 0x006fb5d0
     void ToRotation(NiMatrix3& kMatrix);                               // 0x006fbef0
+
+    static const Quaternion IDENTITY;                                  // 0x007ded64
 
     float m_fW, m_fX, m_fY, m_fZ;
 };

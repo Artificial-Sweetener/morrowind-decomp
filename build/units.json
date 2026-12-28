@@ -105270,10 +105270,6 @@
           "name": "?Set@S_0050f880@@QAEX_N@Z"
         },
         {
-          "address": "0x0051d750",
-          "name": "_F_0051d750"
-        },
-        {
           "address": "0x0051f240",
           "name": "_F_0051f240"
         },
@@ -120373,6 +120369,86 @@
         {
           "address": "0x00525ee0",
           "name": "?DropObjectRayTests@MobileActor@@UAE_NMPAVNiNode@@PAMPAVNiPoint3@@PAE@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/water_controller.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0051b700",
+          "name": "??0WaterController@@QAE@XZ"
+        },
+        {
+          "address": "0x0051ba20",
+          "name": "?SetCentralGrid@WaterController@@QAEXHH@Z"
+        },
+        {
+          "address": "0x0051c1e0",
+          "name": "?CreateRipple@WaterController@@QAEXMMMM_N@Z"
+        },
+        {
+          "address": "0x0051c880",
+          "name": "?Update@WaterController@@QAEXXZ"
+        },
+        {
+          "address": "0x0051dab0",
+          "name": "?SetRainAmount@WaterController@@QAEXM@Z"
+        },
+        {
+          "address": "0x0051e860",
+          "name": "?SetRippleSpeed@WaterController@@QAEXPAURipple@1@MM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/water_surface.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0051d470",
+          "name": "?CreateSquare@WaterController@@QAEPAVTriShapeData@@MII_N0@Z"
+        },
+        {
+          "address": "0x0051d750",
+          "name": "_$E120"
+        },
+        {
+          "address": "0x0051db90",
+          "name": "?SupportsPixelShader@WaterController@@QAE_NV?$NiPointer@VNiRenderer@@@@@Z"
+        },
+        {
+          "address": "0x0051deb0",
+          "name": "?CreateWaterGeometryNV@WaterController@@QAEXPAVNiNode@@M@Z"
+        },
+        {
+          "address": "0x0051e240",
+          "name": "?CreateWaterGeometry@WaterController@@QAEXPAVNiNode@@M@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/water_settings.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0051bb30",
+          "name": "?Initialize@WaterController@@QAEXM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/water_ripples.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0051c9a0",
+          "name": "?CreateRipples@WaterController@@QAEXPAVNiNode@@@Z"
+        },
+        {
+          "address": "0x0051f1b0",
+          "name": "??0RotationKey@@QAE@XZ"
         }
       ]
     },

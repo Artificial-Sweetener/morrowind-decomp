@@ -2677,3 +2677,29 @@ member again further down (0x004f1670).
   to first is `pResult->NiPoint3::NiPoint3((float)x, (float)y, (float)z); return
   pResult;`. Returning a point by value goes through a temporary
   (`PathGridNode::GetPosition`).
+
+## `#include <new>` makes `delete` unable to throw
+
+The standard `<new>` (any STL header includes it) declares `operator delete`
+with `throw()`. After a `new T(...)` whose only later calls are `delete`s, VC6
+then leaves out the store that puts the exception state back to -1, and joins
+the "allocation failed" path directly to the code that handles a null result.
+Without the header there is a `mov [esp+N],-1` and a second test. So when the
+only difference is such a missing state store, try the include before anything
+else (`WaterController::CreateSquare`, 0x0051d470). It changes the size of
+destructors too, where a `delete` comes before the members are let go.
+
+## Arrays of a class with a constructor
+
+- `new T[n]` where every constructor argument has a default becomes a loop that
+  pushes the defaults, not a call of the vector constructor helper. The
+  constructor in the loop is a nested inline site, so it gets only a share of the
+  budget: with enough inline calls later in the function it stays a call
+  (`PackedColor` in `CreateSquare`).
+- Setters count as such later calls. When the original calls a flag helper or a
+  destructor that yours inlines, use the class's setters (`SetTime`, `SetValue`,
+  `SetPhase`...) in place of plain field writes: `WaterController::CreateRipples`
+  (0x0051c9a0) went from 2437 to its 2278 bytes with no other change than that
+  and one more level inside `SetTimingType`.
+- An `x <= 0` test of an unsigned value compiles to `test`/`ja`, where `x < 1`
+  gives `cmp 1`/`jae` and `x == 0` gives `jne`.

@@ -10,6 +10,11 @@
 
 // Texture coordinates.
 struct TexturePoint {
+    void Set(float fU, float fV) {
+        m_fU = fU;
+        m_fV = fV;
+    }
+
     float m_fU;
     float m_fV;
 };
@@ -17,9 +22,19 @@ struct TexturePoint {
 // A colour in four bytes, given as parts of 1 (NiPackedColor).
 struct PackedColor {
     PackedColor(float fRed = 0.0f, float fGreen = 0.0f, float fBlue = 0.0f, float fAlpha = 0.0f) {   // 0x00405760 out of line
-        m_uiColor = (((((FloatToInt(fAlpha * 255.0f) << 8) | FloatToInt(fRed * 255.0f)) << 8) |
-                      FloatToInt(fGreen * 255.0f)) << 8) | FloatToInt(fBlue * 255.0f);
+        unsigned int uiAlpha = FloatToInt(fAlpha * 255.0f);
+        unsigned int uiRed = FloatToInt(fRed * 255.0f);
+        unsigned int uiGreen = FloatToInt(fGreen * 255.0f);
+        unsigned int uiBlue = FloatToInt(fBlue * 255.0f);
+        m_uiColor = (((((uiAlpha << 8) | uiRed) << 8) | uiGreen) << 8) | uiBlue;
     }
+
+    PackedColor& operator=(const PackedColor& kColor) {
+        m_uiColor = kColor.m_uiColor;
+        return *this;
+    }
+
+    static const PackedColor BLACK;                        // 0x007de814: working name
 
     unsigned int m_uiColor;
 };

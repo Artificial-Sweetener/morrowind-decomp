@@ -1,20 +1,15 @@
 // WaterController: letting go of the water surface and the ripples.
+#include <new>
+
 #include <game/node_transform.h>
 #include <game/water_controller.h>
 #include <ni/NiAVObject.h>
 
-static inline void DeleteRipples(WaterController* pWater) {
-    if (pWater->m_pRipples) {
-        delete[] pWater->m_pRipples;
-        pWater->m_pRipples = 0;
-    }
-}
-
-// NOT MATCHING YET (0x0051b880): 416 bytes for 406. The original releases the water
-// node inline and calls DecRefCount for the member after it; here it is the other
-// way round. DeleteRipples being a function of its own gives the original's call to
-// Ripple's vector destructor. Tried: helpers for each part, the parent taken in
-// four ways, extra inline steps in three places.
+// NOT MATCHING YET (0x0051b880): the right size and the same steps; only which of
+// the smart pointers' releases are inlined and which call DecRefCount differs (the
+// original inlines the flip controller's, the water node's and, at the end, the
+// alpha property's). Tried: helpers for each part, the parent taken in five ways,
+// the water node let go of in a function of its own, extra inline steps.
 WaterController::~WaterController() {
     delete m_pcSurfaceTexturePath;
     DeleteSurfaceTiles();
@@ -24,7 +19,7 @@ WaterController::~WaterController() {
         m_pShader = 0;
     } else {
         m_spFlipController = 0;
-        DeleteRipples(this);
+        DeleteRipples();
         m_spRippleNode = 0;
         m_spWaterAlpha = 0;
     }

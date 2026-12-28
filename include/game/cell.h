@@ -264,6 +264,7 @@ public:
     // Working names.
     bool GetFlag10();                                         // 0x004de030
     void SetFlag10(bool bSet);                                // 0x004de040
+    unsigned char GetCellFlags();                             // 0x00403c70 (folded): the low byte of m_uiCellFlags
     void SetCellFlags(unsigned char ucFlags);                 // 0x004db9c0: the low byte of m_uiCellFlags
     // Reads one reference record into pReference (MWSE loadReference).
     static bool __cdecl LoadReference(Reference* pReference, TES3File* pFile, bool bMustBeInMaster, bool bAddToCell, Cell* pCell);   // 0x004de380
