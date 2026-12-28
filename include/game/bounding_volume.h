@@ -8,8 +8,14 @@
 #include <ni/NiNode.h>
 #include <ni/NiPoint3.h>
 
+// The slots before GetHitPart are not named yet.
 struct NiBoundingVolume {
-    void* m_pVTable;             // +0x00
+    virtual ~NiBoundingVolume();         // 0x00
+    virtual void Slot04();
+    virtual void Slot08();
+    virtual void Slot0C();
+    // Which of a union's volumes was hit; 0 for a single volume. Working name.
+    virtual int GetHitPart();            // 0x10
 };
 
 struct NiBoxBV : public NiBoundingVolume {
@@ -32,6 +38,18 @@ struct NiUnionBV : public NiBoundingVolume {
     NiBoundingVolume* GetAt(unsigned int ui) const { return ui < m_uiSize ? m_ppVolumes[ui] : 0; }
 };
 
+// What a collision callback is told. Working names.
+struct NodeCollideRecord {
+    NiNode* m_pCollider;         // +0x00
+    NiNode* m_pCollidee;         // +0x04: what the collision group holds
+    NiAVObject* m_pShape;        // +0x08: the part of it that was hit
+    int m_iUnknown0C;            // +0x0C
+    float m_fTime;               // +0x10
+    NiPoint3 m_kPoint;           // +0x14
+    NiPoint3 m_kNormal20;        // +0x20
+    NiPoint3 m_kNormal;          // +0x2C: of the side that was hit
+};
+
 // The part of a scene node that says how it collides. Names after MWSE's.
 struct NodeCollision {
     // Takes the volume, and makes the world space copy of it.
@@ -40,7 +58,7 @@ struct NodeCollision {
     char m_pad00[0x78];
     NiBoundingVolume* m_pModelVolume;   // +0x78
     NiBoundingVolume* m_pWorldVolume;   // +0x7C
-    int (*m_pfnCollideCallback)(void* pRecord);   // +0x80
+    int (*m_pfnCollideCallback)(NodeCollideRecord* pRecord);   // +0x80
     void* m_pCollideUserData;           // +0x84
 };
 

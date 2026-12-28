@@ -95,7 +95,7 @@ public:
     unsigned char m_ucUnknown99;                 // +0x99
     bool m_bTurning;                             // +0x9A: working name
     char m_pad9B;
-    int m_iUnknown9C;                            // +0x9C
+    int m_iShouldJump;                           // +0x9C: 1 to jump, 2 once it has
     int m_iUnknownA0;                            // +0xA0
     char m_padA4[0xD4 - 0xA4];
 };

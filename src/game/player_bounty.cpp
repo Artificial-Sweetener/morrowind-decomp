@@ -5,6 +5,19 @@
 
 void UI_UpdateStatBounty();   // 0x00629110
 
+static const int BOUNTY_TABLE_SIZE = 8;
+
+PlayerBounty::PlayerBounty() {   // 0x0055b730
+    m_pData = new BountyData(0, BOUNTY_TABLE_SIZE);
+    m_pData->SetValue("attack", 0);
+    m_pData->SetValue("killing", 0);
+    m_pData->SetValue("stealing", 0);
+    m_pData->SetValue("pickpocket", 0);
+    m_pData->SetValue("trespass", 0);
+    m_pData->SetValue("bounty", 0);
+    m_pData->SetValue("werewolf", 0);
+}
+
 void PlayerBounty::RecordCrime(const std::string& kCrime, int iCount, int iValue) {
     std::string kName = kCrime;
     int iTimes = m_pData->GetValue(kName) + iCount;

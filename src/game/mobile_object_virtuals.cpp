@@ -73,7 +73,7 @@ void MobileObject::EnterLeaveSimulation(bool bEnter) {
             pCollision->m_kNormal.m_sZ = (short)(NiPoint3::ZERO.z * 32767.0f);
             pCollision->m_spColliderRoot = 0;
             pCollision->m_pColliderRef = 0;
-            pCollision->m_ucProcessingState = 2;
+            pCollision->m_ucProcessingState = COLLISION_STATE_NONE;
             pCollision->m_spNode34 = 0;
         }
     }

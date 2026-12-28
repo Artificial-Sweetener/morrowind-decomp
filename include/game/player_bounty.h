@@ -37,8 +37,12 @@ MW_ASSERT_SIZE(BountyData, 0x24);
 
 // How often each crime was committed ("attack", "killing", "theft",
 // "pickpocket", "trespass", "werewolf"), and the "bounty" in gold.
+// The constructor adds "stealing" where the crimes are recorded as "theft"; that
+// one is only added when it first happens.
 class PlayerBounty {
 public:
+    // No crimes yet.
+    PlayerBounty();                                                           // 0x0055b730
     ~PlayerBounty();                                                          // 0x0055ba30
     // Counts a crime and adds its bounty.
     void RecordCrime(const std::string& kCrime, int iCount, int iValue);      // 0x0055ba50

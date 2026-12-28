@@ -37,7 +37,7 @@ void ActorAnimationController::Reset() {
     m_fAttackFollowTiming = -1.0f;
     m_fAttachTiming = 0.0f;
     m_bTurning = false;
-    m_iUnknown9C = 0;
+    m_iShouldJump = 0;
 }
 
 void ActorAnimationController::RefreshAnimationData() {

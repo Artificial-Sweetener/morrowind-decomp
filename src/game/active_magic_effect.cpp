@@ -1,5 +1,16 @@
 // The active magic effects on a mobile actor (MWSE: MACTActiveEffects).
+#include <list>
 #include <game/mobile.h>
+
+typedef std::list<ActiveMagicEffect> StdEffectList;
+
+// The list is a std::list underneath, emptied once here and once more by its
+// own destructor.
+ActiveMagicEffectList::~ActiveMagicEffectList() {   // 0x0055c930
+    StdEffectList& rkList = (StdEffectList&)*this;
+    rkList.clear();
+    rkList.~StdEffectList();
+}
 
 bool ActiveMagicEffectList::RemoveBySerial(unsigned int uiSerial, unsigned char ucEffectIndex) {
     if (m_uiCount) {

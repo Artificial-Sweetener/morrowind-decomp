@@ -10,7 +10,7 @@
 // Working names.
 void ShowBoundingBox(NiNode* pNode, bool bShow);        // 0x0048ded0
 void SetFlagRecursive(NiNode* pNode, int iValue);       // 0x00405600
-int CollideMobileObject(void* pRecord);                 // 0x0055f300
+int CollideMobileObject(NodeCollideRecord* pRecord);    // 0x0055f300
 
 // The unit axes and (1, 1, 1).
 extern const NiPoint3 g_kUnitX;         // 0x007de690

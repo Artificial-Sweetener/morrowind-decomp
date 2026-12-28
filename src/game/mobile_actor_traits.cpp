@@ -21,11 +21,6 @@ bool MobileActor::IsBipedCreature() {
     return false;
 }
 
-bool MobileActor::IsPureSwimmer() {
-    if (BaseActorOf(this)->CanSwim() && !BaseActorOf(this)->CanWalk() && !BaseActorOf(this)->CanFly()) return true;
-    return false;
-}
-
 bool MobileActor::IsPureFlyer() {
     if (BaseActorOf(this)->CanFly() && !BaseActorOf(this)->CanWalk() && !BaseActorOf(this)->CanSwim()) return true;
     return false;
