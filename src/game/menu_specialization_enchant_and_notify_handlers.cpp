@@ -48,14 +48,14 @@ bool UI_PickSpecialization(Element* pTarget, int iA, int iB, int iC, Element* pS
     return true;
 }
 
-extern bool g_bUnknown7D36F0;                   // 0x007d36f0
+extern bool g_bEnchantingService;                   // 0x007d36f0
 extern UI_ID g_idMenuEnchantment_casttype;      // 0x007d35e4
 struct FatigueHolder {
     float GetFatigueTerm();                     // 0x00527610: working name
 };
 
 bool UI_RollEnchantSuccess(float fCost) {       // 0x005c6280
-    if (g_bUnknown7D36F0) return true;
+    if (g_bEnchantingService) return true;
     int iLuck = (int)(g_pWorldController->GetMobilePlayer()->m_akAttributes[7].GetCurrent() * 0.1f);
     int iIntelligence = (int)(g_pWorldController->GetMobilePlayer()->m_akAttributes[1].GetCurrent() * -0.2f);
     int iChance = (int)fCost - iIntelligence + iLuck;

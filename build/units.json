@@ -2538,7 +2538,7 @@
         },
         {
           "address": "0x005bfee0",
-          "name": "?UI_SelectDialogueMenuTopic@@YAXPBD@Z"
+          "name": "?UI_AddDialogueMenuChoices@@YAXPBD@Z"
         },
         {
           "address": "0x005c0050",
@@ -120509,6 +120509,44 @@
       ]
     },
     {
+      "source": "src/game/menu_dialog_topics.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005bed90",
+          "name": "?UI_AddDialogueTopic@@YAXPAVElement@@FPBDPAVDialogue@@P6A_N0HHH0@Z@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_dialog_answers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005bff00",
+          "name": "?UI_AddDialogueChoices@@YAXPAVElement@@PBD@Z"
+        },
+        {
+          "address": "0x005c00d0",
+          "name": "?UI_CreateResponseText@@YAXPAVElement@@PBDHH@Z"
+        },
+        {
+          "address": "0x005c0960",
+          "name": "?UI_SelectDialogueLink@@YAXPAVMobileActor@@PAVDialogue@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_dialog_services.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005bf6f0",
+          "name": "?UI_DialogueShareClick@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -124826,7 +124864,7 @@
       "functions": [
         {
           "address": "0x005bef00",
-          "name": "?UI_DialogueCloseClick@@YA_NXZ"
+          "name": "?UI_DialoguePersuasionClick@@YA_NXZ"
         },
         {
           "address": "0x005f2090",
@@ -125485,6 +125523,10 @@
         {
           "address": "0x005bdc20",
           "name": "?UI_SetupDialogMenu@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x005bdd90",
+          "name": "?UI_BuildDialogMenu@@YAXPAVElement@@@Z"
         }
       ]
     },
