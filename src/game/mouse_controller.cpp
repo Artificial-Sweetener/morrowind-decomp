@@ -17,12 +17,6 @@ extern char g_acStreamError[];       // 0x007ddd58: working name
 
 void SetTexturePath(const char* pcPath);   // 0x006c4b30: working name
 
-// Where NiStream keeps what it loaded; NiStream.h does not declare it yet.
-struct LoadedObjects {
-    char m_pad00[0x64];
-    NiNode** m_ppObjects;            // +0x64
-};
-
 // The cursors are drawn over everything else.
 MouseController::MouseController() {   // 0x004080e0
     m_iCursor = -1;
@@ -59,7 +53,7 @@ void MouseController::LoadCursorModel(int iCursor, const char* pcPath) {   // 0x
     SetTexturePath(g_szTextures);
     if (!kStream.Load(pcPath)) ReportError("Failed to load cursor: %s.\r\n\"%s\"", pcPath, g_acStreamError);
     g_bUnknown7DE7F8 = bOld;
-    m_aspCursors[iCursor] = ((LoadedObjects*)&kStream)->m_ppObjects[0];
+    m_aspCursors[iCursor] = (NiNode*)kStream.GetObjectAt(0);
     if (m_aspCursors[iCursor]) {
         NiPointer<AlphaProperty> spAlpha = (AlphaProperty*)(NiProperty*)m_aspCursors[iCursor]->GetProperty(PROPERTY_ALPHA);
         if (!spAlpha) {

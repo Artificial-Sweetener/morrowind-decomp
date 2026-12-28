@@ -2786,3 +2786,17 @@ is one of these is not worth more variants.
   `strcpy`) are initialised between those two statements. Moved to the top or below,
   they change which variable gets a register for the whole function
   (`QuestList::RebuildFromJournal`, 0x00432430).
+
+## Lessons from the model loader
+
+- **The type of a map's constructor decides the unwinding steps.** A constructor in a
+  class derived from `NiTMapBase` that allocates the table adds a step for the base
+  class (`mov byte ptr [esp+N],1`); the original has none, so the table is allocated in
+  `NiTMapBase`'s own constructor (`MeshData::MeshData`, 0x004edd20).
+- **Going through a map uses a local for the next bucket.** `Item* pkNext =
+  table[i]; if (pkNext) { pkItem = pkNext; return; }` gives `mov eax,edx / jmp`;
+  assigning `pkItem` in the loop gives a shorter function (`MeshData::ReleaseMesh`,
+  0x004ee5b0).
+- **One result from two paths: `if (found) count++; else p = new ...; return p;`**
+  keeps the pointer in a register. An early return for the first path keeps it on the
+  stack (`MeshData::LoadKeyframes`, 0x004ee200).

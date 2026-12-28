@@ -13,6 +13,7 @@
 #include <game/debug.h>
 #include <game/empty_node.h>
 #include <game/keyframe_sequence.h>
+#include <game/mesh_data.h>
 #include <game/node_cast.h>
 #include <game/node_effects.h>
 #include <game/node_properties.h>
@@ -37,6 +38,32 @@ KeyframeDefinition::~KeyframeDefinition() {   // 0x004edcd0
     delete[] (char*)m_pcName;
     for (unsigned int i = 3; i-- > 0;) delete m_apSequences[i];
     DeleteAnimationGroups(m_pAnimationGroups);
+}
+
+bool MeshData::ReleasePath(const char* pcPath) {   // 0x004ee350
+    MeshHolder* pMesh;
+    if (m_pMeshes->GetAt(pcPath, pMesh)) {
+        pMesh->m_usReferenceCount--;
+        if (pMesh->m_usReferenceCount == 0) {
+            m_pMeshes->RemoveAt(pcPath);
+            delete pMesh;
+        }
+        return true;
+    }
+    KeyframeDefinition* pKeyframes;
+    if (m_pKeyframes->GetAt(pcPath, pKeyframes) && pKeyframes) {
+        pKeyframes->m_usReferenceCount--;
+        if (pKeyframes->m_usReferenceCount == 0) {
+            m_pKeyframes->RemoveAt(pcPath);
+            delete pKeyframes;
+        }
+        return true;
+    }
+    return false;
+}
+
+inline bool MeshData::ForgetKeyframes(const char* pcPath) {
+    return m_pKeyframes->RemoveAt(pcPath);
 }
 
 bool MeshData::ReleaseKeyframes(KeyframeDefinition* pKeyframes) {   // 0x004ee720
@@ -85,7 +112,9 @@ PhysicalObject::~PhysicalObject() {
 // NOT MATCHING YET (0x004f0140): the original inlines the map's RemoveAt but calls
 // ~KeyframeDefinition, and keeps the keyframes in a register instead of the hash
 // index. Tried: the release written out here in 380 forms, every order of the
-// functions above, and more or fewer calls to use up the inlining budget.
+// functions above, and more or fewer calls to use up the inlining budget. Closest:
+// ReleaseKeyframes calling RemoveAt itself and ~KeyframeDefinition in another file
+// (357 of 369 bytes), but LoadMesh and ReleaseModelAnimation need them as they are.
 SceneObject::~SceneObject() {
     ReleaseModelAnimation();
 }
