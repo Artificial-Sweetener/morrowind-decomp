@@ -2703,6 +2703,10 @@
         {
           "address": "0x004edb70",
           "name": "??1MeshHolder@@QAE@XZ"
+        },
+        {
+          "address": "0x004edbf0",
+          "name": "??0KeyframeDefinition@@QAE@PBD0@Z"
         }
       ]
     },
@@ -119945,6 +119949,10 @@
           "name": "??1KeyframeDefinition@@QAE@XZ"
         },
         {
+          "address": "0x004ee350",
+          "name": "?ReleasePath@MeshData@@QAE_NPBD@Z"
+        },
+        {
           "address": "0x004ee720",
           "name": "?ReleaseKeyframes@MeshData@@QAE_NPAUKeyframeDefinition@@@Z"
         },
@@ -120597,6 +120605,28 @@
         {
           "address": "0x00432430",
           "name": "?RebuildFromJournal@QuestList@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mesh_data_cache.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ede40",
+          "name": "??1MeshData@@QAE@XZ"
+        },
+        {
+          "address": "0x004ee0a0",
+          "name": "?LoadMesh@MeshData@@QAEPAVNiNode@@PBD@Z"
+        },
+        {
+          "address": "0x004ee200",
+          "name": "?LoadKeyframes@MeshData@@QAEPAUKeyframeDefinition@@PBD0@Z"
+        },
+        {
+          "address": "0x004ee5b0",
+          "name": "?ReleaseMesh@MeshData@@QAE_NPAVNiNode@@@Z"
         }
       ]
     },

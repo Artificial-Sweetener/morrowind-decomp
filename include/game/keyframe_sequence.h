@@ -59,6 +59,8 @@ MW_ASSERT_SIZE(KeyframeManager, 0x78);
 
 // The animations of a .kf file (MWSE).
 struct KeyframeDefinition {
+    // pcName names the sequence; the animation groups come from its notes.
+    KeyframeDefinition(const char* pcPath, const char* pcName);   // 0x004edbf0
     ~KeyframeDefinition();                         // 0x004edcd0
 
     const char* m_pcName;                          // +0x00

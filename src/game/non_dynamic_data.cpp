@@ -28,6 +28,7 @@
 #include <game/magic.h>
 #include <game/magic_effect.h>
 #include <game/magic_instance.h>
+#include <game/mesh_data.h>
 #include <game/misc_item.h>
 #include <game/mob_manager.h>
 #include <game/mobile.h>

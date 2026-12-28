@@ -1,5 +1,6 @@
 // SplashController: its destructor, and starting a splash.
 #include <game/data_handler.h>
+#include <game/mesh_data.h>
 #include <game/mob_manager.h>
 #include <game/node_properties.h>
 #include <game/node_transform.h>

@@ -20,6 +20,7 @@ class Faction;
 class GameSetting;
 class GlobalVariable;
 class MagicEffect;
+class MeshData;
 class NiPoint3;
 class NiProperty;
 class NiWireframeProperty;
@@ -33,30 +34,6 @@ class Script;
 class Sound;
 class TES3File;
 class WaterController;
-
-// A loaded mesh and its file buffer (working name).
-class MeshHolder {
-public:
-    ~MeshHolder();                          // 0x004edb70
-
-    void* m_pBuffer;                        // +0x00
-    NiPointer<NiRefObject> m_spMesh;        // +0x04
-};
-
-// Loaded meshes, shared by path.
-class MeshData {
-public:
-    NiNode* LoadMesh(const char* pcPath);   // 0x004ee0a0
-    // Working names: give back what was loaded.
-    void ReleaseMesh(NiNode* pNode);        // 0x004ee5b0
-    KeyframeDefinition* LoadKeyframes(const char* pcPath, const char* pcName);   // 0x004ee200
-    bool ReleaseKeyframes(KeyframeDefinition* pKeyframes);   // 0x004ee720: false for null
-
-    bool ForgetKeyframes(const char* pcPath) { return m_pKeyframes->RemoveAt(pcPath); }
-
-    NiTMapBase<const char*, MeshHolder*>* m_pMeshes;             // +0x00
-    NiTMapBase<const char*, KeyframeDefinition*>* m_pKeyframes;  // +0x04: of .kf files
-};
 
 // MWSE ObjectMapContainer: a NetImmerse hash map from id to object.
 class ObjectMapContainer {

@@ -35,6 +35,8 @@ struct NodeChildren {
 // The virtual function after NiNode::DetachChild, which leaves a free slot.
 struct DetachingNode : public NiNode {
     virtual NiPointer<NiAVObject> DetachChildAt(unsigned int i);   // 0x9C
+    // Puts pChild in a slot and returns what was there.
+    virtual NiPointer<NiAVObject> SetChildAt(unsigned int i, NiAVObject* pChild);   // 0xA0
 };
 
 #endif // GAME_NODE_CHILDREN_H
