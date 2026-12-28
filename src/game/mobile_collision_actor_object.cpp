@@ -74,12 +74,12 @@ bool CollisionResolver::ActorHitObjectGround(MobileObject* pMobile, Collision* p
                 if (bBehind) pActor->m_usMovementFlags = MOVEMENT_BACK | MOVEMENT_WALKING;
                 if (!IsDoorOpening(pDoor)) {
                     pDoor->Activate(pActor->m_pReference, true);
-                    pActor->m_sUnknown24--;
+                    pActor->m_sBlockingCollisions--;
                     pActor->m_kCollision1D4.m_bValid = false;
                     return false;
                 }
                 if (!pActor->GetMovementBit(MOVEMENT_BIT_BACK)) {
-                    pActor->m_sUnknown24--;
+                    pActor->m_sBlockingCollisions--;
                     pActor->m_kCollision1D4.m_bValid = false;
                 }
             } else if (pActor->m_cActorType != ACTOR_TYPE_PLAYER && IsDoorOpening(pDoor)) {
@@ -92,14 +92,14 @@ bool CollisionResolver::ActorHitObjectGround(MobileObject* pMobile, Collision* p
                     const NiPoint3& kHere = pActor->m_pReference->m_kPosition;
                     NiPoint3 kTarget(kHere.x + kAway.x, kHere.y + kAway.y, kHere.z + kAway.z);
                     pController->FacePoint(&kTarget, false);
-                    pActor->m_fUnknownC4 = 0.5f;
+                    pActor->m_fSteerAwayTime = 0.5f;
                     if (pActor->m_usMovementFlags != (MOVEMENT_FORWARD | MOVEMENT_RUNNING)) {
                         pActor->m_usMovementFlags = 0;
                         pActor->GetAnimationController()->StopTurning();
                         pActor->m_kActionData.SetAnimStateAttack(ATTACK_STATE_IDLE);
                         pActor->m_usMovementFlags |= MOVEMENT_FORWARD | MOVEMENT_RUNNING;
                     }
-                    pActor->m_sUnknown24--;
+                    pActor->m_sBlockingCollisions--;
                     pActor->m_kCollision1D4.m_bValid = false;
                 }
             }

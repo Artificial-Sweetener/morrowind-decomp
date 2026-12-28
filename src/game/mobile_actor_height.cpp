@@ -9,7 +9,7 @@ static inline Actor* GetActorOf(MobileActor* pMobile) { return (Actor*)pMobile->
 // True when there is nothing (more) to do.
 bool MobileActor::AdjustHeightToActor(MobileActor* pTarget) {   // 0x00526ac0
     bool bResult = true;
-    if (m_fUnknownC4 > 0.0f) return bResult;
+    if (m_fSteerAwayTime > 0.0f) return bResult;
     if (IsDyingOrDeadAnim()) return true;
     if (!GetMovementBit(MOVEMENT_BIT_SWIMMING) && !GetMovementBit(MOVEMENT_BIT_FLYING)) return true;
     float fOffset = 0.0f;

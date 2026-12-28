@@ -53,7 +53,7 @@ void UI_RefreshRaceSexMenu() {                  // 0x0060bcb0
     UI_UpdateRaceSexPreview();
     Element* pMenu = UI_FindMenu(g_idMenuRaceSex);
     UI_RequestMenuModeOn(g_idMenuRaceSex);
-    if (g_pWorldController->m_pMenuController->m_pMenuInputController->m_abUnknownA0[3] && pMenu) {
+    if (g_pWorldController->m_pMenuController->m_pMenuInputController->m_bChargenRaceSexDone && pMenu) {
         pMenu->TimingUpdate();
         PropertyKey kOk;
         kOk.m_id = g_idMenuRaceSex_Okbutton;

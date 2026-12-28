@@ -15,7 +15,7 @@ int CombatSession::HoldRange(MobileActor* pActor) {   // 0x00549a40
         return 1;
     }
     if (!IsUnderWaterLevel(pActor->GetReferencePosition())) {
-        if (!m_bUnknown04 && !pActor->m_cUnknown226 && !pActor->m_sUnknown24) {
+        if (!m_bUnknown04 && !pActor->m_cUnknown226 && !pActor->m_sBlockingCollisions) {
             float fCombatDistance = g_pWorldController->GetFloatGameSetting(GMST_fCombatDistance);
             float fReach = pTarget->GetAttackReach();
             if (fReach < fCombatDistance) fReach *= fCombatDistance;

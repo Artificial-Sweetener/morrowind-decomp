@@ -38,7 +38,7 @@ void UI_OpenDialogueMenu(MobileActor* pActor) {
         // Borders take up what is left over, so that only whole lines show.
         Element* pFrame = pMenu->FindChild(g_idMenuDialog_scroll_pane);
         pFrame = pFrame->FindChild(g_idPartScrollPane_outer_frame);
-        int iHeight = pFrame->m_pParent && pFrame->m_iHeight == (int)UI_PROPERTY_INHERIT ? pFrame->m_pParent->GetInheritedHeight()
+        int iHeight = pFrame->m_pParent && pFrame->m_iHeight == (int)UI_PROPERTY_INHERIT ? pFrame->m_pParent->GetResolvedHeight()
                                                                                          : abs(pFrame->m_iHeight);
         int iBottom = pFrame->m_iPaddingBottom > 0 ? pFrame->m_iPaddingBottom : pFrame->m_iPaddingAllSides;
         int iTop = pFrame->m_iPaddingTop > 0 ? pFrame->m_iPaddingTop : pFrame->m_iPaddingAllSides;

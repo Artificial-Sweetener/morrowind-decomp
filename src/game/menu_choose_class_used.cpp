@@ -16,7 +16,7 @@ bool UI_ChooseClassUsed(Element* pElement) {
         Element* pMenu = UI_FindMenu(g_idMenuChooseClass);
         if (pMenu) delete pMenu;
         MenuInputController* pInput = g_pWorldController->m_pMenuController->m_pMenuInputController;
-        if (!pInput->m_abUnknownA0[2]) pInput->m_abUnknownA0[2] = true;
+        if (!pInput->m_bChargenClassDone) pInput->m_bChargenClassDone = true;
         UI_RequestMenuModeOff(0);
     }
     return true;

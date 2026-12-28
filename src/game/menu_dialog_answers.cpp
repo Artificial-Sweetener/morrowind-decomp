@@ -16,7 +16,7 @@ extern UI_ID g_idMenuDialog_question;               // 0x007d3508
 extern UI_ID g_idPartTextSelect_over_color;         // 0x007d834c
 extern UI_ID g_idPartTextSelect_pressed_color;      // 0x007d8476
 
-extern "C" void FUN_00640970(void* pValue);         // builds a hypertext widget
+void UI_HypertextFactory(Element* pElement);         // 0x00640970: MWSE factoryHypertext
 void UI_HyperTextReflow(Element* pElement, int iEvent, int iData0, int iData1, Element* pSource);   // 0x00641730
 
 const int MAX_ANSWER_LENGTH = 200;
@@ -89,7 +89,7 @@ void UI_CreateResponseText(Element* pUnused, const char* pcText, int iType, int 
         pText->SetUnknown15C(0);
         pText->m_iBorderTop = (int)UI_LineHeight();
     } else {
-        pText = pPane->CreateWidget(g_idMenuDialog_hyper, (int)FUN_00640970, 0);
+        pText = pPane->CreateWidget(g_idMenuDialog_hyper, (int)UI_HypertextFactory, 0);
         pText->SetText(pcText);
         pText->SetUnknown15C(0);
         UI_SetStandardProperty(pText, UI_PROPERTY_USE_PARAGRAPH_HEIGHT, UI_PROPERTY_FALSE, UI_PROPERTY_TYPE_PROPERTY);

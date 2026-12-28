@@ -28,8 +28,9 @@ static inline NiKeyframeController* FindController(KeyframeSequence* pSequence, 
 //
 // NOT MATCHING YET (0x0046bb50): 509 of 509 bytes, 3 different: the original
 // has base and index the other way around in the three reads of a bone's name
-// ([ecx+edx] for [edx+ecx]). Tried: local pointers, helpers, other index types
-// and pointer arithmetic.
+// ([ecx+edx] for [edx+ecx]). Tried: local pointers, helpers, other index types,
+// pointer arithmetic, a struct for each part's bones and counters declared outside
+// the loops.
 bool AnimationData::SplitSequence(KeyframeSequence** apSequences, int iLayer) {
     bool bSplit = true;
     if (!apSequences[1] && apSequences[0]) {

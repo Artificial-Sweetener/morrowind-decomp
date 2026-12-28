@@ -15,7 +15,7 @@ static inline bool IsMovementBit(unsigned short usFlags, int iBit) {
 
 void MobileActor::UpdateSettling() {   // 0x005239c0
     if (m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DEAD) {
-        if (m_iUnknown230) {
+        if (m_iSettleFrames) {
             HandleMovementCollision(true);
             NiNode* pNode = m_pReference->m_spSceneNode;
             AnimationData* pAnimation = m_pReference->GetAttachedAnimationData();
@@ -24,19 +24,19 @@ void MobileActor::UpdateSettling() {   // 0x005239c0
                 pAnimation->UpdateTextKeys(0);
             }
             g_pWorldController->m_pMobManager->RemoveMob(m_pReference);
-            m_iUnknown230 = 0;
+            m_iSettleFrames = 0;
         }
     } else {
         MobileObject::PhysicsC();
-        if (m_iUnknown230) {
+        if (m_iSettleFrames) {
             HandleMovementCollision(true);
-            if (!GetActorBit(MOBILE_BIT_GROUND_COLLISION) && m_iUnknown230 <= 3 && !IsMovementBit(m_usMovementFlags, 15)) {
+            if (!GetActorBit(MOBILE_BIT_GROUND_COLLISION) && m_iSettleFrames <= 3 && !IsMovementBit(m_usMovementFlags, 15)) {
                 SetInstantVelocity(NiPoint3::ZERO);
                 SetConstantVelocity(NiPoint3::ZERO);
-                ++m_iUnknown230;
+                ++m_iSettleFrames;
                 return;
             }
-            m_iUnknown230 = 0;
+            m_iSettleFrames = 0;
         }
     }
 }

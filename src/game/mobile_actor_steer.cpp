@@ -30,5 +30,5 @@ void MobileActor::SteerAlong(NiPoint3 kNormal) {   // 0x00548af0
     }
     float fSpeed = GetCurrentMoveSpeed(this);
     if (fSpeed < 100.0f) fSpeed = 100.0f;
-    m_fUnknownC4 = 500.0f / fSpeed * 0.1f + 0.25f;
+    m_fSteerAwayTime = 500.0f / fSpeed * 0.1f + 0.25f;
 }

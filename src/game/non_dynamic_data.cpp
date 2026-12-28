@@ -494,14 +494,14 @@ int NonDynamicData::ConstructObject(TES3File* pFile, bool bCheck, IteratedList* 
         LandTexture* pExisting = FindLandTexture(this, pTexture->GetObjectID());
         if (pExisting) {
             if (pTexture->GetDeleted()) pExisting->SetDeleted(true);
-            int iIndex = pExisting->m_iUnknown138;
+            int iIndex = pExisting->m_iIndexInTexturesList;
             pExisting->CopyFrom(pTexture, 0);
-            pExisting->m_iUnknown138 = iIndex;
+            pExisting->m_iIndexInTexturesList = iIndex;
             if (!pFile->GetFlag20()) pExisting->SetSourceMod(pFile);
             if (pFile->GetFlag08()) pExisting->SetObjectModified(true);
             if (pTexture) delete pTexture;
         } else {
-            pTexture->m_iUnknown138 = m_pLandTextures->m_uiCount;
+            pTexture->m_iIndexInTexturesList = m_pLandTextures->m_uiCount;
             m_pLandTextures->AddTail(pTexture);
         }
         return 1;
@@ -1235,13 +1235,13 @@ int NonDynamicData::ConstructObject(TES3File* pFile, bool bCheck, IteratedList* 
                     if (pObject->GetDeleted()) {
                         pExisting->SetDeleted(true);
                         if (iTag == 0x5845544C /* LTEX */) {
-                            ((LandTexture*)pObject)->m_iUnknown138 = ((LandTexture*)pExisting)->m_iUnknown138;
+                            ((LandTexture*)pObject)->m_iIndexInTexturesList = ((LandTexture*)pExisting)->m_iIndexInTexturesList;
                             pExisting->Copy(pObject, 0);
                             if (!pFile->GetFlag20()) pExisting->SetSourceMod(pFile);
                         }
                     } else {
                         pExisting->SetDeleted(false);
-                        if (iTag == 0x5845544C /* LTEX */) ((LandTexture*)pObject)->m_iUnknown138 = ((LandTexture*)pExisting)->m_iUnknown138;
+                        if (iTag == 0x5845544C /* LTEX */) ((LandTexture*)pObject)->m_iIndexInTexturesList = ((LandTexture*)pExisting)->m_iIndexInTexturesList;
                         pExisting->Copy(pObject, 0);
                         if (pObject->GetFromMaster()) pExisting->SetFlag01(true);
                         if (!IsSourcelessObject(pExisting)) pExisting->SetFlag400(pObject->GetPersistent());

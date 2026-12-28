@@ -109,7 +109,7 @@ float CombatSession::RateAttackSpells() {   // 0x00538b80
 // being close. Weak NPCs have a fixed rating against a werewolf.
 float CombatSession::RateFleeing() {   // 0x00538d60
     MobileActor* pTarget = m_pActor->m_kActionData.m_pTarget;
-    if (!pTarget || m_pActor->m_sUnknown24) return 0.0f;
+    if (!pTarget || m_pActor->m_sBlockingCollisions) return 0.0f;
     float fRating = (float)m_pActor->m_iFlee;
     if (fRating >= 100.0f) return fRating;
     float fHealthMult = g_pWorldController->GetFloatGameSetting(GMST_fAIFleeHealthMult);

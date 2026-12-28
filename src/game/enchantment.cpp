@@ -79,7 +79,7 @@ void Enchantment::CalculateAutoCost(int iUnused) {
 // Tried: combined and split conditions, break and return forms, a result
 // variable, negated tests and a break to a shared tail. (Maintenance round) also
 // tried inline helpers for the worn cast types and other forms of the book
-// result (129-163 bytes).
+// result, and every pairing of those with a default case (123-163 bytes).
 bool Enchantment::CanEnchant(Object* pObject) {
     switch (pObject->m_kObjectType.Get()) {
     case 'KOOB':

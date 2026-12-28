@@ -79,7 +79,7 @@ void UI_BuildNameMenu(Element* pMenu) {   // 0x005f7e00
     kErase.m_iInteger = UI_PROPERTY_TRUE;
     pInput->SetProperty((Property)(unsigned short)g_idPartTextInput_erase_on_first_key, kErase, 0x10);
     Element* pFooter = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
-    pFooter->m_fUnknown118 = 1.0f;
+    pFooter->m_fWidthProportional = 1.0f;
     pFooter->SetAutoHeight(true);
     PropertyValue kRight;
     kRight.m_fFloat = 1.0f;
@@ -138,7 +138,7 @@ void UI_BuildSaveNameMenu(Element* pMenu) {   // 0x005c89b0
     g_pWorldController->m_pMenuController->m_pMenuInputController->m_pTextInputFocus = pInput;
     pInput->SetProperty((Property)(unsigned short)g_idPartTextInput_on_enter, (int)MenuInputSave_OnAccept, 0x20);
     Element* pFooter = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
-    pFooter->m_fUnknown118 = 1.0f;
+    pFooter->m_fWidthProportional = 1.0f;
     pFooter->SetAutoHeight(true);
     PropertyValue kRight;
     kRight.m_fFloat = 1.0f;
@@ -190,7 +190,7 @@ void UI_BuildAttributesMenu(Element* pMenu) {   // 0x0059f3d0
         pChoice->SetProperty(UI_PROPERTY_CLICK, (int)UI_AttributesChoose, 0x20);
     }
     Element* pFooter = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
-    pFooter->m_fUnknown118 = 1.0f;
+    pFooter->m_fWidthProportional = 1.0f;
     pFooter->SetAutoHeight(true);
     PropertyValue kRight;
     kRight.m_fFloat = -1.0f;

@@ -28,7 +28,7 @@ PursuitData::PursuitData(MobileActor* pActor, MobileActor* pQuarry, bool bMayUse
     NiPoint3 kTo = *m_pQuarry->GetReferencePosition();
     NiPoint3 kFrom = *m_pActor->GetReferencePosition();
     m_pActor->GetAnimationController()->StopTurning();
-    m_pActor->m_fUnknownC4 = 0.0f;
+    m_pActor->m_fSteerAwayTime = 0.0f;
     if (GetDistanceToActorBounds(m_pActor, m_pQuarry, true) < m_fSightRange) {
         float fHeight = m_pActor->m_fHeight;
         if (CanSee(&kFrom, fHeight, &kTo, kTo.z)) SetHasDestination(true);

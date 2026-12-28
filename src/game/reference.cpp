@@ -546,7 +546,7 @@ void Reference::RunItemScript() {
             if (!pActorData || !pActorData->m_pData) break;
         }
         case 'TNOC':
-            ((Actor*)m_pBaseObject)->m_kInventory.FUN_0049a4c0(this);
+            ((Actor*)m_pBaseObject)->m_kInventory.RunItemScripts(this);
             break;
         }
         if (pItem) {

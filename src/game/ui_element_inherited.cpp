@@ -1,33 +1,33 @@
-// Element values that UI_PROPERTY_INHERIT passes up to the parent. Working names.
+// Element values that UI_PROPERTY_INHERIT passes up to the parent.
 #include <stdlib.h>
 #include <game/ui.h>
 
-int Element::GetInheritedWidth() {
-    return (m_pParent && m_iWidth == (int)UI_PROPERTY_INHERIT) ? m_pParent->GetInheritedWidth()
+int Element::GetResolvedWidth() {
+    return (m_pParent && m_iWidth == (int)UI_PROPERTY_INHERIT) ? m_pParent->GetResolvedWidth()
         : abs(m_iWidth);
 }
 
-int Element::GetInheritedHeight() {
-    return (m_pParent && m_iHeight == (int)UI_PROPERTY_INHERIT) ? m_pParent->GetInheritedHeight()
+int Element::GetResolvedHeight() {
+    return (m_pParent && m_iHeight == (int)UI_PROPERTY_INHERIT) ? m_pParent->GetResolvedHeight()
         : abs(m_iHeight);
 }
 
-int Element::GetUnknown0FC() {
-    return (m_pParent && m_iUnknown0FC == (int)UI_PROPERTY_INHERIT) ? m_pParent->GetUnknown0FC()
-        : m_iUnknown0FC;
+int Element::GetMinWidth() {
+    return (m_pParent && m_iMinWidth == (int)UI_PROPERTY_INHERIT) ? m_pParent->GetMinWidth()
+        : m_iMinWidth;
 }
 
-int Element::GetUnknown100() {
-    return (m_pParent && m_iUnknown100 == (int)UI_PROPERTY_INHERIT) ? m_pParent->GetUnknown100()
-        : m_iUnknown100;
+int Element::GetMinHeight() {
+    return (m_pParent && m_iMinHeight == (int)UI_PROPERTY_INHERIT) ? m_pParent->GetMinHeight()
+        : m_iMinHeight;
 }
 
-int Element::GetUnknown10C() {
-    return (m_pParent && m_iUnknown10C == (int)UI_PROPERTY_INHERIT) ? m_pParent->GetUnknown10C()
-        : m_iUnknown10C;
+int Element::GetInheritedWidth() {
+    return (m_pParent && m_iInheritedWidth == (int)UI_PROPERTY_INHERIT) ? m_pParent->GetInheritedWidth()
+        : m_iInheritedWidth;
 }
 
-int Element::GetUnknown110() {
-    return (m_pParent && m_iUnknown110 == (int)UI_PROPERTY_INHERIT) ? m_pParent->GetUnknown110()
-        : m_iUnknown110;
+int Element::GetInheritedHeight() {
+    return (m_pParent && m_iInheritedHeight == (int)UI_PROPERTY_INHERIT) ? m_pParent->GetInheritedHeight()
+        : m_iInheritedHeight;
 }

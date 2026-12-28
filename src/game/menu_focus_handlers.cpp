@@ -8,9 +8,8 @@
 extern UI_ID g_idMenuSpellmaking_SpellName;     // 0x007d68b8
 extern UI_ID g_idPartFillbar_current_screen;    // 0x007d7b20
 extern UI_ID g_idPartFillbar_colorbar_ptr;      // 0x007d7a80
-extern bool g_b7D207D;
+extern bool g_b7D207D;                          // 0x007d207d
 void UI_ScrollBarJump(int iA, int iB, int iC, int iD, int iE);   // 0x00647620
-void FUN_005d2400();                            // 0x005d2400                          // 0x007d207d
 
 bool UI_FocusSpellmakingName() {
     Element* pMenu = UI_FindMenu(g_idMenuSpellmaking);
@@ -20,8 +19,8 @@ bool UI_FocusSpellmakingName() {
 
 bool UI_ResetInputControllerEvents() {
     g_b7D207D = false;
-    g_pWorldController->m_pMenuController->m_pMenuInputController->FUN_0058e9e0(1);
-    g_pWorldController->m_pMenuController->m_pMenuInputController->FUN_0058e9e0(1);
+    g_pWorldController->m_pMenuController->m_pMenuInputController->UpdateMouse(1);
+    g_pWorldController->m_pMenuController->m_pMenuInputController->UpdateMouse(1);
     return true;
 }
 

@@ -17,7 +17,7 @@ void PursuitData::WalkToDestination() {   // 0x00576de0
             return;
         }
     }
-    if (!(m_pActor->m_fUnknownC4 > 0.0f)) {
+    if (!(m_pActor->m_fSteerAwayTime > 0.0f)) {
         m_pActor->AdjustHeightTo(&m_kDestination);
         m_pActor->GetAnimationController()->FacePoint(&m_kDestination, false);
     }

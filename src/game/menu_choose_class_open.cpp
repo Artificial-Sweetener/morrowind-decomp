@@ -42,7 +42,7 @@ void UI_OpenChooseClassMenu() {   // 0x005afa00
     pMenu->PerformLayout(1);
     UI_ScrollPane_UpdateScrollBars(pMenu);
     pMenu = UI_FindMenu(g_idMenuChooseClass);
-    if (pMenu && g_pWorldController->m_pMenuController->m_pMenuInputController->m_abUnknownA0[2]) {
+    if (pMenu && g_pWorldController->m_pMenuController->m_pMenuInputController->m_bChargenClassDone) {
         pMenu->TimingUpdate();
         PropertyKey kOk;
         kOk.m_id = g_idMenuChooseClass_Okbutton;

@@ -38,7 +38,8 @@ extern UI_ID g_idMenuMap_note_marker;           // 0x007d469c
 extern UI_ID g_idMenuMap_object;                // 0x007d45dc
 extern UI_ID g_idMenuMap_cell;                  // 0x007d46d8
 extern UI_ID g_idMenuMap_uncovered;             // 0x007d45c0
-bool __cdecl FUN_005edec0(float fX, float fY, void* pCell, int iA, int iB);   // 0x005edec0
+// Whether the local map shows a place; -1 to look up its cell's square. Working name.
+bool __cdecl UI_IsMapPositionUncovered(float fX, float fY, void* pCell, int iSquareX, int iSquareY);   // 0x005edec0
 
 static inline bool IsDisabled(const Reference* pReference) {
     return (pReference->m_uiObjectFlags >> 11) & 1;
@@ -56,7 +57,7 @@ void UI_UncoverMapDoor(Element* pElement) {     // 0x005eddd0
             PropertyKey kCell = *(PropertyKey*)&g_idMenuMap_cell;
             void* pCell = pElement->GetProperty(kCell, 8, 0, 0).m_pPointer;
             if (!pDoor->GetDeleted() && !IsDisabled(pDoor)) {
-                if (FUN_005edec0(kPosition.x, kPosition.y, pCell, -1, -1)) {
+                if (UI_IsMapPositionUncovered(kPosition.x, kPosition.y, pCell, -1, -1)) {
                     pElement->SetFlag57F2(1);
                     PropertyValue kYes;
                     kYes.m_iInteger = UI_PROPERTY_TRUE;
@@ -76,11 +77,11 @@ bool UI_DispatchOptionsKey(int iA, int iB, int iC, int iD, int iE) {   // 0x005f
     Element* pMenu;
     int iState = UI_GetMessageBoxButton();
     if (iState == 0) {
-        g_pWorldController->m_pMenuController->m_pMenuInputController->m_abUnknownA0[3] = true;
-        g_pWorldController->m_pMenuController->m_pMenuInputController->m_abUnknownA0[4] = true;
-        g_pWorldController->m_pMenuController->m_pMenuInputController->m_abUnknownA0[1] = true;
-        g_pWorldController->m_pMenuController->m_pMenuInputController->m_abUnknownA0[2] = true;
-        g_pWorldController->m_pMenuController->m_pMenuInputController->m_abUnknownA0[0] = true;
+        g_pWorldController->m_pMenuController->m_pMenuInputController->m_bChargenRaceSexDone = true;
+        g_pWorldController->m_pMenuController->m_pMenuInputController->m_bChargenBirthsignDone = true;
+        g_pWorldController->m_pMenuController->m_pMenuInputController->m_bUnknownA1 = true;
+        g_pWorldController->m_pMenuController->m_pMenuInputController->m_bChargenClassDone = true;
+        g_pWorldController->m_pMenuController->m_pMenuInputController->m_bChargenNameDone = true;
         UI_StartNewGame(iA, iB, iC, iD, iE);
         pMenu = UI_FindMenu(g_idMenuOptions);
         if (pMenu) {

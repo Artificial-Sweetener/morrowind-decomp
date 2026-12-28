@@ -119,7 +119,7 @@ void AIPlanner::ClearCollidingReference() {
     MobileActor* pMobile = m_pMobileActor;
     if (pMobile) {
         unsigned int uiFlags = pMobile->m_uiActorFlags & ~0x200000;
-        pMobile->m_iUnknown230 = 1;
+        pMobile->m_iSettleFrames = 1;
         pMobile->m_uiActorFlags = uiFlags;
         pMobile->m_pCollidingReference = 0;
     }

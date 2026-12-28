@@ -1,14 +1,14 @@
 // Small Element accessors for the child offsets and the inherited limits.
 #include <game/ui.h>
 
-int Element::GetUnknown104() {
-    return (m_pParent && m_iUnknown104 == (int)UI_PROPERTY_INHERIT) ? m_pParent->GetUnknown104()
-        : (m_iUnknown104 < 0 ? 0x3FFFFFFF : m_iUnknown104);
+int Element::GetMaxWidth() {
+    return (m_pParent && m_iMaxWidth == (int)UI_PROPERTY_INHERIT) ? m_pParent->GetMaxWidth()
+        : (m_iMaxWidth < 0 ? 0x3FFFFFFF : m_iMaxWidth);
 }
 
-int Element::GetUnknown108() {
-    return (m_pParent && m_iUnknown108 == (int)UI_PROPERTY_INHERIT) ? m_pParent->GetUnknown108()
-        : (m_iUnknown108 < 0 ? 0x3FFFFFFF : m_iUnknown108);
+int Element::GetMaxHeight() {
+    return (m_pParent && m_iMaxHeight == (int)UI_PROPERTY_INHERIT) ? m_pParent->GetMaxHeight()
+        : (m_iMaxHeight < 0 ? 0x3FFFFFFF : m_iMaxHeight);
 }
 
 void Element::SetChildOffsetX(int iValue) {
@@ -31,13 +31,13 @@ void Element::SetChildOffsetY(int iValue) {
 
 void Element::SetPositionX(int iValue) {
     if (m_iPositionX != iValue) m_bFlagPosChanged = true;
-    m_iUnknown094 += iValue - m_iPositionX;
+    m_iCachedOffsetX += iValue - m_iPositionX;
     m_iPositionX = iValue;
 }
 
 void Element::SetPositionY(int iValue) {
     if (m_iPositionY != iValue) m_bFlagPosChanged = true;
-    m_iUnknown098 += iValue - m_iPositionY;
+    m_iCachedOffsetY += iValue - m_iPositionY;
     m_iPositionY = iValue;
 }
 

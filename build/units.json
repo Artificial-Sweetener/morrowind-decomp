@@ -5941,11 +5941,11 @@
         },
         {
           "address": "0x0058a750",
-          "name": "?GetUnknown104@Element@@QAEHXZ"
+          "name": "?GetMaxWidth@Element@@QAEHXZ"
         },
         {
           "address": "0x0058a780",
-          "name": "?GetUnknown108@Element@@QAEHXZ"
+          "name": "?GetMaxHeight@Element@@QAEHXZ"
         }
       ]
     },
@@ -5955,27 +5955,27 @@
       "functions": [
         {
           "address": "0x0041d1b0",
-          "name": "?GetInheritedWidth@Element@@QAEHXZ"
+          "name": "?GetResolvedWidth@Element@@QAEHXZ"
         },
         {
           "address": "0x0041d1e0",
-          "name": "?GetInheritedHeight@Element@@QAEHXZ"
+          "name": "?GetResolvedHeight@Element@@QAEHXZ"
         },
         {
           "address": "0x0058a2c0",
-          "name": "?GetUnknown0FC@Element@@QAEHXZ"
+          "name": "?GetMinWidth@Element@@QAEHXZ"
         },
         {
           "address": "0x0058a2f0",
-          "name": "?GetUnknown100@Element@@QAEHXZ"
+          "name": "?GetMinHeight@Element@@QAEHXZ"
         },
         {
           "address": "0x0058a7b0",
-          "name": "?GetUnknown10C@Element@@QAEHXZ"
+          "name": "?GetInheritedWidth@Element@@QAEHXZ"
         },
         {
           "address": "0x0058a7e0",
-          "name": "?GetUnknown110@Element@@QAEHXZ"
+          "name": "?GetInheritedHeight@Element@@QAEHXZ"
         }
       ]
     },

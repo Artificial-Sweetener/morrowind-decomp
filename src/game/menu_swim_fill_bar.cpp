@@ -30,7 +30,7 @@ void __cdecl UI_UpdateSwimFillBar() {   // 0x00630190
         UI_SetBarValue(pBar, (Property)(unsigned short)g_idPartFillbar_red, 1.0f);
         UI_SetBarValue(pBar, (Property)(unsigned short)g_idPartFillbar_green, 0.0f);
         UI_SetBarValue(pBar, (Property)(unsigned short)g_idPartFillbar_blue, 0.0f);
-        pBar->Get58(g_idPartFillbar_colorbar_ptr)->m_fUnknown118 = 1.0f;
+        pBar->Get58(g_idPartFillbar_colorbar_ptr)->m_fWidthProportional = 1.0f;
         UI_SetBarValue(pMenu, (Property)(unsigned short)g_idMenuSwimFillBar_pulse, fPhase);
     } else {
         UI_SetBarValue(pBar, (Property)(unsigned short)g_idPartFillbar_red, 0.0f);

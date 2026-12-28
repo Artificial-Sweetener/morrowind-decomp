@@ -47,6 +47,6 @@ void Reference::EnsureScriptDataIsInstanced() {
 tail:
     int iType = pBaseObject->m_kObjectType.Get();
     if (iType == 0x41455243 || iType == 0x544E4F43 || iType == 0x5F43504E) {
-        ((Actor*)pBaseObject)->m_kInventory.FUN_0049a2b0();
+        ((Actor*)pBaseObject)->m_kInventory.CreateScriptedItemData();
     }
 }

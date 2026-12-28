@@ -91,7 +91,7 @@ void MobileSpellProjectile::UpdateVisuals() {   // 0x00574ba0
 // Finds what the projectile hits in the next step: land, water and objects.
 void MobileProjectile::GatherCollisions(float fDeltaTime) {   // 0x005735e0
     m_fCollisionDeltaTime = fDeltaTime;
-    m_sUnknown24 = 0;
+    m_sBlockingCollisions = 0;
     if (IsActive(this) && GetActorBit(MOBILE_BIT_COLLISION_ACTIVE) && g_pWorldController->m_bCollisionEnabled
         && m_pCollisionGroup && GetActorBit(3) && m_usMovementFlags > MOVEMENT_ANY_DIRECTION) {
         UpdateVisuals();

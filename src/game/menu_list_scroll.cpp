@@ -15,7 +15,7 @@ bool __cdecl UI_SaveMenuGeometry(Element* pElement, int iA, int iB, int iC, Elem
 void __cdecl UI_HyperTextReflow(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00641730
 
 static inline int GetPaneWidth(Element* pPane) {
-    if (pPane->m_pParent && pPane->m_iWidth == UI_PROPERTY_INHERIT) return pPane->m_pParent->GetInheritedWidth();
+    if (pPane->m_pParent && pPane->m_iWidth == UI_PROPERTY_INHERIT) return pPane->m_pParent->GetResolvedWidth();
     return abs(pPane->m_iWidth);
 }
 

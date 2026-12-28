@@ -8,9 +8,9 @@
 #include <ni/NiNode.h>
 
 // An actor that stands still and does nothing can't run into anything.
-// m_ucUnknown98 is the animation group it plays.
+// m_ucAnimGroupMovement is the animation group it plays.
 static inline bool NeedsCollisions(MobileActor* pActor) {
-    return pActor->GetAnimationController()->m_ucUnknown98 > 0x11
+    return pActor->GetAnimationController()->m_ucAnimGroupMovement > 0x11
         || (pActor->IsDyingOrDeadAnim() && pActor->m_kActionData.m_ucAnimStateAttack != ATTACK_STATE_DEAD)
         || pActor->m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_CORPSE_FLOATING_UP
         || pActor->IsAttackingOrCasting()
@@ -25,7 +25,7 @@ static inline bool NeedsCollisions(MobileActor* pActor) {
 // The last IsActor() has no effect, as in the original.
 void MobileObject::GatherCollisions(float fDeltaTime) {   // 0x00560ee0
     m_fCollisionDeltaTime = fDeltaTime;
-    m_sUnknown24 = 0;
+    m_sBlockingCollisions = 0;
     if (IsActive(this) && GetActorBit(MOBILE_BIT_COLLISION_ACTIVE) && g_pWorldController->m_bCollisionEnabled && m_pCollisionGroup) {
         if ((GetActorBit(3) && m_usMovementFlags > MOVEMENT_ANY_DIRECTION)
             || (IsActor() && NeedsCollisions((MobileActor*)this))) {

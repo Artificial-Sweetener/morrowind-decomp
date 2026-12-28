@@ -51,7 +51,7 @@ bool CollisionResolver::Object2000(MobileObject* pMobile, Collision* pCollision,
     bool bTooSteep = !IsWalkable(kNormal);
     NiPoint3 kInFront(0.0f, 0.0f, 0.0f);
     if (IntersectPlane(kEnd, kNormal, kPoint, kNormal, &kInFront)) {
-        if (bTooSteep) pMobile->m_sUnknown24++;
+        if (bTooSteep) pMobile->m_sBlockingCollisions++;
         {
             CollisionVector kDifference(kInFront.x - kPoint.x, kInFront.y - kPoint.y, kInFront.z - kPoint.z);
             CopyPoint(&kLeft, &kDifference);
@@ -123,10 +123,10 @@ bool CollisionResolver::ObjectGround(MobileObject* pMobile, Collision* pCollisio
                 kSlanted = kNormal;
                 kNormal.z = 0.0f;
                 if (IsNearZero(kNormal.UnitizeInPlace())) kNormal = kSlanted;
-                pMobile->m_sUnknown24++;
+                pMobile->m_sBlockingCollisions++;
             }
         } else {
-            pMobile->m_sUnknown24++;
+            pMobile->m_sBlockingCollisions++;
         }
     }
     NiPoint3 kInFront(0.0f, 0.0f, 0.0f);
@@ -147,14 +147,14 @@ bool CollisionResolver::ObjectGround(MobileObject* pMobile, Collision* pCollisio
                 if (!(IsDoor(pCollision->m_pColliderRef->m_pBaseObject) && !pCollision->m_pColliderRef->GetAttachedTravelDestination())
                     && pMobile->m_usMovementFlags <= (MOVEMENT_TURN_LEFT | MOVEMENT_TURN_RIGHT)) {
                     bTooSteep = false;
-                    pMobile->m_sUnknown24--;
+                    pMobile->m_sBlockingCollisions--;
                 } else {
                     ((MobileActor*)pMobile)->m_kCollision1D4 = *pCollision;
                 }
             }
             break;
         }
-        if (bTooSteep && pCollision->m_ucProcessingState) pMobile->m_sUnknown24--;
+        if (bTooSteep && pCollision->m_ucProcessingState) pMobile->m_sBlockingCollisions--;
         bTooSteep = false;
     } while (false);
     return bTooSteep;
@@ -188,7 +188,7 @@ bool CollisionResolver::ObjectFalling(MobileObject* pMobile, Collision* pCollisi
     NiPoint3 kInFront(0.0f, 0.0f, 0.0f);
     do {
         if (IntersectPlane(kEnd, kNormal, kPoint, kNormal, &kInFront)) {
-            if (bTooSteep) pMobile->m_sUnknown24++;
+            if (bTooSteep) pMobile->m_sBlockingCollisions++;
             SetDifference(kLeft, kInFront, kPoint);
             ScalePoint(kTaken, kTaken.Normalize() * STEP_FACTOR);
             CopyPoint(&kVelocity, &((kTaken + kLeft) / pMobile->m_fCollisionDeltaTime));
@@ -235,7 +235,7 @@ bool CollisionResolver::ObjectSwimming(MobileObject* pMobile, Collision* pCollis
     NiPoint3 kInFront(0.0f, 0.0f, 0.0f);
     do {
         if (IntersectPlane(kEnd, kNormal, kPoint, kNormal, &kInFront)) {
-            if (bTooSteep) pMobile->m_sUnknown24++;
+            if (bTooSteep) pMobile->m_sBlockingCollisions++;
             SetDifference(kLeft, kInFront, kPoint);
             float fLength = kTaken.Normalize() * STEP_FACTOR;
             CopyPoint(&kTaken, &(kTaken * fLength));
