@@ -29,14 +29,14 @@ void MobileActor::ActivateAbilities() {   // 0x0052c9b0
         Spell* pSpell = (Spell*)pNode->m_pData;
         ACTIVATE_IF_CONSTANT(pSpell)
     }
-    if (m_cActorType == 1 || m_cActorType == 2) {
+    if (m_cActorType == ACTOR_TYPE_NPC || m_cActorType == ACTOR_TYPE_PLAYER) {
         IteratedList* pAbilities = GetActorBaseInline()->GetRace()->GetAbilitiesList();
         for (pNode = pAbilities->GetFirst(); pNode != pAbilities->GetEnd(); pNode = pAbilities->GetNext()) {
             Spell* pSpell = (Spell*)pNode->m_pData;
             ACTIVATE_IF_CONSTANT(pSpell)
         }
     }
-    if (m_cActorType == 2 && PLAYER_BIRTHSIGN) {
+    if (m_cActorType == ACTOR_TYPE_PLAYER && PLAYER_BIRTHSIGN) {
         for (pNode = GetList(PLAYER_BIRTHSIGN)->GetFirst(); pNode != GetList(PLAYER_BIRTHSIGN)->GetEnd();
              pNode = GetList(PLAYER_BIRTHSIGN)->GetNext()) {
             Spell* pSpell = (Spell*)pNode->m_pData;

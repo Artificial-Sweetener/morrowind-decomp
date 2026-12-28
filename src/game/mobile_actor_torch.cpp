@@ -19,12 +19,12 @@ void MobileActor::BurnOutLight() {   // 0x00525100
         BaseObject* pLight = m_pTorchSlot->m_pObject;
         ItemData* pItemData = m_pTorchSlot->m_pItemData;
         InventoryTile* pTile = 0;
-        if (m_cActorType == 2) pTile = g_pWorldController->m_pInventoryData->FindTileForItem(pLight, pItemData, 2);
+        if (m_cActorType == ACTOR_TYPE_PLAYER) pTile = g_pWorldController->m_pInventoryData->FindTileForItem(pLight, pItemData, 2);
         GetActorBaseInline()->UnequipItem(pLight, true, this, true, pItemData);
         GetActorBaseInline()->m_kInventory.RemoveItemCount(this, pLight, pItemData, 1, false);
         m_pReference->UpdateShield();
         m_pReference->RemoveLightAttachment();
-        if (m_cActorType == 2) {
+        if (m_cActorType == ACTOR_TYPE_PLAYER) {
             g_bUpdateInventoryImage = false;
             g_pWorldController->m_pInventoryData->RemoveTile(pTile, false);
             UI_UpdateInventoryTiles();

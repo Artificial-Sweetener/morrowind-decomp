@@ -4,8 +4,6 @@
 
 extern UI_ID g_idMenuInputSave;                 // 0x007d381c
 extern UI_ID g_idMenuJournal;                   // 0x007d3dc0
-extern bool g_bUnknown7D5DD4;                   // 0x007d5dd4
-extern bool g_bUnknown7D3E14;                   // 0x007d3e14
 
 void UI_CloseSaveMenu();   // 0x00611600
 void UI_ShowOptionsMenu();   // 0x005feb30
@@ -18,7 +16,7 @@ bool UI_CloseInputSaveMenu() {
     if (pMenu) {
         delete pMenu;
     }
-    g_bUnknown7D5DD4 = false;
+    g_bSaveTooltipOff = false;
     UI_CloseSaveMenu();
     UI_ShowOptionsMenu();
     return true;
@@ -28,7 +26,7 @@ bool UI_CloseJournalMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuJournal);
     bool bHadRequest = pMenu->m_iUpdateReqTimestamp != 0;
     pMenu->TimingUpdate();
-    g_bUnknown7D3E14 = false;
+    g_bJournalShowsQuests = false;
     UI_JournalShowBookmarkButtons();
     UI_ShowJournalTopicLetters();
     if (!bHadRequest && pMenu->m_iUpdateReqTimestamp) pMenu->PerformLayout(1);

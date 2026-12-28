@@ -83,9 +83,9 @@ void MobileActor::ResolveCollisions() {   // 0x00525230
         return;
     }
     if (!IsActiveInline()) return;
-    bool bWasSliding = GetMovementBit(15);
-    bool bWasFalling = GetMovementBit(14);
-    if (!GetMovementBit(11) && !GetMovementBit(13)) m_uiActorFlags |= MOBILE_FLAG_ON_LAND;
+    bool bWasSliding = GetMovementBit(MOVEMENT_BIT_SLIDING);
+    bool bWasFalling = GetMovementBit(MOVEMENT_BIT_FALLING);
+    if (!GetMovementBit(MOVEMENT_BIT_SWIMMING) && !GetMovementBit(MOVEMENT_BIT_FLYING)) m_uiActorFlags |= MOBILE_FLAG_ON_LAND;
     else m_uiActorFlags &= ~MOBILE_FLAG_ON_LAND;
     SetActorFlags(2, false);
     m_kCollision1D4.m_bValid = false;
@@ -122,20 +122,20 @@ void MobileActor::ResolveCollisions() {   // 0x00525230
     if (!bBlocked && m_cActorType == ACTOR_TYPE_PLAYER) g_usPlayerStepBackCount = 0;
 
     m_uiActorFlags &= ~MOBILE_FLAG_MOVEMENT_CHANGED;
-    if ((GetMovementBit(14) && !bWasFalling) || (!GetMovementBit(14) && bWasFalling)
-        || (GetMovementBit(15) && !bWasSliding) || (!GetMovementBit(15) && bWasSliding)
-        || (GetMovementBit(11) && !IsSwimmingDeep(this)) || (!GetMovementBit(11) && IsSwimmingDeep(this))) {
+    if ((GetMovementBit(MOVEMENT_BIT_FALLING) && !bWasFalling) || (!GetMovementBit(MOVEMENT_BIT_FALLING) && bWasFalling)
+        || (GetMovementBit(MOVEMENT_BIT_SLIDING) && !bWasSliding) || (!GetMovementBit(MOVEMENT_BIT_SLIDING) && bWasSliding)
+        || (GetMovementBit(MOVEMENT_BIT_SWIMMING) && !IsSwimmingDeep(this)) || (!GetMovementBit(MOVEMENT_BIT_SWIMMING) && IsSwimmingDeep(this))) {
         m_uiActorFlags |= MOBILE_FLAG_MOVEMENT_CHANGED;
         m_usNextMovementFlags = m_usMovementFlags;
-        if (GetMovementBit(14) && !bWasFalling) m_usNextMovementFlags = m_usMovementFlags | MOVEMENT_FALLING;
-        else if (!GetMovementBit(14) && bWasFalling) m_usNextMovementFlags = m_usMovementFlags & ~MOVEMENT_FALLING;
-        if (GetMovementBit(15) && !bWasSliding) m_usNextMovementFlags |= MOVEMENT_SLIDING;
-        else if (!GetMovementBit(15) && bWasSliding) m_usNextMovementFlags &= ~MOVEMENT_SLIDING;
-        if (!GetMovementBit(11) && IsSwimmingDeep(this)) m_usNextMovementFlags |= MOVEMENT_SWIMMING;
-        else if (GetActorBit(21) || (GetMovementBit(11) && !IsSwimmingDeep(this))) m_usNextMovementFlags &= ~MOVEMENT_SWIMMING;
+        if (GetMovementBit(MOVEMENT_BIT_FALLING) && !bWasFalling) m_usNextMovementFlags = m_usMovementFlags | MOVEMENT_FALLING;
+        else if (!GetMovementBit(MOVEMENT_BIT_FALLING) && bWasFalling) m_usNextMovementFlags = m_usMovementFlags & ~MOVEMENT_FALLING;
+        if (GetMovementBit(MOVEMENT_BIT_SLIDING) && !bWasSliding) m_usNextMovementFlags |= MOVEMENT_SLIDING;
+        else if (!GetMovementBit(MOVEMENT_BIT_SLIDING) && bWasSliding) m_usNextMovementFlags &= ~MOVEMENT_SLIDING;
+        if (!GetMovementBit(MOVEMENT_BIT_SWIMMING) && IsSwimmingDeep(this)) m_usNextMovementFlags |= MOVEMENT_SWIMMING;
+        else if (GetActorBit(MOBILE_BIT_GROUND_COLLISION) || (GetMovementBit(MOVEMENT_BIT_SWIMMING) && !IsSwimmingDeep(this))) m_usNextMovementFlags &= ~MOVEMENT_SWIMMING;
     }
 
-    if (m_cActorType == ACTOR_TYPE_PLAYER && GetMovementBit(12) && m_pActorAnimationController->m_iShouldJump == 2) {
+    if (m_cActorType == ACTOR_TYPE_PLAYER && GetMovementBit(MOVEMENT_BIT_JUMPING) && m_pActorAnimationController->m_iShouldJump == 2) {
         MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer();
         pPlayer->ExerciseSkill(SKILL_ACROBATICS, GetProgress(g_pDataHandler->m_pNonDynamicData->GetSkill(SKILL_ACROBATICS), 0));
         m_pActorAnimationController->m_iShouldJump = 0;

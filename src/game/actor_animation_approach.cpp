@@ -18,7 +18,7 @@ bool ActorAnimationController::TurnToward(NiPoint3* pFrom, NiPoint3* pTo, bool b
     if (fStep < 64.0f) fStep = 64.0f;
     float fDistance = (float)fabs(pFrom->y - pTo->y) + (float)fabs(pFrom->x - pTo->x);
     if (!bExact) {
-        if (!m_pMobileActor->GetMovementBit(9)) {
+        if (!m_pMobileActor->GetMovementBit(MOVEMENT_BIT_RUNNING)) {
             if (m_fSpeedMultiplier < 1.0f) m_fSpeedMultiplier = 1.0f;
             float fFactor = 1.0f;
             if (m_fSpeedMultiplier > 2.0f) fFactor = 0.5f;
@@ -28,7 +28,7 @@ bool ActorAnimationController::TurnToward(NiPoint3* pFrom, NiPoint3* pTo, bool b
                 if (m_fSpeedMultiplier < 0.7f) m_fSpeedMultiplier = 0.7f;
             }
         }
-        if (m_pMobileActor->m_cActorType == 0) {
+        if (m_pMobileActor->m_cActorType == ACTOR_TYPE_CREATURE) {
             fDistance = fDistance - GetModelDepth(m_pMobileActor) * 0.5f;
             if (fDistance < 0.0f) fDistance = 0.0f;
         }

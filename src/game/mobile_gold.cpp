@@ -38,7 +38,7 @@ void MobileActor::ModGoldHeld(int iAmount) {
             if (!pStack || pStack->m_iCount > 0) pInventory->AddItemCount(this, g_pGoldItem, iAmount, 0);
         }
     }
-    if (m_cActorType == 2) {
+    if (m_cActorType == ACTOR_TYPE_PLAYER) {
         ItemStack* pStack = pInventory->FindItemStack(g_pGoldItem);
         if (pStack && pStack->m_iCount <= 0) {
             iAmount = pStack->m_iCount;

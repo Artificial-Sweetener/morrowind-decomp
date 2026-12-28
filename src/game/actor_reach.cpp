@@ -34,7 +34,7 @@ bool CanReachActor(MobileActor* pActor, MobileActor* pTarget, float fRange) {   
     if (!pActor || !pTarget) return false;
     NiPoint3 kFrom = *pActor->GetReferencePosition();
     NiPoint3 kTo = *pTarget->GetReferencePosition();
-    if (pActor->GetActorBit(16)) {
+    if (pActor->GetActorBit(MOBILE_BIT_IN_COMBAT)) {
         if (IsInStrikingRange(pActor, pTarget, &fRange, 0)) {
             CombatSession* pSession = pActor->m_pCombatSession;
             if (pSession) {

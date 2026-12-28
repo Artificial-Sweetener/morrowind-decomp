@@ -17,7 +17,7 @@ void MobileActor::StartCombat(MobileActor* pTarget) {   // 0x00530470
         return;
     }
     bool bPlayerAtPeace = false;
-    if (m_cActorType == 2 && !GetActorBit(15)) {
+    if (m_cActorType == ACTOR_TYPE_PLAYER && !GetActorBit(MOBILE_BIT_COMMANDED)) {
         bPlayerAtPeace = true;
     } else {
         if (!m_cReturnStage) {
@@ -45,7 +45,7 @@ void MobileActor::StartCombat(MobileActor* pTarget) {   // 0x00530470
     if (m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_WAIT) m_kActionData.m_ucAnimStateAttack = ATTACK_STATE_IDLE;
     if (!m_pCombatSession) m_pCombatSession = new CombatSession(this);
     ApplyEquippedConstantEffectEnchantments();
-    if (m_cActorType == 1) PlayVoiceover(5);
+    if (m_cActorType == ACTOR_TYPE_NPC) PlayVoiceover(5);
     if (!m_kActionData.m_pTarget) m_kActionData.m_pTarget = pTarget;
     MobileActor* pCurrent = m_kActionData.m_pTarget;
     if (pCurrent) {

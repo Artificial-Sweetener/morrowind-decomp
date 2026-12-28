@@ -342,18 +342,32 @@ enum MobileActorFlag {
     MOBILE_FLAG_PLAYER_DETECTED = 0x40000000
 };
 
-// The numbers of some of these bits, for GetActorBit (MWSE FlagBit).
+// The numbers of these bits, for GetActorBit (MWSE FlagBit).
 enum MobileActorFlagBit {
     MOBILE_BIT_OBJECT_COLLISION_KEPT = 1,   // working name: m_kCollision1D4 is with an object; the land does not replace it
     MOBILE_BIT_ACTIVE_IN_SIMULATION = 2,
+    MOBILE_BIT_AFFECTED_BY_GRAVITY = 4,
+    MOBILE_BIT_COLLISION_ACTIVE = 5,
     MOBILE_BIT_USES_UNION_BV = 8,
+    MOBILE_BIT_WEREWOLF = 10,
+    MOBILE_BIT_UNDERWATER = 11,
+    MOBILE_BIT_TALKED_TO = 12,
+    MOBILE_BIT_WEAPON_DRAWN = 13,
+    MOBILE_BIT_SPELL_READIED = 14,
+    MOBILE_BIT_COMMANDED = 15,
     MOBILE_BIT_IN_COMBAT = 16,
+    MOBILE_BIT_ATTACKED = 17,
     MOBILE_BIT_STUNTED_MAGICKA = 18,
     MOBILE_BIT_GROUND_COLLISION = 21,
-    MOBILE_BIT_STATS_LOADED = 26
+    MOBILE_BIT_ON_LAND = 22,
+    MOBILE_BIT_PUSHED_ASIDE = 23,
+    MOBILE_BIT_STATS_LOADED = 26,
+    MOBILE_BIT_CRITTABLE = 27,
+    MOBILE_BIT_IDLE_ANIM = 28,
+    MOBILE_BIT_PLAYER_HIDDEN = 29,
+    MOBILE_BIT_PLAYER_DETECTED = 30
 };
 
-// How a mobile moves (MWSE ActorMovement).
 // MobileActor::m_cActorType.
 enum ActorType {
     ACTOR_TYPE_CREATURE = 0,
@@ -361,6 +375,7 @@ enum ActorType {
     ACTOR_TYPE_PLAYER = 2
 };
 
+// How a mobile moves (MWSE ActorMovement).
 enum MobileMovementFlag {
     MOVEMENT_FORWARD = 0x1,
     MOVEMENT_BACK = 0x2,
@@ -379,9 +394,20 @@ enum MobileMovementFlag {
     MOVEMENT_SLIDING = 0x8000
 };
 
-// The numbers of some of these bits, for GetMovementBit.
+// The numbers of these bits, for GetMovementBit.
 enum MobileMovementBit {
+    MOVEMENT_BIT_FORWARD = 0,
     MOVEMENT_BIT_BACK = 1,
+    MOVEMENT_BIT_LEFT = 2,
+    MOVEMENT_BIT_RIGHT = 3,
+    MOVEMENT_BIT_TURN_LEFT = 4,
+    MOVEMENT_BIT_TURN_RIGHT = 5,
+    MOVEMENT_BIT_WALKING = 8,
+    MOVEMENT_BIT_RUNNING = 9,
+    MOVEMENT_BIT_SNEAKING = 10,
+    MOVEMENT_BIT_SWIMMING = 11,
+    MOVEMENT_BIT_JUMPING = 12,
+    MOVEMENT_BIT_FLYING = 13,
     MOVEMENT_BIT_FALLING = 14,
     MOVEMENT_BIT_SLIDING = 15
 };

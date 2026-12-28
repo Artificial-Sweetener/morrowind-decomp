@@ -14,9 +14,9 @@ void ActorAnimationController::PlayIdle(int iIdle, bool bExact) {   // 0x0053ded
     if (m_pMobileActor->m_pReadiedWeapon && m_pMobileActor->m_pReadiedWeapon->m_pObject->m_kObjectType.Get() == OBJECT_TYPE_WEAPON
         && ((Weapon*)m_pMobileActor->m_pReadiedWeapon->m_pObject)->m_cWeaponType == 10 && m_pMobileActor->GetFlagWeaponDrawn()) {
         m_ucUnknown99 = ANIM_GROUP_IDLE_CROSSBOW;
-    } else if (m_pMobileActor->GetMovementBit(10) && m_pAnimationData->HasAnimGroupLayer(ANIM_GROUP_IDLE_SNEAK)) {
+    } else if (m_pMobileActor->GetMovementBit(MOVEMENT_BIT_SNEAKING) && m_pAnimationData->HasAnimGroupLayer(ANIM_GROUP_IDLE_SNEAK)) {
         m_ucUnknown99 = ANIM_GROUP_IDLE_SNEAK;
-    } else if (m_pMobileActor->Is3rdPerson() && m_pMobileActor->GetMovementBit(11)
+    } else if (m_pMobileActor->Is3rdPerson() && m_pMobileActor->GetMovementBit(MOVEMENT_BIT_SWIMMING)
                && m_pAnimationData->HasAnimGroupLayer(ANIM_GROUP_IDLE_SWIM)) {
         m_ucUnknown99 = ANIM_GROUP_IDLE_SWIM;
     } else if (m_pMobileActor->GetFlagSpellReadied()) {
@@ -52,7 +52,7 @@ void ActorAnimationController::OnActorDeath() {   // 0x0053f120
     case ANIM_GROUP_SWIM_DEATH_KNOCK_OUT:
         return;
     }
-    if (m_pMobileActor->GetMovementBit(11)) {
+    if (m_pMobileActor->GetMovementBit(MOVEMENT_BIT_SWIMMING)) {
         if (m_pMobileActor->IsKnockedDown()) {
             m_ucUnknown98 = ANIM_GROUP_SWIM_DEATH_KNOCK_DOWN;
         } else if (m_pMobileActor->IsKnockedOut()) {
@@ -78,7 +78,7 @@ void ActorAnimationController::OnActorDeath() {   // 0x0053f120
             else m_ucUnknown98 = ANIM_GROUP_DEATH_1;
         }
     }
-    if (m_pMobileActor->m_cActorType == 2) {
+    if (m_pMobileActor->m_cActorType == ACTOR_TYPE_PLAYER) {
         m_pMobileActor->m_kActionData.m_ucAnimStateAttack = ATTACK_STATE_DYING;
         m_pAnimationData = m_pMobileActor->GetAnimationAttachment();
         g_pWorldController->m_pMagicInstanceController->m_bFlagNoProcess = true;

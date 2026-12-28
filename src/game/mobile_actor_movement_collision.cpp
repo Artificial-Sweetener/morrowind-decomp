@@ -76,7 +76,7 @@ void MobileActor::HandleMovementCollision(bool bForce) {   // 0x005259f0
     if (m_kActionData.m_ucAnimStateAttack != ATTACK_STATE_DEAD && m_kActionData.m_ucAnimStateAttack != ATTACK_STATE_DYING &&
         IsAboveWaterSurface(this) && pCell) {
         SetFootHeight(pCell->GetWaterLevel() - 1.0f);
-        if (!GetMovementBit(13)) {
+        if (!GetMovementBit(MOVEMENT_BIT_FLYING)) {
             SetOnGround(this);
             WaterImpact(false);
             SetWalking(true);
@@ -121,21 +121,21 @@ void MobileActor::HandleMovementCollision(bool bForce) {   // 0x005259f0
         g_pDataHandler->GetLandHeightAtPosition(&m_pReference->m_kPosition, &fLandHeight);
         if (fLandHeight > m_pReference->m_kPosition.z) {
             SetFootHeight(fLandHeight + 2.0f);
-            if (!GetMovementBit(13) && !GetMovementBit(11)) SetOnGround(this);
+            if (!GetMovementBit(MOVEMENT_BIT_FLYING) && !GetMovementBit(MOVEMENT_BIT_SWIMMING)) SetOnGround(this);
         }
     }
 
     if (GetActorBit(MOBILE_BIT_GROUND_COLLISION)) {
-        if ((GetMovementBit(14) || GetMovementBit(12)) && m_cActorType != ACTOR_TYPE_CREATURE) {
+        if ((GetMovementBit(MOVEMENT_BIT_FALLING) || GetMovementBit(MOVEMENT_BIT_JUMPING)) && m_cActorType != ACTOR_TYPE_CREATURE) {
             if (FindCell(this) && (GetCell()->m_uiCellFlags & CELL_FLAG_HAS_WATER) && m_pReference->m_kPosition.z < GetCurrentWaterLevel()) {
                 PlayLandingSound(this, g_pWorldController->m_pSoundDefaultLandWater);
             } else {
                 PlayLandingSound(this, g_pWorldController->m_pSoundDefaultLand);
             }
         }
-        if (GetMovementBit(14)) JumpingFalling(false);
-        if (GetMovementBit(12)) SetJumping(false);
-        if (!GetMovementBit(15)) m_afVelocity[2] = 0.0f;
+        if (GetMovementBit(MOVEMENT_BIT_FALLING)) JumpingFalling(false);
+        if (GetMovementBit(MOVEMENT_BIT_JUMPING)) SetJumping(false);
+        if (!GetMovementBit(MOVEMENT_BIT_SLIDING)) m_afVelocity[2] = 0.0f;
     }
 
     if (bForce) {

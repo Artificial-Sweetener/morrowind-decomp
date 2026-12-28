@@ -25,7 +25,7 @@ static inline bool CanShootAtTarget(MobileActor* pActor, const NiPoint3* pFrom, 
 // Picks a target and an action, and carries the action out as far as possible
 // this frame. Without a way to see the target the actor pursues it instead.
 void MobileActor::UpdateCombat() {   // 0x00559120
-    if (!GetActorBit(16)) {
+    if (!GetActorBit(MOBILE_BIT_IN_COMBAT)) {
         m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
         return;
     }
@@ -144,7 +144,7 @@ void MobileActor::UpdateCombat() {   // 0x00559120
         StandStill(this);
     }
     if (m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_FLEE) return;
-    if (GetMovementBit(0) || GetMovementBit(13) || GetMovementBit(11)) {
+    if (GetMovementBit(MOVEMENT_BIT_FORWARD) || GetMovementBit(MOVEMENT_BIT_FLYING) || GetMovementBit(MOVEMENT_BIT_SWIMMING)) {
         // Meant to be the way it moves, but it is the position that is scaled.
         NiPoint3 kStep = *GetReferencePosition();
         float fFrameTime = g_pWorldController->m_fDeltaTime;

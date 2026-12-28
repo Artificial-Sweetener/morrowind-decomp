@@ -11,7 +11,7 @@ static inline Actor* GetActorObject(MobileActor* pActor) { return (Actor*)pActor
 // A corpse that falls or floats up still moves. For the player this is only
 // used when flag 15 is not set.
 void MobileActor::UpdateBehavior() {   // 0x00521ce0
-    if (m_cActorType == 2 && GetActorBit(15)) return;
+    if (m_cActorType == ACTOR_TYPE_PLAYER && GetActorBit(MOBILE_BIT_COMMANDED)) return;
     if (m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_CORPSE_FLOATING_UP &&
         m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_CORPSE_FALLING && IsDyingOrDeadAnim()) {
         return;

@@ -4,7 +4,7 @@
 #include <game/world_controller.h>
 
 bool MobileActor::CountsHitAsHostile(MobileActor* pAttacker) {
-    if (m_cActorType == 2 && pAttacker->m_cActorType != 2) {
+    if (m_cActorType == ACTOR_TYPE_PLAYER && pAttacker->m_cActorType != ACTOR_TYPE_PLAYER) {
         if (GetFriendlyActorList()->Contains(pAttacker) && pAttacker->m_cFriendlyFireHitCount < 4) {
             if (pAttacker->m_cFriendlyFireHitCount++ < 3) return false;
         }
@@ -15,7 +15,7 @@ bool MobileActor::CountsHitAsHostile(MobileActor* pAttacker) {
 
 void MobileActor::TakeDamage(float fDamage, bool bIsPlayerAttack) {
     if (IsDyingOrDeadAnim()) return;
-    if (m_cActorType == 2 && (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_GOD_MODE)) return;
+    if (m_cActorType == ACTOR_TYPE_PLAYER && (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_GOD_MODE)) return;
     HitStunTestAndReportCrime(fDamage, ApplyHealthDamage(fDamage, bIsPlayerAttack, true, true));
 }
 

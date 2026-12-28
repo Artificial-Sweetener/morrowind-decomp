@@ -91,10 +91,10 @@ int MobileNPC::GetDispositionRaw() {
 void MobileObject::SetSlopeSliding(bool bSliding) {
     if (bSliding) {
         m_usMovementFlags |= 0x8000;
-        if (!GetActorBit(4)) SetUseAirPhysicsFlag();
+        if (!GetActorBit(MOBILE_BIT_AFFECTED_BY_GRAVITY)) SetUseAirPhysicsFlag();
     } else {
         m_usMovementFlags &= ~0x8000;
-        if (GetActorBit(4) && !GetMovementBit(14)) ClearUseAirPhysicsFlag();
+        if (GetActorBit(MOBILE_BIT_AFFECTED_BY_GRAVITY) && !GetMovementBit(MOVEMENT_BIT_FALLING)) ClearUseAirPhysicsFlag();
     }
 }
 
@@ -114,13 +114,13 @@ void MobileObject::SetLevitating(bool bLevitating) {
     if (IsActor() && ((MobileActor*)this)->m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_CORPSE_FALLING) bBlocked = true;
     if (bLevitating && !bBlocked) {
         m_usMovementFlags |= 0x2000;
-        if (GetActorBit(4)) ClearUseAirPhysicsFlag();
+        if (GetActorBit(MOBILE_BIT_AFFECTED_BY_GRAVITY)) ClearUseAirPhysicsFlag();
         SetConstantVelocity(NiPoint3::ZERO);
-        if (GetMovementBit(14)) JumpingFalling(false);
-        if (GetMovementBit(12)) SetJumping(false);
+        if (GetMovementBit(MOVEMENT_BIT_FALLING)) JumpingFalling(false);
+        if (GetMovementBit(MOVEMENT_BIT_JUMPING)) SetJumping(false);
     } else {
         m_usMovementFlags &= ~0x2000;
-        if (!GetMovementBit(11)) JumpingFalling(true);
+        if (!GetMovementBit(MOVEMENT_BIT_SWIMMING)) JumpingFalling(true);
     }
 }
 

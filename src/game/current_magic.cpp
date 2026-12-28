@@ -73,7 +73,7 @@ void MobileActor::UseItem(BaseObject* pObject, ItemData* pItemData) {   // 0x005
         pSource->m_pGeneric = kStack.m_pObject;
         g_pWorldController->m_pMagicInstanceController->ActivateSpell(m_pReference, &kStack, pSource);
         GetActorBaseInline()->m_kInventory.RemoveItemCount(this, pObject, pItemData, 1, true);
-        if (m_cActorType == 2) UI_UpdateInventoryWindowTitle();
+        if (m_cActorType == ACTOR_TYPE_PLAYER) UI_UpdateInventoryWindowTitle();
         operator delete(pSource);
     } else if (pObject->m_kObjectType.Get() == OBJECT_TYPE_MISC_ITEM || pObject->m_kObjectType.Get() == OBJECT_TYPE_BOOK
         || pObject->m_kObjectType.Get() == OBJECT_TYPE_WEAPON || pObject->m_kObjectType.Get() == OBJECT_TYPE_ARMOR

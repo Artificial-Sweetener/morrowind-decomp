@@ -81,7 +81,7 @@ void ActorAnimationController::StartAttackAnimation(float fSwing) {   // 0x00541
     if (iHit != -1) m_fHitTiming = m_pAnimationData->GetActionTiming(m_ucAttackAnimGroup, iHit);
     if (iMinHit != -1) m_fMinHitTiming = m_pAnimationData->GetActionTiming(m_ucAttackAnimGroup, iMinHit);
     m_fStartTime = m_pAnimationData->GetActionTiming(m_ucAttackAnimGroup, iStart);
-    if (m_pMobileActor->m_cActorType == 1 && m_pMobileActor->m_kActionData.m_pTarget->m_cActorType != 0) {
+    if (m_pMobileActor->m_cActorType == ACTOR_TYPE_NPC && m_pMobileActor->m_kActionData.m_pTarget->m_cActorType != ACTOR_TYPE_CREATURE) {
         int iOdds = g_pWorldController->GetGameSettingValue(GMST_iVoiceAttackOdds);
         if (TES3_Rand(0) % 100 < iOdds) m_pMobileActor->PlayVoiceover(5);
     }

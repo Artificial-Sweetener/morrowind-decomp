@@ -65,11 +65,11 @@ class ItemData;
 // volatile: the original reads every type byte separately (no combined loads).
 extern volatile char g_acScriptParamTypes[10];   // 0x007ceb90: working name
 extern int g_aiScriptParamValues[10];        // 0x007ce9a4: working name
-// The button labels of a MessageBox with buttons; DAT_007cebc8 is set
-// when there are any.
+// The button labels of a MessageBox with buttons, and how many there are. AIWander
+// puts its idle chances in the same place. Working names.
 extern const char* g_apcScriptMessageButtons[10];   // 0x007ce9f0: working name
-extern int DAT_007cebc8;                     // 0x007cebc8
-extern char DAT_007cebdc;                    // 0x007cebdc: running from the console
+extern int g_iScriptMessageButtonCount;      // 0x007cebc8
+extern bool g_bScriptFromConsole;            // 0x007cebdc: working name; the line was typed in the console
 // One buffer, read in three ways: as text (a format, a file or a cell name),
 // as the Sound, Reference or record that the script names, and as a typed
 // reference with the type at +5 and the (unaligned) object at +7.
@@ -85,10 +85,10 @@ extern NiPoint3 g_kScriptParamOrientation;   // 0x007ceb08: working name
 extern int DAT_007cebb8;                     // 0x007cebb8: grid x operand
 extern int DAT_007cebbc;                     // 0x007cebbc: grid y operand
 // The animation group operand of PlayGroup and LoopGroup, their start flag
-// and the loop count.
-extern unsigned char DAT_007a91c0;           // 0x007a91c0
-extern int DAT_007cebe0;                     // 0x007cebe0
-extern int DAT_007cebd8;                     // 0x007cebd8
+// and the loop count. Working names.
+extern unsigned char g_ucScriptParamAnimGroup;   // 0x007a91c0
+extern int g_iScriptParamAnimStartFlag;      // 0x007cebe0
+extern int g_iScriptParamAnimLoopCount;      // 0x007cebd8
 
 // The scene node of the running reference, as the script functions use
 // it (NiAVObject layout).
@@ -109,8 +109,9 @@ public:
 
 // The rotation Move and Rotate work on.
 extern NiMatrix3 g_kScriptRotation;          // 0x007ce970: working name
-// The speed or angle operand of Move, Rotate and their kin.
-extern float DAT_007cebac;                   // 0x007cebac
+// The number operand of the commands that take one: a speed, an angle, a scale or
+// the new value of a statistic. Working name.
+extern float g_fScriptParamValue;            // 0x007cebac
 
 // IsPlainWorldReference (0x004f7210; that out-of-line copy is matched from
 // src/game/object_type_checks.cpp). Inline: Move expands it, and the budget
@@ -188,8 +189,8 @@ static inline Reference* GetSoundReference(ScriptNode* pSceneNode) {
 // read twice (the compiler keeps it in a register), the reference's
 // disabled flag (0x800) in between. Working names.
 static inline bool IsMobileActive(MobileActor* pMobile) {
-    if (pMobile->GetActorBit(2) && pMobile->m_pReference && pMobile->m_pReference->GetDisabled()) return false;
-    return pMobile->GetActorBit(2);
+    if (pMobile->GetActorBit(MOBILE_BIT_ACTIVE_IN_SIMULATION) && pMobile->m_pReference && pMobile->m_pReference->GetDisabled()) return false;
+    return pMobile->GetActorBit(MOBILE_BIT_ACTIVE_IN_SIMULATION);
 }
 
 // AudioController::GetEffectsVolume (0x0050e410; that out-of-line copy is
@@ -263,8 +264,8 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
                 GetFloatParam(7), GetFloatParam(8), GetFloatParam(9));
         MobileNPC* pPlayer = (MobileNPC*)g_pWorldController->GetMobilePlayer();
         ((Font*)g_pWorldController->m_apFonts[0])->SubstituteTextMacros(pPlayer->GetNPCInstance(), pcBuffer);
-        if (!DAT_007cebc8) {
-            if (DAT_007cebdc) {
+        if (!g_iScriptMessageButtonCount) {
+            if (g_bScriptFromConsole) {
                 ConsolePrintf(g_pWorldController, g_pcSubstitutedText);
             } else {
                 UI_ShowMessageBox(g_pcSubstitutedText, 0, true);
@@ -309,7 +310,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             fResult = SquareRoot(fDistance);
         }
     printDistance:
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x001].m_pcName, fResult);
         }
         break;
@@ -323,7 +324,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
                 fResult = !g_pDataHandler->GetSoundPlaying(pSound, pTarget) ? 0.0f : 1.0f;
             }
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x188].m_pcName, fResult);
         }
         break;
@@ -484,7 +485,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             kVelocity.x = g_kScriptRotation.GetEntry(0, 0);
             kVelocity.y = g_kScriptRotation.GetEntry(1, 0);
             kVelocity.z = g_kScriptRotation.GetEntry(2, 0);
-            ScaleInPlace(kVelocity, DAT_007cebac);
+            ScaleInPlace(kVelocity, g_fScriptParamValue);
             NiPoint3 kDelta = g_pWorldController->GetDeltaTime() * kVelocity;
             g_kScriptParamPosition.x = kDelta.x + g_kScriptParamPosition.x;
             g_kScriptParamPosition.y = kDelta.y + g_kScriptParamPosition.y;
@@ -495,7 +496,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             kVelocity.x = g_kScriptRotation.GetEntry(0, 1);
             kVelocity.y = g_kScriptRotation.GetEntry(1, 1);
             kVelocity.z = g_kScriptRotation.GetEntry(2, 1);
-            ScaleInPlace(kVelocity, DAT_007cebac);
+            ScaleInPlace(kVelocity, g_fScriptParamValue);
             NiPoint3 kDelta = g_pWorldController->GetDeltaTime() * kVelocity;
             g_kScriptParamPosition.x = kDelta.x + g_kScriptParamPosition.x;
             g_kScriptParamPosition.y = kDelta.y + g_kScriptParamPosition.y;
@@ -506,7 +507,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             kVelocity.x = g_kScriptRotation.GetEntry(0, 2);
             kVelocity.y = g_kScriptRotation.GetEntry(1, 2);
             kVelocity.z = g_kScriptRotation.GetEntry(2, 2);
-            ScaleInPlace(kVelocity, DAT_007cebac);
+            ScaleInPlace(kVelocity, g_fScriptParamValue);
             NiPoint3 kDelta = g_pWorldController->GetDeltaTime() * kVelocity;
             g_kScriptParamPosition.x = kDelta.x + g_kScriptParamPosition.x;
             g_kScriptParamPosition.y = kDelta.y + g_kScriptParamPosition.y;
@@ -536,15 +537,15 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         g_kScriptParamPosition = *pSceneNode->GetLocalTranslate();
         switch (cCharParam) {
         case 'X':
-            kVelocity.x = DAT_007cebac;
+            kVelocity.x = g_fScriptParamValue;
             g_kScriptParamPosition.x += g_pWorldController->GetDeltaTime() * kVelocity.x;
             break;
         case 'Y':
-            kVelocity.y = DAT_007cebac;
+            kVelocity.y = g_fScriptParamValue;
             g_kScriptParamPosition.y += g_pWorldController->GetDeltaTime() * kVelocity.y;
             break;
         case 'Z':
-            kVelocity.z = DAT_007cebac;
+            kVelocity.z = g_fScriptParamValue;
             g_kScriptParamPosition.z += g_pWorldController->GetDeltaTime() + kVelocity.z;   // sic: + for z
             break;
         }
@@ -565,17 +566,17 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         NiPoint3* pAngles = DAT_007cebec->GetOrCreateOrientationFromAttachment();
         switch (cCharParam) {
         case 'X':
-            pAngles->x += g_pWorldController->GetDeltaTime() * DAT_007cebac * 0.017453292f;
+            pAngles->x += g_pWorldController->GetDeltaTime() * g_fScriptParamValue * 0.017453292f;
             while (pAngles->x >= 6.2831855f) pAngles->x -= 6.2831855f;
             while (pAngles->x < 0.0f) pAngles->x += 6.2831855f;
             break;
         case 'Y':
-            pAngles->y += g_pWorldController->GetDeltaTime() * DAT_007cebac * 0.017453292f;
+            pAngles->y += g_pWorldController->GetDeltaTime() * g_fScriptParamValue * 0.017453292f;
             while (pAngles->y >= 6.2831855f) pAngles->y -= 6.2831855f;
             while (pAngles->y < 0.0f) pAngles->y += 6.2831855f;
             break;
         case 'Z':
-            pAngles->z += g_pWorldController->GetDeltaTime() * DAT_007cebac * 0.017453292f;
+            pAngles->z += g_pWorldController->GetDeltaTime() * g_fScriptParamValue * 0.017453292f;
             while (pAngles->z >= 6.2831855f) pAngles->z -= 6.2831855f;
             while (pAngles->z < 0.0f) pAngles->z += 6.2831855f;
             break;
@@ -596,13 +597,13 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         g_kScriptRotation = *pSceneNode->GetLocalRotation();
         switch (cCharParam) {
         case 'X':
-            kTurn.MakeXRotation(g_pWorldController->GetDeltaTime() * DAT_007cebac * 0.017453292f);
+            kTurn.MakeXRotation(g_pWorldController->GetDeltaTime() * g_fScriptParamValue * 0.017453292f);
             break;
         case 'Y':
-            kTurn.MakeYRotation(g_pWorldController->GetDeltaTime() * DAT_007cebac * 0.017453292f);
+            kTurn.MakeYRotation(g_pWorldController->GetDeltaTime() * g_fScriptParamValue * 0.017453292f);
             break;
         case 'Z':
-            kTurn.MakeZRotation(g_pWorldController->GetDeltaTime() * DAT_007cebac * 0.017453292f);
+            kTurn.MakeZRotation(g_pWorldController->GetDeltaTime() * g_fScriptParamValue * 0.017453292f);
             break;
         }
         g_kScriptRotation = kTurn * g_kScriptRotation;
@@ -623,7 +624,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         } else {
             fResult = -1.0f;
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x1AC].m_pcName, fResult);
         }
         break;
@@ -637,7 +638,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         case 'Y': fResult = g_kScriptParamPosition.y; break;
         case 'Z': fResult = g_kScriptParamPosition.z; break;
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x00A].m_pcName, fResult);
         }
         break;
@@ -647,9 +648,9 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (!pSceneNode) break;
         g_kScriptParamPosition = *pSceneNode->GetLocalTranslate();
         switch (cCharParam) {
-        case 'X': g_kScriptParamPosition.x = DAT_007cebac; break;
-        case 'Y': g_kScriptParamPosition.y = DAT_007cebac; break;
-        case 'Z': g_kScriptParamPosition.z = DAT_007cebac; break;
+        case 'X': g_kScriptParamPosition.x = g_fScriptParamValue; break;
+        case 'Y': g_kScriptParamPosition.y = g_fScriptParamValue; break;
+        case 'Z': g_kScriptParamPosition.z = g_fScriptParamValue; break;
         }
         pSceneNode->SetLocalTranslate(g_kScriptParamPosition);
         if (!DAT_007cebec || !DAT_007cebec->GetAttachedAnimationData()) {
@@ -669,7 +670,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             case 'Z': fResult = DAT_007cebec->GetPlacement()->m_kPosition.z; break;
             }
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x00E].m_pcName, fResult);
         }
         break;
@@ -687,7 +688,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             fResult = DAT_007cebec->GetAttachedOrientation().z * 57.295776f;
             break;
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x00C].m_pcName, fResult);
         }
         break;
@@ -696,13 +697,13 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // SetAngle
         switch (cCharParam) {
         case 'X':
-            DAT_007cebec->GetOrCreateOrientationFromAttachment()->x = DAT_007cebac * 0.017453292f;
+            DAT_007cebec->GetOrCreateOrientationFromAttachment()->x = g_fScriptParamValue * 0.017453292f;
             break;
         case 'Y':
-            DAT_007cebec->GetOrCreateOrientationFromAttachment()->y = DAT_007cebac * 0.017453292f;
+            DAT_007cebec->GetOrCreateOrientationFromAttachment()->y = g_fScriptParamValue * 0.017453292f;
             break;
         case 'Z':
-            DAT_007cebec->GetOrCreateOrientationFromAttachment()->z = DAT_007cebac * 0.017453292f;
+            DAT_007cebec->GetOrCreateOrientationFromAttachment()->z = g_fScriptParamValue * 0.017453292f;
             break;
         }
         if (!pSceneNode) break;
@@ -719,7 +720,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         case 'Y': fResult = DAT_007cebec->GetPlacement()->m_kOrientation.y * 57.295776f; break;
         case 'Z': fResult = DAT_007cebec->GetPlacement()->m_kOrientation.z * 57.295776f; break;
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x00F].m_pcName, fResult);
         }
         break;
@@ -747,7 +748,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1011: {   // 0x005070cd
         // GetCurrentTime
         fResult = g_pWorldController->m_pGvarGameHour->GetFloatValue();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x011].m_pcName, fResult);
         }
         break;
@@ -755,7 +756,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1012: {   // 0x00507103
         // GetSecondsPassed
         fResult = g_pWorldController->GetDeltaTime();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x012].m_pcName, fResult);
         }
         break;
@@ -770,13 +771,13 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // PlayGroup
         if (!DAT_007cebec || !DAT_007cebec->GetAttachedAnimationData()) break;
         if (pMobile) {
-            if (!DAT_007a91c0) {
+            if (!g_ucScriptParamAnimGroup) {
                 pMobile->SetFlagBit28(false);
             } else {
                 pMobile->SetFlagBit28(true);
             }
         }
-        DAT_007cebec->GetAttachedAnimationData()->PlayAnimationGroupForIndex(DAT_007a91c0, 0, DAT_007cebe0, -1);
+        DAT_007cebec->GetAttachedAnimationData()->PlayAnimationGroupForIndex(g_ucScriptParamAnimGroup, 0, g_iScriptParamAnimStartFlag, -1);
         if (!DAT_007cebdd) DAT_007cebec->SetObjectModified(true);
         break;
     }
@@ -784,13 +785,13 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // LoopGroup
         if (!DAT_007cebec || !DAT_007cebec->GetAttachedAnimationData()) break;
         if (pMobile) {
-            if (!DAT_007a91c0) {
+            if (!g_ucScriptParamAnimGroup) {
                 pMobile->SetFlagBit28(false);
             } else {
                 pMobile->SetFlagBit28(true);
             }
         }
-        DAT_007cebec->GetAttachedAnimationData()->PlayAnimationGroupForIndex(DAT_007a91c0, 0, DAT_007cebe0, DAT_007cebd8);
+        DAT_007cebec->GetAttachedAnimationData()->PlayAnimationGroupForIndex(g_ucScriptParamAnimGroup, 0, g_iScriptParamAnimStartFlag, g_iScriptParamAnimLoopCount);
         if (!DAT_007cebdd) DAT_007cebec->SetObjectModified(true);
         break;
     }
@@ -864,7 +865,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             if (!pScript) break;
         }
         fResult = g_pWorldController->IsGlobalScriptRunning(pScript);
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.0f", g_akScriptFunctions[0x01D].m_pcName, fResult);
         }
         break;
@@ -872,7 +873,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x101F: {   // 0x0050748c
         // CellChanged
         fResult = g_pDataHandler->GetCellChanged();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.0f", g_akScriptFunctions[0x01F].m_pcName, fResult);
         }
         break;
@@ -880,7 +881,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1020: {   // 0x005074de
         // MenuMode
         fResult = g_pWorldController->GetMenuMode();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.0f", g_akScriptFunctions[0x020].m_pcName, fResult);
         }
         break;
@@ -899,7 +900,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x11B0: {   // 0x0050756d
         // GetPCVisionBonus
         fResult = g_pWorldController->GetMobilePlayer()->GetNightEye();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x1B0].m_pcName, fResult);
         }
         break;
@@ -908,7 +909,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // GetStrength ... GetLuck
         if (!pMobile) break;
         fResult = pMobile->GetAttribute(((int)uiOpCode - 0x1023) / 3)->GetCurrent();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[iFunction].m_pcName, fResult);
         }
         break;
@@ -917,7 +918,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // GetBlock ... GetHandToHand
         if (!pMobile) break;
         fResult = pMobile->GetSkillStatistic(((int)uiOpCode - 0x103B) / 3)->GetCurrent();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[iFunction].m_pcName, fResult);
         }
         break;
@@ -929,7 +930,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         } else if (DAT_007cebec) {
             fResult = (float)DAT_007cebec->GetPlacement()->m_pBaseObject->GetDurability();
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x08C].m_pcName, fResult);
         }
         break;
@@ -938,7 +939,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // GetHealthGetRatio
         if (!pMobile) break;
         fResult = pMobile->GetHealthStatistic()->GetNormalized();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x154].m_pcName, fResult);
         }
         break;
@@ -947,7 +948,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // GetMagicka
         if (!pMobile) break;
         fResult = pMobile->GetMagickaStatistic()->GetCurrent();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x08F].m_pcName, fResult);
         }
         break;
@@ -956,7 +957,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // GetFatigue
         if (!pMobile) break;
         fResult = pMobile->GetFatigueStatistic()->GetCurrent();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x092].m_pcName, fResult);
         }
         break;
@@ -966,7 +967,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (!DAT_007cebf4) break;
         if (DAT_007cebf4->m_kObjectType.Get() != OBJECT_TYPE_NPC) break;
         fResult = (float)DAT_007cebf4->GetReputation();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x095].m_pcName, fResult);
         }
         break;
@@ -980,7 +981,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         } else {
             fResult = (float)((NPC*)DAT_007cebf4)->CalculateDisposition(true);
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x098].m_pcName, fResult);
         }
         break;
@@ -988,7 +989,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x109B: {   // 0x0050781c
         // GetPCCrimeLevel
         fResult = (float)g_pWorldController->GetMobilePlayer()->GetBounty();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x09B].m_pcName, fResult);
         }
         break;
@@ -1015,7 +1016,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // GetScale
         if (!DAT_007cebec) break;
         fResult = DAT_007cebec->GetScale();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x18D].m_pcName, fResult);
         }
         break;
@@ -1023,7 +1024,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x118E: {   // 0x00507929
         // SetScale
         if (!DAT_007cebec) break;
-        float fScale = DAT_007cebac;
+        float fScale = g_fScriptParamValue;
         DAT_007cebec->SetScale(fScale, false);
         if (!DAT_007cebdd) DAT_007cebec->SetObjectModified(true);
         break;
@@ -1031,7 +1032,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x118F: {   // 0x0050794a
         // ModScale
         if (!DAT_007cebec) break;
-        double dScale = DAT_007cebec->GetScale() + DAT_007cebac;
+        double dScale = DAT_007cebec->GetScale() + g_fScriptParamValue;
         DAT_007cebec->SetScale((float)dScale, false);
         if (!DAT_007cebdd) DAT_007cebec->SetObjectModified(true);
         break;
@@ -1039,7 +1040,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1190: {   // 0x00507979
         // GetWaterLevel
         fResult = g_pDataHandler->GetCurrentCell()->GetWaterLevel();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x190].m_pcName, fResult);
         }
         break;
@@ -1048,7 +1049,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // SetWaterLevel
         Cell* pCell = g_pDataHandler->GetCurrentCell();
         float fOldLevel = pCell->GetWaterLevel();
-        float fNewLevel = DAT_007cebac;
+        float fNewLevel = g_fScriptParamValue;
         pCell->SetWaterLevel(fNewLevel);
         g_pDataHandler->UpdateWater();
         AdjustActorsForWaterLevel(fNewLevel - fOldLevel);
@@ -1057,15 +1058,15 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1192: {   // 0x00507a00
         // ModWaterLevel
         Cell* pCell = g_pDataHandler->GetCurrentCell();
-        pCell->SetWaterLevel(pCell->GetWaterLevel() + DAT_007cebac);
+        pCell->SetWaterLevel(pCell->GetWaterLevel() + g_fScriptParamValue);
         g_pDataHandler->UpdateWater();
-        AdjustActorsForWaterLevel(DAT_007cebac);
+        AdjustActorsForWaterLevel(g_fScriptParamValue);
         break;
     }
     case 0x1193: {   // 0x00507a44
         // EnableLevitation
         g_pWorldController->m_bFlagLevitationDisabled = false;
-        if (DAT_007cebdc) ConsolePrintf(g_pWorldController, "Levitate : Enabled");
+        if (g_bScriptFromConsole) ConsolePrintf(g_pWorldController, "Levitate : Enabled");
         break;
     }
     case 0x1194: {   // 0x00507a76
@@ -1081,7 +1082,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             }
         }
         g_pWorldController->m_bFlagLevitationDisabled = true;
-        if (DAT_007cebdc) ConsolePrintf(g_pWorldController, "Levitate : Disabled");
+        if (g_bScriptFromConsole) ConsolePrintf(g_pWorldController, "Levitate : Disabled");
         break;
     }
     case 0x1197: {   // 0x00507b4f
@@ -1093,7 +1094,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
                 fResult = (float)((Weapon*)pStack->m_pObject)->GetWeaponData()->m_cWeaponType;
             }
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x197].m_pcName, fResult);
         }
         break;
@@ -1111,7 +1112,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
                 }
             }
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x198].m_pcName, fResult);
         }
         break;
@@ -1125,7 +1126,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
                 if (pActor->GetEquippedItem(pItem)) fResult = 1.0f;
             }
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x199].m_pcName, fResult);
         }
         break;
@@ -1134,7 +1135,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // GetAttackBonus ... GetBlindness
         if (!pMobile) break;
         fResult = (float)pMobile->GetEffectAttribute(((int)uiOpCode - 0x10A2) / 3);
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[iFunction].m_pcName, fResult);
         }
         break;
@@ -1143,7 +1144,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // GetWaterBreathing ... GetSuperJump
         if (!pMobile) break;
         fResult = (float)pMobile->GetEffectAttribute(((int)uiOpCode - 0x1167) / 3 + 13);
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[iFunction].m_pcName, fResult);
         }
         break;
@@ -1152,7 +1153,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // SetStrength ... SetLuck
         if (!pMobile) break;
         int iAttribute = ((int)uiOpCode - 0x1024) / 3;
-        pMobile->GetAttribute(iAttribute)->SetBaseAndCurrent(DAT_007cebac);
+        pMobile->GetAttribute(iAttribute)->SetBaseAndCurrent(g_fScriptParamValue);
         pMobile->CalcDerivedStats(pMobile->GetAttribute(iAttribute));
         if (pMobile == (MobileActor*)g_pWorldController->GetMobilePlayer()) {
             UI_UpdateEncumbrance();
@@ -1163,7 +1164,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x103C: case 0x103F: case 0x1042: case 0x1045: case 0x1048: case 0x104B: case 0x104E: case 0x1051: case 0x1054: case 0x1057: case 0x105A: case 0x105D: case 0x1060: case 0x1063: case 0x1066: case 0x1069: case 0x106C: case 0x106F: case 0x1072: case 0x1075: case 0x1078: case 0x107B: case 0x107E: case 0x1081: case 0x1084: case 0x1087: case 0x108A: {   // 0x00507d85
         // SetBlock ... SetHandToHand
         if (!pMobile) break;
-        pMobile->GetSkillStatistic(((int)uiOpCode - 0x103C) / 3)->SetBaseAndCurrent(DAT_007cebac);
+        pMobile->GetSkillStatistic(((int)uiOpCode - 0x103C) / 3)->SetBaseAndCurrent(g_fScriptParamValue);
         if (pMobile == (MobileActor*)g_pWorldController->GetMobilePlayer()) UI_UpdateStatsPane();
         break;
     }
@@ -1172,7 +1173,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (DAT_007cec0c != 1 && DAT_007cebec) {
             if (!DAT_007cebec->GetAttachedItemData() || DAT_007cebec->GetAttachedItemData()->m_pScript != this) {
                 int iOldHealth = DAT_007cebec->GetPlacement()->m_pBaseObject->GetDurability();
-                DAT_007cebec->GetPlacement()->m_pBaseObject->SetDurability((int)DAT_007cebac);
+                DAT_007cebec->GetPlacement()->m_pBaseObject->SetDurability((int)g_fScriptParamValue);
                 if (iOldHealth != DAT_007cebec->GetPlacement()->m_pBaseObject->GetDurability()) {
                     DAT_007cebec->GetPlacement()->m_pBaseObject->SetObjectModified(true);
                     if (DAT_007cebec->GetPlacement()->m_pBaseObject->IsActorInstance()) {
@@ -1182,7 +1183,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             }
         }
         if (!pMobile) break;
-        pMobile->GetHealthStatistic()->SetBaseAndCurrent(DAT_007cebac);
+        pMobile->GetHealthStatistic()->SetBaseAndCurrent(g_fScriptParamValue);
         if (pMobile->GetHealthStatistic()->GetCurrent() <= 1.0f && !pMobile->IsDyingOrDeadAnim()) {
             if (pMobile->IsActive()) pMobile->GetAnimationController()->OnActorDeath();
             pMobile->RetireMagic();
@@ -1202,7 +1203,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1090: {   // 0x00507fb0
         // SetMagicka
         if (!pMobile) break;
-        pMobile->GetMagickaStatistic()->SetBaseAndCurrent(DAT_007cebac);
+        pMobile->GetMagickaStatistic()->SetBaseAndCurrent(g_fScriptParamValue);
         if (pMobile == (MobileActor*)g_pWorldController->GetMobilePlayer()) {
             UpdateMagickaFillBar(pMobile->GetMagickaStatistic()->GetCurrent(), pMobile->GetMagickaStatistic()->GetBase());
         }
@@ -1211,7 +1212,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1093: {   // 0x00508012
         // SetFatigue
         if (!pMobile) break;
-        pMobile->GetFatigueStatistic()->SetBaseAndCurrent(DAT_007cebac);
+        pMobile->GetFatigueStatistic()->SetBaseAndCurrent(g_fScriptParamValue);
         if (pMobile->GetFatigueStatistic()->GetCurrent() <= 0.0f) {
             pMobile->m_kActionData.SetAnimStateAttack(ATTACK_STATE_KNOCKED_OUT);
             pMobile->GetReference()->SetActionFlag(ACTION_FLAG_ON_KNOCKOUT);
@@ -1224,7 +1225,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1096: {   // 0x00508051
         // SetReputation
         if (DAT_007cebf4->m_kObjectType.Get() != OBJECT_TYPE_NPC) break;
-        DAT_007cebf4->SetReputation((int)DAT_007cebac);
+        DAT_007cebf4->SetReputation((int)g_fScriptParamValue);
         if (!DAT_007cebdd) DAT_007cebf4->SetObjectModified(true);
         if (pMobileNPC && pMobileNPC->GetActorType() == 2) UI_UpdateStatsPane();
         break;
@@ -1232,7 +1233,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1099: {   // 0x005080ad
         // SetDisposition
         if (DAT_007cebf4->m_kObjectType.Get() != OBJECT_TYPE_NPC) break;
-        DAT_007cebf4->SetDispositionRaw((int)DAT_007cebac);
+        DAT_007cebf4->SetDispositionRaw((int)g_fScriptParamValue);
         if (!DAT_007cebdd) DAT_007cebf4->SetObjectModified(true);
         Element* pMenu = UI_FindMenu(g_idMenuDialog);
         if (pMenu && pMobileNPC && UI_GetServiceActor() == pMobile) {
@@ -1243,36 +1244,36 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     }
     case 0x109C: {   // 0x005080ee
         // SetPCCrimeLevel
-        g_pWorldController->GetMobilePlayer()->SetBounty((int)DAT_007cebac);
+        g_pWorldController->GetMobilePlayer()->SetBounty((int)g_fScriptParamValue);
         break;
     }
     case 0x10A3: case 0x10A6: case 0x10A9: case 0x10AC: case 0x10AF: case 0x10B2: case 0x10B5: case 0x10B8: case 0x10BB: case 0x10BE: case 0x10C1: case 0x10C4: case 0x10C7: {   // 0x00508111
         // SetAttackBonus ... SetBlindness
         if (!pMobile) break;
-        pMobile->SetEffectAttribute(((int)uiOpCode - 0x10A3) / 3, (int)DAT_007cebac);
+        pMobile->SetEffectAttribute(((int)uiOpCode - 0x10A3) / 3, (int)g_fScriptParamValue);
         break;
     }
     case 0x1168: case 0x116B: case 0x116E: case 0x1171: case 0x1174: case 0x1177: case 0x117A: case 0x117D: case 0x1180: case 0x1183: case 0x1186: {   // 0x00508149
         // SetWaterBreathing ... SetSuperJump
         if (!pMobile) break;
-        pMobile->SetEffectAttribute(((int)uiOpCode - 0x1168) / 3 + 13, (int)DAT_007cebac);
+        pMobile->SetEffectAttribute(((int)uiOpCode - 0x1168) / 3 + 13, (int)g_fScriptParamValue);
         break;
     }
     case 0x11B1: {   // 0x00508183
         // SetPCVisionBonus
-        g_pWorldController->GetMobilePlayer()->SetNightEye(DAT_007cebac);
+        g_pWorldController->GetMobilePlayer()->SetNightEye(g_fScriptParamValue);
         break;
     }
     case 0x11B2: {   // 0x0050818c
         // ModPCVisionBonus
-        float fNightEye = g_pWorldController->GetMobilePlayer()->GetNightEye() + DAT_007cebac;
+        float fNightEye = g_pWorldController->GetMobilePlayer()->GetNightEye() + g_fScriptParamValue;
         g_pWorldController->GetMobilePlayer()->SetNightEye(fNightEye);
         break;
     }
     case 0x1025: case 0x1028: case 0x102B: case 0x102E: case 0x1031: case 0x1034: case 0x1037: case 0x103A: {   // 0x005081c4
         // ModStrength ... ModLuck
         if (!pMobile) break;
-        ((SkillStatistic*)pMobile->GetAttribute(((int)uiOpCode - 0x1025) / 3))->ModSkillCapped(DAT_007cebac, true, true);
+        ((SkillStatistic*)pMobile->GetAttribute(((int)uiOpCode - 0x1025) / 3))->ModSkillCapped(g_fScriptParamValue, true, true);
         int iAttribute = ((int)uiOpCode - 0x1024) / 3;
         pMobile->CalcDerivedStats(pMobile->GetAttribute(iAttribute));
         if (pMobile == (MobileActor*)g_pWorldController->GetMobilePlayer()) {
@@ -1284,14 +1285,14 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x103D: case 0x1040: case 0x1043: case 0x1046: case 0x1049: case 0x104C: case 0x104F: case 0x1052: case 0x1055: case 0x1058: case 0x105B: case 0x105E: case 0x1061: case 0x1064: case 0x1067: case 0x106A: case 0x106D: case 0x1070: case 0x1073: case 0x1076: case 0x1079: case 0x107C: case 0x107F: case 0x1082: case 0x1085: case 0x1088: case 0x108B: {   // 0x00508218
         // ModBlock ... ModHandToHand
         if (!pMobile) break;
-        pMobile->GetSkillStatistic(((int)uiOpCode - 0x103D) / 3)->ModSkillCapped(DAT_007cebac, true, true);
+        pMobile->GetSkillStatistic(((int)uiOpCode - 0x103D) / 3)->ModSkillCapped(g_fScriptParamValue, true, true);
         if (pMobile == (MobileActor*)g_pWorldController->GetMobilePlayer()) UI_UpdateStatsPane();
         break;
     }
     case 0x108E: {   // 0x00508258
         // ModHealth
         if (!pMobile) break;
-        ((SkillStatistic*)pMobile->GetHealthStatistic())->ModSkillCapped(DAT_007cebac, true, false);
+        ((SkillStatistic*)pMobile->GetHealthStatistic())->ModSkillCapped(g_fScriptParamValue, true, false);
         if (pMobile->GetHealthStatistic()->GetCurrent() <= 1.0f) {
             if (pMobile->IsActive()) pMobile->GetAnimationController()->OnActorDeath();
             ActionData* pAction = &pMobile->m_kActionData;
@@ -1309,7 +1310,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1091: {   // 0x00508338
         // ModMagicka
         if (!pMobile) break;
-        ((SkillStatistic*)pMobile->GetMagickaStatistic())->ModSkillCapped(DAT_007cebac, true, false);
+        ((SkillStatistic*)pMobile->GetMagickaStatistic())->ModSkillCapped(g_fScriptParamValue, true, false);
         if (pMobile == (MobileActor*)g_pWorldController->GetMobilePlayer()) {
             UpdateMagickaFillBar(pMobile->GetMagickaStatistic()->GetCurrent(), pMobile->GetMagickaStatistic()->GetBase());
         }
@@ -1318,7 +1319,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1094: {   // 0x0050835e
         // ModFatigue
         if (!pMobile) break;
-        ((SkillStatistic*)pMobile->GetFatigueStatistic())->ModSkillCapped(DAT_007cebac, false, false);
+        ((SkillStatistic*)pMobile->GetFatigueStatistic())->ModSkillCapped(g_fScriptParamValue, false, false);
         if (pMobile->GetFatigueStatistic()->GetCurrent() <= 0.0f) {
             pMobile->m_kActionData.SetAnimStateAttack(ATTACK_STATE_KNOCKED_OUT);
             pMobile->GetReference()->SetActionFlag(ACTION_FLAG_ON_KNOCKOUT);
@@ -1331,7 +1332,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1132: {   // 0x00508383
         // ModCurrentHealth
         if (!pMobile) break;
-        pMobile->GetHealthStatistic()->ModCurrentWithCaps(DAT_007cebac, true, true, false);
+        pMobile->GetHealthStatistic()->ModCurrentWithCaps(g_fScriptParamValue, true, true, false);
         if (pMobile->GetHealthStatistic()->GetCurrent() <= 1.0f) {
             if (pMobile->IsActive()) pMobile->GetAnimationController()->OnActorDeath();
             ActionData* pAction = &pMobile->m_kActionData;
@@ -1349,7 +1350,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1133: {   // 0x00508465
         // ModCurrentMagicka
         if (!pMobile) break;
-        pMobile->GetMagickaStatistic()->ModCurrentWithCaps(DAT_007cebac, true, true, false);
+        pMobile->GetMagickaStatistic()->ModCurrentWithCaps(g_fScriptParamValue, true, true, false);
         if (pMobile == (MobileActor*)g_pWorldController->GetMobilePlayer()) {
             UpdateMagickaFillBar(pMobile->GetMagickaStatistic()->GetCurrent(), pMobile->GetMagickaStatistic()->GetBase());
         }
@@ -1358,7 +1359,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1134: {   // 0x005084cd
         // ModCurrentFatigue
         if (!pMobile) break;
-        pMobile->GetFatigueStatistic()->ModCurrentWithCaps(DAT_007cebac, false, true, false);
+        pMobile->GetFatigueStatistic()->ModCurrentWithCaps(g_fScriptParamValue, false, true, false);
         if (pMobile->GetFatigueStatistic()->GetCurrent() <= 0.0f) {
             pMobile->m_kActionData.SetAnimStateAttack(ATTACK_STATE_KNOCKED_OUT);
             pMobile->GetReference()->SetActionFlag(ACTION_FLAG_ON_KNOCKOUT);
@@ -1371,7 +1372,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1097: {   // 0x0050856b
         // ModReputation
         if (DAT_007cebf4->m_kObjectType.Get() != OBJECT_TYPE_NPC) break;
-        DAT_007cebf4->ModReputation((int)DAT_007cebac);
+        DAT_007cebf4->ModReputation((int)g_fScriptParamValue);
         if (!DAT_007cebdd) DAT_007cebf4->SetObjectModified(true);
         if (pMobileNPC && pMobileNPC->GetActorType() == 2) UI_UpdateStatsPane();
         break;
@@ -1380,9 +1381,9 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // ModDisposition
         if (DAT_007cebf4->m_kObjectType.Get() != OBJECT_TYPE_NPC) break;
         if (pMobileNPC) {
-            pMobileNPC->ModInstanceDisposition((int)DAT_007cebac);
+            pMobileNPC->ModInstanceDisposition((int)g_fScriptParamValue);
         } else {
-            DAT_007cebf4->ModDisposition((int)DAT_007cebac);
+            DAT_007cebf4->ModDisposition((int)g_fScriptParamValue);
         }
         if (!DAT_007cebdd) DAT_007cebf4->SetObjectModified(true);
         Element* pMenu = UI_FindMenu(g_idMenuDialog);
@@ -1394,7 +1395,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     }
     case 0x109D: {   // 0x00508688
         // ModPCCrimeLevel
-        g_pWorldController->GetMobilePlayer()->ModBounty((int)DAT_007cebac);
+        g_pWorldController->GetMobilePlayer()->ModBounty((int)g_fScriptParamValue);
         break;
     }
     case 0x109E: {   // 0x005086ab
@@ -1404,7 +1405,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (DAT_007cebf4->GetFaction()) {
             fResult = DAT_007cebf4->GetFaction()->GetPlayerJoined();
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x09E].m_pcName, fResult);
         }
         break;
@@ -1423,7 +1424,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         }
         if (!pFaction) break;
         fResult = pFaction->GetPlayerExpelled();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x09F].m_pcName, fResult);
         }
         break;
@@ -1431,13 +1432,13 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x10A4: case 0x10A7: case 0x10AA: case 0x10AD: case 0x10B0: case 0x10B3: case 0x10B6: case 0x10B9: case 0x10BC: case 0x10BF: case 0x10C2: case 0x10C5: case 0x10C8: {   // 0x0050879e
         // ModAttackBonus ... ModBlindness
         if (!pMobile) break;
-        pMobile->ModEffectAttribute(((int)uiOpCode - 0x10A4) / 3, (int)DAT_007cebac, false);
+        pMobile->ModEffectAttribute(((int)uiOpCode - 0x10A4) / 3, (int)g_fScriptParamValue, false);
         break;
     }
     case 0x1169: case 0x116C: case 0x116F: case 0x1172: case 0x1175: case 0x1178: case 0x117B: case 0x117E: case 0x1181: case 0x1184: case 0x1187: {   // 0x005087d8
         // ModWaterBreathing ... ModSuperJump
         if (!pMobile) break;
-        pMobile->ModEffectAttribute(((int)uiOpCode - 0x1169) / 3 + 13, (int)DAT_007cebac, false);
+        pMobile->ModEffectAttribute(((int)uiOpCode - 0x1169) / 3 + 13, (int)g_fScriptParamValue, false);
         break;
     }
     case 0x10C9: {   // 0x00508814
@@ -1480,7 +1481,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         Dialogue* pDialogue = (Dialogue*)pObjectParam;
         if (!pDialogue) pDialogue = (Dialogue*)g_pScriptParamObject;
         fResult = (float)pDialogue->GetJournalIndex();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x0CD].m_pcName, fResult);
         }
         break;
@@ -1643,7 +1644,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         }
         if (!pFaction) break;
         fResult = (float)pFaction->GetPlayerReputation();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x0D7].m_pcName, fResult);
         }
         break;
@@ -1658,7 +1659,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             pFaction = pMobileNPC->GetReference()->GetPlacement()->m_pBaseObject->GetFaction();
         }
         if (!pFaction) break;
-        pFaction->SetPlayerReputation((int)DAT_007cebac);
+        pFaction->SetPlayerReputation((int)g_fScriptParamValue);
         break;
     }
     case 0x10D9: {   // 0x00508f99
@@ -1671,7 +1672,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             pFaction = pMobileNPC->GetReference()->GetPlacement()->m_pBaseObject->GetFaction();
         }
         if (!pFaction) break;
-        pFaction->ModPlayerReputation((int)DAT_007cebac);
+        pFaction->ModPlayerReputation((int)g_fScriptParamValue);
         break;
     }
     case 0x10DA: {   // 0x00508feb
@@ -1732,7 +1733,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         } else {
             fResult = (float)g_pScriptLocalVariables->m_bDisabled;
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x0DC].m_pcName, fResult);
         }
         break;
@@ -1750,7 +1751,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x10DF: {   // 0x00509221
         // GetPlayerControlsDisabled
         fResult = (float)g_pWorldController->GetMobilePlayer()->GetControlsDisabled();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x0DF].m_pcName, fResult);
         }
         break;
@@ -1768,7 +1769,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1141: {   // 0x00509282
         // GetPlayerJumpingDisabled
         fResult = (float)g_pWorldController->GetMobilePlayer()->GetJumpingDisabled();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x141].m_pcName, fResult);
         }
         break;
@@ -1789,7 +1790,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1144: {   // 0x00509366
         // GetPlayerLookingDisabled
         fResult = (float)g_pWorldController->GetMobilePlayer()->GetMouseLookDisabled();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x144].m_pcName, fResult);
         }
         break;
@@ -1807,7 +1808,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x114D: {   // 0x005093c7
         // GetVanityModeDisabled
         fResult = (float)g_pWorldController->GetMobilePlayer()->GetVanityDisabled();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x14D].m_pcName, fResult);
         }
         break;
@@ -1825,7 +1826,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x115B: {   // 0x0050943d
         // GetPlayerFightingDisabled
         fResult = (float)g_pWorldController->GetMobilePlayer()->GetAttackDisabled();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x15B].m_pcName, fResult);
         }
         break;
@@ -1843,7 +1844,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x115E: {   // 0x0050949f
         // GetPlayerMagicDisabled
         fResult = (float)g_pWorldController->GetMobilePlayer()->GetMagicDisabled();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x15E].m_pcName, fResult);
         }
         break;
@@ -1851,7 +1852,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x10E0: {   // 0x005094e3
         // GetPCSleep
         fResult = (float)g_pWorldController->GetMobilePlayer()->GetSleeping();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x0E0].m_pcName, fResult);
         }
         break;
@@ -1975,7 +1976,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (!pObject) break;
         Reference* pReference = new Reference();
         NiPoint3 kUnused;
-        float fAngle = DAT_007cebac * 0.017453292f;
+        float fAngle = g_fScriptParamValue * 0.017453292f;
         while (fAngle > 6.2831855f) fAngle -= 6.2831855f;
         while (fAngle < 0.0f) fAngle += 6.2831855f;
         pReference->GetPlacement()->m_kOrientation = NiPoint3(0.0f, 0.0f, fAngle);
@@ -1987,7 +1988,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             pCell = g_pDataHandler->GetNonDynamicData()->GetCellByGrid((int)g_kScriptParamPosition.x >> 13,
                                                                         (int)g_kScriptParamPosition.y >> 13);
         }
-        RelocateReference(pReference, pCell, &g_kScriptParamPosition, DAT_007cebac);
+        RelocateReference(pReference, pCell, &g_kScriptParamPosition, g_fScriptParamValue);
         pReference->EnsureScriptDataIsInstanced();
         if (pReference->GetSceneNode()) {
             pReference->GetSceneNode()->Update(0.0f, false, true);
@@ -2003,7 +2004,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (!pObject) break;
         Reference* pReference = new Reference();
         NiPoint3 kUnused;
-        float fAngle = DAT_007cebac * 0.017453292f;
+        float fAngle = g_fScriptParamValue * 0.017453292f;
         while (fAngle > 6.2831855f) fAngle -= 6.2831855f;
         while (fAngle < 0.0f) fAngle += 6.2831855f;
         pReference->GetPlacement()->m_kOrientation = NiPoint3(0.0f, 0.0f, fAngle);
@@ -2015,7 +2016,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             pCell = g_pDataHandler->GetNonDynamicData()->GetCellByGrid((int)g_kScriptParamPosition.x >> 13,
                                                                         (int)g_kScriptParamPosition.y >> 13);
         }
-        RelocateReference(pReference, pCell, &g_kScriptParamPosition, DAT_007cebac);
+        RelocateReference(pReference, pCell, &g_kScriptParamPosition, g_fScriptParamValue);
         pReference->EnsureScriptDataIsInstanced();
         if (pReference->GetSceneNode()) {
             pReference->GetSceneNode()->Update(0.0f, false, true);
@@ -2097,7 +2098,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
                 fResult = (float)((Actor*)pMobile->GetReference()->GetPlacement()->m_pBaseObject)->GetInventory()->CountItemDataByCondition((int)g_pScriptParamObject);
             }
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x0EA].m_pcName, fResult);
         }
         break;
@@ -2319,7 +2320,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         pConfig->m_ucTimeOfDay = (unsigned char)g_kScriptParamPosition.z;
         pConfig->m_bReset = DAT_007ceba8 != 0;
         memset(pConfig->m_aucIdles, 0, sizeof(pConfig->m_aucIdles));
-        for (i = 0; i < DAT_007cebc8; i++) {
+        for (i = 0; i < g_iScriptMessageButtonCount; i++) {
             pConfig->m_aucIdles[i] = (unsigned char)(int)g_apcScriptMessageButtons[i];
         }
         Actor* pActor = (Actor*)DAT_007cebec->GetPlacement()->m_pBaseObject;
@@ -2349,7 +2350,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
                 fResult = -1.0f;
             }
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x0FA].m_pcName, fResult);
         }
         break;
@@ -2369,7 +2370,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
                 fResult = 1.0f;
             }
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x0FB].m_pcName, fResult);
         }
         break;
@@ -2386,7 +2387,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (!pTargetMobile) break;
         fResult = (float)CanSee(pMobile->GetReferencePosition(), pMobile->GetHeight(),
                                 pTargetMobile->GetReferencePosition(), pTargetMobile->GetHeight());
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x0FC].m_pcName, fResult);
         }
         break;
@@ -2405,7 +2406,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             }
             if (pStack) fResult = (float)abs(pStack->m_iCount);
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x0FD].m_pcName, fResult);
         }
         break;
@@ -2417,7 +2418,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         } else {
             fResult = (float)(unsigned int)g_pWorldController->m_pPlayerKills->GetKillCount((Actor*)g_pScriptParamObject);
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x0FE].m_pcName, fResult);
         }
         break;
@@ -2429,18 +2430,18 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         } else if (DAT_007cebec->GetAIConfig()) {
             fResult = (float)((AIConfig*)DAT_007cebec->GetAIConfig())->m_ucFight;
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x0FF].m_pcName, fResult);
         }
         break;
     }
     case 0x1100: {   // 0x0050ad5c
         // SetFight
-        if (pMobile) pMobile->SetFight((int)DAT_007cebac);
+        if (pMobile) pMobile->SetFight((int)g_fScriptParamValue);
         if (!DAT_007cebec) break;
         AIConfig* pConfig = (AIConfig*)DAT_007cebec->GetAIConfig();
         if (!pConfig) break;
-        pConfig->m_ucFight = (unsigned char)(int)DAT_007cebac;
+        pConfig->m_ucFight = (unsigned char)(int)g_fScriptParamValue;
         if (DAT_007cebdd) break;
         PhysicalObject* pBase = DAT_007cebec->GetPlacement()->m_pBaseObject;
         if (pBase->IsActorInstance()) pBase = ((Actor*)pBase)->GetBaseActor();
@@ -2451,7 +2452,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // ModFight
         if (DAT_007cebec) pAIConfig = (AIConfig*)DAT_007cebec->GetAIConfig();
         if (pMobile) {
-            pMobile->SetFight(pMobile->GetFight() + (int)DAT_007cebac);
+            pMobile->SetFight(pMobile->GetFight() + (int)g_fScriptParamValue);
             if (!pAIConfig) break;
             pAIConfig->m_ucFight = pMobile->GetFight();
             if (DAT_007cebdd) break;
@@ -2460,7 +2461,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             pBase->SetObjectModified(true);
         } else {
             if (!pAIConfig) break;
-            pAIConfig->m_ucFight += (int)DAT_007cebac;
+            pAIConfig->m_ucFight += (int)g_fScriptParamValue;
             if (DAT_007cebdd) break;
             PhysicalObject* pBase = DAT_007cebec->GetPlacement()->m_pBaseObject;
             if (pBase->IsActorInstance()) pBase = ((Actor*)pBase)->GetBaseActor();
@@ -2475,18 +2476,18 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         } else if (DAT_007cebec->GetAIConfig()) {
             fResult = (float)((AIConfig*)DAT_007cebec->GetAIConfig())->m_ucFlee;
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x102].m_pcName, fResult);
         }
         break;
     }
     case 0x1103: {   // 0x0050aedb
         // SetFlee
-        if (pMobile) pMobile->SetFlee((int)DAT_007cebac);
+        if (pMobile) pMobile->SetFlee((int)g_fScriptParamValue);
         if (!DAT_007cebec) break;
         AIConfig* pConfig = (AIConfig*)DAT_007cebec->GetAIConfig();
         if (!pConfig) break;
-        pConfig->m_ucFlee = (unsigned char)(int)DAT_007cebac;
+        pConfig->m_ucFlee = (unsigned char)(int)g_fScriptParamValue;
         if (DAT_007cebdd) break;
         PhysicalObject* pBase = DAT_007cebec->GetPlacement()->m_pBaseObject;
         if (pBase->IsActorInstance()) pBase = ((Actor*)pBase)->GetBaseActor();
@@ -2497,12 +2498,12 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // ModFlee
         if (DAT_007cebec) pAIConfig = (AIConfig*)DAT_007cebec->GetAIConfig();
         if (pMobile) {
-            pMobile->SetFlee(pMobile->GetFlee() + (int)DAT_007cebac);
+            pMobile->SetFlee(pMobile->GetFlee() + (int)g_fScriptParamValue);
             if (!pAIConfig) break;
             pAIConfig->m_ucFlee = pMobile->GetFlee();
         } else {
             if (!pAIConfig) break;
-            pAIConfig->m_ucFlee += (int)DAT_007cebac;
+            pAIConfig->m_ucFlee += (int)g_fScriptParamValue;
         }
         if (DAT_007cebdd) break;
         PhysicalObject* pBase = DAT_007cebec->GetPlacement()->m_pBaseObject;
@@ -2517,18 +2518,18 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         } else if (DAT_007cebec && DAT_007cebec->GetAIConfig()) {
             fResult = (float)((AIConfig*)DAT_007cebec->GetAIConfig())->m_ucAlarm;
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x105].m_pcName, fResult);
         }
         break;
     }
     case 0x1106: {   // 0x0050b00f
         // SetAlarm
-        if (pMobile) pMobile->SetAlarm((int)DAT_007cebac);
+        if (pMobile) pMobile->SetAlarm((int)g_fScriptParamValue);
         if (!DAT_007cebec) break;
         AIConfig* pConfig = (AIConfig*)DAT_007cebec->GetAIConfig();
         if (!pConfig) break;
-        pConfig->m_ucAlarm = (unsigned char)(int)DAT_007cebac;
+        pConfig->m_ucAlarm = (unsigned char)(int)g_fScriptParamValue;
         if (DAT_007cebdd) break;
         PhysicalObject* pBase = DAT_007cebec->GetPlacement()->m_pBaseObject;
         if (pBase->IsActorInstance()) pBase = ((Actor*)pBase)->GetBaseActor();
@@ -2539,12 +2540,12 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // ModAlarm
         if (DAT_007cebec) pAIConfig = (AIConfig*)DAT_007cebec->GetAIConfig();
         if (pMobile) {
-            pMobile->SetAlarm(pMobile->GetAlarm() + (int)DAT_007cebac);
+            pMobile->SetAlarm(pMobile->GetAlarm() + (int)g_fScriptParamValue);
             if (!pAIConfig) break;
             pAIConfig->m_ucAlarm = pMobile->GetAlarm();
         } else {
             if (!pAIConfig) break;
-            pAIConfig->m_ucAlarm += (int)DAT_007cebac;
+            pAIConfig->m_ucAlarm += (int)g_fScriptParamValue;
         }
         if (DAT_007cebdd) break;
         PhysicalObject* pBase = DAT_007cebec->GetPlacement()->m_pBaseObject;
@@ -2559,18 +2560,18 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         } else if (DAT_007cebec && DAT_007cebec->GetAIConfig()) {
             fResult = (float)(unsigned short)((AIConfig*)DAT_007cebec->GetAIConfig())->m_sHello;
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x108].m_pcName, fResult);
         }
         break;
     }
     case 0x1109: {   // 0x0050b143
         // SetHello
-        if (pMobile) pMobile->SetHello((int)DAT_007cebac);
+        if (pMobile) pMobile->SetHello((int)g_fScriptParamValue);
         if (!DAT_007cebec) break;
         AIConfig* pConfig = (AIConfig*)DAT_007cebec->GetAIConfig();
         if (!pConfig) break;
-        pConfig->m_sHello = (short)(int)DAT_007cebac;
+        pConfig->m_sHello = (short)(int)g_fScriptParamValue;
         if (DAT_007cebdd) break;
         PhysicalObject* pBase = DAT_007cebec->GetPlacement()->m_pBaseObject;
         if (pBase->IsActorInstance()) pBase = ((Actor*)pBase)->GetBaseActor();
@@ -2581,7 +2582,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // ModHello
         if (DAT_007cebec) pAIConfig = (AIConfig*)DAT_007cebec->GetAIConfig();
         if (pMobile) {
-            pMobile->SetHello(pMobile->GetHello() + (int)DAT_007cebac);
+            pMobile->SetHello(pMobile->GetHello() + (int)g_fScriptParamValue);
             if (!pAIConfig) break;
             pAIConfig->m_sHello = pMobile->GetHello();
             if (DAT_007cebdd) break;
@@ -2590,7 +2591,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             pBase->SetObjectModified(true);
         } else {
             if (!pAIConfig) break;
-            pAIConfig->m_sHello += (int)DAT_007cebac;
+            pAIConfig->m_sHello += (int)g_fScriptParamValue;
             if (DAT_007cebdd) break;
             PhysicalObject* pBase = DAT_007cebec->GetPlacement()->m_pBaseObject;
             if (pBase->IsActorInstance()) pBase = ((Actor*)pBase)->GetBaseActor();
@@ -2616,7 +2617,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             if (!pFaction) break;
         }
         fResult = (float)pFaction->GetEffectivePlayerRank();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x10C].m_pcName, fResult);
         }
         break;
@@ -2685,7 +2686,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // GetFactionReaction
         Faction* pFaction = (Faction*)g_pScriptParamObject;
         fResult = (float)pFaction->GetReaction(*(Faction**)pcSecondaryBuffer);
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x153].m_pcName, fResult);
         }
         break;
@@ -2698,7 +2699,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (!_strnicmp(pCurrent->GetObjectID(), pCellParam->GetObjectID(), strlen(pCellParam->GetObjectID()))) {
             fResult = 1.0f;
         }
-        if (!DAT_007cebdc) break;
+        if (!g_bScriptFromConsole) break;
         ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x112].m_pcName, fResult);
         Cell* pCell = g_pDataHandler->GetCurrentCell();
         if (pCell->IsInterior()) {
@@ -2739,13 +2740,13 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (g_pWorldController->GetMenuMode()) break;
         if (g_pWorldController->GetMobilePlayer() && g_pWorldController->GetMobilePlayer()->GetFlagBit21()
             && DAT_007cebec == g_pWorldController->GetMobilePlayer()->GetCollidingReference()) {
-            g_pWorldController->GetMobilePlayer()->ApplyHealthDamage(g_pWorldController->GetDeltaTime() * DAT_007cebac, false, false, false);
+            g_pWorldController->GetMobilePlayer()->ApplyHealthDamage(g_pWorldController->GetDeltaTime() * g_fScriptParamValue, false, false, false);
         }
         IteratedList* pPlanners = g_pWorldController->m_pMobManager->GetProcessManager()->GetAIPlanners();
         for (IteratedList::Node* pNode = pPlanners->GetFirst(); pNode != pPlanners->GetEnd(); pNode = pPlanners->GetNext()) {
             MobileActor* pActor = ((AIPlanner*)pNode->GetData())->GetMobileActor();
             if (pActor && pActor->GetFlagBit21() && DAT_007cebec == pActor->GetCollidingReference()) {
-                pActor->ApplyHealthDamage(g_pWorldController->GetDeltaTime() * DAT_007cebac, false, false, false);
+                pActor->ApplyHealthDamage(g_pWorldController->GetDeltaTime() * g_fScriptParamValue, false, false, false);
             }
         }
         break;
@@ -2960,7 +2961,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (!pSpell) pSpell = (Spell*)g_pScriptParamObject;
         if (pSpell->m_kObjectType.Get() != OBJECT_TYPE_SPELL) break;
         fResult = (float)pMobile->GetSpellList()->ContainsObject(pSpell);
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x11F].m_pcName, fResult);
         }
         break;
@@ -2996,7 +2997,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
                 fResult = 1.0f;
             }
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x121].m_pcName, fResult);
         }
         break;
@@ -3011,7 +3012,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
                 break;
             }
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x138].m_pcName, fResult);
         }
         break;
@@ -3093,7 +3094,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x10A0: {   // 0x0050c3d5
         // GetWindSpeed
         fResult = g_pWorldController->m_pWeatherController->GetWindSpeed();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x0A0].m_pcName, fResult);
         }
         break;
@@ -3101,27 +3102,27 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x10A1: {   // 0x0050c408
         // GetCurrentWeather
         fResult = (float)g_pWorldController->m_pWeatherController->GetCurrentWeatherIndex();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x0A1].m_pcName, fResult);
         }
         break;
     }
     case 0x1130: {   // 0x0050c443
         // FadeOut
-        DebugTrace("SCRIPT %s calls FadeOut over %f seconds", GetObjectID(), (double)DAT_007cebac);
-        g_pWorldController->GetTransitionFader()->FadeOut(DAT_007cebac, 0);
+        DebugTrace("SCRIPT %s calls FadeOut over %f seconds", GetObjectID(), (double)g_fScriptParamValue);
+        g_pWorldController->GetTransitionFader()->FadeOut(g_fScriptParamValue, 0);
         break;
     }
     case 0x1131: {   // 0x0050c486
         // FadeIn
-        DebugTrace("SCRIPT %s calls FadeIn over %f seconds", GetObjectID(), (double)DAT_007cebac);
-        g_pWorldController->GetTransitionFader()->FadeIn(DAT_007cebac, 0);
+        DebugTrace("SCRIPT %s calls FadeIn over %f seconds", GetObjectID(), (double)g_fScriptParamValue);
+        g_pWorldController->GetTransitionFader()->FadeIn(g_fScriptParamValue, 0);
         break;
     }
     case 0x1145: {   // 0x0050c4c8
         // FadeTo
-        DebugTrace("SCRIPT %s calls FadeTo %d over %f seconds", GetObjectID(), DAT_007cebb8, (double)DAT_007cebac);
-        g_pWorldController->GetTransitionFader()->StartFade(DAT_007cebb8 * 0.01f, DAT_007cebac, 0);
+        DebugTrace("SCRIPT %s calls FadeTo %d over %f seconds", GetObjectID(), DAT_007cebb8, (double)g_fScriptParamValue);
+        g_pWorldController->GetTransitionFader()->StartFade(DAT_007cebb8 * 0.01f, g_fScriptParamValue, 0);
         break;
     }
     case 0x11AB: {   // 0x0050c521
@@ -3171,14 +3172,14 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         Race* pRace = (Race*)pObjectParam;
         if (!pRace) pRace = (Race*)g_pScriptParamObject;
         if (pRace == DAT_007cebf4->GetRace()) fResult = 1.0f;
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x139].m_pcName, fResult);
         }
         break;
     }
     case 0x113A: {   // 0x0050c698
         // XBox
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.0f", g_akScriptFunctions[0x13A].m_pcName, 0.0);
         }
         break;
@@ -3200,7 +3201,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x113E: {   // 0x0050c72a
         // PCGet3rdPerson
         fResult = (float)g_pWorldController->GetMobilePlayer()->Is3rdPerson();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.0f", g_akScriptFunctions[0x13E].m_pcName, fResult);
         }
         break;
@@ -3208,7 +3209,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1146: {   // 0x0050c786
         // GetMasserPhase
         fResult = (float)g_pWorldController->m_pWeatherController->GetMoonPhaseStep(0);
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.0f", g_akScriptFunctions[0x146].m_pcName, fResult);
         }
         break;
@@ -3216,7 +3217,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1147: {   // 0x0050c7d8
         // GetSecundaPhase
         fResult = (float)g_pWorldController->m_pWeatherController->GetMoonPhaseStep(1);
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.0f", g_akScriptFunctions[0x147].m_pcName, fResult);
         }
         break;
@@ -3224,7 +3225,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1148: {   // 0x0050c82a
         // GetAttacked
         if (pMobile) fResult = (float)pMobile->GetFlagAttacked();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.0f", g_akScriptFunctions[0x148].m_pcName, fResult);
         }
         break;
@@ -3240,7 +3241,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
                 }
             }
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.0f", g_akScriptFunctions[0x149].m_pcName, fResult);
         }
         break;
@@ -3256,7 +3257,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
                 }
             }
         }
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.0f", g_akScriptFunctions[0x14A].m_pcName, fResult);
         }
         break;
@@ -3274,7 +3275,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x10E4: {   // 0x0050c9aa
         // GetPlayerViewSwitch
         fResult = (float)g_pWorldController->GetMobilePlayer()->GetViewSwitchDisabled();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.0f", g_akScriptFunctions[0x0E4].m_pcName, fResult);
         }
         break;
@@ -3287,7 +3288,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         }
         if (!pMobile) break;
         if (g_pWorldController->m_pMobManager->GetProcessManager()->DetectPresence(pMobile, true)) fResult = 1.0f;
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.0f", g_akScriptFunctions[0x14E].m_pcName, fResult);
         }
         break;
@@ -3313,7 +3314,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         MobileObject* pTargetMobile = pReference->GetAttachedMobileObject();
         if (!pTargetMobile) break;
         if ((MobileObject*)pMobile->m_kActionData.GetTarget() == pTargetMobile) fResult = 1.0f;
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x150].m_pcName, fResult);
         }
         break;
@@ -3350,7 +3351,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1157: {   // 0x0050ccc3
         // GetLevel
         fResult = (float)DAT_007cebec->GetPlacement()->m_pBaseObject->GetLevel();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x157].m_pcName, fResult);
         }
         break;
@@ -3380,7 +3381,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (!DAT_007cebec) break;
         LockData* pLock = (LockData*)DAT_007cebec->GetAttachedLockData();
         if (pLock && (pLock->m_iLocked & 1)) fResult = 1.0f;
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x161].m_pcName, fResult);
         }
         break;
@@ -3400,7 +3401,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x1165: {   // 0x0050ce27
         // GetForceSneak
         if (pMobileNPC) fResult = (float)pMobileNPC->GetFlagForceSneak();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x165].m_pcName, fResult);
         }
         break;
@@ -3420,7 +3421,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x119C: {   // 0x0050cea5
         // GetForceRun
         if (pMobileNPC) fResult = (float)pMobileNPC->GetFlagForceRun();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x19C].m_pcName, fResult);
         }
         break;
@@ -3440,7 +3441,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x119F: {   // 0x0050cf0f
         // GetForceJump
         if (pMobileNPC) fResult = (float)pMobileNPC->GetFlagForceJump();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x19F].m_pcName, fResult);
         }
         break;
@@ -3460,7 +3461,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x11A2: {   // 0x0050cf78
         // GetForceMoveJump
         if (pMobileNPC) fResult = (float)pMobileNPC->GetFlagForceMoveJump();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x1A2].m_pcName, fResult);
         }
         break;
@@ -3470,7 +3471,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (!DAT_007cebec) break;
         if (!g_pWorldController->GetMobilePlayer()) break;
         if (g_pWorldController->GetMobilePlayer()->GetMoreCollidingReference(0) == DAT_007cebec) fResult = 1.0f;
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x1A3].m_pcName, fResult);
         }
         break;
@@ -3494,7 +3495,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
             }
         }
 GetCollidingActorPrint:
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x1A4].m_pcName, fResult);
         }
         break;
@@ -3506,7 +3507,7 @@ GetCollidingActorPrint:
         int i;
         for (i = 0; i < 2; i++) {
             if (g_pWorldController->GetMobilePlayer() && DAT_007cebec == g_pWorldController->GetMobilePlayer()->GetMoreCollidingReference(i)) {
-                g_pWorldController->GetMobilePlayer()->ApplyHealthDamage(g_pWorldController->GetDeltaTime() * DAT_007cebac, false, false, false);
+                g_pWorldController->GetMobilePlayer()->ApplyHealthDamage(g_pWorldController->GetDeltaTime() * g_fScriptParamValue, false, false, false);
             }
         }
         IteratedList* pPlanners = g_pWorldController->m_pMobManager->GetProcessManager()->GetAIPlanners();
@@ -3514,7 +3515,7 @@ GetCollidingActorPrint:
             MobileActor* pActor = ((AIPlanner*)pNode->GetData())->GetMobileActor();
             for (i = 0; i < 2; i++) {
                 if (pActor && DAT_007cebec == pActor->GetMoreCollidingReference(i)) {
-                    pActor->ApplyHealthDamage(g_pWorldController->GetDeltaTime() * DAT_007cebac, false, false, false);
+                    pActor->ApplyHealthDamage(g_pWorldController->GetDeltaTime() * g_fScriptParamValue, false, false, false);
                 }
             }
         }
@@ -3579,7 +3580,7 @@ GetCollidingActorPrint:
     case 0x11B5: {   // 0x0050d3c9
         // IsWerewolf
         if (pMobile) fResult = (float)pMobile->GetFlagWerewolf();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x1B5].m_pcName, fResult);
         }
         break;
@@ -3587,7 +3588,7 @@ GetCollidingActorPrint:
     case 0x11B6: {   // 0x0050d41b
         // GetWerewolfKills
         fResult = (float)g_pWorldController->m_pPlayerKills->GetWerewolfKills();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x1B6].m_pcName, fResult);
         }
         break;
@@ -3612,7 +3613,7 @@ GetCollidingActorPrint:
     case 0x11BB: {   // 0x0050d4f5
         // GetPCInJail
         fResult = (float)g_pWorldController->GetMobilePlayer()->GetInJail();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x1BB].m_pcName, fResult);
         }
         break;
@@ -3620,7 +3621,7 @@ GetCollidingActorPrint:
     case 0x11BC: {   // 0x0050d54f
         // GetPCTraveling
         fResult = (float)g_pWorldController->GetMobilePlayer()->GetTraveling();
-        if (DAT_007cebdc) {
+        if (g_bScriptFromConsole) {
             ConsolePrintf(g_pWorldController, "%s >> %0.2f", g_akScriptFunctions[0x1BC].m_pcName, fResult);
         }
         break;

@@ -25,7 +25,7 @@ EquipmentStack* MobileActor::AddAndEquipItem(BaseObject* pObject, ItemData* pIte
     ActorOf(this)->m_kInventory.AddItem(this, pObject, iCount, false, &pItemData);
     EquipmentStack* pStack = 0;
     ActorOf(this)->EquipItem(pObject, pItemData, &pStack, this);
-    if (m_cActorType == 2) UI_AddInventoryTile(pObject, pItemData, iCount);
+    if (m_cActorType == ACTOR_TYPE_PLAYER) UI_AddInventoryTile(pObject, pItemData, iCount);
     return pStack;
 }
 
@@ -57,7 +57,7 @@ void MobileActor::WearItem(BaseObject* pItem, ItemData* pItemData, bool bAddItem
         if (!bAddItem) return;
         GetActorOf(m_pReference)->m_kInventory.AddItem(this, pItem, 1, false, 0);
     }
-    if (m_cActorType == 2) {
+    if (m_cActorType == ACTOR_TYPE_PLAYER) {
         if (!(GetFlagBit31(this))) {
             UI_EquipInventoryItemToPlayer(pItem, pItemData);
             UpdateOffhand();

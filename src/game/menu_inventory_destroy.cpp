@@ -4,15 +4,14 @@
 #include <game/debug.h>
 #include <game/iterated_list.h>
 
-extern IteratedList DAT_007d3b30;               // 0x007d3b30
 
 void UI_DestroyInventoryMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuInventory);
     if (pMenu) {
         DebugTrace(pMenu, UI_GetIDName(g_idMenuInventory));
-        DAT_007d3b30.RemoveAll();
+        g_kPlayerWeapons.RemoveAll();
         pMenu->RemoveProperty(UI_PROPERTY_DESTROY);
         delete pMenu;
     }
-    DAT_007d3b30.RemoveAll();
+    g_kPlayerWeapons.RemoveAll();
 }

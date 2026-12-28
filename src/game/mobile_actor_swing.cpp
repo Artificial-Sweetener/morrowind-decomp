@@ -64,8 +64,8 @@ void MobileActor::ResolveSwing() {
 }
 
 void MobileActor::DamageReadiedWeapon() {
-    if (m_pReadiedWeapon && m_pReadiedWeapon->m_pItemData && GetActorBit(13)) {
-        if (m_cActorType == 2 && (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_GOD_MODE)) return;
+    if (m_pReadiedWeapon && m_pReadiedWeapon->m_pItemData && GetActorBit(MOBILE_BIT_WEAPON_DRAWN)) {
+        if (m_cActorType == ACTOR_TYPE_PLAYER && (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_GOD_MODE)) return;
         int iDamage = (int)(m_kActionData.m_fPhysicalDamage * g_pWorldController->GetFloatGameSetting(GMST_fWeaponDamageMult));
         if (iDamage <= 0) iDamage = 1;
         m_pReadiedWeapon->m_pItemData->m_iCondition -= iDamage;
@@ -76,7 +76,7 @@ void MobileActor::DamageReadiedWeapon() {
             UnreadyWeapon();
             m_pReadiedWeapon = 0;
             m_pReference->UpdateShield();
-            if (m_cActorType == 2) {
+            if (m_cActorType == ACTOR_TYPE_PLAYER) {
                 UI_SetCurrentMagicIcon(0);
                 UI_SetMultiFillBar(1, 1, 1.0f, 0.5f, 0.5f);
             }

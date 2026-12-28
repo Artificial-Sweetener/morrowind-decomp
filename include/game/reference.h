@@ -15,10 +15,6 @@ class ReferenceList;
 class ScriptVariables;
 struct Vector3;
 
-// The warning a reference with a non-actor base object reports when a mobile
-// is set on it.
-extern char DAT_007a874c[];   // 0x007a874c
-
 // Attachment types (MWSE AttachmentType).
 enum {
     ATTACHMENT_ANIMATION = 0,

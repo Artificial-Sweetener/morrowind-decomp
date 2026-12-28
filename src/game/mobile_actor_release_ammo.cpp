@@ -24,7 +24,7 @@ void MobileActor::ReleaseNockedProjectile() {   // 0x00528200
                 GetLastUsedAmmoCount(g_pWorldController->GetMobilePlayer()) - 1);
         }
     }
-    if (m_cActorType == 2 && m_pReadiedAmmo) {
+    if (m_cActorType == ACTOR_TYPE_PLAYER && m_pReadiedAmmo) {
         g_pWorldController->m_pInventoryData->SetItemTileCount(m_pReadiedAmmo->m_pObject, 1);
     }
     if (m_pReadiedAmmo) {
@@ -36,7 +36,7 @@ void MobileActor::ReleaseNockedProjectile() {   // 0x00528200
             if (m_pReadiedAmmo) {
                 GetActorBaseInline()->UnequipItem(m_pReadiedAmmo->m_pObject, true, this, true, m_pReadiedAmmo->m_pItemData);
             }
-            if (m_cActorType == 2) {
+            if (m_cActorType == ACTOR_TYPE_PLAYER) {
                 m_pReference->DetachWeaponNodes(true);
                 UI_SetCurrentMagicIcon(0);
                 UI_SetMultiFillBar(1, 1, 1.0f, 0.5f, 0.5f);
@@ -51,7 +51,7 @@ void MobileActor::ReleaseNockedProjectile() {   // 0x00528200
             if (m_pReadiedAmmo) {
                 GetActorBaseInline()->UnequipItem(m_pReadiedAmmo->m_pObject, true, this, true, m_pReadiedAmmo->m_pItemData);
             }
-            if (m_cActorType != 2) {
+            if (m_cActorType != ACTOR_TYPE_PLAYER) {
                 ItemStack* pBest = GetActorBaseInline()->m_kInventory.FindBestAmmo((Weapon*)m_pReadiedWeapon->m_pObject);
                 if (pBest) {
                     EquipmentStack* pEquipped = 0;

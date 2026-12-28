@@ -153,10 +153,10 @@ bool CombatHitRoll(MobileActor* pAttacker, int bThrown, unsigned int* puiMagicSe
             float fDamage = pNode->m_kData.m_usUnresistedMagnitude * (g_pWorldController->GetFloatGameSetting(GMST_fElementalShieldMult) * (1.0f - fResisted * 0.01f));
             DebugTrace("%s hit by %s's elemental shield for %f damage (resisted %f%%).",
                 GetID(pAttacker), GetID(pTarget), fDamage, fResisted);
-            pAttacker->ApplyHealthDamage(fDamage, pAttacker->m_cActorType == 2, true, false);
+            pAttacker->ApplyHealthDamage(fDamage, pAttacker->m_cActorType == ACTOR_TYPE_PLAYER, true, false);
         }
         if (pAttacker != (MobileActor*)g_pWorldController->GetMobilePlayer()) CheckDiseaseTransfer(pAttacker, pTarget);
-    } else if (pAttacker->m_cActorType == 2) {
+    } else if (pAttacker->m_cActorType == ACTOR_TYPE_PLAYER) {
         UI_ShowNPCHealth((HealthStatistic*)&pTarget->m_kHealth);
     }
     return bHit;
@@ -206,7 +206,7 @@ bool CombatBlockRoll(MobileActor* pAttacker) {   // 0x005557f0
     fBlock = pTarget->m_akAttributes[ATTRIBUTE_LUCK].GetCurrent() * 0.1f + fBlock;
     fBlock *= pAttacker->m_kActionData.m_fAttackSwing * g_pWorldController->GetFloatGameSetting(GMST_fSwingBlockMult)
         + g_pWorldController->GetFloatGameSetting(GMST_fSwingBlockBase);
-    if (!pTarget->GetMovementBit(0)) fBlock *= 1.25f;
+    if (!pTarget->GetMovementBit(MOVEMENT_BIT_FORWARD)) fBlock *= 1.25f;
     fBlock *= pTarget->GetFatigueTerm();
     float fAttack = pAttacker->GetReadiedWeaponCurrentSkill();
     fAttack = pAttacker->m_akAttributes[ATTRIBUTE_AGILITY].GetCurrent() * 0.2f + fAttack;

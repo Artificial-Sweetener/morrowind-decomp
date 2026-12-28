@@ -36,7 +36,7 @@ CombatSession::CombatSession(MobileActor* pActor) {   // 0x00537120
         AddSpells(m_kSpells, GetBaseNPC(m_pActor)->GetRace()->GetAbilitiesList());
     }
     m_iAmmoDamage = 0;
-    if (m_pActor->m_cActorType != 2 && g_pDataHandler->GetNonDynamicData()->m_bIsSavingOrLoading && m_pActor->GetActorBit(13)) {
+    if (m_pActor->m_cActorType != 2 && g_pDataHandler->GetNonDynamicData()->m_bIsSavingOrLoading && m_pActor->GetActorBit(MOBILE_BIT_WEAPON_DRAWN)) {
         if (m_pActor->m_pReadiedWeapon) {
             m_pSelectedWeapon = new EquipmentStack;
             EquipmentStack* pReadied = m_pActor->m_pReadiedWeapon;

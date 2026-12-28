@@ -26,8 +26,8 @@ void MobileActor::SetReference(BaseObject* pObject) {   // 0x005218f0
     if (m_pReference && m_pReference->m_pBaseObject && GetActorBase()->GetInventory()) {
         GetActorBase()->GetInventory()->UpdateInternalLight(this);
     }
-    if (!GetActorBit(26)) {
-        if (m_cActorType == 2) {
+    if (!GetActorBit(MOBILE_BIT_STATS_LOADED)) {
+        if (m_cActorType == ACTOR_TYPE_PLAYER) {
             g_akPlayerPositions[0] = m_pReference->m_kPosition;
             g_uiPlayerPositionCount = 0;
         }

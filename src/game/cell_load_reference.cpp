@@ -403,7 +403,7 @@ bool __cdecl Cell::LoadReference(Reference* pReference, TES3File* pFile, bool bM
             if (!pMobile) break;
             ActorAnimationController* pAnim = pMobile->GetAnimationController();
             if (!pAnim) {
-                pAnim = pMobile->m_cActorType == 2 ? new PlayerAnimationController : new ActorAnimationController;
+                pAnim = pMobile->m_cActorType == ACTOR_TYPE_PLAYER ? new PlayerAnimationController : new ActorAnimationController;
                 pAnim->m_pMobileActor = pMobile;
             }
             pFile->ReadChunkData(&pAnim->m_ucAttackAnimGroup, 0x2C);   // up to m_fAttachTiming
@@ -524,7 +524,7 @@ bool __cdecl Cell::LoadReference(Reference* pReference, TES3File* pFile, bool bM
                 SavedCreatureSkills kSaved;
                 pFile->ReadChunkData(&kSaved, sizeof(SavedCreatureSkills));
                 MobileActor* pMobile = (MobileActor*)pReference->GetAttachedMobileObject();
-                if (pMobile && pMobile->m_cActorType == 0) {
+                if (pMobile && pMobile->m_cActorType == ACTOR_TYPE_CREATURE) {
                     ((MobileCreature*)pMobile)->SetSkillValues(kSaved.m_aiSkillGroups);
                 }
             } else {

@@ -12,7 +12,7 @@ int CombatSession::Approach(MobileActor* pActor) {
         if (fRange > 0.0f) {
             pActor->m_usMovementFlags &= ~2;
             if (fRange <= m_fCombatDistance
-                && (!pActor->GetPrevMovementBit(9) || !(fRange < m_fCombatDistance))) {
+                && (!pActor->GetPrevMovementBit(MOVEMENT_BIT_RUNNING) || !(fRange < m_fCombatDistance))) {
                 pActor->GetAnimationController()->SetApproachSpeed(fRange - m_fCombatDistance);
                 pActor->m_usMovementFlags = (pActor->m_usMovementFlags & ~0x200) | 0x101;
                 return 1;
@@ -32,17 +32,17 @@ int CombatSession::Dodge(MobileActor* pActor) {
     float fRange = 0.0f;
     if (IsInStrikingRange(pTarget, pActor, &fRange, 0)) {
         if (pActor->m_cUnknown226) {
-            if (pActor->GetPrevMovementBit(2) || pActor->GetPrevMovementBit(3))
+            if (pActor->GetPrevMovementBit(MOVEMENT_BIT_LEFT) || pActor->GetPrevMovementBit(MOVEMENT_BIT_RIGHT))
                 pActor->ClearMovementFlags();
             return 0;
         }
         int iRoll = TES3_Rand(0) % 100;
         if (iRoll > 20) {
-            if (pActor->GetPrevMovementBit(2)) {
+            if (pActor->GetPrevMovementBit(MOVEMENT_BIT_LEFT)) {
                 pActor->m_usMovementFlags |= 0x104;
                 return 1;
             }
-            if (pActor->GetPrevMovementBit(3)) {
+            if (pActor->GetPrevMovementBit(MOVEMENT_BIT_RIGHT)) {
                 pActor->m_usMovementFlags |= 0x108;
                 return 1;
             }
@@ -68,7 +68,7 @@ int CombatSession::Aim(MobileActor* pActor) {
 
 int CombatSession::CheckVerticalReach(MobileActor* pActor) {
     MobileActor* pTarget = pActor->m_kActionData.m_pTarget;
-    if ((pActor->GetMovementSwimming() && pTarget->GetMovementSwimming()) || pActor->GetMovementBit(13)) {
+    if ((pActor->GetMovementSwimming() && pTarget->GetMovementSwimming()) || pActor->GetMovementBit(MOVEMENT_BIT_FLYING)) {
         float fRange = 0.0f;
         if (!IsInStrikingRange(pActor, pTarget, &fRange, 0) && !pActor->m_cUnknown226) {
             if (pActor->m_fUnknownC4 <= 0.0f) {

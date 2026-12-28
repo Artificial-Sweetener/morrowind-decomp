@@ -7,7 +7,6 @@ extern UI_ID g_idMenuEnchantment_SoulGem;           // 0x007d35a6
 extern UI_ID g_idMenuSave;                          // 0x007d5c20
 extern UI_ID g_idMenuSave_savegame;                 // 0x007d5d94
 extern UI_ID g_idMenuSave_file;                     // 0x007d5bd2
-extern bool g_bUnknown7D5DD4;                       // 0x007d5dd4
 extern void (*g_pfnSelectFilter)();                 // 0x007d3ca0
 
 struct SelectPlayer {
@@ -65,7 +64,7 @@ bool __cdecl UI_SaveOverClick(int iA, int iB, int iC, int iD, Element* pEntry) {
             Element* pList = UI_FindMenu(g_idMenuSave);
             if (pList) {
                 pList->TimingUpdate();
-                g_bUnknown7D5DD4 = true;
+                g_bSaveTooltipOff = true;
                 UI_RequestClearHelpMenu();
                 kSave = *(PropertyKey*)&g_idMenuSave_savegame;
                 Element* pOld = (Element*)pList->GetProperty(kSave, 8, 0, 0).m_pPointer;

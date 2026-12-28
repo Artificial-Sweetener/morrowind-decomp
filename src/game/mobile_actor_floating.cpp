@@ -29,7 +29,7 @@ void MobileActor::UpdateCorpseFloatingUp() {   // 0x0052e8b0
                 m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
             }
         } else {
-            if (m_cActorType == 2) m_uiActorFlags &= ~MOBILE_FLAG_COMMANDED;
+            if (m_cActorType == ACTOR_TYPE_PLAYER) m_uiActorFlags &= ~MOBILE_FLAG_COMMANDED;
             m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
         }
     }

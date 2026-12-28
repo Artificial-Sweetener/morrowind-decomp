@@ -37,7 +37,7 @@ void MobileObject::PhysicsC() {   // 0x0055edd0
         m_sCollisionSubCellY = (short)iSubCellY;
         AddCollisionReferences(pReferences);
     }
-    if (g_pWorldController->m_bCollisionEnabled && GetActorBit(5) && GetActorBit(4)) {
+    if (g_pWorldController->m_bCollisionEnabled && GetActorBit(MOBILE_BIT_COLLISION_ACTIVE) && GetActorBit(MOBILE_BIT_AFFECTED_BY_GRAVITY)) {
         float fDeltaTime = g_pWorldController->m_fDeltaTime;
         const float* pfGravity = g_pWorldController->m_pMobManager->m_afGravity;
         NiPoint3 kFall(pfGravity[0] * fDeltaTime, pfGravity[1] * fDeltaTime, pfGravity[2] * fDeltaTime);

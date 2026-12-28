@@ -47,7 +47,7 @@ void MobileActor::DriftWhileSwimming() {   // 0x00528870
 // The same for one that flies: down when it is more than 512 units (and a bit)
 // above the land, else up. Indoors a quarter of the moves go down.
 void MobileActor::DriftWhileFlying() {   // 0x00528c10
-    if (((Actor*)m_pReference->m_pBaseObject)->CanFly() && GetMovementBit(13) && TES3_Rand(0) % 100 <= 50) {
+    if (((Actor*)m_pReference->m_pBaseObject)->CanFly() && GetMovementBit(MOVEMENT_BIT_FLYING) && TES3_Rand(0) % 100 <= 50) {
         float fDrift = (float)(TES3_Rand(0) % 64);
         int iRoll = TES3_Rand(0) % 100;
         NiPoint3 kPoint;

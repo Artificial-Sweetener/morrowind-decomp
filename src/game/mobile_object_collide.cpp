@@ -44,7 +44,7 @@ static inline void SetObjectCollision(Collision& kCollision, bool bAvoid) {
 int CollideMobileActor(NodeCollideRecord* pRecord) {   // 0x0055ef30
     NiNode* pCollider = pRecord->m_pCollider;
     MobileObject* pMobile = (MobileObject*)((NodeCollision*)pCollider)->m_pCollideUserData;
-    if (!IsActive(pMobile) || !pMobile->GetActorBit(5)) return COLLIDE_IGNORED;
+    if (!IsActive(pMobile) || !pMobile->GetActorBit(MOBILE_BIT_COLLISION_ACTIVE)) return COLLIDE_IGNORED;
     Collision kCollision;
     kCollision.m_bValid = true;
     kCollision.m_ucCollisionType = COLLISION_TYPE_OBJECT;
@@ -128,7 +128,7 @@ int CollideMobileActor(NodeCollideRecord* pRecord) {   // 0x0055ef30
 int CollideMobileObject(NodeCollideRecord* pRecord) {   // 0x0055f300
     NiNode* pCollider = pRecord->m_pCollider;
     MobileObject* pMobile = (MobileObject*)((NodeCollision*)pCollider)->m_pCollideUserData;
-    if (!IsActive(pMobile) || !pMobile->GetActorBit(5)) return COLLIDE_IGNORED;
+    if (!IsActive(pMobile) || !pMobile->GetActorBit(MOBILE_BIT_COLLISION_ACTIVE)) return COLLIDE_IGNORED;
     Collision kCollision;
     kCollision.m_bValid = true;
     kCollision.m_ucCollisionType = COLLISION_TYPE_OBJECT;

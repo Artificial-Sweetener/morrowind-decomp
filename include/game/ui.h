@@ -783,6 +783,12 @@ extern UI_ID g_idMenuMulti_button_info;   // 0x007d4a64
 void UI_ShowLoadingMenu(const char* pcText, float fProgress);   // 0x005ded20
 void UI_SetupLoadingMenu(Element* pMenu);       // 0x005deb50: working name
 extern bool g_bLoadingMenuShown;                // 0x007d4294: working name
+// The journal's bookmark page lists the quests, not the topics; and it lists the
+// finished quests too. Working names.
+extern bool g_bJournalShowsQuests;              // 0x007d3e14
+extern bool g_bJournalShowsAllQuests;           // 0x007d3e15
+// Set once a saved game is picked: the save list then shows no tooltips. Working name.
+extern bool g_bSaveTooltipOff;                  // 0x007d5dd4
 // Advances the loading bar; redraws the screen. Working names.
 bool UI_UpdateLoadingMenu(int iProgress);       // 0x004c7d90
 bool UI_SetLoadingProgress(int iProgress);      // 0x005def50

@@ -26,7 +26,7 @@ static inline ItemData* GetFirstItemData(ItemStack* pStack) {
 // In a fight only next to a one-handed or thrown weapon, without a shield.
 static inline bool HasHandForLight(MobileActor* pActor) {
     bool bHandFree = true;
-    if (pActor->GetActorBit(16)) {
+    if (pActor->GetActorBit(MOBILE_BIT_IN_COMBAT)) {
         if (pActor->m_pReadiedShield) bHandFree = false;
         if (!pActor->m_pCombatSession || !pActor->m_pCombatSession->IsOffhandFree(pActor->m_pReadiedWeapon) || !bHandFree) return false;
     }
@@ -55,7 +55,7 @@ static inline bool WantsLight() {
 // Without use for it, the light makes room for a shield again.
 void MobileActor::UpdateCarriedLight() {   // 0x00524e40
     if (!GetActorObject(this)->CanWalk()) return;
-    if (HasHandForLight(this) && !GetMovementBit(11) && IsInDarkness()) {
+    if (HasHandForLight(this) && !GetMovementBit(MOVEMENT_BIT_SWIMMING) && IsInDarkness()) {
         if (GetActorBit(19) || !WantsLight()) return;
         if (!m_pTorchSlot) {
             IteratedList* pStacks = GetStacksOf(this);

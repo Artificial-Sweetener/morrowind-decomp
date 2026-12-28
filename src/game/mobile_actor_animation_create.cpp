@@ -12,7 +12,7 @@
 void MobileActor::CreateAnimationController() {   // 0x005216b0
     if (m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DEAD) return;
     if (!m_pActorAnimationController) {
-        if (m_cActorType == 2) m_pActorAnimationController = new PlayerAnimationController;
+        if (m_cActorType == ACTOR_TYPE_PLAYER) m_pActorAnimationController = new PlayerAnimationController;
         else m_pActorAnimationController = new ActorAnimationController;
     }
     if (!GetAnimationAttachment()) {

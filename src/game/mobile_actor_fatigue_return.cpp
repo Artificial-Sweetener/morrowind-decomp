@@ -17,7 +17,7 @@ void MobileActor::RecoverFatigue() {   // 0x005272c0
         } else if (m_kFatigue.GetCurrent() < m_kFatigue.GetBase()) {
             m_kFatigue.SetCurrentToBase();
         }
-        if (UI_FindMenu(g_idMenuStat) && m_cActorType == 2) {
+        if (UI_FindMenu(g_idMenuStat) && m_cActorType == ACTOR_TYPE_PLAYER) {
             float fBase = m_kFatigue.GetBase();
             float fCurrent = m_kFatigue.GetCurrent();
             UI_UpdateFillBar(g_idMenuStat_fatigue_fillbar, fCurrent, fBase);

@@ -23,7 +23,7 @@ bool MobileActor::IsValidCombatTarget(MobileActor* pTarget, bool bMustDetect) { 
     if (CanReachActor(this, pTarget, 0.0f)) return true;
     if (IsPureFlyer() && pTarget->IsUnderwater(64.0f)) return false;
     if (IsPureWalker() && pTarget->GetMovementSwimming()) return false;
-    if (!((Actor*)m_pReference->m_pBaseObject)->CanFly() && pTarget->GetMovementBit(13)) {
+    if (!((Actor*)m_pReference->m_pBaseObject)->CanFly() && pTarget->GetMovementBit(MOVEMENT_BIT_FLYING)) {
         float fCombatDistance = g_pWorldController->GetFloatGameSetting(GMST_fCombatDistance);
         float fReach = GetAttackReach();
         if (fReach < fCombatDistance) fReach = fReach * fCombatDistance;
@@ -33,7 +33,7 @@ bool MobileActor::IsValidCombatTarget(MobileActor* pTarget, bool bMustDetect) { 
             if (kPosition.z - fLandHeight > fReach) return false;
         }
     }
-    if (((Actor*)m_pReference->m_pBaseObject)->CanWalk() && !GetMovementBit(13) && !GetMovementSwimming()) {
+    if (((Actor*)m_pReference->m_pBaseObject)->CanWalk() && !GetMovementBit(MOVEMENT_BIT_FLYING) && !GetMovementSwimming()) {
         if (!(GetDistanceToActorBounds(this, pTarget, false) > 0.0f)) return false;
         if (!CanWalkAt(&kPosition)) return false;
     }

@@ -4,8 +4,8 @@
 #include <ni/NiCamera.h>
 #include <math.h>
 
-extern float DAT_007c47f8;   // smallest near plane distance
-extern float DAT_007c47fc;   // largest far/near ratio
+extern float g_fMinNearPlane;      // 0x007c47f8: smallest near plane distance. Working name
+extern float g_fMaxFarNearRatio;   // 0x007c47fc: working name
 
 #define DEG_TO_RAD 0.017453292f
 
@@ -70,9 +70,9 @@ void CameraData::UpdateFrustum() {
     kFrustum.m_fRight = fTan;
     kFrustum.m_fBottom = m_iHeight * kFrustum.m_fLeft / m_iWidth;
     kFrustum.m_fTop = m_iHeight * fTan / m_iWidth;
-    float fMinNear = kFrustum.m_fFar / DAT_007c47fc;
+    float fMinNear = kFrustum.m_fFar / g_fMaxFarNearRatio;
     if (kFrustum.m_fNear < fMinNear) kFrustum.m_fNear = fMinNear;
-    if (kFrustum.m_fNear < DAT_007c47f8) kFrustum.m_fNear = DAT_007c47f8;
+    if (kFrustum.m_fNear < g_fMinNearPlane) kFrustum.m_fNear = g_fMinNearPlane;
     m_spCamera->SetViewFrustum(kFrustum);
 }
 

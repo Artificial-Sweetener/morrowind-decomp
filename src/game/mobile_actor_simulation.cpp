@@ -19,7 +19,7 @@ static inline float GetDeltaTime() { return g_pWorldController->m_fDeltaTime; }
 // Drops all but the first of the collisions with one reference. The corpses
 // that still float or fall collide as well.
 void MobileActor::GatherCollisions(float fDeltaTime) {   // 0x00522ae0
-    if (IsActiveInline() && GetActorBit(5) && g_pWorldController->m_bCollisionEnabled
+    if (IsActiveInline() && GetActorBit(MOBILE_BIT_COLLISION_ACTIVE) && g_pWorldController->m_bCollisionEnabled
         && (m_kActionData.m_ucAnimStateAttack != ATTACK_STATE_DEAD
             || m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_CORPSE_FLOATING_UP
             || m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_CORPSE_FALLING)) {
@@ -57,7 +57,7 @@ static inline const NiPoint3& GetVelocity(NiNode* pNode) {
 // jump with the four force flags.
 void MobileActor::Physics8(float fDeltaTime) {   // 0x00523700
     if (m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DEAD || !IsActiveInline()) return;
-    if (GetActorBit(23)) {
+    if (GetActorBit(MOBILE_BIT_PUSHED_ASIDE)) {
         // The push, away from the corners that stand on something, in the actor's own
         // axes: x to the right, y forwards.
         NiPoint3 kPush;
@@ -99,17 +99,17 @@ void MobileActor::Physics8(float fDeltaTime) {   // 0x00523700
         m_uiActorFlags &= ~MOBILE_FLAG_PUSHED_ASIDE;
     }
     // Standing on something that moves takes the actor along.
-    if (GetActorBit(21) && m_pCollidingReference) UpdateInstantVelocity(GetVelocity(m_pCollidingReference->m_spSceneNode));
+    if (GetActorBit(MOBILE_BIT_GROUND_COLLISION) && m_pCollidingReference) UpdateInstantVelocity(GetVelocity(m_pCollidingReference->m_spSceneNode));
     if (m_pActorAnimationController) {
-        if (m_cActorType == 1) {
+        if (m_cActorType == ACTOR_TYPE_NPC) {
             MobileNPC* pNPC = (MobileNPC*)this;
             if (pNPC->m_bFlagForceSneak) {
                 m_usMovementFlags |= MOVEMENT_SNEAKING;
-                if (GetMovementBit(9)) m_usMovementFlags = m_usMovementFlags & ~MOVEMENT_RUNNING | MOVEMENT_WALKING;
+                if (GetMovementBit(MOVEMENT_BIT_RUNNING)) m_usMovementFlags = m_usMovementFlags & ~MOVEMENT_RUNNING | MOVEMENT_WALKING;
             } else if (pNPC->m_bFlagForceRun) {
-                if (m_usMovementFlags & MOVEMENT_ANY_DIRECTION && !GetMovementBit(13))
+                if (m_usMovementFlags & MOVEMENT_ANY_DIRECTION && !GetMovementBit(MOVEMENT_BIT_FLYING))
                     m_usMovementFlags = m_usMovementFlags & ~MOVEMENT_WALKING | MOVEMENT_RUNNING;
-            } else if (!GetMovementBit(13) && !GetMovementBit(12)
+            } else if (!GetMovementBit(MOVEMENT_BIT_FLYING) && !GetMovementBit(MOVEMENT_BIT_JUMPING)
                        && (pNPC->m_bFlagForceJump
                            || (pNPC->m_bFlagForceMoveJump && m_usMovementFlags & MOVEMENT_ANY_DIRECTION))) {
                 m_pActorAnimationController->m_iShouldJump = 1;
@@ -135,7 +135,7 @@ static inline bool HasAIPackageConfig(MobileActor* pActor) {
 // this happens to the player.
 void MobileActor::EnterLeaveSimulation(bool bEnter) {   // 0x00524960
     if (m_pReference && m_pReference->GetDisabled()) return;
-    if (m_cActorType != 2) {
+    if (m_cActorType != ACTOR_TYPE_PLAYER) {
         if (bEnter && m_kActionData.m_ucAnimStateAttack != ATTACK_STATE_DEAD) {
             CreateAnimationController();
             g_pWorldController->m_pMobManager->m_pProcessManager->AddPlanner(this);

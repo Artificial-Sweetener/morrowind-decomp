@@ -44,7 +44,7 @@ void MobileActor::ApplyPhysicalHit(MobileActor* pAttacker, MobileActor* pDefende
             if (!pProjectile || (!(pAmmo->m_ucMaterialFlags & 1) && !pAmmo->GetEnchantment())) {
                 int iResist = pDefender->m_aiEffectAttributes[EFFECT_ATTRIBUTE_RESIST_NORMAL_WEAPONS];
                 fFinalDamage = (1.0f - iResist * 0.01f) * fDamage;
-                if (pAttacker->m_cActorType == 2 && iResist == 100) {
+                if (pAttacker->m_cActorType == ACTOR_TYPE_PLAYER && iResist == 100) {
                     UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sMagicTargetResistsWeapons), 0, true);
                 }
             }
@@ -61,9 +61,9 @@ void MobileActor::ApplyPhysicalHit(MobileActor* pAttacker, MobileActor* pDefende
         }
     }
     bool bHasWeapon = pWeapon || pProjectile;
-    bool bPlayerAttacks = pAttacker->m_cActorType == 2;
+    bool bPlayerAttacks = pAttacker->m_cActorType == ACTOR_TYPE_PLAYER;
     if (!IsDeadOrDying(pDefender) && fFinalDamage > 0.001f &&
-        !(pDefender->m_cActorType == 2 && (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_GOD_MODE))) {
+        !(pDefender->m_cActorType == ACTOR_TYPE_PLAYER && (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_GOD_MODE))) {
         float fArmored = pDefender->ApplyArmorRating(fFinalDamage, fSwing, bHasWeapon);
         pDefender->HitStunTestAndReportCrime(fFinalDamage, pDefender->ApplyHealthDamage(fArmored, bPlayerAttacks, true, false));
     }
@@ -82,7 +82,7 @@ void MobileActor::ApplyPhysicalHit(MobileActor* pAttacker, MobileActor* pDefende
         WeaponHitFlags* pHit = pItemData->m_pVariables->FindHitFlags(pWeapon);
         if (pHit && (pHit->m_ucFlags & 4)) pHit->m_ucFlags = (pHit->m_ucFlags & ~0x20) | 0x10;
     }
-    if (pAttacker && !IsDeadOrDying(pAttacker) && fDamage > 1.0f && pAttacker->m_cActorType == 2) {
+    if (pAttacker && !IsDeadOrDying(pAttacker) && fDamage > 1.0f && pAttacker->m_cActorType == ACTOR_TYPE_PLAYER) {
         if (pProjectile) {
             float fProgress = g_pDataHandler->m_pNonDynamicData->GetSkill(SKILL_MARKSMAN)->m_afProgressActions[0];
             g_pWorldController->GetMobilePlayer()->ExerciseSkill(SKILL_MARKSMAN, fProgress);
@@ -97,13 +97,13 @@ void MobileActor::ApplyPhysicalHit(MobileActor* pAttacker, MobileActor* pDefende
     }
     if ((g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_SHOW_COMBAT_STATS) && pAttacker) {   // combat stats on the console
         float fScale = 0.0f;
-        if (pDefender->m_cActorType == 2) {
+        if (pDefender->m_cActorType == ACTOR_TYPE_PLAYER) {
             if (g_pWorldController->m_fDifficulty > 0.0f) {
                 fScale = g_pWorldController->GetFloatGameSetting(GMST_fDifficultyMult) * g_pWorldController->m_fDifficulty;
             } else {
                 fScale = 1.0f / g_pWorldController->GetFloatGameSetting(GMST_fDifficultyMult) * g_pWorldController->m_fDifficulty;
             }
-        } else if (pAttacker->m_cActorType == 2) {
+        } else if (pAttacker->m_cActorType == ACTOR_TYPE_PLAYER) {
             if (g_pWorldController->m_fDifficulty > 0.0f) {
                 fScale = -1.0f / g_pWorldController->GetFloatGameSetting(GMST_fDifficultyMult) * g_pWorldController->m_fDifficulty;
             } else {
@@ -127,11 +127,11 @@ static inline unsigned char HitSoundVolume(float fSwingVolume) {
 
 bool MobileActor::ApplyHealthDamage(float fDamage, bool bIsPlayerAttack, bool bScaleWithDifficulty, bool bDoNotChangeHealth) {
     bool bKilled = false;
-    if (m_cActorType == 2 && (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_GOD_MODE)) return false;   // god mode
+    if (m_cActorType == ACTOR_TYPE_PLAYER && (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_GOD_MODE)) return false;   // god mode
     if (!bDoNotChangeHealth) {
         if (bScaleWithDifficulty) {
             float fScale = 0.0f;
-            if (m_cActorType == 2) {
+            if (m_cActorType == ACTOR_TYPE_PLAYER) {
                 if (g_pWorldController->m_fDifficulty > 0.0f) {
                     fScale = g_pWorldController->GetFloatGameSetting(GMST_fDifficultyMult) * g_pWorldController->m_fDifficulty;
                 } else {
@@ -162,7 +162,7 @@ bool MobileActor::ApplyHealthDamage(float fDamage, bool bIsPlayerAttack, bool bS
             }
         }
     }
-    if (m_cActorType == 2 && !bIsPlayerAttack) g_pWorldController->FlashHitFader(fDamage);
+    if (m_cActorType == ACTOR_TYPE_PLAYER && !bIsPlayerAttack) g_pWorldController->FlashHitFader(fDamage);
     if (m_kHealth.GetCurrent() <= 1.0f) {
         if (GetFlagBit25() && m_fHoldBreathTime < 0.0f &&
             !g_pDataHandler->GetSoundPlaying(g_pWorldController->m_pSoundDrown, m_pReference)) {
@@ -174,7 +174,7 @@ bool MobileActor::ApplyHealthDamage(float fDamage, bool bIsPlayerAttack, bool bS
         m_kHealth.SetCurrentCapped(0.0f, true);
         SetAIPackage(0);
         PlayVoiceover(4);
-        if (m_cActorType == 2) {
+        if (m_cActorType == ACTOR_TYPE_PLAYER) {
             RetireMagic();
             g_pWorldController->m_pMagicInstanceController->m_bFlagNoProcess = true;
         }
@@ -183,11 +183,11 @@ bool MobileActor::ApplyHealthDamage(float fDamage, bool bIsPlayerAttack, bool bS
         }
         bKilled = true;
     }
-    if (UI_FindMenu(g_idMenuStat) && m_cActorType == 2) {
+    if (UI_FindMenu(g_idMenuStat) && m_cActorType == ACTOR_TYPE_PLAYER) {
         float fBase = m_kHealth.GetBase();
         float fCurrent = m_kHealth.GetCurrent();
         UI_UpdateFillBar(g_idMenuStat_health_fillbar, fCurrent, fBase);
     }
-    if (m_cActorType != 2 && bIsPlayerAttack) UpdateEnemyHealthBar(&m_kHealth);
+    if (m_cActorType != ACTOR_TYPE_PLAYER && bIsPlayerAttack) UpdateEnemyHealthBar(&m_kHealth);
     return bKilled;
 }

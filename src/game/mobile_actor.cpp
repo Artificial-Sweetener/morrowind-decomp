@@ -84,7 +84,7 @@ void MobileActor::CalcDerivedStats(Statistic* pChanged) {
         float fRatio = m_kMagicka.GetNormalized();
         m_kMagicka.SetBase(m_akAttributes[ATTRIBUTE_INTELLIGENCE].GetCurrent() * m_kMagickaMultiplier.GetCurrent());
         m_kMagicka.SetCurrentCapped(m_kMagicka.GetBase() * fRatio, false);
-        if (m_cActorType == 2) {
+        if (m_cActorType == ACTOR_TYPE_PLAYER) {
             float fBase = m_kMagicka.GetBase();
             float fCurrent = m_kMagicka.GetCurrent();
             UI_UpdateFillBar(g_idMenuStat_magic_fillbar, fCurrent, fBase);
@@ -92,7 +92,7 @@ void MobileActor::CalcDerivedStats(Statistic* pChanged) {
     }
     if (!pChanged || pChanged == &m_akAttributes[ATTRIBUTE_STRENGTH]) {
         m_kEncumbrance.SetBase(m_akAttributes[ATTRIBUTE_STRENGTH].GetCurrent() * g_pWorldController->GetFloatGameSetting(GMST_fEncumbranceStrMult));
-        if (m_cActorType == 2) UI_UpdateEncumbrance();
+        if (m_cActorType == ACTOR_TYPE_PLAYER) UI_UpdateEncumbrance();
     }
     if (!pChanged || pChanged == &m_akAttributes[ATTRIBUTE_STRENGTH] || pChanged == &m_akAttributes[ATTRIBUTE_ENDURANCE] ||
         pChanged == &m_akAttributes[ATTRIBUTE_AGILITY] || pChanged == &m_akAttributes[ATTRIBUTE_WILLPOWER]) {
@@ -100,7 +100,7 @@ void MobileActor::CalcDerivedStats(Statistic* pChanged) {
         m_kFatigue.SetBase(m_akAttributes[ATTRIBUTE_WILLPOWER].GetCurrent() + m_akAttributes[ATTRIBUTE_ENDURANCE].GetCurrent() +
                            m_akAttributes[ATTRIBUTE_STRENGTH].GetCurrent() + m_akAttributes[ATTRIBUTE_AGILITY].GetCurrent());
         m_kFatigue.SetCurrentCapped(m_kFatigue.GetBase() * fRatio, false);
-        if (m_cActorType == 2) {
+        if (m_cActorType == ACTOR_TYPE_PLAYER) {
             float fBase = m_kFatigue.GetBase();
             float fCurrent = m_kFatigue.GetCurrent();
             UI_UpdateFillBar(g_idMenuStat_fatigue_fillbar, fCurrent, fBase);
@@ -364,7 +364,7 @@ void MobileActor::SetReadiedWeapon(EquipmentStack* pStack) {
     if (!pWeapon) return;
     m_pReadiedWeapon = pStack;
     if (pWeapon->m_cWeaponType == 11) {
-        if (m_cActorType != 2) {
+        if (m_cActorType != ACTOR_TYPE_PLAYER) {
             Actor* pActor = GetReferenceActor(m_pReference);
             ItemStack* pItem = pActor->m_kInventory.FindItemStack(pStack->m_pObject);
             if (pItem) {
@@ -375,7 +375,7 @@ void MobileActor::SetReadiedWeapon(EquipmentStack* pStack) {
             m_pReadiedAmmo = pStack;
         }
     }
-    if (m_cActorType == 2) return;
+    if (m_cActorType == ACTOR_TYPE_PLAYER) return;
     if (pWeapon->m_cWeaponType != 9 && pWeapon->m_cWeaponType != 10) return;
     Actor* pActor = GetReferenceActor(m_pReference);
     ItemStack* pAmmo = pActor->m_kInventory.FindBestAmmo(pWeapon);

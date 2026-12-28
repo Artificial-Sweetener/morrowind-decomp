@@ -23,7 +23,7 @@ static inline void SwimUp(MobileActor* pActor) {
 
 bool MobileActor::AdjustHeightTo(const NiPoint3* pPoint) {   // 0x00526bb0
     if (IsDyingOrDeadAnim()) return true;
-    if (GetMovementBit(11) && IsUnderwater(64.0f) && NeedsAir(this)) {
+    if (GetMovementBit(MOVEMENT_BIT_SWIMMING) && IsUnderwater(64.0f) && NeedsAir(this)) {
         SwimUp(this);
         return false;
     }
@@ -36,7 +36,7 @@ bool MobileActor::AdjustHeightTo(const NiPoint3* pPoint) {   // 0x00526bb0
         kPoint.x = pPoint->x;
         kPoint.y = pPoint->y;
         kPoint.z = fNewHeight;
-        if ((GetMovementBit(11) && CanSwimAtPoint(this, &kPoint)) || (GetMovementBit(13) && CanFlyAt(&kPoint))) {
+        if ((GetMovementBit(MOVEMENT_BIT_SWIMMING) && CanSwimAtPoint(this, &kPoint)) || (GetMovementBit(MOVEMENT_BIT_FLYING) && CanFlyAt(&kPoint))) {
             m_kActionData.m_kWalkDestination.z = fNewHeight;
             NiPoint3 kVelocity;
             kVelocity.x = NiPoint3::ZERO.x;
@@ -50,7 +50,7 @@ bool MobileActor::AdjustHeightTo(const NiPoint3* pPoint) {   // 0x00526bb0
 }
 
 bool MobileActor::SurfaceForAir() {   // 0x00527410
-    if (GetMovementBit(11) && (FindCell(this)->m_uiCellFlags & 2)) {
+    if (GetMovementBit(MOVEMENT_BIT_SWIMMING) && (FindCell(this)->m_uiCellFlags & 2)) {
         float fWaterLevel = GetCurrentWaterLevel();
         float fHead = m_pReference->m_kPosition.z;
         if (fHead < fWaterLevel) {

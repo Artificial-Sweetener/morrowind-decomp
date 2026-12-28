@@ -34,7 +34,7 @@ void ProcessManager::CheckAlarmRadius(MobileActor* pActor, IteratedList* pResult
             AIPlanner* pPlanner = (AIPlanner*)pNode->m_pData;
             if (pPlanner) {
                 MobileActor* pMobile = pPlanner->m_pMobileActor;
-                if (pMobile && pMobile->IsActiveInline() && pMobile->m_cActorType != 0 && pMobile != pActor) {
+                if (pMobile && pMobile->IsActiveInline() && pMobile->m_cActorType != ACTOR_TYPE_CREATURE && pMobile != pActor) {
                     float fRadius = g_pWorldController->GetFloatGameSetting(GMST_fAlarmRadius);
                     if (!g_pDataHandler->m_pCurrentInteriorCell || pActor->GetCell() == pMobile->GetCell()) {
                         if (GetDistance(pActor->GetReferencePosition(), pMobile->GetReferencePosition()) <= fRadius) {
@@ -53,7 +53,7 @@ void ProcessManager::CheckAlarmRadius(MobileActor* pActor, IteratedList* pResult
 // planner list's address in ebx, ours works it out each time. Tried a pointer or
 // reference to the list, helpers for the steps, and other loops.
 bool ProcessManager::DetectPresence(MobileActor* pActor, bool bNotCreatures) {   // 0x00570a60
-    if (pActor && pActor->IsActiveInline() && pActor->m_cActorType != 0) {
+    if (pActor && pActor->IsActiveInline() && pActor->m_cActorType != ACTOR_TYPE_CREATURE) {
         m_kCriticalSection.Enter("ProcessManager::DetectPresence(Actor*)");
         IteratedList::Node* pCursor = m_kAIPlanners.m_pCursor;
         for (IteratedList::Node* pNode = m_kAIPlanners.GetFirst(); pNode; pNode = m_kAIPlanners.GetNext()) {
@@ -61,7 +61,7 @@ bool ProcessManager::DetectPresence(MobileActor* pActor, bool bNotCreatures) {  
             if (!pPlanner) continue;
             MobileActor* pMobile = pPlanner->m_pMobileActor;
             if (pMobile && pMobile != pActor && pMobile->IsActiveInline() && !pActor->GetFriendlyActorList()->Contains(pMobile)) {
-                if (bNotCreatures && pMobile->m_cActorType == 0) continue;
+                if (bNotCreatures && pMobile->m_cActorType == ACTOR_TYPE_CREATURE) continue;
                 if (DetectByActor(pMobile, pActor)) {
                     m_kAIPlanners.m_pCursor = pCursor;
                     m_kCriticalSection.Leave();

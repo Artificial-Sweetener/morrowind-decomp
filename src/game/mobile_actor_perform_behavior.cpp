@@ -97,7 +97,7 @@ void MobileActor::PerformBehavior() {   // 0x0052eaa0
             float fDeltaTime = g_pWorldController->m_fDeltaTime;
             NiPoint3 kFall;
             UpdateConstantVelocity(((NiPoint3*)g_pWorldController->m_pMobManager->m_afGravity)->Multiply(kFall, fDeltaTime));
-            if ((GetActorBit(21) && m_pReference) || IsUnderwater(64.0f)) {
+            if ((GetActorBit(MOBILE_BIT_GROUND_COLLISION) && m_pReference) || IsUnderwater(64.0f)) {
                 if (m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DEAD) {
                     g_pWorldController->m_pMobManager->RemoveMob(m_pReference);
                     m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
@@ -115,7 +115,7 @@ void MobileActor::PerformBehavior() {   // 0x0052eaa0
         else StopPursuit();
         break;
     case AI_BEHAVIOR_FLEE:
-        if (GetActorBit(16) && m_pCombatSession && m_pCombatSession->m_iSelectedAction == COMBAT_ACTION_FLEE) {
+        if (GetActorBit(MOBILE_BIT_IN_COMBAT) && m_pCombatSession && m_pCombatSession->m_iSelectedAction == COMBAT_ACTION_FLEE) {
             MobileActor* pTarget = m_kActionData.m_pTarget;
             if (pTarget) {
                 float fDistance = GetPointDistance(GetReferencePosition(), pTarget->GetReferencePosition());
@@ -140,7 +140,7 @@ void MobileActor::PerformBehavior() {   // 0x0052eaa0
         break;
     case AI_BEHAVIOR_WALK:
         m_cPrevAIBehaviourState = m_kActionData.m_cAIBehaviorState;
-        if (GetPrevMovementBit(9)) m_usMovementFlags |= 0x200;
+        if (GetPrevMovementBit(MOVEMENT_BIT_RUNNING)) m_usMovementFlags |= 0x200;
         else m_usMovementFlags |= 0x100;
         m_usMovementFlags |= 1;
         TurnToFace(&m_kActionData.m_kWalkDestination);

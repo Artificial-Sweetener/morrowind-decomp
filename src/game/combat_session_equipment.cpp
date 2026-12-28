@@ -51,7 +51,7 @@ static inline bool HasFlag(unsigned int uiFlags, int iBit) { return (uiFlags >> 
 float CombatSession::SelectWeapon() {   // 0x005375a0
     IteratedList* pStacks = m_pActor->GetItemStacks();
     if (!pStacks || !pStacks->m_uiCount) return 0.0f;
-    if (m_pActor->m_cActorType == 0
+    if (m_pActor->m_cActorType == ACTOR_TYPE_CREATURE
         && !HasFlag(((CreatureInstance*)((MobileCreature*)m_pActor)->m_pCreatureInstance)->m_pCreature->m_uiActorFlags, 2)) return 0.0f;
     m_iAmmoDamage = 0;
     ItemStack* pBest = 0;
@@ -135,7 +135,7 @@ void CombatSession::SelectShield(const EquipmentStack* pWeapon) {   // 0x005379e
     if (ucGroup < ANIM_GROUP_THROW_WEAPON || ucGroup > ANIM_GROUP_WEAPON_ONE_HAND) return;
     IteratedList* pStacks = m_pActor->GetItemStacks();
     if (!pStacks || !pStacks->m_uiCount) return;
-    if (m_pActor->m_cActorType != 1 && !(((int)((MobileCreature*)m_pActor)->m_pCreatureInstance - 4) & 4)) return;
+    if (m_pActor->m_cActorType != ACTOR_TYPE_NPC && !(((int)((MobileCreature*)m_pActor)->m_pCreatureInstance - 4) & 4)) return;
     ItemStack* pBest = 0;
     float fSkill = m_pActor->GetSkillValue(SKILL_UNARMORED);
     float fBest = (fSkill * g_pDataHandler->GetGameSetting(GMST_fUnarmoredBase1)->m_fValue)
@@ -146,7 +146,7 @@ void CombatSession::SelectShield(const EquipmentStack* pWeapon) {   // 0x005379e
         if (pStack->m_pObject->m_kObjectType.Get() == OBJECT_TYPE_ARMOR) {
             Armor* pArmor = (Armor*)pStack->m_pObject;
             float fRating;
-            if (m_pActor->m_cActorType == 1) {
+            if (m_pActor->m_cActorType == ACTOR_TYPE_NPC) {
                 fRating = pArmor->CalculateArmorRatingForNPC(((NPCInstance*)((MobileNPC*)m_pActor)->m_pNPCInstance)->m_pNPC);
             } else {
                 fRating = (float)pArmor->m_uiArmorRating;

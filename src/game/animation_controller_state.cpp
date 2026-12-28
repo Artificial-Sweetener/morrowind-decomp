@@ -60,7 +60,7 @@ void ActorAnimationController::UpdateSounds() {   // 0x0053e160
 }
 
 void ActorAnimationController::SetApproachSpeed(float fDistance) {
-    if (m_pMobileActor->GetMovementBit(9)) return;
+    if (m_pMobileActor->GetMovementBit(MOVEMENT_BIT_RUNNING)) return;
     if (m_fSpeedMultiplier < 1.0f) m_fSpeedMultiplier = 1.0f;
     float fScale = 1.0f;
     if (m_fSpeedMultiplier > 2.0f) fScale = 0.5f;

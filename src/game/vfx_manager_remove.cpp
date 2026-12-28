@@ -74,6 +74,7 @@ void VFXManager::Remove(VisualEffect* pRemove) {   // 0x00468d00
 // pEffect->m_pTarget in ECX from the comparison to the texture branch, which a
 // local for it gives without changing EBX. Reading the target from the list
 // again (*it) gives 413 bytes with zero in EBX, 172 of them different.
+// Exact with Visual C++ 6 Service Pack 5's compiler, from this same source.
 void VFXManager::RemoveForReference(Reference* pReference) {   // 0x00468ea0
     if (!pReference) return;
     for (EffectList::iterator it = m_kEffects.begin(); it != m_kEffects.end(); ++it) {

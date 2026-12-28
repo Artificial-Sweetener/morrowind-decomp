@@ -21,7 +21,7 @@ static inline float FatigueTerm(MobileActor* pActor) {
 void MobileActor::JumpingFalling(bool bFalling) {   // 0x005295d0
     if (bFalling) {
         m_fLastGroundZ = m_pReference->m_kPosition.z;
-    } else if (!GetMovementBit(11) && !GetMovementBit(13)) {
+    } else if (!GetMovementBit(MOVEMENT_BIT_SWIMMING) && !GetMovementBit(MOVEMENT_BIT_FLYING)) {
         float fDamage = m_fLastGroundZ - m_pReference->m_kPosition.z;
         if (g_pWorldController->GetFloatGameSetting(GMST_fFallDamageDistanceMin) < fDamage) {
             fDamage = fDamage - g_pWorldController->GetFloatGameSetting(GMST_fFallDamageDistanceMin);
@@ -39,7 +39,7 @@ void MobileActor::JumpingFalling(bool bFalling) {   // 0x005295d0
                     m_kActionData.m_ucAnimStateAttack = ATTACK_STATE_KNOCKED_DOWN;
                 }
             }
-            if (m_cActorType == 2) {
+            if (m_cActorType == ACTOR_TYPE_PLAYER) {
                 float fProgress = g_pDataHandler->m_pNonDynamicData->GetSkill(SKILL_ACROBATICS)->m_afProgressActions[1];
                 g_pWorldController->GetMobilePlayer()->ExerciseSkill(SKILL_ACROBATICS, fProgress);
             }

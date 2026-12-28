@@ -6,7 +6,7 @@
 #include <game/reference.h>
 #include <game/world_controller.h>
 
-static inline bool IsPlayer(MobileActor* pActor) { return pActor->m_cActorType == 2; }
+static inline bool IsPlayer(MobileActor* pActor) { return pActor->m_cActorType == ACTOR_TYPE_PLAYER; }
 
 // The strongest reaction so far wins, over all actors rated in one scan.
 int MobileActor::RateTarget(MobileActor* pActor) {   // 0x00530750

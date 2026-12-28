@@ -109,14 +109,14 @@ SPELL_EFFECT(SpellEffectFortifyAttack) { CHANGE_ATTRIBUTE(true, EFFECT_ATTRIBUTE
         if (pMobile->GetFlagInCombat()) pMobile->StopCombat(true); \
     }
 
-CALM_EFFECT(SpellEffectCalmHumanoid, pMobile->m_cActorType == 0)
-CALM_EFFECT(SpellEffectCalmCreature, pMobile->m_cActorType != 0)
-AI_EFFECT(SpellEffectFrenzyHumanoid, pMobile->m_cActorType == 0, true, m_iFight)
-AI_EFFECT(SpellEffectRallyHumanoid, pMobile->m_cActorType == 0, false, m_iFlee)
-AI_EFFECT(SpellEffectDemoralizeHumanoid, pMobile->m_cActorType == 0, true, m_iFlee)
-AI_EFFECT(SpellEffectFrenzyCreature, pMobile->m_cActorType != 0, true, m_iFight)
-AI_EFFECT(SpellEffectRallyCreature, pMobile->m_cActorType != 0, false, m_iFlee)
-AI_EFFECT(SpellEffectDemoralizeCreature, pMobile->m_cActorType != 0, true, m_iFlee)
+CALM_EFFECT(SpellEffectCalmHumanoid, pMobile->m_cActorType == ACTOR_TYPE_CREATURE)
+CALM_EFFECT(SpellEffectCalmCreature, pMobile->m_cActorType != ACTOR_TYPE_CREATURE)
+AI_EFFECT(SpellEffectFrenzyHumanoid, pMobile->m_cActorType == ACTOR_TYPE_CREATURE, true, m_iFight)
+AI_EFFECT(SpellEffectRallyHumanoid, pMobile->m_cActorType == ACTOR_TYPE_CREATURE, false, m_iFlee)
+AI_EFFECT(SpellEffectDemoralizeHumanoid, pMobile->m_cActorType == ACTOR_TYPE_CREATURE, true, m_iFlee)
+AI_EFFECT(SpellEffectFrenzyCreature, pMobile->m_cActorType != ACTOR_TYPE_CREATURE, true, m_iFight)
+AI_EFFECT(SpellEffectRallyCreature, pMobile->m_cActorType != ACTOR_TYPE_CREATURE, false, m_iFlee)
+AI_EFFECT(SpellEffectDemoralizeCreature, pMobile->m_cActorType != ACTOR_TYPE_CREATURE, true, m_iFlee)
 
 #define GATHER_VALUE(iValue) \
     SpellEffectEvent(pSource, fDeltaTime, pInstance, iEffectIndex, true, APPLIED_ONCE, \
@@ -230,7 +230,7 @@ SPELL_EFFECT(SpellEffectLevitate) {
         int* piLevitate = &pMobile->m_aiEffectAttributes[EFFECT_ATTRIBUTE_LEVITATE];
         CHANGE_VALUE(true, piLevitate, typeid(int), NO_RESIST_ATTRIBUTE);
         pMobile->SetLevitating(*piLevitate > 0);
-        if (!pMobile->GetMovementBit(13) && !pMobile->GetMovementSwimming()) pMobile->JumpingFalling(true);
+        if (!pMobile->GetMovementBit(MOVEMENT_BIT_FLYING) && !pMobile->GetMovementSwimming()) pMobile->JumpingFalling(true);
     } else {
         UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sLevitateDisabled), 0, true);
         pInstance->m_iState = MAGIC_EFFECT_STATE_RETIRED;
@@ -254,7 +254,7 @@ SPELL_EFFECT(SpellEffectParalyze) {
     CHANGE_VALUE(true, piParalyze, typeid(int), EFFECT_ATTRIBUTE_RESIST_PARALYSIS);
     if (*piParalyze > 0) {
         if (!pMobile->GetActorBit(9)) pMobile->SetInstantVelocity(NiPoint3::ZERO);
-        if (pMobile->GetMovementBit(13)) {
+        if (pMobile->GetMovementBit(MOVEMENT_BIT_FLYING)) {
             if (pMobile->IsActor()) {
                 if (!pMobile->IsUnderwater(64.0f)) {
                     pMobile->m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_CORPSE_FALLING;
@@ -272,7 +272,7 @@ SPELL_EFFECT(SpellEffectParalyze) {
             if (pMobile->IsActor()) pMobile->m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_CORPSE_FLOATING_UP;
             else pMobile->ClearMovementFlags();
         }
-        if (!pMobile->GetMovementBit(14)) {
+        if (!pMobile->GetMovementBit(MOVEMENT_BIT_FALLING)) {
             pMobile->ClearMovementFlags();
             pMobile->SetConstantVelocity(NiPoint3::ZERO);
         }
@@ -527,7 +527,7 @@ SPELL_EFFECT(SpellEffectSoultrap) {
             pInstance->m_iState = MAGIC_EFFECT_STATE_RETIRED;
             return;
         }
-        if (pVictim->m_cActorType == 0) {
+        if (pVictim->m_cActorType == ACTOR_TYPE_CREATURE) {
             CreatureData* pData = &((CreatureInstance*)pVictim->GetActorBase())->m_pCreature->m_kData;
             if (pData->m_iSoul) return;
         }
@@ -537,7 +537,7 @@ SPELL_EFFECT(SpellEffectSoultrap) {
         pInstance->m_fCumulativeMagnitude = 0.0f;
         pInstance->m_iState = MAGIC_EFFECT_STATE_RETIRED;
     } else if (iChange == 0) {
-        if (pVictim->m_cActorType != 0 || !pVictim->IsDyingOrDeadAnim()) return;
+        if (pVictim->m_cActorType != ACTOR_TYPE_CREATURE || !pVictim->IsDyingOrDeadAnim()) return;
         if (pInstance->m_fCumulativeMagnitude != 1.0f) return;
         if (pCaster->GetActorBase()->m_kInventory.TrapSoul(pVictim)) {
             if (g_pVFXSoulTrap) {
@@ -733,7 +733,7 @@ SPELL_EFFECT(SpellEffectTelekinesis) {
 // Only creatures of the undead type can be turned.
 SPELL_EFFECT(SpellEffectTurnUndead) {
     MobileCreature* pMobile = (MobileCreature*)Target(pInstance);
-    if (pMobile->m_cActorType != 0) {
+    if (pMobile->m_cActorType != ACTOR_TYPE_CREATURE) {
         pInstance->m_iState = MAGIC_EFFECT_STATE_RETIRED;
         return;
     }

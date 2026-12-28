@@ -63,7 +63,7 @@ void MobileActor::UpdateAlarmed() {   // 0x00531a00
             m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
             return;
         }
-        if (GetMovementBit(12)) return;
+        if (GetMovementBit(MOVEMENT_BIT_JUMPING)) return;
         if (!pPlayer) return;
         m_kTurnTarget = *pPlayer->GetReferencePosition();
         if (CanReachActor(this, pPlayer, 128.0f)) {

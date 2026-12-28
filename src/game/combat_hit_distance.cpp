@@ -95,7 +95,7 @@ float GetHitDistance(MobileActor* pAttacker, MobileActor* pTarget, NiPoint3* pFr
         float fCosine = kFacing.x * kToTarget.x + kToTarget.y * kFacing.y;
         float fAngle;
         if (fCosine > 0.0f && (fAngle = (float)fabs(fSine)) <= g_pWorldController->GetFloatGameSetting(GMST_fCombatAngleXY)
-            && (pAttacker->GetMovementBit(13) || pAttacker->GetMovementBit(11) || PointsAtBody(pAttacker, pTarget, pNode, pFrom, pDirection))) {
+            && (pAttacker->GetMovementBit(MOVEMENT_BIT_FLYING) || pAttacker->GetMovementBit(MOVEMENT_BIT_SWIMMING) || PointsAtBody(pAttacker, pTarget, pNode, pFrom, pDirection))) {
             pAngle->x = fSine;
             pAngle->y = fCosine;
             pAngle->z = pDirection->z;

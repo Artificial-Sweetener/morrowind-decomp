@@ -106,8 +106,6 @@ bool UI_BarterPriceUpHeld(int iA, int iB, int iC, int iD, int iE) {   // 0x005a7
     return true;
 }
 
-extern bool g_bUnknown7D3E14;                   // 0x007d3e14: the journal is open
-extern bool g_bUnknown7D3E15;                   // 0x007d3e15: quest list shown
 extern UI_ID g_idMenuJournal;                   // 0x007d3dc0
 extern UI_ID g_idMenuJournal_button_bookmark_quests_all_idle;      // 0x007d3ce2
 extern UI_ID g_idMenuJournal_button_bookmark_quests_all_over;      // 0x007d3cde
@@ -117,19 +115,19 @@ extern UI_ID g_idMenuJournal_button_bookmark_quests_active_over;   // 0x007d3d7c
 extern UI_ID g_idMenuJournal_button_bookmark_quests_active_pressed;// 0x007d3d48
 
 bool UI_JournalBookmarkState(int iFirst, unsigned short usEvent) {      // 0x005d7b40
-    if (!g_bUnknown7D3E14) return true;
+    if (!g_bJournalShowsQuests) return true;
     Element* pMenu = UI_FindMenu(g_idMenuJournal);
     bool bWaiting = pMenu->m_iUpdateReqTimestamp != 0;
     pMenu->TimingUpdate();
-    Element* pIdle = g_bUnknown7D3E15 ? pMenu->Get58(g_idMenuJournal_button_bookmark_quests_all_idle)
+    Element* pIdle = g_bJournalShowsAllQuests ? pMenu->Get58(g_idMenuJournal_button_bookmark_quests_all_idle)
         : pMenu->Get58(g_idMenuJournal_button_bookmark_quests_active_idle);
     if (usEvent == 0x8032) pIdle->SetFlag57F2(1);
     else pIdle->SetFlag57F2(0);
-    Element* pOver = g_bUnknown7D3E15 ? pMenu->Get58(g_idMenuJournal_button_bookmark_quests_all_over)
+    Element* pOver = g_bJournalShowsAllQuests ? pMenu->Get58(g_idMenuJournal_button_bookmark_quests_all_over)
         : pMenu->Get58(g_idMenuJournal_button_bookmark_quests_active_over);
     if (usEvent == 0x8033) pOver->SetFlag57F2(1);
     else pOver->SetFlag57F2(0);
-    Element* pPressed = g_bUnknown7D3E15 ? pMenu->Get58(g_idMenuJournal_button_bookmark_quests_all_pressed)
+    Element* pPressed = g_bJournalShowsAllQuests ? pMenu->Get58(g_idMenuJournal_button_bookmark_quests_all_pressed)
         : pMenu->Get58(g_idMenuJournal_button_bookmark_quests_active_pressed);
     if (usEvent == 0x8034) pPressed->SetFlag57F2(1);
     else pPressed->SetFlag57F2(0);

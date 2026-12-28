@@ -43,7 +43,7 @@ static inline void ClearFlags(unsigned int& uiFlags, unsigned int uiMask) { uiFl
 bool MobileActor::StopCombat(bool bForce) {   // 0x00558720
     if (!bForce && PickNewTarget()) return false;
     bForce = false;
-    if (m_cActorType != 2) bForce = true;
+    if (m_cActorType != ACTOR_TYPE_PLAYER) bForce = true;
     if (!IsDyingOrDeadAnim() && bForce) {
         if (GetFlagWeaponDrawn()) SetAnimStateAttack(m_kActionData, ATTACK_STATE_UNREADYING_WEAPON);
         if (GetFlagSpellReadied()) SetAnimStateAttack(m_kActionData, ATTACK_STATE_UNREADYING_MAGIC);

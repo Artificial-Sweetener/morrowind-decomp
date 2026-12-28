@@ -93,7 +93,7 @@ float CombatSession::RateAttackSpells() {   // 0x00538b80
             float fCost = (float)pSpell->m_usMagickaCost;
             float fRating = fCost * fChance;
             if (pData->m_cCastType != SPELL_CAST_POWER && fCost <= fMagicka) {
-                float fMult = IsCastOnTarget(pSpell) ? (pTarget->GetMovementBit(11) ? 0.0f : fTargetMult) : fTouchMult;
+                float fMult = IsCastOnTarget(pSpell) ? (pTarget->GetMovementBit(MOVEMENT_BIT_SWIMMING) ? 0.0f : fTargetMult) : fTouchMult;
                 fRating = fMult * fRating;
                 if (fRating >= fBest) {
                     fBest = fRating;

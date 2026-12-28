@@ -19,15 +19,15 @@ bool MobileActor::CanWalkAt(const NiPoint3* pPoint) {
     kDelta.y = pPoint->y - pHere->y;
     kDelta.z = pPoint->z - pHere->z;
     if (IsZeroPoint(kDelta)) return true;
-    if (GetActorBit(1)) return false;
+    if (GetActorBit(MOBILE_BIT_OBJECT_COLLISION_KEPT)) return false;
     // One that cannot swim only wades to a quarter of its height.
     if (!((Actor*)m_pReference->m_pBaseObject)->CanSwim() && IsUnderWaterLevel(pPoint)) {
         float fHeight = m_fHeight;
         if (GetWaterDepthAt(pPoint) > fHeight * 0.25f) return false;
     }
     // Bits 13 flying, 11 swimming, 14 falling.
-    if (!GetMovementBit(13) && !GetMovementBit(11)) {
-        if (GetMovementBit(14)) return true;
+    if (!GetMovementBit(MOVEMENT_BIT_FLYING) && !GetMovementBit(MOVEMENT_BIT_SWIMMING)) {
+        if (GetMovementBit(MOVEMENT_BIT_FALLING)) return true;
         if (m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_FLEE) return true;
         int iState = m_kActionData.m_cAIBehaviorState;
         if (iState != AI_BEHAVIOR_ATTACK && iState != AI_BEHAVIOR_ALARMED && iState != AI_BEHAVIOR_PURSUE) {

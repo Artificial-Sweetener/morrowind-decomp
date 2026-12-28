@@ -31,9 +31,9 @@ Vector3 GetPointOrOrigin(const NiPoint3* pPoint) {   // 0x0053af40
 // be able to.
 bool CanTravelTo(MobileActor* pActor, const NiPoint3* pPoint) {   // 0x0053b620
     if (pActor->IsPureSwimmer() && pActor->CanSwimAt(pPoint)) return true;
-    if ((pActor->IsPureFlyer() || pActor->GetMovementBit(13)) && pActor->CanFlyAt(pPoint)) return true;
+    if ((pActor->IsPureFlyer() || pActor->GetMovementBit(MOVEMENT_BIT_FLYING)) && pActor->CanFlyAt(pPoint)) return true;
     if (!pActor->IsPureSwimmer() && pActor->GetMovementSwimming() && ((Actor*)pActor->m_pReference->m_pBaseObject)->CanSwim()) return true;
-    if (!pActor->IsPureFlyer() && pActor->GetMovementBit(13) && ((Actor*)pActor->m_pReference->m_pBaseObject)->CanFly()) return true;
+    if (!pActor->IsPureFlyer() && pActor->GetMovementBit(MOVEMENT_BIT_FLYING) && ((Actor*)pActor->m_pReference->m_pBaseObject)->CanFly()) return true;
     if (((Actor*)pActor->m_pReference->m_pBaseObject)->CanWalk() && pActor->CanWalkAt(pPoint)) return true;
     return false;
 }

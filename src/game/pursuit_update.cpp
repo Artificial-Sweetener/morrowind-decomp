@@ -49,7 +49,7 @@ PursuitData::PursuitData(MobileActor* pActor, MobileActor* pQuarry, bool bMayUse
         m_kQuarryPosition = kTo;
         m_pActor->m_kTurnTarget = kTo;
         m_kDestination = kTo;
-        if (m_pActor->GetMovementBit(13)) m_kDestination.z = m_pActor->GetReferencePosition()->z;
+        if (m_pActor->GetMovementBit(MOVEMENT_BIT_FLYING)) m_kDestination.z = m_pActor->GetReferencePosition()->z;
         m_pActor->m_kActionData.m_kWalkDestination = m_kDestination;
     } else if (HasPathGrid()) {
         SetNeedsPathGrid(true);
@@ -80,7 +80,7 @@ void PursuitData::Update() {   // 0x00576be0
     }
     NiPoint3 kTo;
     // Flying and swimming actors that face their quarry only change height.
-    if (m_pActor->GetMovementBit(13) || m_pActor->GetMovementBit(11)) {
+    if (m_pActor->GetMovementBit(MOVEMENT_BIT_FLYING) || m_pActor->GetMovementBit(MOVEMENT_BIT_SWIMMING)) {
         kTo = *m_pQuarry->GetReferencePosition();
         if (m_pActor->GetAnimationController()->TurnToward(m_pActor->GetReferencePosition(), &kTo, true)) {
             if (m_pActor->AdjustHeightTo(&kTo)) SetFinished(true);

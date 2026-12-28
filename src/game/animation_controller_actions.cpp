@@ -3,7 +3,7 @@
 #include <game/mobile.h>
 
 void ActorAnimationController::ProcessActions(float fDeltaTime) {
-    if (m_pMobileActor && !m_pMobileActor->GetActorBit(28)) {
+    if (m_pMobileActor && !m_pMobileActor->GetActorBit(MOBILE_BIT_IDLE_ANIM)) {
         // paralysed
         if (m_pMobileActor->m_aiEffectAttributes[22] > 0 && !m_pMobileActor->IsDyingOrDeadAnim()) {
             m_pAnimationData->m_fMovementSpeed = 0.0f;

@@ -117,13 +117,13 @@ void CombatSession::ConsiderTargetSpells() {
     case COMBAT_ACTION_CAST_ON_TOUCH:
         if (!((Actor*)m_pActor->m_pReference->m_pBaseObject)->CanFly() &&
             (pTarget->GetReferencePosition()->z > m_pActor->GetReferencePosition()->z + 128.0f ||
-             pTarget->GetMovementBit(13)))
+             pTarget->GetMovementBit(MOVEMENT_BIT_FLYING)))
             WeighSpellsWithEffect(0x0A);
         WeighSpellsWithEffect(0x2A);
         WeighSpellsWithEffect(0x03);
         break;
     }
-    if (pTarget->GetActorBit(14)) {
+    if (pTarget->GetActorBit(MOBILE_BIT_SPELL_READIED)) {
         WeighSpellsWithEffect(0x2E);
         WeighSpellsWithEffect(0x44);
         WeighSpellsWithEffect(0x5D);
@@ -212,13 +212,13 @@ void CombatSession::ConsiderTargetPotions() {
         // Unlike the spells, a flying target is enough on its own.
         if ((!((Actor*)m_pActor->m_pReference->m_pBaseObject)->CanFly() &&
              pTarget->GetReferencePosition()->z > m_pActor->GetReferencePosition()->z + 128.0f) ||
-            pTarget->GetMovementBit(13))
+            pTarget->GetMovementBit(MOVEMENT_BIT_FLYING))
             ChooseAlchemyWithEffect(0x0A);
         ChooseAlchemyWithEffect(0x2A);
         ChooseAlchemyWithEffect(0x03);
         break;
     }
-    if (pTarget->GetActorBit(14)) {
+    if (pTarget->GetActorBit(MOBILE_BIT_SPELL_READIED)) {
         ChooseAlchemyWithEffect(0x2E);
         ChooseAlchemyWithEffect(0x44);
         ChooseAlchemyWithEffect(0x5D);
