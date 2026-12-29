@@ -2147,6 +2147,16 @@
       ]
     },
     {
+      "source": "src/game/inventory_add_reference.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00497bc0",
+          "name": "?AddItemByReference@Inventory@@QAEPAVItemData@@PAVMobileActor@@PAVReference@@PAH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/inventory_data.cpp",
       "module": "game",
       "functions": [
