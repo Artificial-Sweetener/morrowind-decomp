@@ -40,6 +40,8 @@ public:
         }
         return false;
     }
+    bool IsStarted() { return (m_uiObjectFlags >> 7) & 1; }
+    bool IsFinished() { return (m_uiObjectFlags >> 8) & 1; }
     const char* GetQuestName() { return m_pcName; }
     void SetStarted(bool bStarted) { SetFlag80(bStarted); }
     void SetFinished(bool bFinished) { SetFlag100(bFinished); }

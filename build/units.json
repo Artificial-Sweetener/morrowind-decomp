@@ -126865,6 +126865,24 @@
       ]
     },
     {
+      "source": "src/game/menu_journal_bookmark.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d73c0",
+          "name": "?UI_JournalLetterClick@@YA_NHHHHPAVElement@@@Z"
+        },
+        {
+          "address": "0x005d76e0",
+          "name": "?UI_ShowJournalTopicLetters@@YA_NXZ"
+        },
+        {
+          "address": "0x005d7cd0",
+          "name": "?UI_ShowJournalQuests@@YA_NHHHHH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_journal_clicks.cpp",
       "module": "game",
       "functions": [

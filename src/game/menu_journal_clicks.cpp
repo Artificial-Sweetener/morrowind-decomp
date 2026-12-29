@@ -44,8 +44,8 @@ void __cdecl UI_BuildJournalTopicText(const char* pcTopic);     // 0x005d67e0
 void __cdecl UI_BuildJournalQuestText(const char* pcQuest);     // 0x005d84d0
 void __cdecl UI_LayOutBookText(int iA, int iB);          // 0x005aca60
 void __cdecl UI_SplitBookPages(int iA);                  // 0x005ad340
-void UI_ShowJournalTopicLetters();                                // 0x005d76e0
-void UI_ShowJournalQuests(int iA, int iB, int iC, int iD, int iE);   // 0x005d7cd0
+bool UI_ShowJournalTopicLetters();                                // 0x005d76e0
+bool UI_ShowJournalQuests(int iA, int iB, int iC, int iD, int iE);   // 0x005d7cd0
 void __cdecl UI_JournalOpenQuest(const char* pcTopic);   // 0x005d8360: working name
 
 inline void UI_PlayPageSound() {
