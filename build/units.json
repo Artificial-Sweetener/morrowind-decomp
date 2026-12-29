@@ -2315,6 +2315,10 @@
           "name": "?ResolveInternalIDs@LeveledCreature@@UAEXPAVNonDynamicData@@@Z"
         },
         {
+          "address": "0x004cf870",
+          "name": "?Resolve@LeveledCreature@@QAEPAVBaseObject@@XZ"
+        },
+        {
           "address": "0x004cfc40",
           "name": "?RemoveEntry@LeveledCreature@@QAE_NPAVBaseObject@@G@Z"
         },

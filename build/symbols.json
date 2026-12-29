@@ -2588,7 +2588,6 @@
     "?erase@?$list@VNiPoint3@@V?$allocator@VNiPoint3@@@std@@@std@@QAE?AViterator@12@V312@0@Z": "0x00539610",
     "?erase@?$list@UCombatSpell@@V?$allocator@UCombatSpell@@@std@@@std@@QAE?AViterator@12@V312@0@Z": "0x00539610",
     "?ShowBorders@Landscape@@QAEXE@Z": "0x004ce0e0",
-    "?Resolve@LeveledCreature@@QAEPAVBaseObject@@XZ": "0x004cf870",
     "?RetireMagicOnReference@MagicInstanceController@@QAEXPAVReference@@@Z": "0x00454f90",
     "?UpdateEnemyHealthBar@@YAXPAVStatistic@@@Z": "0x005f73d0",
     "?ForgetItemData@WorldController@@QAEXPAVItemData@@@Z": "0x00410740",
