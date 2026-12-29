@@ -122903,6 +122903,14 @@
         {
           "address": "0x00556600",
           "name": "?GetWeaponAttackMax@MobileActor@@UAEHXZ"
+        },
+        {
+          "address": "0x005581b0",
+          "name": "?ApplyFatigueDamage@MobileActor@@QAEMMM_N@Z"
+        },
+        {
+          "address": "0x005584c0",
+          "name": "?GetAttackReach@MobileActor@@QAEMXZ"
         }
       ]
     },

@@ -3646,7 +3646,6 @@
     "??0Collision@@QAE@XZ": "0x00405350",
     "??1Collision@@QAE@XZ": "0x00405550",
     "??1MobilePlayer@@UAE@XZ": "0x005662f0",
-    "?GetAttackReach@MobileActor@@QAEMXZ": "0x005584c0",
     "?ChooseAttackDirection@CombatSession@@QAEHXZ": "0x005373b0",
     "?TurnTowards@MobileActor@@QAE_NPBVNiPoint3@@M_N@Z": "0x005266d0",
     "?KeepFacing@MobileActor@@QAE_NPAVNiPoint3@@M@Z": "0x005268f0",

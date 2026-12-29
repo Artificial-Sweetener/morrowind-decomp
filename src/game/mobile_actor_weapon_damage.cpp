@@ -1,5 +1,6 @@
 // MobileActor: the readied weapon's damage range for the current attack,
 // and fatigue damage from hand-to-hand hits.
+#include <game/attack_state.h>
 #include <game/audio_controller.h>
 #include <game/animation_data.h>
 #include <game/combat_session.h>
@@ -44,25 +45,20 @@ int MobileActor::GetWeaponAttackMax() {
     return 0;
 }
 
-// NOT MATCHING YET (0x005581b0): same size, but the original gives the
-// volume's int-to-float temporary its own stack slot (push ecx; [esp+0x14])
-// and pushes edi only after the early return, where ours puts the temporary
-// in the dead fDamage argument slot; every offset after that differs. The
-// same split as MobileActor::OnActivatorCollision. Tried: inline scaling
-// helpers (int, unsigned char and float forms), an effects-volume inline,
-// an int-to-float inline, and an int, unsigned char or float local.
 float MobileActor::ApplyFatigueDamage(float fDamage, float fSwing, bool bAlwaysPlayHitVoice) {
     if (IsDyingOrDeadAnim() || fDamage <= 0.001f) {
         if (bAlwaysPlayHitVoice) PlayVoiceover(4);
         return 0.0f;
     }
+    // Swing strength scales the hit sound. Fatigue drops by the full damage.
     if (fDamage * 0.5f > 0.0f) {
         fSwing = fSwing * 0.02f + 0.98f;
     } else {
         fSwing = 1.0f;
     }
+    int iSound = TES3_Rand(0);
     WorldController* pController = g_pWorldController;
-    if (TES3_Rand(0) & 1) {
+    if (iSound & 1) {
         AudioController* pAudio = pController->m_pAudioController;
         g_pDataHandler->AddSound(pController->m_pSoundHandToHandHit, m_pReference, 0,
             (int)((unsigned char)(pAudio->m_ucVolumeEffects * pAudio->m_ucVolumeMaster / 250) * fSwing), 1.0f, false, 0);
@@ -71,21 +67,28 @@ float MobileActor::ApplyFatigueDamage(float fDamage, float fSwing, bool bAlwaysP
         g_pDataHandler->AddSound(pController->m_pSoundHandToHandHit2, m_pReference, 0,
             (int)((unsigned char)(pAudio->m_ucVolumeEffects * pAudio->m_ucVolumeMaster / 250) * fSwing), 1.0f, false, 0);
     }
-    ModFatigue(-fSwing, false);
-    if (fSwing > 0.0f && IsNotKnockedDownOrOut()) {
+    ModFatigue(-fDamage, false);
+    if (fDamage > 0.0f && IsNotKnockedDownOrOut()) {
         if ((unsigned char)GetAnimationAttachment()->m_acCurrentAnimGroup[0] < 0x13
             || (unsigned char)GetAnimationAttachment()->m_acCurrentAnimGroup[0] > 0x1A) {
-            if (bAlwaysPlayHitVoice || TES3_Rand(0) % 100 < g_pWorldController->GetGameSettingValue(GMST_iVoiceHitOdds)) PlayVoiceover(4);
-            if (m_cActorType == ACTOR_TYPE_CREATURE) {
-                switch (m_kActionData.m_ucAnimStateAttack) {
-                case 2: case 3: case 4: case 5: case 6: case 7: case 10: case 11: case 16:
-                    return fSwing;
-                }
+            if (bAlwaysPlayHitVoice || TES3_Rand(0) % 100 < g_pWorldController->GetGameSettingValue(GMST_iVoiceHitOdds)) {
+                PlayVoiceover(4);
             }
-            m_kActionData.m_ucAnimGroupStunEffect = 0x22;
+            if (m_cActorType == ACTOR_TYPE_CREATURE) {
+                int iState = m_kActionData.m_ucAnimStateAttack;
+                if (iState != ATTACK_STATE_SWING_UP && iState != ATTACK_STATE_SWING_DOWN
+                    && iState != ATTACK_STATE_SWING_HIT && iState != ATTACK_STATE_SWING_FOLLOW_LIGHT
+                    && iState != ATTACK_STATE_SWING_FOLLOW_MEDIUM && iState != ATTACK_STATE_SWING_FOLLOW_HEAVY
+                    && iState != ATTACK_STATE_CASTING && iState != ATTACK_STATE_CASTING_FOLLOW
+                    && iState != ATTACK_STATE_PICKING_PROBING) {
+                    m_kActionData.m_ucAnimGroupStunEffect = 0x22;
+                }
+            } else {
+                m_kActionData.m_ucAnimGroupStunEffect = 0x22;
+            }
         }
     }
-    return fSwing;
+    return fDamage;
 }
 
 // Whether any of the spell's effects is cast on a target.
@@ -96,14 +99,6 @@ static inline bool HasTargetEffect(Spell* pSpell) {
     return false;
 }
 
-// NOT MATCHING YET (0x005584c0): 401 bytes against 404. Everything matches
-// except the ammunition multiply: after fmul [ammo+0x60] the original leaves
-// a dead add eax,0x54 (the ammunition's &m_fWeight) and holds the ammunition
-// in eax (ours edx). Tried: reusing pWeapon, an EquipmentStack local, and
-// a Weapon local with the product reversed, and a WeaponStats pointer for
-// either or both weapons (tested for null it is 406 bytes). Keeping fReach live on the x87
-// stack (no early returns in the weapon branch) and the inline
-// HasTargetEffect fixed the rest.
 float MobileActor::GetAttackReach() {
     float fReach = 1.0f;
     int iAction = 0;
@@ -130,10 +125,12 @@ float MobileActor::GetAttackReach() {
         fReach = fMaxSpeed * fSpeed;
     } else if (m_pReadiedWeapon && m_pReadiedWeapon->m_pObject) {
         Weapon* pWeapon = (Weapon*)m_pReadiedWeapon->m_pObject;
-        if (pWeapon->m_cWeaponType >= 9) {
+        if (pWeapon->m_cWeaponType >= WEAPON_TYPE_BOW) {
             fReach = g_pWorldController->GetFloatGameSetting(GMST_fProjectileMaxSpeed);
             if (fReach < 1000.0f) fReach = 1000.0f;
-            if (m_pReadiedAmmo) fReach *= ((Weapon*)m_pReadiedAmmo->m_pObject)->m_fSpeed;
+            EquipmentStack* pAmmo = m_pReadiedAmmo;
+            WeaponData* pData = pAmmo ? (WeaponData*)&((Weapon*)pAmmo->m_pObject)->m_fWeight : 0;
+            if (pAmmo) fReach *= pData->m_fSpeed;
         } else {
             float fWeaponReach = pWeapon->m_fReach;
             if (fWeaponReach > 1.0f) fReach = fWeaponReach;
