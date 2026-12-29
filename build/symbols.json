@@ -2756,7 +2756,6 @@
     "?UI_BuildInputMenu@@YAXPAVElement@@@Z": "0x005c7bf0",
     "?FUN_0061f490@@YAXPAVElement@@@Z": "0x0061f490",
     "?UI_BuildMagicMenu@@YAXPAVElement@@@Z": "0x005dfea0",
-    "?UpdateActiveMagicEffectIcons@@YAXXZ": "0x005e2480",
     "?UI_SetUpQuickMenu@@YAXPAVElement@@@Z": "0x00606600",
     "?g_iQuickSlotPending@@3HA": "0x007b9ce8",
     "?AttemptPotionBrew@@YAXXZ": "0x0059c030",
@@ -3880,6 +3879,9 @@
     "??0SplashController@@QAE@XZ": "0x0054b390",
     "?TurnToward@ActorAnimationController@@QAE_NPAVNiPoint3@@0_N@Z": "0x0053ed30",
     "?ChooseWanderTarget@AIPackageWander@@QAEXXZ": "0x00533d00",
-    "?g_aiCounterEffects@@3PAY04HA": "0x00787950"
+    "?g_aiCounterEffects@@3PAY04HA": "0x00787950",
+    "?g_idMagicMenu_NumberIcons@@3FA": "0x007d42d4",
+    "?g_idMagicMenu_Icons@@3FA": "0x007d433c",
+    "?UI_ShowMagicEffectHelp@@YA_NPAVElement@@HHH0@Z": "0x005e4fc0"
   }
 }

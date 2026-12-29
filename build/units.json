@@ -127925,6 +127925,16 @@
           "name": "?OnDeath@MobileActor@@UAEXXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_magic_effect_icons.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e2480",
+          "name": "?UpdateActiveMagicEffectIcons@@YAXXZ"
+        }
+      ]
     }
   ]
 }
