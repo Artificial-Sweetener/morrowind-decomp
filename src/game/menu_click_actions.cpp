@@ -25,7 +25,7 @@ extern int g_iRestEnabled;                          // 0x007d5bb8: working name
 Element* __cdecl CreateSkillsMenu(UI_ID id);        // 0x00595400
 void __cdecl UI_BuildRestMenu(Element* pMenu);          // 0x0060fc40
 void __cdecl UI_RefreshRestMenu(bool bRest);              // 0x00610290
-void UI_OnDeleteSpellAnswer();                      // 0x005e6170: working name
+bool UI_OnDeleteSpellAnswer();                      // 0x005e6170: working name
 
 bool __cdecl UI_SpellmakingPickSkill(Element* pSource) {   // 0x0061eb20
     Element* pList = UI_FindMenu(g_idMenuSkillsList);
