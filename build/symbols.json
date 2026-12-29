@@ -2317,7 +2317,6 @@
     "?CalculateDisposition@NPC@@QAEH_N@Z": "0x004da330",
     "??_C@_00A@?$AA@": "0x007c6180",
     "?CopyFrom@SpellList@@QAEXPAV1@@Z": "0x004aca60",
-    "?AutoCalculate@NPC@@QAEXXZ": "0x004d78f0",
     "?SetEmptyInventory@BaseObject@@QAEX_N@Z": "0x004eecc0",
     "?g_aiSchoolSkills@@3PAHA": "0x007926b8",
     "?FUN_00491a60@@YAXPAVIteratedList@@PAVTES3File@@@Z": "0x00491a60",

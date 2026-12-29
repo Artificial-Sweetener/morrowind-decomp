@@ -120465,6 +120465,16 @@
       ]
     },
     {
+      "source": "src/game/npc_auto_calculate.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d78f0",
+          "name": "?AutoCalculate@NPC@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/npc_model.cpp",
       "module": "game",
       "functions": [
