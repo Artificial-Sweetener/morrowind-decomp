@@ -6,8 +6,15 @@
 
 class NiPointLight : public NiLight {
 public:
+    NiPointLight() { SetAttenuation(0.0f, 1.0f, 0.0f); }
     static NiObject* CreateObject();
     static const NiRTTI m_RTTI;
+
+    void SetAttenuation(float fConstant, float fLinear, float fQuadratic) {
+        m_fConstantAttenuation = fConstant;
+        m_fLinearAttenuation = fLinear;
+        m_fQuadraticAttenuation = fQuadratic;
+    }
 
     float m_fConstantAttenuation;  // +0xD0
     float m_fLinearAttenuation;    // +0xD4

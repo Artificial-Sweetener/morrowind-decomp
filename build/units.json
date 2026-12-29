@@ -120175,6 +120175,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x005621f0",
+          "name": "?CreateSceneLight@MobileObject@@UAEXXZ"
+        },
+        {
           "address": "0x0051a8a0",
           "name": "?GetLightEffectDiffuseCol@MobileObject@@QAE?AVLightColor@@XZ"
         },
@@ -123542,6 +123546,10 @@
       "source": "src/game/mobile_player_light.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x0056b920",
+          "name": "?CreateSceneLight@MobilePlayer@@UAEXXZ"
+        },
         {
           "address": "0x0056ba20",
           "name": "?RemoveSceneLight@MobilePlayer@@QAEXXZ"
