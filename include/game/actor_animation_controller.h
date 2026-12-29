@@ -17,6 +17,14 @@ class NiPoint3;
 // Applies an alpha to a scene graph. Working name.
 void SetNodeAlpha(NiNode* pNode, float fAlpha);      // 0x00467790
 
+// What a part of the body plays next. Working names.
+struct NextAnimation {
+    unsigned char m_ucGroup;                     // +0x00: ANIM_GROUP_*
+    int m_iStartFlag;                            // +0x04: ANIM_START_*
+    float m_fTiming;                             // +0x08: where to start it; -1 for the usual place
+    int m_iLoopCount;                            // +0x0C: -1 for no end
+};
+
 class ActorAnimationController {
 public:
     ActorAnimationController();                  // 0x0053da30
@@ -96,11 +104,12 @@ public:
     bool m_bTurning;                             // +0x9A: working name
     char m_pad9B;
     int m_iShouldJump;                           // +0x9C: 1 to jump, 2 once it has
-    int m_iUnknownA0;                            // +0xA0
-    char m_padA4[0xD4 - 0xA4];
+    float m_fHeadwind;                           // +0xA0: how much of the wind is in its face; below -0.5 it shields its eyes. Working name.
+    NextAnimation m_akNextAnimations[ANIM_PART_COUNT];   // +0xA4
 };
 MW_ASSERT_OFFSET(ActorAnimationController, m_pMobileActor, 0x38);
 MW_ASSERT_OFFSET(ActorAnimationController, m_spMaterialProperty, 0x44);
+MW_ASSERT_OFFSET(ActorAnimationController, m_akNextAnimations, 0xA4);
 MW_ASSERT_SIZE(ActorAnimationController, 0xD4);
 
 class PlayerAnimationController : public ActorAnimationController {
