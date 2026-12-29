@@ -4440,6 +4440,10 @@
           "name": "?GetRandomSound@Region@@QAEPAVSound@@XZ"
         },
         {
+          "address": "0x004812a0",
+          "name": "?RandomizeWeather@Region@@QAEXXZ"
+        },
+        {
           "address": "0x00481310",
           "name": "?SaveRecordSpecific@Region@@UAE_NPAVTES3File@@@Z"
         }

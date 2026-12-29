@@ -107,15 +107,13 @@ Sound* Region::GetRandomSound() {
     return 0;
 }
 
-// NOT MATCHING YET (0x004812a0): only this/esi and the chance/edi registers
-// are swapped. Tried: sum declared first, the index outside the loop, int
-// locals, a char pointer to the chances, greater-than, and reordered addition.
-// Retried with the sum in the for statement and in the test (9 bytes at best).
 void Region::RandomizeWeather() {
     unsigned int uiRoll = rand() % 100;
     unsigned int uiSum = 0;
     for (unsigned int i = 0; i < 10; i++) {
-        uiSum += m_acWeatherChances[i];
+        // Binding the promoted chance by reference puts it in ESI and keeps this in EDI.
+        const int& iChance = m_acWeatherChances[i];
+        uiSum += iChance;
         if (uiRoll < uiSum) {
             SetCurrentWeather(i);
             break;
