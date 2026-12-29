@@ -120545,6 +120545,16 @@
       ]
     },
     {
+      "source": "src/game/magic_source_projectile_hit.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005175c0",
+          "name": "?ProjectileHit@MagicSourceInstance@@QAEXPAUCollision@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/magic_source_magnitude.cpp",
       "module": "game",
       "functions": [
