@@ -3172,3 +3172,12 @@ everywhere, so look at the structure with registers and slots masked first.
   constructor of `Landscape`).
 - **A `static` array growth function can be a call in one function and expanded in the next**:
   declare it and give the header an inline copy for the second (`SetAtGrow`, `GrowAndSetAt`).
+- **A point local shared by two branches** can depend on the source order even when
+  VC6 emits the same branches. In `UpdateCameraPosition`, putting the orbit branch first
+  lets its offset share the first-person body position's stack slot. Copying the offset
+  into a local in the inline addition helper lets the two earlier camera references
+  share a slot as well. With either change alone the frame was too large.
+- **Clamp a float with two ternaries** to keep the two comparisons on the x87 stack.
+  For the orbit calculations in `UpdateCameraPosition`, cast the whole product of
+  the sine or cosine and the distance to float. Casting just the trig result spilled
+  the distance and changed the order of the multiplies.
