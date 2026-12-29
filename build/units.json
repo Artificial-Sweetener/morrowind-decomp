@@ -121121,6 +121121,10 @@
           "name": "?OnActorCollision@MobileActor@@UAEXH@Z"
         },
         {
+          "address": "0x00523590",
+          "name": "?OnActivatorCollision@MobileActor@@UAE_NH@Z"
+        },
+        {
           "address": "0x0052b3d0",
           "name": "?GetSpellList@MobileActor@@QAEPAVSpellList@@XZ"
         },
