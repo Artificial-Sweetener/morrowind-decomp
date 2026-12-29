@@ -122657,6 +122657,20 @@
       ]
     },
     {
+      "source": "src/game/combat_session_equipment.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005375a0",
+          "name": "?SelectWeapon@CombatSession@@QAEMXZ"
+        },
+        {
+          "address": "0x005379e0",
+          "name": "?SelectShield@CombatSession@@QAEXPBUEquipmentStack@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_items.cpp",
       "module": "game",
       "functions": [
