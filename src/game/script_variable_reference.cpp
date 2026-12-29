@@ -7,13 +7,10 @@
 #include <game/reference.h>
 #include <game/script.h>
 
-
-// NOT MATCHING YET (0x004fc900): one byte differs at +0x165. In the first list
-// loop the original encodes [ecx+edi], this gives [edi+ecx]. Tried: a shared or
-// local character and node, index and pointer forms, for loops, an unsigned
-// length, and an inline end-of-name test.
 char ScriptCompiler::ParseVariableReference(int* pIndex, int bFlag) {
-    char c;
+    // Sharing cType across the target lookups and keeping the delimiter local
+    // to each loop preserves VC6's base and index order in the list reads.
+    char cType;
     int iLength = strlen(m_acTokenBuffer);
     if (m_pTargetReference) {
         ScriptVariables* pVariables = (ScriptVariables*)m_pTargetReference->GetItemDataScript();
@@ -25,13 +22,13 @@ char ScriptCompiler::ParseVariableReference(int* pIndex, int bFlag) {
                 return 0;
             }
         }
-        char cType = ((Script*)pVariables)->GetLocalVarIndexAndType(m_acTokenBuffer, pIndex);
+        cType = ((Script*)pVariables)->GetLocalVarIndexAndType(m_acTokenBuffer, pIndex);
         if (cType) return cType;
         if (bFlag) ReportScriptError(this, "Script %s\nCould not find variable \"%s.%s\" on line %d.", m_kScriptHeader.m_szName, m_pTargetReference->m_pBaseObject->GetObjectID(), m_acTokenBuffer, m_iCurrentLine);
         return 0;
     }
     if (m_pTargetObject) {
-        char cType = ((Script*)m_pTargetObject)->GetLocalVarIndexAndType(m_acTokenBuffer, pIndex);
+        cType = ((Script*)m_pTargetObject)->GetLocalVarIndexAndType(m_acTokenBuffer, pIndex);
         if (cType) return cType;
         if (bFlag) ReportScriptError(this, "Script %s\nCould not find variable \"%s.%s\" on line %d.", m_kScriptHeader.m_szName, m_pTargetObject->GetObjectID(), m_acTokenBuffer, m_iCurrentLine);
         return 0;
@@ -42,8 +39,8 @@ char ScriptCompiler::ParseVariableReference(int* pIndex, int bFlag) {
         while (pNode) {
             const char* pcName = (const char*)pNode->m_pData;
             if (!_strnicmp(pcName, m_acTokenBuffer, iLength)) {
-                c = ((const char*)pNode->m_pData)[iLength];
-                if (!isalnum(c) && c != '-' && c != '_') return 's';
+                char cNext = ((const char*)pNode->m_pData)[iLength];
+                if (!isalnum(cNext) && cNext != '-' && cNext != '_') return 's';
             }
             pNode = m_pShortVarList->GetNext();
             (*pIndex)++;
@@ -55,8 +52,8 @@ char ScriptCompiler::ParseVariableReference(int* pIndex, int bFlag) {
         while (pNode) {
             const char* pcName = (const char*)pNode->m_pData;
             if (!_strnicmp(pcName, m_acTokenBuffer, iLength)) {
-                c = ((const char*)pNode->m_pData)[iLength];
-                if (!isalnum(c) && c != '-' && c != '_') return 'l';
+                char cNext = ((const char*)pNode->m_pData)[iLength];
+                if (!isalnum(cNext) && cNext != '-' && cNext != '_') return 'l';
             }
             pNode = m_pLongVarList->GetNext();
             (*pIndex)++;
@@ -68,8 +65,8 @@ char ScriptCompiler::ParseVariableReference(int* pIndex, int bFlag) {
         while (pNode) {
             const char* pcName = (const char*)pNode->m_pData;
             if (!_strnicmp(pcName, m_acTokenBuffer, iLength)) {
-                c = ((const char*)pNode->m_pData)[iLength];
-                if (!isalnum(c) && c != '-' && c != '_') return 'f';
+                char cNext = ((const char*)pNode->m_pData)[iLength];
+                if (!isalnum(cNext) && cNext != '-' && cNext != '_') return 'f';
             }
             pNode = m_pFloatVarList->GetNext();
             (*pIndex)++;
@@ -80,8 +77,8 @@ char ScriptCompiler::ParseVariableReference(int* pIndex, int bFlag) {
         *pIndex = 0;
         for (; i < m_kScriptHeader.m_uiShortCount; i++, (*pIndex)++) {
             if (!_strnicmp(m_ppcShortVarNames[i], m_acTokenBuffer, iLength)) {
-                c = m_ppcShortVarNames[i][iLength];
-                if (!isalnum(c) && c != '-' && c != '_') return 's';
+                char cNext = m_ppcShortVarNames[i][iLength];
+                if (!isalnum(cNext) && cNext != '-' && cNext != '_') return 's';
             }
         }
     }
@@ -90,8 +87,8 @@ char ScriptCompiler::ParseVariableReference(int* pIndex, int bFlag) {
         *pIndex = 0;
         for (; i < m_kScriptHeader.m_uiLongCount; i++, (*pIndex)++) {
             if (!_strnicmp(m_ppcLongVarNames[i], m_acTokenBuffer, iLength)) {
-                c = m_ppcLongVarNames[i][iLength];
-                if (!isalnum(c) && c != '-' && c != '_') return 'l';
+                char cNext = m_ppcLongVarNames[i][iLength];
+                if (!isalnum(cNext) && cNext != '-' && cNext != '_') return 'l';
             }
         }
     }
@@ -100,8 +97,8 @@ char ScriptCompiler::ParseVariableReference(int* pIndex, int bFlag) {
         *pIndex = 0;
         for (; i < m_kScriptHeader.m_uiFloatCount; i++, (*pIndex)++) {
             if (!_strnicmp(m_ppcFloatVarNames[i], m_acTokenBuffer, iLength)) {
-                c = m_ppcFloatVarNames[i][iLength];
-                if (!isalnum(c) && c != '-' && c != '_') return 'f';
+                char cNext = m_ppcFloatVarNames[i][iLength];
+                if (!isalnum(cNext) && cNext != '-' && cNext != '_') return 'f';
             }
         }
     }

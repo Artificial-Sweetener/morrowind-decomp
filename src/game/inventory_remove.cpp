@@ -20,19 +20,17 @@ static inline void ForgetApparatus(BaseObject* pObject) {
     }
 }
 
-// NOT MATCHING YET (0x00499170): 441 bytes against 506; pMobile and the result
-// are in the other registers, as in RemoveItem below. The original multiplies the
-// condition as an unsigned number (461 bytes that way).
 void Inventory::RemoveItemData(MobileActor* pMobile, BaseObject* pObject, ItemData* pItemData) {
     ForgetApparatus(pObject);
+    Statistic* pEncumbrance = pMobile ? &pMobile->m_kEncumbrance : 0;
     if (pMobile) {
-        Statistic* pEncumbrance = &pMobile->m_kEncumbrance;
         if (pItemData) {
-            pEncumbrance->ModCurrentWithCaps(pObject->GetWeight() * pItemData->m_iCount * -1.0f, false, false, false);
+            pEncumbrance->ModCurrentWithCaps(pObject->GetWeight() * (unsigned int)pItemData->m_iCount * -1.0f, false, false, false);
+            if (pMobile == g_pWorldController->GetMobilePlayer()) UI_UpdateEncumbrance();
         } else {
             pEncumbrance->ModCurrentWithCaps(pObject->GetWeight() * -1.0f, false, false, false);
+            if (pMobile == g_pWorldController->GetMobilePlayer()) UI_UpdateEncumbrance();
         }
-        if (pMobile == g_pWorldController->GetMobilePlayer()) UI_UpdateEncumbrance();
     }
     for (IteratedList::Node* pNode = m_kItemStacks.GetFirst(); pNode; pNode = m_kItemStacks.GetNext()) {
         ItemStack* pStack = (ItemStack*)pNode->m_pData;
@@ -48,14 +46,16 @@ void Inventory::RemoveItemData(MobileActor* pMobile, BaseObject* pObject, ItemDa
                 if (pArray) {
                     for (int i = 0; i < (int)pArray->m_uiSize; i++) {
                         if (pArray->m_pData[i] == pItemData) {
-                            pArray->RemoveAndFill(i);
+                            pStack->m_pVariables->RemoveAndFill(i);
                             if (pItemData) delete pItemData;
                             break;
                         }
                     }
                 }
-                if (pStack->m_iCount < 0) iRemaining = -iRemaining;
-                pStack->m_iCount = iRemaining;
+                // A negative count marks a restocking stack. Separate stores keep
+                // the remaining count in ebp across the instance search.
+                if (pStack->m_iCount < 0) pStack->m_iCount = -iRemaining;
+                else pStack->m_iCount = iRemaining;
             }
             break;
         }
@@ -64,14 +64,12 @@ void Inventory::RemoveItemData(MobileActor* pMobile, BaseObject* pObject, ItemDa
     if (pMobile) UpdateInternalLight(pMobile);
 }
 
-// NOT MATCHING YET (0x00499370): 450 bytes against 474. The original keeps pMobile
-// in ebp and the result on the stack, ours the other way round. Tried: the
-// absolute count in one local, five forms of TakeAndFill, no Statistic pointer.
 ItemData* Inventory::RemoveItem(MobileActor* pMobile, BaseObject* pObject, unsigned int uiIndex) {
     ItemData* pResult = 0;
     ForgetApparatus(pObject);
+    // Forming the pointer before the check keeps pMobile in ebp and the result on the stack.
+    Statistic* pEncumbrance = pMobile ? &pMobile->m_kEncumbrance : 0;
     if (pMobile) {
-        Statistic* pEncumbrance = &pMobile->m_kEncumbrance;
         pEncumbrance->ModCurrentWithCaps(pObject->GetWeight() * -1.0f, false, false, false);
         if (pMobile == g_pWorldController->GetMobilePlayer()) UI_UpdateEncumbrance();
     }

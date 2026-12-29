@@ -4594,6 +4594,16 @@
       ]
     },
     {
+      "source": "src/game/script_variable_reference.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004fc900",
+          "name": "?ParseVariableReference@ScriptCompiler@@QAEDPAHH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_parser.cpp",
       "module": "game",
       "functions": [
@@ -119002,6 +119012,14 @@
       "source": "src/game/inventory_remove.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00499170",
+          "name": "?RemoveItemData@Inventory@@QAEXPAVMobileActor@@PAVBaseObject@@PAVItemData@@@Z"
+        },
+        {
+          "address": "0x00499370",
+          "name": "?RemoveItem@Inventory@@QAEPAVItemData@@PAVMobileActor@@PAVBaseObject@@I@Z"
+        },
         {
           "address": "0x00499550",
           "name": "?RemoveItemCount@Inventory@@QAEHPAVMobileActor@@PAVBaseObject@@PAVItemData@@H_N@Z"
