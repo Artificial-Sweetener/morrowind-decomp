@@ -2384,7 +2384,6 @@
     "?UpdateCrosshairTarget@MobilePlayer@@QAEXXZ": "0x00568910",
     "?UpdateTextKeys@AnimationData@@QAEXH@Z": "0x0046e970",
     "?HeadTracking@AnimationData@@QAEXPAVReference@@0@Z": "0x0046f910",
-    "?CalculateRootTravelDistance@AnimationData@@QAEXE@Z": "0x0046fd80",
     "?SetHeadNode@AnimationData@@QAEXPAVNiNode@@@Z": "0x004704b0",
     "?StartCurrentGroup@AnimationData@@QAEXHH@Z": "0x00470df0",
     "?g_kIdentityMatrix@@3VNiMatrix3@@B": "0x007de664",

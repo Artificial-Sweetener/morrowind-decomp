@@ -119443,6 +119443,16 @@
       ]
     },
     {
+      "source": "src/game/animation_root_travel.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0046fd80",
+          "name": "?CalculateRootTravelDistance@AnimationData@@QAEXE@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/animation_data_play.cpp",
       "module": "game",
       "functions": [

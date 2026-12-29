@@ -50,10 +50,13 @@ public:
     SequenceArray<char*> m_kBoneNames;             // +0x0C
     SequenceArray<NiKeyframeController*> m_kControllers;   // +0x24: in the order of the names
     TextKeyData* m_pTextKeys;                      // +0x3C
-    char m_pad40[0xC0 - 0x40];
+    char m_pad40[0x54 - 0x40];
+    float m_fTimeOffset;                          // +0x54: added to the sample time
+    char m_pad58[0xC0 - 0x58];
 };
 MW_ASSERT_OFFSET(KeyframeSequence, m_kControllers, 0x24);
 MW_ASSERT_OFFSET(KeyframeSequence, m_pTextKeys, 0x3C);
+MW_ASSERT_OFFSET(KeyframeSequence, m_fTimeOffset, 0x54);
 MW_ASSERT_SIZE(KeyframeSequence, 0xC0);
 
 // Working name.
