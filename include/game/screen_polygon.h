@@ -6,6 +6,7 @@
 #include <game/property_state.h>
 #include <game/util.h>
 #include <ni/NiCamera.h>
+#include <ni/NiNode.h>
 #include <ni/NiPoint3.h>
 
 // Texture coordinates.
@@ -98,16 +99,42 @@ struct ScreenPolygonArray {
     unsigned int m_uiCount;                                // +0x10
 };
 
+// The part of the screen a camera draws to, from 0 to 1 (NetImmerse's NiRect).
+struct ViewPort {
+    float m_fLeft, m_fRight, m_fTop, m_fBottom;
+};
+
 // Cast an NiCamera to this.
 class DrawingCamera {
 public:
     enum { CLEAR_ALL = 7 };                                // back buffer, z-buffer and stencil
 
+    const NiFrustum& GetViewFrustum() const { return m_kViewFrustum; }
+    // Keeps the near plane from being too close, by itself and for the far one.
+    void SetViewFrustum(const NiFrustum& kFrustum) {       // 0x00404ce0 out of line
+        float fNear = kFrustum.m_fNear;
+        float fMinimum = kFrustum.m_fFar / ms_fMaxFarNearRatio;
+        if (fNear < fMinimum) fNear = fMinimum;
+        if (fNear < ms_fMinNearPlane) fNear = ms_fMinNearPlane;
+        m_kViewFrustum.m_fLeft = kFrustum.m_fLeft;
+        m_kViewFrustum.m_fRight = kFrustum.m_fRight;
+        m_kViewFrustum.m_fTop = kFrustum.m_fTop;
+        m_kViewFrustum.m_fBottom = kFrustum.m_fBottom;
+        m_kViewFrustum.m_fNear = fNear;
+        m_kViewFrustum.m_fFar = kFrustum.m_fFar;
+    }
+
     void Clear(int iMode);                                 // 0x006cc780
     void Click(bool bUnknown);                             // 0x006cc7b0: draws the scene (NiCamera::Click)
     void RemoveScreenPolygon(ScreenPolygon* pPolygon);     // 0x006cdbe0
 
-    char m_pad000[0x12C];
+    static float ms_fMinNearPlane;                         // 0x007c47f8
+    static float ms_fMaxFarNearRatio;                      // 0x007c47fc
+
+    char m_pad000[0x100];
+    NiFrustum m_kViewFrustum;                              // +0x100
+    ViewPort m_kViewPort;                                  // +0x118
+    NiPointer<NiNode> m_spScene;                           // +0x128: what Click draws
     ScreenPolygonArray m_kScreenPolygons;                  // +0x12C
 };
 

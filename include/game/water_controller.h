@@ -55,6 +55,7 @@ public:
     void Initialize(float fSize);   // 0x0051bb30
     void CreateRipple(float fX, float fY, float fScale, float fSpeed, bool bActive);   // 0x0051c1e0
     void Update();        // 0x0051c880
+    void Draw(NiCamera* pCamera, bool bOffscreen);   // 0x0051c550: with the shader; working name
     // How hard it rains, 0 to 1, for the ripples the shader draws.
     void SetRainAmount(float fAmount);   // 0x0051dab0: working name
     // Called after lightning and when the player wakes up, among others. Working name.

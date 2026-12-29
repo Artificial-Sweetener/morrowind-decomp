@@ -2696,6 +2696,14 @@ destructors too, where a `delete` comes before the members are let go.
 
 ## Arrays of a class with a constructor
 
+- To see whether a function is only short of inline calls, add calls of an empty
+  inline function at its end, one at a time. If the bytes become right at some
+  number, look for that many real helpers: an existing getter (`GetRenderer()`),
+  or a pair like `LockLoadScreenMovie()`/`UnlockLoadScreenMovie()`
+  (`WorldControllerRenderTarget::Draw`). Never keep the empty calls.
+- An `IsKindOf` result that is turned into a pointer without a branch
+  (`neg al; sbb eax,eax; and eax,esi`) is an inline cast whose result goes into a
+  named local before it is passed on (`DetachScene`).
 - `new T[n]` where every constructor argument has a default becomes a loop that
   pushes the defaults, not a call of the vector constructor helper. The
   constructor in the loop is a nested inline site, so it gets only a share of the

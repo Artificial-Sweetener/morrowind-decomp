@@ -120504,7 +120504,7 @@
         },
         {
           "address": "0x0051d750",
-          "name": "_$E120"
+          "name": "_$E122"
         },
         {
           "address": "0x0051db90",
@@ -120889,6 +120889,80 @@
         {
           "address": "0x00411400",
           "name": "?CreateFilters@WorldController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/render_camera_setup.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00432e60",
+          "name": "??0WorldControllerRenderCamera@@QAE@XZ"
+        },
+        {
+          "address": "0x00433030",
+          "name": "?Initialize@WorldControllerRenderCamera@@UAEXPBURenderView@@@Z"
+        },
+        {
+          "address": "0x004331b0",
+          "name": "?Release@WorldControllerRenderCamera@@UAEXXZ"
+        },
+        {
+          "address": "0x00433260",
+          "name": "?CreateSceneRoot@WorldControllerRenderCamera@@UAEXXZ"
+        },
+        {
+          "address": "0x00433320",
+          "name": "?CreateCameraRoot@WorldControllerRenderCamera@@UAEXPBURenderView@@@Z"
+        },
+        {
+          "address": "0x004334c0",
+          "name": "?DetachScene@@YAXV?$NiPointer@VNiNode@@@@@Z"
+        },
+        {
+          "address": "0x00433610",
+          "name": "?MoveCameraRootToEnd@WorldControllerRenderCamera@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/render_target_setup.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0042d1e0",
+          "name": "??0WorldControllerRenderTarget@@QAE@XZ"
+        },
+        {
+          "address": "0x0042d2a0",
+          "name": "??1WorldControllerRenderTarget@@UAE@XZ"
+        },
+        {
+          "address": "0x0042e320",
+          "name": "?Draw@WorldControllerRenderTarget@@QAEX_N@Z"
+        },
+        {
+          "address": "0x0042e5f0",
+          "name": "_$E121"
+        },
+        {
+          "address": "0x0042eb30",
+          "name": "?SetView@WorldControllerRenderTarget@@QAEXPBURenderView@@H@Z"
+        },
+        {
+          "address": "0x0042ed30",
+          "name": "?SetScene@WorldControllerRenderTarget@@QAEXPAVNiNode@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/camera_setup.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00404ce0",
+          "name": "?SetViewFrustum@DrawingCamera@@QAEXABVNiFrustum@@@Z"
         }
       ]
     },

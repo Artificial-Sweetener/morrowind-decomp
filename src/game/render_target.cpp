@@ -71,3 +71,30 @@ unsigned char WorldControllerRenderTarget::GetFogOfWarPixel(NiPointer<RenderedTe
     UnlockRenderTarget(pLocked, false);
     return ucGreen;
 }
+
+// The pointers it owns are only forgotten here: Release and the destructor
+// delete them first.
+// NOT MATCHING YET (0x0042d410): 204 of 213 bytes, all right up to
+// m_spPickVertexColor. The original still expands that assignment and calls
+// DecRefCount in it; ours calls the assignment. Tried: casts, helpers for one
+// pointer or a group of them, and chained and repeated plain stores.
+void WorldControllerRenderTarget::Clear() {   // 0x0042d410
+    m_uiRendererWidth = 0;
+    m_uiRendererHeight = 0;
+    m_iUnknown48 = 0;
+    m_spRenderedTexture = 0;
+    m_spZBuffer = 0;
+    m_spSorter = 0;
+    m_spLight = 0;
+    m_pOtherScene = 0;
+    m_pMemorySurface = 0;
+    m_pTextureSurface = 0;
+    m_pUnknown64 = 0;
+    m_spReadbackTexture = 0;
+    m_bPickingReady = false;
+    m_pucPickPixels = 0;
+    m_spPickAlpha = 0;
+    m_spPickVertexColor = 0;
+    m_pSavedMaterials = 0;
+    m_pSavedAlphas = 0;
+}
