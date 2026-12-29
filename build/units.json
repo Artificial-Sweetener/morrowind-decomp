@@ -7362,6 +7362,16 @@
       ]
     },
     {
+      "source": "src/game/menu_barter_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a3e80",
+          "name": "?UI_BarterOnUpdate@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_barter_close.cpp",
       "module": "game",
       "functions": [
