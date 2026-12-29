@@ -120253,6 +120253,10 @@
           "name": "?IsPureSwimmer@MobileActor@@QAE_NXZ"
         },
         {
+          "address": "0x00522c00",
+          "name": "?IsStillBlocked@MobileActor@@QAE_NXZ"
+        },
+        {
           "address": "0x00525230",
           "name": "?ResolveCollisions@MobileActor@@UAEXXZ"
         }
