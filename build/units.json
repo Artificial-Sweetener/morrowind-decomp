@@ -7362,6 +7362,16 @@
       ]
     },
     {
+      "source": "src/game/menu_barter_filter.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a5430",
+          "name": "?UI_BarterFilterShowsItem@@YA_NPAVInventoryTile@@PAVBaseObject@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_barter_close.cpp",
       "module": "game",
       "functions": [
