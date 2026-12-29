@@ -219,10 +219,13 @@ const fmt = n => n.toLocaleString("en-US");
 const pct = (a, b) => b ? (100 * a / b) : 0;
 const pctText = v => v === 0 ? "0%" : v < 0.01 ? "<0.01%" : v.toFixed(v < 10 ? 2 : 1) + "%";
 
+// Always check for newer data, so an update shows up on the next page load.
+const FRESH = {cache: "no-cache"};
+
 async function load() {
   const [p, h] = await Promise.all([
-    fetch("data/progress.json").then(r => r.json()),
-    fetch("data/history.json").then(r => r.json()).catch(() => []),
+    fetch("data/progress.json", FRESH).then(r => r.json()),
+    fetch("data/history.json", FRESH).then(r => r.json()).catch(() => []),
   ]);
   const kinds = {};
   for (const k of (p.by_kind || [])) kinds[k.kind] = k;
@@ -271,7 +274,7 @@ async function load() {
   }
 
   drawChart(h, p.total.bytes);
-  const board = await fetch("data/scoreboard.json").then(r => r.json()).catch(() => []);
+  const board = await fetch("data/scoreboard.json", FRESH).then(r => r.json()).catch(() => []);
   drawBoard(board, p.matched.bytes);
 
   // Last verified build: published by tools/publish_results.py on the `verified` branch.
