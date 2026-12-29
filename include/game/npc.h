@@ -48,6 +48,7 @@ class NPC : public Actor {
 public:
     NPC();                             // 0x004d5980
     virtual bool IsGuard();            // 0x164 (override): 0x004da5e0
+    virtual bool LoadObjectSpecific(TES3File* pFile);         // 0x04 (override): 0x004d6350
     NPCStats* GetStats();              // 0x0050f930: (NPCStats*)&m_sLevel
     virtual const char* GetRaceID();                          // 0x54 (override): 0x004d5ca0
     virtual const char* GetClassID();                         // 0x58 (override): 0x004d5cc0
