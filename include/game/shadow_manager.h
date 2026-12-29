@@ -6,6 +6,8 @@
 #include <game/iterated_list.h>
 #include <ni/NiNode.h>
 
+class NiCamera;
+
 // One shadow; only its enabled flag is known.
 struct ShadowEntry {
     char m_pad00[0x14];
@@ -14,6 +16,10 @@ struct ShadowEntry {
 
 class ShadowManager {
 public:
+    ShadowManager();                         // 0x00434020
+    ~ShadowManager();                        // 0x00434190
+    // Makes the nodes that the shadows are drawn from. Working name.
+    void Initialize(NiNode* pSceneRoot, NiCamera* pCamera, NiNode* pWorldRoot);   // 0x00434260
     // Makes the shadows of a scene node again after its shapes changed. Working name.
     bool UsesRealtimeShadows() const { return m_bUseRealtimeShadows; }
     void UpdateCaster(NiNode* pCaster);      // 0x00434fe0

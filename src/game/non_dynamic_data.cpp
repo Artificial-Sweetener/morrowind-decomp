@@ -1,4 +1,6 @@
 // TES3::NonDynamicData: the loaded game data, and looking records up in it.
+#include <windows.h>
+#include <stdio.h>
 #include <string.h>
 #include <game/activator.h>
 #include <game/alchemy.h>
@@ -13,6 +15,7 @@
 #include <game/container.h>
 #include <game/creature.h>
 #include <game/data_handler.h>
+#include <game/data_loader.h>
 #include <game/debug.h>
 #include <game/dialogue.h>
 #include <game/door.h>
@@ -25,6 +28,7 @@
 #include <game/leveled_list.h>
 #include <game/light.h>
 #include <game/lockpick.h>
+#include <game/loading_bar.h>
 #include <game/magic.h>
 #include <game/magic_effect.h>
 #include <game/magic_instance.h>
@@ -40,6 +44,7 @@
 #include <game/reference.h>
 #include <game/region.h>
 #include <game/repair_tool.h>
+#include <game/save_game_data.h>
 #include <game/script.h>
 #include <game/skill.h>
 #include <game/sound.h>
@@ -55,7 +60,7 @@
 #include <game/world_controller.h>
 
 static Dialogue* s_pLoadingDialogue;   // the topic its INFO records join
-static Cell* s_pLoadingCell;           // the last cell read
+static Cell* s_pLoadingCell;           // 0x007ca988: the last cell read
 
 void NonDynamicData::DeleteObject(Object* pObject) {
     if (pObject) {
@@ -270,17 +275,6 @@ struct OldPathGridRecordData {
     char m_szCellName[32];
     short m_sGranularity;
     unsigned short m_usNodeCount;
-};
-struct SaveGameData {
-    char m_szCellName[64];
-    int m_iGridX;
-    int m_iGridY;
-    int m_iCurrentWeather;
-    int m_iNextWeather;
-    signed char m_cTransition;
-    float m_fHoursRemaining;
-    int m_iDaysRemaining;
-    bool m_bSecundaRed;
 };
 struct CellMapHeader {
     bool m_bInterior;
@@ -1350,4 +1344,51 @@ void NonDynamicData::ClearBaseAnimation(KeyframeDefinition* pAnimation) {
             memset(m_apBaseBeastAnimationGroups[i], 0, sizeof(m_apBaseBeastAnimationGroups[0]));
         }
     }
+}
+
+// They are here and not in game_setting_ids.h because more names there change
+// the code of functions that never use them.
+enum LoadRecordsSetting {
+    GMST_sLoadingMessage14 = 0x259,
+    GMST_sLoadingMessage15 = 0x25A
+};
+
+void UI_SetLoadingText(const char* pcText);   // 0x005deef0
+
+int DataLoader::LoadRecords(TES3File* pFile, bool bCheck, IteratedList* pLoadedList) {
+    if (!pFile->Reopen(0, false)) ReportWarning("DataHandler: internal error");
+    int iResult = 1;
+    int iLastPercent = 0;
+    char* pcText = g_kThreadSafeStringBuffer.Get();
+    s_pLoadingCell = 0;
+    do {
+        if (!ConstructObject(pFile, bCheck, pLoadedList)) iResult = 0;
+        g_pDataHandler->IncrementLoadedRecords(1);
+        int iPercent = (int)(g_pDataHandler->GetTotalLoadedRecordsFraction() * 100.0f);
+        if (iPercent != iLastPercent) {
+            iLastPercent = iPercent;
+            sprintf(pcText, "Loading Files %d%% (%s)", iPercent, pFile->m_szFileName);
+            if (m_bIsSavingOrLoading) {
+                sprintf(pcText, (const char*)g_pWorldController->GetGameSettingValue(GMST_sLoadingMessage14));
+            } else {
+                sprintf(pcText, (const char*)g_pWorldController->GetGameSettingValue(GMST_sLoadingMessage15), pFile->m_szFileName);
+            }
+            UI_SetLoadingText(pcText);
+            MoveLoadingBar((float)iPercent);
+        }
+    } while (pFile->NextRecord(true));
+    if (!pFile->Close()) ReportWarning("DataHandler: internal error");
+    // The maps that the CreateMaps command made for this file.
+    if (GetPrivateProfileIntA("General", "Create Maps Enable", 0, ".\\Morrowind.ini")) {
+        sprintf(pcText, "%s.MAP", pFile->m_szFileName);
+        TES3File* pMapFile = GetGameFile(pcText);
+        if (pMapFile) {
+            if (!pMapFile->Reopen(0, false)) ReportWarning("DataHandler: internal error");
+            do {
+                if (!ConstructObject(pMapFile, false, 0)) iResult = 0;
+            } while (pMapFile->NextRecord(true));
+            if (!pMapFile->Close()) ReportWarning("DataHandler: internal error");
+        }
+    }
+    return iResult;
 }
