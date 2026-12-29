@@ -127743,6 +127743,16 @@
           "name": "?OnDeath@MobileActor@@UAEXXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/ai_package_travel.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00534330",
+          "name": "?IsRunning@AIPackageTravel@@UAE_NXZ"
+        }
+      ]
     }
   ]
 }

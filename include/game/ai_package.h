@@ -130,6 +130,7 @@ public:
     virtual ~AIPackageTravel();                                 // 0x005342c0
     virtual void Update();                                      // 0x04: 0x005349b0
     virtual bool WalkToTarget();                                // 0x08: 0x00534740
+    virtual bool IsRunning();                                   // 0x0C: 0x00534330
     virtual void Finalize();                                    // 0x10: 0x00534900
 
     NiPoint3 m_kStayPoint;              // +0x3C: the destination
