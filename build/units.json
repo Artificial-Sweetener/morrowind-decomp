@@ -122945,6 +122945,10 @@
           "name": "?SetAnimationController@MobileActor@@QAEXPAVActorAnimationController@@@Z"
         },
         {
+          "address": "0x0052c770",
+          "name": "?WearItem@MobileActor@@QAEXPAVBaseObject@@PAVItemData@@_N2@Z"
+        },
+        {
           "address": "0x0052d070",
           "name": "?AddAndEquipItem@MobileActor@@QAEPAUEquipmentStack@@PAVBaseObject@@PAVItemData@@H@Z"
         },
