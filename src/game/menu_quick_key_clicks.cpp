@@ -15,44 +15,45 @@ struct SelectGame {
 };
 extern SelectGame* g_pSelectGame;                   // 0x007c67dc
 
-void QuickItemFilter();                             // 0x00608a90: working name
-void QuickItemPicked();                             // 0x00608af0: working name
+bool UI_InventoryFilterUsable();                    // 0x00608a90
+bool UI_QuickMenuAssignSelected();                  // 0x00608af0
 void __cdecl TES3_UI_showInventorySelectMenu(void* pInventory, void (*pfnPicked)(), const char* pcTitle);   // 0x005d35b0
 int UI_GetMessageBoxButton();                       // 0x005f2160
-void TES3_UI_showMagicSelectMenu();                 // 0x005e7580
-void UI_RequestCloseMessageBox();                   // 0x00595450
+void UI_ShowMagicSelectMenu();                      // 0x005e7580
+void UI_LeaveMenuMode();                            // 0x00595450: working name; tells every open menu
 
-// NOT MATCHING YET (0x00607540): ours reserves 8 bytes of stack, the original 4
-// (the menu spill and the property key share a slot). Tried an inline getter.
-// Retried with named PropertyKey locals: still differs.
-bool UI_QuickKeyChoice() {   // 0x00607540
-    Element* pMenu = UI_FindMenu(g_idMenuQuick);
+bool UI_QuickKeyChoice(Element* pMenu, int iEvent, int iData0, int iData1, Element* pSource) {   // 0x00607540
+    pMenu = UI_FindMenu(g_idMenuQuick);
     if (!pMenu) {
-        UI_RequestCloseMessageBox();
+        UI_LeaveMenuMode();
         return false;
     }
     pMenu->TimingUpdate();
     if (UI_GetMessageBoxButton() == 0) {
-        g_pfnSelectFilter = QuickItemFilter;
+        g_pfnSelectFilter = (void (*)())UI_InventoryFilterUsable;
         void* pInventory = g_pSelectGame->GetPlayer()->m_pInventory;
-        TES3_UI_showInventorySelectMenu(pInventory, QuickItemPicked, g_pSelectGame->GetSettingText(0x35D));
+        TES3_UI_showInventorySelectMenu(pInventory, (void (*)())UI_QuickMenuAssignSelected,
+                                        g_pSelectGame->GetSettingText(0x35D));
     } else if (UI_GetMessageBoxButton() == 1) {
-        TES3_UI_showMagicSelectMenu();
+        UI_ShowMagicSelectMenu();
     } else if (UI_GetMessageBoxButton() == 2) {
         PropertyKey kKey;
         kKey.m_id = g_idMenuQuick_selectedquickkey;
         Element* pSlot = (Element*)pMenu->GetProperty(kKey, 8, 0, 0).m_pPointer;
         if (pSlot) {
-            int iKey = pSlot->GetProperty(*(PropertyKey*)&g_idMenuQuick_quickobject, 1, 0, 0).m_iInteger;
+            PropertyKey kObject = *(PropertyKey*)&g_idMenuQuick_quickobject;
+            int iKey = pSlot->GetProperty(kObject, 1, 0, 0).m_iInteger;
             g_akQuickKeys[iKey].m_pItemData = 0;
             g_akQuickKeys[iKey].m_pObject = 0;
             g_akQuickKeys[iKey].m_pSpell = 0;
             g_akQuickKeys[iKey].m_iType = 0;
+            pSlot->DestroyChildren();
             char* pcText = g_kThreadSafeStringBuffer.Get();
-            pSlot->ReleaseContents(0);
             sprintf(pcText, "%d", iKey);
             Element* pLabel = pSlot->CreateLabel(UI_PROPERTY_NULL, pcText, 0, 0);
-            pLabel->SetProperty(UI_PROPERTY_BORDER, 4, 1);
+            PropertyValue kBorder;
+            kBorder.m_iInteger = 4;
+            pLabel->SetProperty(UI_PROPERTY_BORDER, kBorder, 1);
             pLabel->m_iBorderLeft = 0x14;
             pLabel->m_bFlagConsumeMouseEvents = false;
         }
