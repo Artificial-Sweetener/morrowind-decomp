@@ -3725,7 +3725,6 @@
     "?LoadProjectiles@ProjectileManager@@QAEXPAVTES3File@@@Z": "0x005755e0",
     "?LoadPlayerData@MobilePlayer@@QAEXPAVTES3File@@@Z": "0x00567040",
     "??0NPC@@QAE@XZ": "0x004d5980",
-    "?Merge@DialogueInfo@@QAEXPAV1@_N@Z": "0x004aff10",
     "?CopyFrom@Faction@@QAEXPAV1@@Z": "0x004ad110",
     "?GetCastEffect@MagicEffect@@QAEPAXXZ": "0x004a9ec0",
     "??0Skill@@QAE@XZ": "0x004a8680",

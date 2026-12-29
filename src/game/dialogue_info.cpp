@@ -363,6 +363,49 @@ DialogueCondition* DialogueInfo::SetConditional(const DialogueConditional* pCond
     return pCondition;
 }
 
+// The conditions go through the g_*DialogueLoad* globals: the variable names
+// of the old ones are freed and those of the new ones duplicated. The sound
+// path is swapped instead, so the old one is freed with pFrom.
+void DialogueInfo::Merge(DialogueInfo* pFrom, bool bCopySource) {
+    ConditionInfoToMemberVars();
+    char* pcBuffer = g_kThreadSafeStringBuffer.Get();
+    if (bCopySource) {
+        strcpy(m_pLoadLinkNode->m_pcName, pFrom->GetId());
+        strcpy(m_pLoadLinkNode->m_pcPrevious, pFrom->GetPreviousId());
+        strcpy(m_pLoadLinkNode->m_pcNext, pFrom->GetNextId());
+        if (pFrom->GetDeleted()) SetDeleted(true);
+        SetSourceMod(pFrom->GetSourceMod());
+        SetFlag01(pFrom->GetSourceMod()->GetFlag01());
+        m_lFileOffset = pFrom->m_lFileOffset;
+    }
+    SetEmptyInventory(pFrom->HasResultScript());   // the same bit as HasResultScript
+    memcpy(&m_ucType, &pFrom->m_ucType, 12);       // up to m_cPCRank
+    DialogueCondition* pSoundPath = pFrom->FindCondition(DIALOGUE_CONDITION_SOUND_PATH);
+    char* pcOldSoundPath = g_pcDialogueLoadSoundPath;
+    SetFlag40(pFrom->IsQuestName());
+    SetFlag100(pFrom->IsQuestFinished());
+    SetFlag200(pFrom->IsQuestRestart());
+    SetSharedStrings(pFrom->GetSharedStrings());
+    int i;
+    for (i = 0; i < 6; i++) {
+        DialogueConditional& kConditional = g_akDialogueLoadConditionals[i];
+        if (kConditional.HasVariableName()) free(kConditional.m_pValue);
+    }
+    pFrom->ConditionInfoToMemberVars();
+    for (i = 0; i < 6; i++) {
+        DialogueConditional& kConditional = g_akDialogueLoadConditionals[i];
+        if (kConditional.HasVariableName()) {
+            int iSize = strlen((char*)kConditional.m_pValue) + 1;
+            strcpy(pcBuffer, (char*)kConditional.m_pValue);
+            kConditional.m_pValue = calloc(1, iSize + 1);
+            strcpy((char*)kConditional.m_pValue, pcBuffer);
+        }
+    }
+    RemoveAllConditionData();
+    MemberVarsToConditionInfo();
+    if (pSoundPath) pSoundPath->m_pValue = pcOldSoundPath;
+}
+
 // Only a response someone has given is saved.
 bool DialogueInfo::SaveRecordSpecific(TES3File* pFile) {
     if (m_pFirstHeardFrom) {
