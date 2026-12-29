@@ -485,6 +485,13 @@ Written elsewhere it calls the sibling and every register after that moves
 
 ## Comparison call order through an inline helper
 
+If the helper gets the calls in order but moves registers elsewhere, try a
+plain comparison and change the include order in that file. In
+`AttributeSpellEffect` (0x00519110), putting `world_controller.h` first
+among the game headers makes VC6 SP5 call `GetAttachedMobileObject()` before
+`GetMobilePlayer()` in the health bar checks. With that header last it calls
+the player getter first. C++ leaves the operand order of `==` unspecified.
+
 When the original makes the two calls of a comparison in the other order, put
 the comparison in an inline helper and pick its parameter order:
 
