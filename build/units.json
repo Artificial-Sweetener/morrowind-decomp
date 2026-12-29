@@ -120545,6 +120545,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x005be6c0",
+          "name": "?UI_UpdateTopicsList@@YAXXZ"
+        },
+        {
           "address": "0x005bed90",
           "name": "?UI_AddDialogueTopic@@YAXPAVElement@@FPBDPAVDialogue@@P6A_N0HHH0@Z@Z"
         }

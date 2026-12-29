@@ -38,12 +38,13 @@ static inline float GetGreen(Element* pElement) { return pElement->m_fGreen; }
 static inline float GetBlue(Element* pElement) { return pElement->m_fBlue; }
 static inline float GetAlpha(Element* pElement) { return pElement->m_fAlpha; }
 
-// NOT MATCHING YET (0x005be6c0): 3 bytes, the vtable for the first GetScript()
-// is loaded in eax in the original and edx here, and the marker's erase keeps an
-// unused iterator at +0x30 instead of +0x34. Tried locals for the script, record
-// and reference, the checks as one condition or nested, the loops' elements in
-// shared locals, and inline getters (which move the inlining budget).
-void UI_UpdateTopicsList() {
+static inline Dialogue* GetDialogue(Element* pElement) {
+    PropertyKey kId;
+    kId.m_id = g_idPartHyperText_dialog;
+    return (Dialogue*)pElement->GetProperty(kId, 8, 0, 0).m_pPointer;
+}
+
+void UI_UpdateTopicsList() {   // 0x005be6c0
     Element* pMenu = UI_FindMenu(g_idMenuDialog);
     if (!pMenu) return;
     bool bWaiting = pMenu->m_iUpdateReqTimestamp != 0;
@@ -69,10 +70,10 @@ void UI_UpdateTopicsList() {
     ShowEntry(pList, g_idMenuDialog_service_spellmaking, Offers(pActor, SERVICE_SPELLMAKING));
     ShowEntry(pList, WHOLE_KEY(g_idMenuDialog_service_enchanting), Offers(pActor, SERVICE_ENCHANTING));
     int iCompanion;
-    if (pActor->m_pReference->m_pBaseObject->GetScript()) {
+    if (pActor->GetReference()->GetBaseObject()->GetScript()) {
         // A companion's script has a short "Companion" above zero.
-        if (pActor->m_pReference->m_pBaseObject->GetScript()->GetLocalVarIndexAndType("Companion", &iCompanion) == 's' &&
-            pActor->m_pReference->GetScriptVariables()->m_psShortValues[iCompanion] > 0) {
+        if (pActor->GetReference()->GetBaseObject()->GetScript()->GetLocalVarIndexAndType("Companion", &iCompanion) == 's' &&
+            pActor->GetReference()->GetScriptVariables()->m_psShortValues[iCompanion] > 0) {
             ShowEntry(pList, WHOLE_KEY(g_idMenuDialog_service_companion), true);
         }
     }
@@ -119,12 +120,7 @@ void UI_UpdateTopicsList() {
             Element* pScroll = pMenu->FindChild(g_idMenuDialog_scroll_pane);
             Element* pLink = pScroll->FindChild(g_idPartHyperText_link);
             while (pLink) {
-                PropertyKey kLinked;
-                kLinked.m_id = g_idPartHyperText_dialog;
-                void* pLinked = pLink->GetProperty(kLinked, 8, 0, 0).m_pPointer;
-                PropertyKey kDeleted;
-                kDeleted.m_id = g_idPartHyperText_dialog;
-                if (pLinked == pElement->GetProperty(kDeleted, 8, 0, 0).m_pPointer) {
+                if (GetDialogue(pLink) == GetDialogue(pElement)) {
                     DebugTrace("@#$ Found link to topic '%s' in dialog.", pElement->GetText());
                     pLink->SetColourFloat(GetRed(pLink->m_pParent), GetGreen(pLink->m_pParent), GetBlue(pLink->m_pParent),
                                           GetAlpha(pLink->m_pParent));
