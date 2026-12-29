@@ -573,16 +573,14 @@ SPELL_EFFECT(SpellEffectDisintegrateWeapon) {
 }
 
 // Sun Damage (effect 135): the magnitude scaled by how strongly the sun burns.
-// NOT MATCHING YET (0x00464bb0): the original compares the stored product with
-// 0 and pops it, then reloads fDamage for both arms; VC6 keeps it on the FPU
-// stack (fcom, or fld st(0) with the assignment inside the condition). Tried:
-// the absolute value as a ternary, inline helpers by value and by reference,
-// if/else with returns, a bool local, and reads through a pointer.
 SPELL_EFFECT(SpellEffectSunDamage) {
     float fDamage = 0.0f;
     CHANGE_VALUE(false, &fDamage, typeid(float), NO_RESIST_ATTRIBUTE);
     MobileActor* pMobile = Target(pInstance);
-    fDamage *= g_pWorldController->m_pWeatherController->CalcSunDamageScalar();
+    // Storing through the alias rounds the damage to single precision before it is
+    // tested; otherwise VC6 tests the value that is still on the FPU stack.
+    volatile float& fStoredDamage = fDamage;
+    fStoredDamage *= g_pWorldController->m_pWeatherController->CalcSunDamageScalar();
     if (!(fDamage > 0.0f ? fDamage < 0.001f : -fDamage < 0.001f)) {
         ModStatisticByEffect(&pMobile->m_kHealth, fDamage, false, false, false);
         pMobile->TakeDamage(fDamage, false);
