@@ -3236,7 +3236,6 @@
     "?IsInventoryMenuUsable@UI_MenuState@@QAE_NXZ": "0x00596810",
     "?Restock@UI_CloneHolder@@QAEXXZ": "0x004957e0",
     "?UI_UpdateInventoryPaperDoll@@YAXXZ": "0x005cab40",
-    "?GetBuyPrice@UI_Merchant@@QAEHHH@Z": "0x0052aa50",
     "?Play@UI_SoundPlayer@@QAEXPAVBaseObject@@HH@Z": "0x00411050",
     "?UI_RemoveSpellFromList@@YAXPAVSpell@@@Z": "0x005e3d10",
     "?UI_DialogKeyHandler@@YA_NPAVElement@@HHH0@Z": "0x00727b50",

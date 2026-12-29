@@ -127105,6 +127105,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0052aa50",
+          "name": "?GetBuyPrice@UI_Merchant@@QAEHHH@Z"
+        },
+        {
           "address": "0x00616690",
           "name": "?UI_BuySpell@@YA_NPAVElement@@HHH0@Z"
         }
