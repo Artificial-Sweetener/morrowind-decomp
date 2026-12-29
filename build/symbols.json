@@ -3235,7 +3235,6 @@
     "?UI_TakeAllContents@@YAXHHHHH@Z": "0x005b7040",
     "?UI_MoveBarterTile@@YAXPAVInventoryTile@@HPAVElement@@@Z": "0x005a4310",
     "?UI_BarterOnUpdate@@YA_NPAVElement@@HHH0@Z": "0x005a3e80",
-    "?UI_InventoryOnUpdateDrag@@YA_NPAVElement@@HHH0@Z": "0x005cb530",
     "?UI_HyperTextMouseMove@@YA_NPAVElement@@HHH0@Z": "0x00640fb0",
     "?WatchPointer@UI_HoverInput@@QAEXUUI_HoverWatch@@@Z": "0x0058e7d0",
     "?Split@UI_TileSplitter@@QAEPAVInventoryTile@@PAPAV2@H@Z": "0x00632ae0",
