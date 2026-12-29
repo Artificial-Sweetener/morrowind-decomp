@@ -7362,6 +7362,16 @@
       ]
     },
     {
+      "source": "src/game/menu_quantity_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00603540",
+          "name": "?UI_ShowQuantityMenu@@YAXPBDPAVBaseObject@@PAVItemData@@HPAX@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_barter_close.cpp",
       "module": "game",
       "functions": [

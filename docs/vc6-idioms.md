@@ -830,6 +830,14 @@ original calls first. A static inline helper that takes the second value as
 a parameter (`StopLightSound(pStack, GetMobilePlayer()->m_pReference)`)
 evaluates the argument first and gives the original's order.
 
+## A ternary argument or two calls
+
+`pText->SetText(c ? a : b)` and `if (c) pText->SetText(a); else pText->SetText(b);`
+can compile to the same instructions, because VC6 merges the two calls. The scratch
+registers after them still differ: VC6 hands out `eax`, `ecx` and `edx` in turn, and
+the second call used up one more. When a later id goes to the next register in turn
+and everything before it matches, try the two calls (`UI_ShowQuantityMenu`).
+
 ## A merged tail call
 
 When the original ends both branches of an `if`/`else` with the same call
