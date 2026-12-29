@@ -1297,6 +1297,10 @@
           "name": "??0ContainerInstance@@QAE@XZ"
         },
         {
+          "address": "0x004a46e0",
+          "name": "?LoadObjectSpecific@ContainerInstance@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004a51a0",
           "name": "?SaveRecordSpecific@ContainerInstance@@UAE_NPAVTES3File@@@Z"
         },
