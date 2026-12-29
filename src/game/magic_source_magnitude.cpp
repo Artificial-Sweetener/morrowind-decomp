@@ -19,27 +19,30 @@ void MagicSourceInstance::OnAbsorbedMagic(MobileActor* pMobile) {
     }
 }
 
-// NOT MATCHING YET (0x00518380): 184 bytes against 208. Everything from the
-// first-item scan to the flag test matches. The original returns a zeroed
-// edx variable (its own epilogue) for an index out of range and for an empty
-// table, and a literal 0 when the scan finds nothing or the effect has no
-// magnitude; ours sends all four to one return 0. Tried: early returns, the
-// result variable around the in-range block, a while loop over the item, and
-// the first-item helper with a break instead of returns.
-int MagicSourceInstance::GetMagnitudeForIndex(int iIndex) {
+// The separate success flag keeps the empty-table return distinct from a null item.
+static inline bool FindFirstItem(MagicEffectMap* pMap, MagicEffectMap::Item*& pItem) {
+    for (unsigned int i = 0; i < pMap->m_uiHashSize; ++i) {
+        if (pMap->m_ppkHashTable[i]) {
+            pItem = pMap->m_ppkHashTable[i];
+            return true;
+        }
+    }
+    return false;
+}
+
+int MagicSourceInstance::GetMagnitudeForIndex(int iIndex) {   // 0x00518380
     int iMagnitude = 0;
     if (iIndex >= 0 && iIndex < 8) {
         MagicEffectMap* pMap = &m_aEffects[iIndex];
-        MagicEffectMap::Item* pItem = GetFirstItem(pMap);
-        if (pItem) {
+        MagicEffectMap::Item* pItem;
+        if (FindFirstItem(pMap, pItem) && pItem) {
             const char* pcTargetID;
             MagicEffectInstance kInstance;
             GetNextItem(pMap, pItem, pcTargetID, kInstance);
             if (!(g_auiEffectFlags[GetSourceCombo()->GetSourceEffects()[iIndex].m_sEffectID] & EFFECT_FLAG_NO_MAGNITUDE)) {
-                return kInstance.m_iMagnitude;
+                iMagnitude = kInstance.m_iMagnitude;
             }
         }
-        return 0;
     }
     return iMagnitude;
 }
