@@ -1,7 +1,11 @@
 // TES3::NPC: the base NPC record.
+#include <windows.h>
 #include <stdlib.h>
 #include <string.h>
+#include <game/ai_config.h>
 #include <game/body_part.h>
+#include <game/cell.h>
+#include <game/creature.h>
 #include <game/data_handler.h>
 #include <game/util.h>
 #include <game/faction.h>
@@ -11,7 +15,9 @@
 #include <game/race.h>
 #include <game/record_script.h>
 #include <game/reference.h>
+#include <game/script.h>
 #include <game/spell_list.h>
+#include <game/tes3_file.h>
 #include <game/world_controller.h>
 #include <game/debug.h>
 
@@ -199,6 +205,77 @@ const char* NPC::GetHairID() {
     if (pcID) return pcID;
     if (m_pHair) return m_pHair->GetObjectID();
     return "";
+}
+
+// The NPDT subrecord of an NPC whose stats are calculated from the level; the
+// others write all 52 bytes of their stats.
+struct AutoCalcNPCData {
+    short m_sLevel;                    // +0x00
+    unsigned char m_ucDisposition;     // +0x02
+    unsigned char m_ucReputation;      // +0x03
+    unsigned char m_ucFactionRank;     // +0x04
+    int m_iBarterGold;                 // +0x08
+};
+MW_ASSERT_SIZE(AutoCalcNPCData, 0x0C);
+
+// Writes the record. The player keeps the full stats and spells even with the
+// automatic calculation on, and has no AI settings.
+bool NPC::SaveRecordSpecific(TES3File* pFile) {
+    bool bPlayer = false;
+    if (!_stricmp("Player", PhysicalObject::GetObjectID())) bPlayer = true;
+    WriteFileHeader(pFile);
+    pFile->WriteChunkData('EMAN', PhysicalObject::GetObjectID(), lstrlenA(PhysicalObject::GetObjectID()) + 1);
+    if (m_pcModel && strlen(m_pcModel)) pFile->WriteChunkData('LDOM', m_pcModel, lstrlenA(m_pcModel) + 1);
+    if (strlen(GetName())) pFile->WriteChunkData('MANF', GetName(), lstrlenA(GetName()) + 1);
+    pFile->WriteChunkData('MANR', GetRaceID(), lstrlenA(GetRaceID()) + 1);
+    pFile->WriteChunkData('MANC', GetClassID(), lstrlenA(GetClassID()) + 1);
+    pFile->WriteChunkData('MANA', GetFactionID(), lstrlenA(GetFactionID()) + 1);
+    pFile->WriteChunkData('MANB', GetHeadID(), lstrlenA(GetHeadID()) + 1);
+    pFile->WriteChunkData('MANK', GetHairID(), lstrlenA(GetHairID()) + 1);
+    if (m_pScript) pFile->WriteChunkData('IRCS', m_pScript->GetObjectID(), lstrlenA(m_pScript->GetObjectID()) + 1);
+    if (GetAutoCalc() && !bPlayer) {
+        AutoCalcNPCData kData;
+        kData.m_sLevel = m_sLevel;
+        kData.m_ucDisposition = m_cBaseDisposition;
+        kData.m_ucFactionRank = m_ucFactionRank;
+        kData.m_ucReputation = m_ucInitialReputation;
+        kData.m_iBarterGold = m_iBarterGold;
+        pFile->WriteChunkData('TDPN', &kData, sizeof(kData));
+    } else {
+        pFile->WriteChunkData('TDPN', &m_sLevel, 52);
+    }
+    pFile->WriteChunkData('GALF', &m_uiActorFlags, 4);
+    m_kInventory.Save(pFile, 0);
+    if (!GetAutoCalc() || bPlayer) m_kSpellList.Save(pFile);
+    if (!bPlayer) {
+        AIDataSubrecord kAI;
+        kAI.m_ucAlarm = ((AIConfig*)GetAIConfig())->m_ucAlarm;
+        kAI.m_ucFight = ((AIConfig*)GetAIConfig())->m_ucFight;
+        kAI.m_ucFlee = ((AIConfig*)GetAIConfig())->m_ucFlee;
+        kAI.m_sHello = ((AIConfig*)GetAIConfig())->m_sHello;
+        kAI.m_uiMerchantFlags = ((AIConfig*)GetAIConfig())->m_uiMerchantFlags;
+        pFile->WriteChunkData('TDIA', &kAI, sizeof(kAI));
+        if (((AIConfig*)GetAIConfig())->m_pTravelDestinations) {
+            for (IteratedList::Node* pNode = ((AIConfig*)GetAIConfig())->m_pTravelDestinations->GetFirst();
+                 GetAIConfig(), pNode;
+                 pNode = ((AIConfig*)GetAIConfig())->m_pTravelDestinations->GetNext()) {
+                TravelDestination* pDestination = (TravelDestination*)pNode->m_pData;
+                if (pDestination->m_pMarker) {
+                    NiPoint3 akPlacement[2];
+                    akPlacement[0] = pDestination->m_pMarker->m_kPosition;
+                    akPlacement[1] = ((TravelDestination*)pNode->m_pData)->m_pMarker->m_kOrientation;
+                    pFile->WriteChunkData('TDOD', akPlacement, sizeof(akPlacement));
+                    if (pDestination->m_pCell && pDestination->m_pCell->IsInterior()) {
+                        pFile->WriteChunkData('MAND', pDestination->m_pCell->GetObjectID(),
+                            strlen(pDestination->m_pCell->GetObjectID()) + 1);
+                    }
+                }
+            }
+        }
+        SaveAIPackages((IteratedList*)m_pAIPackageList, pFile);
+    }
+    pFile->EndRecord();
+    return true;
 }
 
 const char* NPC::GetRaceID() {
