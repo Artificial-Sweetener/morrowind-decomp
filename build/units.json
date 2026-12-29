@@ -128061,6 +128061,16 @@
           "name": "?OnDeath@MobileActor@@UAEXXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_magic_collect.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005dfd50",
+          "name": "?UI_CollectPlayerSpells@@YAXXZ"
+        }
+      ]
     }
   ]
 }
