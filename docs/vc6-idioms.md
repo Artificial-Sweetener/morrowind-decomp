@@ -2873,3 +2873,18 @@ A parked function whose note names one of these is worth another try.
   inlined (`WorldController::SetVertexColors`, 0x0040fcd0).
 - **A second `jbe` right after the loop's own test** is a bounds check inside the element
   getter, merged with the test on every later pass (same function).
+
+## Lessons from the landscape
+
+- **A named `const float` is a variable to the front end.** In `fCellX + CELL_SIZE` it
+  is loaded first and `fCellX` is added to it; a literal, or a `#define`, is the
+  memory operand of the addition as in the original (`Landscape::FindPoint`,
+  0x004cc750). Division by one is an `fdiv`; for `fmul` write the reciprocal
+  (`Landscape::GetHeightAt`, 0x004cd0a0).
+- **The order of the two loads of a sum.** Swapping `a + b` often changes nothing.
+  Giving the sum, or one of its operands, a local does (`FindPoint`).
+- **A vector copied to the stack field by field, for a parameter passed by value,** is
+  a converting constructor: the array holds `NiPoint3` and the parameter is a `Vector3`
+  (`CreateDefaultSquares`, 0x004cbc50).
+- **Three products stored before three sums** are a colour of their own, a local in
+  each branch (`Landscape::DrawOnWorldMap`, 0x004ce800).

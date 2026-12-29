@@ -26,7 +26,9 @@ public:
     }
 
     unsigned short m_usVertices;               // +0x08
-    char m_pad0A[0x24 - 0x0A];
+    char m_pad0A[0x1C - 0x0A];
+    NiPoint3* m_pVertices;                     // +0x1C
+    NiPoint3* m_pNormals;                      // +0x20
     PackedColor* m_pColors;                    // +0x24
     char m_pad28[0x30 - 0x28];
     unsigned short m_usRevision;               // +0x30: working name

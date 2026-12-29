@@ -6,7 +6,9 @@
 #include <string.h>
 #include <game/iterated_list.h>
 #include <game/object.h>
+#include <ni/NiAVObject.h>
 #include <ni/NiColor.h>
+#include <ni/NiPoint3.h>
 #include <ni/NiRefObject.h>
 
 class Cell;
@@ -70,6 +72,9 @@ struct HeightRange {
 };
 
 class LandTexture;
+struct PackedColor;
+struct Short3;
+struct SignedByte3;
 
 // Where a point of the world is in the land of its cell: in which of the 4x4
 // squares, in which of that one's 16x16 fields, and between which vertices.
@@ -77,8 +82,8 @@ class LandTexture;
 struct LandPoint {
     float m_fInCellX;                  // +0x00
     float m_fInCellY;                  // +0x04
-    float m_fSquareCentreX;            // +0x08: from the middle of the square
-    float m_fSquareCentreY;            // +0x0C
+    float m_fInSquareX;                // +0x08: from the corner of the square
+    float m_fInSquareY;                // +0x0C
     int m_iSquareX;                    // +0x10
     int m_iSquareY;                    // +0x14
     int m_iSquare;                     // +0x18: 0 to 15
@@ -87,7 +92,8 @@ struct LandPoint {
     int m_iFieldX;                     // +0x24
     int m_iFieldY;                     // +0x28
     int m_iShape;                      // +0x2C: each square has 4x4 shapes, with a texture each
-    char m_pad30[0x10];
+    NiPoint3 m_kNearestPosition;       // +0x30: of the nearest vertex, in the world
+    int m_iNearestVertex;              // +0x3C
     int m_aiVertices[3];               // +0x40: of the triangle, for GetVertex
     bool m_bOddField;                  // +0x4C: odd fields are split along the other diagonal
     bool m_bUpperTriangle;             // +0x4D
@@ -108,8 +114,9 @@ public:
     bool GetNormalAtPosition(const NiPoint3* pPoint, NiPoint3* pNormal);   // 0x004ccc30
     // The land mesh under a point of this cell. Working name.
     NiTriShape* GetShapeAtPosition(const NiPoint3* pPoint);   // 0x004cd000
-    // Finds a point; false if it is outside this cell. Working name.
-    bool FindPoint(LandPoint* pResult, const NiPoint3* pPoint, int iUnknown);   // 0x004cc750
+    // Finds a point, or the vertex nearest to it; false if it is outside this
+    // cell. Working name.
+    bool FindPoint(LandPoint* pResult, const NiPoint3* pPoint, bool bNearestVertex);   // 0x004cc750
     // The same for a point that has been found.
     bool GetHeightAt(const LandPoint* pPoint, float* pfHeight);   // 0x004cd0a0: working name
     // The texture there; null for none, or one that is deleted. Working name.
@@ -120,15 +127,31 @@ public:
     void BlendTextureAt(const LandPoint* pPoint, int iUnknown);          // 0x004cd460
     // A vertex of one of the 4x4 squares, 17x17 each. Working name.
     void GetVertex(int iSquare, int iVertex, NiPoint3* pVertex);   // 0x004ca9e0
+    void GetVertexNormal(int iSquare, int iVertex, NiPoint3* pNormal);   // 0x004caaf0: working name
     HeightRange GetHeightRange();                             // 0x004cd220: working name
 
-    NiNode* m_pSceneNode;              // +0x10 (MWSE sceneNode)
+    // Takes the land out of the scene and lets go of its nodes; always true.
+    bool ReleaseSceneNode();                                  // 0x004cb4d0: working name
+    // Drops this land's uses of its textures; those nothing else uses are
+    // unloaded.
+    void ReleaseTextures();                                   // 0x004cdee0: working name
+    // Loads the texture files of this land ahead of their use.
+    void PreloadTextures();                                   // 0x004cec60: working name
+
+    // Draws the cell on the world map from its 9x9 heights.
+    void DrawOnWorldMap(const signed char* pcHeights, unsigned char* pucPixels, unsigned int uiSize);   // 0x004ce800: working name
+    // Reads the heights from the record first; false if there are none.
+    bool LoadWorldMapHeights(unsigned char* pucPixels);       // 0x004cead0: working name
+
+    NiPointer<NiNode> m_spSceneNode;   // +0x10 (MWSE sceneNode)
     unsigned int m_uiDataFlags;        // +0x14: which parts the record held (bits 0-2 the land itself)
     unsigned int m_uiFileOffset;       // +0x18 (MWSE)
     NiNode** m_apSquareNodes;          // +0x1C: one for each square, with its shapes (MWSE landNodes)
-    char m_pad20[0x0C];
+    Short3** m_apVertices;             // +0x20: packed, by square; null once the shapes have them
+    SignedByte3** m_apNormals;         // +0x24
+    PackedColor** m_apColors;          // +0x28
     short m_aasTextures[16][16];       // +0x2C: by square and shape, in NonDynamicData::m_pLandTextures; -1 for none
-    char m_pad22C[4];
+    NiPointer<NiAVObject> m_spBorders; // +0x22C: the lines around the cell, if they were shown
     int m_iGridX;                      // +0x230
     int m_iGridY;                      // +0x234
     HeightRange m_kHeightRange;        // +0x238: FLT_MAX, -FLT_MAX until asked for
@@ -343,6 +366,7 @@ public:
     void AddMapNote(const float* pfPosition, int iUnknown08, const char* pcText);   // 0x004e3730
     void SaveMapImage(TES3File* pFile);                       // 0x004e3050
     void SetModified(bool bModified);                         // 0x004e1cf0: flag 0x8
+    bool GetCellModified();                                   // 0x004e1ce0 (folded): the same flag; working name
     bool IsInterior();                                        // 0x004e22f0
     bool BehavesAsExterior();                                 // 0x004e2320: working name
     // The first persistent, temporary or actor reference.

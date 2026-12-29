@@ -33,7 +33,7 @@ void DataHandler::LoadCellIntoGrid(int iSlotX, int iSlotY, int iGridX, int iGrid
         pData->m_pCell = pCell;
         Landscape* pLand = pCell->GetOrCreateLandscape();
         (*ppData)->m_pLandRenderData->SetLand(pLand);
-        m_pWorldLandscapeRoot->AttachChild(pLand->m_pSceneNode, true);
+        m_pWorldLandscapeRoot->AttachChild(pLand->m_spSceneNode, true);
         pLand->ShowBorders(m_bShowCellBorders);
         SetupCellReferences(pStatics, pPicks, pCell);
         PathGrid* pPathGrid = pCell->GetPathGrid();
