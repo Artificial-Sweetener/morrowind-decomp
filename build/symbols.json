@@ -3772,7 +3772,6 @@
     "??Eiterator@?$list@VNiPoint3@@V?$allocator@VNiPoint3@@@std@@@std@@QAE?AV012@H@Z": "0x0050f480",
     "?UpdatePlayerCamera@MobManager@@QAEXXZ": "0x00563ce0",
     "?ClampAllActors@MobManager@@QAEXXZ": "0x00563cf0",
-    "?IsBadPosition@@YA_NPBVNiPoint3@@0@Z": "0x0053ba20",
     "?g_pScrollReference@@3PAVReference@@A": "0x007d5ef4",
     "?UI_ShowContentsMenu@@YAXPAVPhysicalObject@@PAVReference@@PAVMobileActor@@H@Z": "0x005b4220",
     "?CastSpellByID@MagicInstanceController@@QAEIPAVReference@@PBDM0@Z": "0x00454930",

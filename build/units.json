@@ -124097,6 +124097,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0053ba20",
+          "name": "?IsBadPosition@@YA_NPBVNiPoint3@@0@Z"
+        },
+        {
           "address": "0x0053b440",
           "name": "?GetModelDepth@@YAMPAVMobileObject@@@Z"
         },
