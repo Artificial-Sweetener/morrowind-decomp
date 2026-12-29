@@ -122943,6 +122943,10 @@
           "name": "?SetFromReference@InventoryTile@@QAEXPAVReference@@HIH@Z"
         },
         {
+          "address": "0x00632830",
+          "name": "?AddTile@InventoryData@@QAEPAVInventoryTile@@PAVBaseObject@@PAVItemData@@HPAVInventory@@HHPAV2@@Z"
+        },
+        {
           "address": "0x00632fc0",
           "name": "?AddTile@InventoryData@@QAEPAVInventoryTile@@PAV2@@Z"
         }

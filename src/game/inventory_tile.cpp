@@ -110,15 +110,15 @@ inline InventoryTile::InventoryTile(BaseObject* pItem, ItemData* pItemData, int 
     SetFromStack(pItem, pItemData, iTileType, pInventory, iCount, uiFlags);
 }
 
-static inline bool IsPlayerWearing(BaseObject* pItem, ItemData* pItemData) {
-    Actor* pPlayer = g_pWorldController->GetMobilePlayer()->m_pNPCInstance;
-    return pPlayer->GetEquippedItemExact(pItem, pItemData) != 0;
+// Taking the mobile actor as an argument reads the item and its data before
+// GetMobilePlayer is called, and so gives them their registers first.
+static inline bool IsWearing(MobilePlayer* pPlayer, BaseObject* pItem, ItemData* pItemData) {
+    Actor* pActor = pPlayer->m_pNPCInstance;
+    return pActor->GetEquippedItemExact(pItem, pItemData) != 0;
 }
 
-// NOT MATCHING YET (0x00632830): ours keeps the new tile in edi where the
-// original keeps it in eax (2 bytes shorter).
 InventoryTile* InventoryData::AddTile(BaseObject* pItem, ItemData* pItemData, int iTileType, Inventory* pInventory,
-                                      int iCount, int iFlags, InventoryTile* pTile) {
+                                      int iCount, int iFlags, InventoryTile* pTile) {   // 0x00632830
     InventoryTile* pResult = pTile;
     FindTileForItem(pItem, pItemData, iTileType);   // the result is unused
     if (pResult) {
@@ -127,8 +127,9 @@ InventoryTile* InventoryData::AddTile(BaseObject* pItem, ItemData* pItemData, in
     } else {
         pResult = new InventoryTile(pItem, pItemData, iTileType, pInventory, iCount, iFlags);
     }
-    if (IsPlayerWearing(pResult->m_pItem, pResult->m_pItemData) && pResult->m_iTileType == 2) {
-        pResult->m_uiFlags = 8;
+    if (IsWearing(g_pWorldController->GetMobilePlayer(), pResult->m_pItem, pResult->m_pItemData)
+        && pResult->m_iTileType == TILE_TYPE_INVENTORY) {
+        pResult->m_uiFlags = TILE_FLAGS_EQUIPPED;
     }
     m_vecTiles.push_back(pResult);
     return pResult;

@@ -1077,6 +1077,26 @@ member read in a switch: `ActionData& kAction = <direct lookup>->m_kActionData;`
 keeps the two offsets apart (`add eax,0xcc` and then `+0x11`), where the lookup
 through the helper folds them into one (Invisibility).
 
+## A pointer's fields read before the call that fetches the object
+
+`mov edi,[eax+4]; mov ebp,[eax]; call GetMobilePlayer; mov eax,[eax+560h]; push edi;
+push ebp; mov ecx,eax` is an inline helper that takes the mobile actor as its first
+argument and keeps the actor in a local:
+
+```cpp
+static inline bool IsWearing(MobilePlayer* pPlayer, BaseObject* pItem, ItemData* pItemData) {
+    Actor* pActor = pPlayer->m_pNPCInstance;
+    return pActor->GetEquippedItemExact(pItem, pItemData) != 0;
+}
+```
+
+A helper that calls `GetMobilePlayer` itself gives the same instructions in the same
+order, but there the tile that the fields come from is given its register first and takes
+`edi`. With the player as an argument the two fields come first and the tile is left with
+`eax`, which also brings back the `mov eax,edi / jmp / xor eax,eax` after the inlined
+`new`. So when only the register of a pointer is wrong, look at who fetches the object in
+the inlined call after it (`InventoryData::AddTile`, 0x00632830).
+
 ## A map find called out of line
 
 Superseded for new code: with `game/tree_map.h` an ordinary `map::find` is called
