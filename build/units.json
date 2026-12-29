@@ -120511,6 +120511,16 @@
       ]
     },
     {
+      "source": "src/game/npc_constructor.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d5980",
+          "name": "??0NPC@@QAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/npc_model.cpp",
       "module": "game",
       "functions": [
