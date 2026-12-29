@@ -293,6 +293,7 @@ public:
     EquipmentStack* GetEquippedWeapon();                                 // 0x00496eb0: also probes and lockpicks
     EquipmentStack* GetEquippedAmmo();                                   // 0x00496f00
     EquipmentStack* GetEquippedLight();                                  // 0x00496f40
+    int GetBloodType();                                                  // 0x00496f80: which blood texture its wounds show; working name
     // Unequips it first, then takes one from the inventory. Working name.
     void RemoveOneItem(BaseObject* pObject);                             // 0x004965d0
 

@@ -20,8 +20,8 @@ class SplashController {
 public:
     SplashController();                                  // 0x0054b390
     ~SplashController();                                 // 0x0054b750
-    void Spawn(const NiPoint3* pPosition, int iTexture, int iUnused);   // 0x0054bac0
-    void SpawnBloodSplash(MobileActor* pDefender, MobileActor* pAttacker);   // a hit that drew blood
+    void Spawn(const NiPoint3* pPosition, int iTexture, float fUnused);   // 0x0054bac0
+    void SpawnBloodSplash(MobileActor* pDefender, MobileActor* pAttacker);   // 0x0054b8b0: a hit that drew blood
     void Update(float fDeltaTime);                       // 0x0054bc70
     void Remove(Splash* pSplash);                        // 0x0054bc10
     // The first object at or below pObject with a texturing property, after

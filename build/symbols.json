@@ -2597,7 +2597,7 @@
     "?Detach@NodeProperties@@QAE?AV?$NiPointer@VNiProperty@@@@H@Z": "0x006eae20",
     "?Add@PropertyList@@QAEXV?$NiPointer@VNiProperty@@@@@Z": "0x00405840",
     "?SetOwningActor@AIPackage@@QAEXPAVMobileActor@@@Z": "0x004f5380",
-    "?SpawnBloodSplash@SplashController@@QAEXPAVMobileActor@@0@Z": "0x0054b8b0",
+    "?GetBloodType@Actor@@QAEHXZ": "0x00496f80",
     "?erase@?$list@VNiPoint3@@V?$allocator@VNiPoint3@@@std@@@std@@QAE?AViterator@12@V312@@Z": "0x005365c0",
     "?erase@?$list@UWorldPoint@@V?$allocator@UWorldPoint@@@std@@@std@@QAE?AViterator@12@V312@@Z": "0x005365c0",
     "?RecheckAction@CombatSession@@QAEXXZ": "0x00539410",

@@ -3062,3 +3062,20 @@ everywhere, so look at the structure with registers and slots masked first.
   memory (`LoadActiveFiles`, `LoadGameInGame`).
 - **A float copied with `fld`/`fstp` instead of an integer register** has a float local or an
   inline setter in between (`fHoursRemaining` in `WriteRecords`, `SetEntry` for a matrix).
+
+## Lessons from the blood splash
+
+`SplashController::SpawnBloodSplash` (0x0054b8b0) is mostly vector arithmetic in small helpers.
+
+- **`fst [f]; fmulp` or `fstp [f]; fmul [f]`** for the first of three products with one factor: the
+  order of the helper's parameters decides it. `Scale(GetWidth(p), kPoint)` gives the first form
+  and `Scale(kPoint, GetWidth(p))` the second. The order of the factors inside the helper changes
+  nothing.
+- **Two constant factors in a row that are not combined.** With
+  `return (float)(p->m_usHeightRescaled * 0.03125f);` a later `* 0.2f` stays a multiplication of its
+  own. Without the cast VC6 multiplies by one combined constant.
+- **A length computed from copies on the x87 stack** (`fld st(2); fmul st(3)`) had
+  `double fZ = kPoint.z; double fY = kPoint.y;` in the helper that normalises. With `fY` declared
+  first, y was not reloaded from memory as in the original.
+- **An argument that is pushed after a call for another argument**: that call's result was a local.
+  VC6 would otherwise push the last argument before the call.

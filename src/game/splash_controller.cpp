@@ -34,7 +34,7 @@ SplashController::~SplashController() {   // 0x0054b750
 
 // Puts a random model into the world, with one of the textures (by index) on
 // everything in it that has one.
-void SplashController::Spawn(const NiPoint3* pPosition, int iTexture, int iUnused) {   // 0x0054bac0
+void SplashController::Spawn(const NiPoint3* pPosition, int iTexture, float fUnused) {   // 0x0054bac0
     Splash* pSplash = new Splash;
     int iModel = TES3_Rand(0) % m_iModelCount;
     pSplash->m_pNode = g_pDataHandler->CloneNode(m_apModels[iModel]);
