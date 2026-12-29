@@ -3236,7 +3236,6 @@
     "?SetRed@SkyVertexColor@@QAEXM@Z": "0x006eced0",
     "?SetGreen@SkyVertexColor@@QAEXM@Z": "0x006ecf20",
     "?SetBlue@SkyVertexColor@@QAEXM@Z": "0x006ecf60",
-    "?BehavesAsExterior@Cell@@QAE_NXZ": "0x004e2320",
     "?_Construct@std@@YAXPAU?$pair@$$CBIPAVMagicSourceInstance@@@1@ABU21@@Z": "0x00458370",
     "?_Construct@std@@YAXPAU?$pair@QAVItemData@@I@1@ABU21@@Z": "0x00458370",
     "?_Construct@std@@YAXPAU?$pair@QAVReference@@I@1@ABU21@@Z": "0x00458370",

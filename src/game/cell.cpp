@@ -182,6 +182,11 @@ void Cell::SetInterior(bool bInterior) {
     else *pucFlags &= ~0x1;
 }
 
+bool Cell::BehavesAsExterior() {
+    unsigned char ucFlags = (unsigned char)m_uiCellFlags;
+    return (ucFlags & 0x80) ? true : false;
+}
+
 // An unnamed exterior cell shows its region's name, or the default cell name.
 const char* Cell::GetDisplayName() {
     if (!(m_uiCellFlags & 1) && (!m_pcName || !*m_pcName)) {

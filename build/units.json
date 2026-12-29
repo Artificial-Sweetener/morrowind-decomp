@@ -1099,6 +1099,10 @@
           "name": "?SetInterior@Cell@@QAEX_N@Z"
         },
         {
+          "address": "0x004e2320",
+          "name": "?BehavesAsExterior@Cell@@QAE_NXZ"
+        },
+        {
           "address": "0x004e2590",
           "name": "?GetDisplayName@Cell@@QAEPBDXZ"
         },
