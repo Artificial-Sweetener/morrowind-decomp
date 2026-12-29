@@ -135,6 +135,10 @@
         {
           "address": "0x00496f40",
           "name": "?GetEquippedLight@Actor@@QAEPAUEquipmentStack@@XZ"
+        },
+        {
+          "address": "0x00495110",
+          "name": "?ResolveEquipment@Actor@@QAEXPAVNonDynamicData@@@Z"
         }
       ]
     },
