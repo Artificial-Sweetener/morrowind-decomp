@@ -3062,3 +3062,24 @@ everywhere, so look at the structure with registers and slots masked first.
   memory (`LoadActiveFiles`, `LoadGameInGame`).
 - **A float copied with `fld`/`fstp` instead of an integer register** has a float local or an
   inline setter in between (`fHoursRemaining` in `WriteRecords`, `SetEntry` for a matrix).
+
+## Lessons from `PlaySpellVFX` (0x00515d60)
+
+- **A float stored and read straight back** (`fstp [f]; fld [f]; fcomp [zero]; fld [f]`) with
+  no jump to the first `fld` is a value rounded to single precision before it is tested.
+  Store it through an alias, `volatile float& fStored = fSize;`, and test the variable
+  itself. (`SelectWeapon` and `GetHitDistance` have the opposite case: a `const volatile`
+  alias that is only read.) A `volatile` variable gives the same test, but its later
+  pushes become `fld; fstp [esp]` instead of `mov; push`. Try it only after ordinary forms:
+  VC6 kept the value on the FPU stack with every helper, macro, cast and `double` tried.
+- **That alias needs `if`/`else`**: `if (k == 0.0f) fStored = f; else fStored = f * k;` merges
+  into one `fstp` after the `fmul`. Scaling `f` first, or a ternary, leaves out the reload.
+- **`fld [a]; fmul st,st(1)` and a later `fstp st(0)`**, where ours has `fmul [a]`: copy one
+  factor into the result and multiply that, `fResult = a; fResult *= b;`.
+- **A clean-up that sits in one arm of an `if`** can be written once after all the arms. VC6
+  moves it into the only arm that needs it, and the shared code that follows goes with it.
+- **The same check in several arms as one inline helper** changes how the inlining budget is
+  shared out: with `CheckScale` in all three, `NiPointer`'s constructor further down becomes a
+  call, as in the original.
+- **Reading a point's fields into itself** (`k = NiPoint3(k.x - m.x, ...)`) stores each result
+  before the next load. With both operands in points of their own, the loads are grouped.
