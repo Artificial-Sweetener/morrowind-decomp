@@ -2605,6 +2605,7 @@
     "?HitStunTestAndReportCrime@MobileActor@@QAEXM_N@Z": "0x00557840",
     "??0MobileActor@@QAE@PAVReference@@@Z": "0x0051f600",
     "??1MobileActor@@UAE@XZ": "0x0051f970",
+    "?IsActiveInline@MobileActor@@QAE_NXZ": "0x0050f5f0",
     "?Save@MobileActor@@UAEXPAVTES3File@@@Z": "0x0051ffc0",
     "??0Statistic@@QAE@XZ": "0x0051f960",
     "??_L@YGXPAXIHP6EX0@Z1@Z": "0x007276b0",

@@ -119929,6 +119929,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_actor_weapon_strike.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00556f40",
+          "name": "?CombatWeaponStrike@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/cell_reload_reference.cpp",
       "module": "game",
       "functions": [
