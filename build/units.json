@@ -119797,6 +119797,16 @@
       ]
     },
     {
+      "source": "src/game/collision_door_side.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00551df0",
+          "name": "?IsInFrontOfDoor@CollisionResolver@@QAE_NPAVReference@@UVector3@@PAVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/collision_prop_velocity.cpp",
       "module": "game",
       "functions": [
