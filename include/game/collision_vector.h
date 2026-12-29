@@ -81,6 +81,11 @@ public:
 CollisionVector operator*(float f, const NiPoint3& kPoint);    // 0x00476820
 bool NearlyEqual(float fA, float fB);                          // 0x005547e0: to within 0.001
 
+// With this inline call VC6 stores the plane constant before pushing the next point in TerrainFalling.
+static inline float PlaneDot(const CollisionVector& kNormal, const NiPoint3& kPoint) {
+    return kNormal * kPoint;
+}
+
 // Where the line through kPoint along kDirection meets a plane, given by a point on
 // it and its normal. False when there is no direction or it runs along the plane.
 // CollisionResolver::IntersectRayPlane, expanded in place.
@@ -88,9 +93,9 @@ static inline bool IntersectPlane(const CollisionVector& kPoint, const Collision
                                   const CollisionVector& kNormal, NiPoint3* pResult) {
     CollisionVector kUnit(kDirection);
     if (kUnit.Normalize() == 0.0f) return false;
-    float fPlane = -(kNormal * kOnPlane);
-    float fDistance = kNormal * kPoint + fPlane;
-    float fApproach = kNormal * kDirection;
+    float fPlane = -PlaneDot(kNormal, kOnPlane);
+    float fDistance = PlaneDot(kNormal, kPoint) + fPlane;
+    float fApproach = PlaneDot(kNormal, kDirection);
     if (NearlyEqual(fApproach, 0.0f)) return false;
     CopyPoint(pResult, &(kPoint + -(fDistance / fApproach) * kDirection));
     return true;

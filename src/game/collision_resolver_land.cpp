@@ -44,9 +44,6 @@ bool CollisionResolver::TerrainSwimming(MobileObject* pMobile, Collision* pColli
     return false;
 }
 
-// NOT MATCHING YET (0x0054f140): right size, 18 bytes. What is left is the order of
-// two pairs of instructions: the store of the plane's distance in IntersectPlane
-// and the push after it, and bTooSteep = false and a pop. About 100 variants tried.
 bool CollisionResolver::TerrainFalling(MobileObject* pMobile, Collision* pCollision) {   // 0x0054f140
     NiNode* pNode = pMobile->m_pReference->m_spSceneNode;
     NiPoint3 kVelocity;
@@ -77,10 +74,10 @@ bool CollisionResolver::TerrainFalling(MobileObject* pMobile, Collision* pCollis
             kVelocity.y = 0.0f;
         }
         pNode->SetVelocity(kVelocity);
-        if (bTooSteep && !pMobile->GetActorBit(MOBILE_BIT_OBJECT_COLLISION_KEPT)) ((MobileActor*)pMobile)->m_kCollision1D4 = *pCollision;
     } else {
         bTooSteep = false;
     }
+    if (bTooSteep && !pMobile->GetActorBit(MOBILE_BIT_OBJECT_COLLISION_KEPT)) ((MobileActor*)pMobile)->m_kCollision1D4 = *pCollision;
     return bTooSteep;
 }
 
