@@ -7530,6 +7530,34 @@
       ]
     },
     {
+      "source": "src/game/menu_effect_list.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c3500",
+          "name": "?UI_FillEnchantingEffects@@YAXXZ"
+        },
+        {
+          "address": "0x00621ce0",
+          "name": "?UI_FillSpellmakingEffects@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_effect_sort.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c36d0",
+          "name": "?UI_SortEnchantingMenu@@YAXXZ"
+        },
+        {
+          "address": "0x00621eb0",
+          "name": "?UI_SortSpellmakingMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_shadow_slider.cpp",
       "module": "game",
       "functions": [
