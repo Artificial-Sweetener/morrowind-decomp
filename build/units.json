@@ -121285,6 +121285,24 @@
       ]
     },
     {
+      "source": "src/game/menu_topic_refresh.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00636210",
+          "name": "?UI_TopicMenuUnfocus@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x00636270",
+          "name": "?UI_RefreshTopicMenu@@YAXXZ"
+        },
+        {
+          "address": "0x00636660",
+          "name": "?UI_PlaceTopicMenu@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_topic_open.cpp",
       "module": "game",
       "functions": [

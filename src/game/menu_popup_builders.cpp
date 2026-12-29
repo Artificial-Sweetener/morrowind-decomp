@@ -43,7 +43,7 @@ bool __cdecl UI_RepairClearEvent();   // 0x0060efa0
 bool __cdecl UI_RepairSelectItem();   // 0x0060e110
 bool __cdecl UI_SaveMapNote();   // 0x005f0ab0
 void __cdecl UI_CreatePartDragMenu();                        // 0x0063b5e0
-void __cdecl UI_TopicMenuUnfocus();                        // 0x00636210
+bool __cdecl UI_TopicMenuUnfocus(Element* pMenu, int iA, int iB, int iC, Element* pSource);   // 0x00636210
 bool __cdecl UI_CloseTopicMenuReset();   // 0x00636160
 
 void UI_BuildMessageMenu(Element* pMenu) {   // 0x005f18c0
