@@ -2500,7 +2500,6 @@
     "?SetIcon@BuiltInMisc@@QAEXPBD@Z": "0x004d3660",
     "?AttachChild@Element@@QAEXPAV1@H@Z": "0x0057b740",
     "?g_pTravelMarkerObject@@3PAVPhysicalObject@@A": "0x007ce210",
-    "?AddItemCount@Inventory@@QAEHPAVMobileActor@@PAVBaseObject@@HH@Z": "0x00497cd0",
     "?g_kPlayerWeapons@@3VIteratedList@@A": "0x007d3b30",
     "?g_akGoldPiles@@3PAUGoldPile@@A": "0x00791c58",
     "?UI_UpdateContainerContents@@YAXH@Z": "0x005e3070",
@@ -3896,6 +3895,7 @@
     "??0SplashController@@QAE@XZ": "0x0054b390",
     "?TurnToward@ActorAnimationController@@QAE_NPAVNiPoint3@@0_N@Z": "0x0053ed30",
     "?ChooseWanderTarget@AIPackageWander@@QAEXXZ": "0x00533d00",
-    "?g_aiCounterEffects@@3PAY04HA": "0x00787950"
+    "?g_aiCounterEffects@@3PAY04HA": "0x00787950",
+    "??_7ItemDataArray@@6B@": "0x00747a60"
   }
 }
