@@ -86,6 +86,8 @@ MW_ASSERT_OFFSET(Weapon, m_pEnchantment, 0x74);
 
 // The skill each weapon type trains (MWSE WeaponType order).
 extern int g_aiWeaponTypeSkills[];   // 0x007a8c0c
+// The six skills that go with weapons. Working name.
+extern int g_aiWeaponSkills[];   // 0x007a8bf4
 // The animation group each weapon type is held in. Working name.
 extern unsigned char g_aucWeaponTypeAnimationGroups[];   // 0x007a8c44
 

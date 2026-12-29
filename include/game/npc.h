@@ -126,6 +126,7 @@ public:
     virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004d9980
     // Working names.
     void SetAIData(void* pData, Reference* pReference);       // 0x004da210
+    bool SetupBodyParts(Reference* pReference);               // 0x004d9e10: false without a body part manager
     void SetDispositionClamped(int iDisposition);             // 0x004da2e0
     void SetReputationClamped(int iReputation);               // 0x004da310
     virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004d9870
