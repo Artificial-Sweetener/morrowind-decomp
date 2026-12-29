@@ -127743,6 +127743,16 @@
           "name": "?OnDeath@MobileActor@@UAEXXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/world_controller_music.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040f7c0",
+          "name": "?UpdateEventMusic@WorldController@@QAEXXZ"
+        }
+      ]
     }
   ]
 }
