@@ -124786,7 +124786,7 @@
       "functions": [
         {
           "address": "0x00525100",
-          "name": "?BurnOutLight@MobileActor@@QAEXXZ"
+          "name": "?BurnOutLight@MobileActor@@UAEXXZ"
         }
       ]
     },
@@ -124899,6 +124899,16 @@
         {
           "address": "0x005684e0",
           "name": "?UpdateFirstPersonBody@MobilePlayer@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_player_simulate.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00567cb0",
+          "name": "?Simulate@MobilePlayer@@UAEXXZ"
         }
       ]
     },
