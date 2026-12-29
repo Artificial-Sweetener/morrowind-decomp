@@ -3628,7 +3628,6 @@
     "?MenuName_OnAccept@@YAXXZ": "0x005f8090",
     "?MenuInputSave_OnAccept@@YAXXZ": "0x005c8d70",
     "?g_idMenuMagic_ItemData@@3FA": "0x007d4420",
-    "?UI_MagicMenu_UpdateEnchantedItemSelection@@YAXXZ": "0x005e2e80",
     "?UI_InventoryAddTile@@YAXHPAVInventoryTile@@@Z": "0x005cbcc0",
     "?_Construct@std@@YAXPAPAVInventoryTile@@ABQAV2@@Z": "0x00661170",
     "_DirectInput8Create@20": "0x00667350",

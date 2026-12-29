@@ -1049,6 +1049,11 @@ long with otherwise identical code. Declaring `PropertyKey kKey = *(PropertyKey*
 and passing `kKey` gives the eax load. When a function reads the same property
 twice, reuse the one local and assign it again before the second read.
 
+The same byte can hide behind other differences. In a loop with several iterators
+the wrong key register also swaps the registers of the iterators before the loop and
+moves the stores of the row's elements, so name the keys before reordering
+declarations (`UI_MagicMenu_UpdateEnchantedItemSelection`).
+
 ## An inherited size is asked of the parent
 
 The inline width and height getters test `m_pParent && m_iWidth == 0xFFFF80CD`
