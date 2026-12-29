@@ -1,7 +1,11 @@
 // Small member functions whose classes are otherwise unknown. Class and
 // member names are working names unless a header already has the class.
-#include <ni/NiRefObject.h>
 #include <game/iterated_list.h>
+#include <game/loaded_records.h>
+#include <game/movie_player.h>
+#include <game/node_effects.h>
+#include <game/world_controller.h>
+#include <ni/NiRefObject.h>
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long uiMilliseconds);
 
@@ -66,34 +70,14 @@ void FourSetter::Set(int iFirst, int iSecond, int iThird, int iFourth, int iFift
     Apply();
 }
 
-struct Releasable {
-    virtual void Slot00();
-    virtual void Slot04();
-    virtual void Release();                     // 0x08
-};
-
-class ReleasablePair {
-public:
-    void ReleaseBoth();                         // 0x004408e0
-    char m_pad00[0x3C];
-    Releasable* m_pFirst;                        // +0x3C
-    Releasable* m_pSecond;                       // +0x40
-    char m_pad44[0x12C];
-    int m_iField170;                            // +0x170
-    char m_pad174[0x24];
-    bool m_bReleased;                           // +0x198
-    char m_pad199[0x37];
-    int m_iField1D0;                            // +0x1D0
-};
-
-void ReleasablePair::ReleaseBoth() {
-    if (m_pFirst) m_pFirst->Release();
-    if (m_pSecond) m_pSecond->Release();
-    m_pFirst = 0;
-    m_pSecond = 0;
-    m_iField170 = 0;
-    m_iField1D0 = 0;
-    m_bReleased = true;
+void ResetWeather::ReleaseWeathers() {          // 0x004408e0
+    if (m_pCurrentWeather) m_pCurrentWeather->StopAmbientSound();
+    if (m_pNextWeather) m_pNextWeather->StopAmbientSound();
+    m_pCurrentWeather = 0;
+    m_pNextWeather = 0;
+    m_fTransitionScalar = 0.0f;
+    m_pLastActiveRegion = 0;
+    m_bInactivateWeather = true;
 }
 
 struct OwnedFirst { ~OwnedFirst(); };           // 0x00404380
@@ -157,17 +141,9 @@ bool ChainOwner::Contains(ChainNode* pNode) {
     return false;
 }
 
-class ThreadWorker {
-public:
-    virtual void Slot00();
-    virtual void Step(int iFirst, int iSecond); // 0x04
-    char m_pad04[0x48];
-    int m_iState;                               // +0x4C
-};
-
-unsigned long __stdcall RunThreadWorker(ThreadWorker* pWorker) {   // 0x004244a0
-    while (pWorker->m_iState == 2 || pWorker->m_iState == 3) {
-        pWorker->Step(1, 1);
+unsigned long __stdcall PlayMovieThread(MoviePlayer* pMovie) {   // 0x004244a0
+    while (pMovie->m_iState == MOVIE_PLAYING || pMovie->m_iState == MOVIE_PAUSED) {
+        pMovie->DecodeFrame(true, true);
         Sleep(1);
     }
     return 0;
@@ -197,37 +173,18 @@ int GrowingArray::SetAtGrow(int iIndex, int iValue) {
     return iIndex;
 }
 
-class OwningList {
-public:
-    void DeleteAll();                           // 0x0040f9f0
-    char m_pad00[0x338];
-    IteratedList* m_pList;                      // +0x338
-};
-
-void OwningList::DeleteAll() {
-    while (m_pList->m_uiCount) {
-        void* pData = m_pList->GetFirst()->m_pData;
-        m_pList->RemoveData(pData);
+void ResetWorld::DeleteGlobalScripts() {        // 0x0040f9f0
+    while (m_pGlobalScripts->m_uiCount) {
+        void* pData = m_pGlobalScripts->GetFirst()->m_pData;
+        m_pGlobalScripts->RemoveData(pData);
         delete pData;
     }
 }
 
-struct Attachable;
-struct Target;
-void __cdecl FinishAttach(Target* pTarget);     // 0x0047c180
+// Takes the gloss maps off everything below a node. Working name.
+void __cdecl RemoveGlossMaps(NiNode* pNode);    // 0x0047c180
 
-class AttachSource {
-public:
-    void AttachTo(Target* pTarget);             // 0x00410c30
-    char m_pad00[0x36C];
-    Attachable* m_pAttachable;                  // +0x36C
-};
-
-struct Target {
-    void Attach(Attachable* pAttachable);       // 0x006c9220
-};
-
-void AttachSource::AttachTo(Target* pTarget) {
-    if (m_pAttachable) pTarget->Attach(m_pAttachable);
-    FinishAttach(pTarget);
+void WorldController::RemoveEffectTexture(NiNode* pNode) {   // 0x00410c30
+    if (m_spEnchantedItemEffect) ((NodeEffects*)pNode)->DetachEffect((NiDynamicEffect*)(TextureEffect*)m_spEnchantedItemEffect);
+    RemoveGlossMaps(pNode);
 }

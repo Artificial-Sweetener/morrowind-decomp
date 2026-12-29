@@ -447,7 +447,8 @@ Cell::Cell() : m_kActors(0), m_kPersistentRefs(0), m_kTemporaryRefs(0) {
 
 // NOT MATCHING YET (0x004db660): the last NiPointer release must call
 // NiRefObject::DecRefCount (VC6's inline budget runs out there); ours
-// inlines it, 10 bytes longer.
+// inlines it, 10 bytes longer. Up to three more inline calls at any place in the
+// body, or leaving out the tests before the deletes, got no closer.
 Cell::~Cell() {
     m_pPickObjectsRoot = 0;
     if (!GetInteriorFlag() && m_pLandscape) delete m_pLandscape;

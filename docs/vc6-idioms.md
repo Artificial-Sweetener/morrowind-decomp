@@ -3172,3 +3172,18 @@ everywhere, so look at the structure with registers and slots masked first.
   constructor of `Landscape`).
 - **A `static` array growth function can be a call in one function and expanded in the next**:
   declare it and give the header an inline copy for the second (`SetAtGrow`, `GrowAndSetAt`).
+
+## Lessons from maintenance round 243
+
+- **A cast result tested again right after `and eax, esi; mov edi, eax`** (`test edi, edi; je`) comes
+  from `AsNode(p)`, whose own null test adds a second way into the variable. When the null test before
+  it jumps past everything, the first `if` holds only its one statement and the cast stands after it:
+  `if (p) p->SetMode(i); NiNode* n = AsNode(p); if (n) ...` (`SetPropagationModeOfAll`).
+- **Search the game for the odd instruction sequence** and read how a matched function with the same
+  one is written, before trying forms: that gave `SetPropagationModeOfAll` in one step.
+- **Local stand-in classes can be replaced by the real ones**: calls through the real classes, virtual
+  ones too, gave the same code in every menu file of this round.
+- **`PropertyList::GetCount` in `node_properties.h` changes `BodyPart::CreateNode`**, like new names in
+  `data_handler.h` do.
+- **Take the names of settings from the table in the game**, not from what a number seems to mean:
+  0x2D4 to 0x2D6 are `sXStrafe`, `sStrafe` and `sTurn`.

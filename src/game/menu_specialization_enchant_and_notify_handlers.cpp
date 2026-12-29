@@ -3,6 +3,7 @@
 // working names.
 #include <stdio.h>
 #include <string.h>
+#include <game/asset_files.h>
 #include <game/game.h>
 #include <game/class.h>
 #include <game/data_handler.h>
@@ -109,7 +110,6 @@ void UI_ShowMapName(const char* pcName) {       // 0x005f5280
 
 extern const char* g_apcSkillIconNames[];       // 0x007bb158
 extern char g_cSkillIconPath[];                 // 0x007d6dbc
-int __cdecl ResolveAssetPath(const char* pcPath, char* pcResolved);   // 0x0047a960
 
 static inline const char* GetSkillIconPath(int iSkill) {
     char cPath[0x100];

@@ -21,9 +21,12 @@ struct UI_SceneObject {
 void UI_RaceSexFreeParts();                               // 0x0060b130
 
 
-// NOT MATCHING YET (0x0060ad80): the original releases each global through
-// lea/dec/cmp like a destructor; every assignment or helper form tried came out
-// shorter (253 to 298 bytes against 303).
+// NOT MATCHING YET (0x0060ad80): 263 of 303 bytes. For five of the globals the
+// original counts down through the address of the count (mov, lea, dec, cmp, mov),
+// as for the temporary of DetachChild; ours has one dec. UI_RaceSexReleaseHead
+// (0x0060b5a0) does the same with its globals. Tried: about 250 forms of the count
+// down, the release and the assignment, explicit destructor calls, and the
+// compiler's processor and optimisation options.
 void __cdecl UI_ReleaseMenuScene(int iCreated) {   // 0x0060ad80
     if (iCreated) {
         ((UI_SceneObject*)(NiAVObject*)g_spMenuSceneRoot)->m_pParent->DetachChild(g_spMenuSceneRoot);

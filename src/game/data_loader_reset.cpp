@@ -14,6 +14,7 @@
 #include <game/global_setters.h>
 #include <game/iterated_list.h>
 #include <game/kill_counter.h>
+#include <game/loaded_records.h>
 #include <game/loading_bar.h>
 #include <game/magic_instance.h>
 #include <game/mob_manager.h>
@@ -43,12 +44,6 @@ const unsigned int CELL_FLAG_ON_WORLD_MAP = 0x20;
 
 // These have methods of the classes that they derive from; see data_loader.h
 // for why they are not there. Working names, unless noted.
-struct LoadedInventory : public Inventory {
-    void ResolveItems(NonDynamicData* pData, Object* pOwner);   // 0x00499bd0
-};
-struct LoadedActor : public Actor {
-    void ResolveEquipment(NonDynamicData* pData);   // 0x00495110
-};
 struct ReloadedObject : public BaseObject {
     // Finds the record in the object's file and loads it again; false when it
     // is not there any more.
@@ -65,13 +60,6 @@ struct ResetData : public DataHandler {
     // Forgets where the player and the loaded cells are.
     void Reset();                           // 0x00484760
     void RemoveSounds(Reference* pReference);   // 0x0048c720: all of them without a reference
-};
-struct ResetWeather : public WeatherController {
-    void ReleaseWeathers();                 // 0x004408e0
-};
-struct ResetWorld : public WorldController {
-    void ResetGlobals();                    // 0x0040e8a0: the date and time
-    void DeleteGlobalScripts();             // 0x0040f9f0
 };
 struct ResetMobs : public MobManager {
     void DeletePlayer();                    // 0x00563cd0

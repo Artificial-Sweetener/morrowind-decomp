@@ -49,9 +49,9 @@ void __cdecl UI_OpenLevelUpMenu();   // 0x005da050
 void UI_RefreshLevelUpMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuLevelUp);
     if (pMenu) {
-        PropertyValue kNone;
-        kNone.m_iInteger = (short)0x80BD;
-        pMenu->SetProperty(UI_PROPERTY_Y_VISIBLE, kNone, 0x10);
+        PropertyValue kTrue;
+        kTrue.m_iInteger = UI_PROPERTY_TRUE;
+        pMenu->SetProperty(UI_PROPERTY_Y_VISIBLE, kTrue, 0x10);
     } else {
         UI_OpenLevelUpMenu();
     }

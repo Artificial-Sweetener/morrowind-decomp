@@ -1,5 +1,10 @@
 // Startup, render-state and small recursive helpers. Class and member names
 // are working names unless a header already has the class.
+#include <game/global_variable.h>
+#include <game/loaded_records.h>
+#include <game/mobile.h>
+#include <game/node_properties.h>
+#include <game/world_controller.h>
 #include <ni/NiRefObject.h>
 
 extern "C" {
@@ -54,15 +59,14 @@ void FilterSetter::SetFilters() {
     }
 }
 
-struct CountedPair {
-    void* m_pItem;
-    CountedPair* m_pNext;                       // +0x04
-    int Count();                                // 0x004534a0
+// Not in node_properties.h: one more name there changes BodyPart::CreateNode.
+struct CountedPropertyList : public PropertyList {
+    int GetCount();                             // 0x004534a0
 };
 
-int CountedPair::Count() {
-    int iCount = m_pItem != 0;
-    if (m_pNext) iCount += m_pNext->Count();
+int CountedPropertyList::GetCount() {
+    int iCount = m_spProperty != 0;
+    if (m_pNext) iCount += ((CountedPropertyList*)m_pNext)->GetCount();
     return iCount;
 }
 
@@ -112,56 +116,33 @@ void SampleBuffer::Resize(unsigned short usCount) {
     m_usCount = usCount;
 }
 
-struct PlayerState {
-    bool IsBusy();                              // 0x005567d0
-    bool IsResting();                           // 0x00527580
-    char m_pad00[0x348];
-    int m_iTimer;                               // +0x348
-};
-struct MainState {
-    PlayerState* GetPlayer();                   // 0x0040ff20
-    char m_pad00[0xE0];
-    bool m_bFlagE0;                             // +0xE0
-    bool m_bFlagE1;                             // +0xE1
-    char m_padE2[4];
-    bool m_bQuickStart;                         // +0xE6
-};
-extern MainState* g_pMain;                      // 0x007c67dc
-extern void* g_apPendingEffects[4];             // 0x007d5598
-void __cdecl DeletePendingEffect(void* pEffect);   // 0x006085c0
+const int PENDING_QUICK_KEYS = 4;
+// Quick keys pressed while the player could not use them: 0 or ACTION_QUICK_*.
+extern int g_aiPendingQuickKeys[PENDING_QUICK_KEYS];   // 0x007d5598
+void UI_UseQuickKey(int iAction);               // 0x006085c0
 
-void ClearPendingEffects() {                    // 0x00608b30
-    if (!g_pMain->GetPlayer()->IsBusy() && g_pMain->GetPlayer()->m_iTimer <= 0 && g_pMain->GetPlayer()->IsResting()) {
-        for (int i = 0; i < 4; i++) {
-            if (g_apPendingEffects[i]) {
-                DeletePendingEffect(g_apPendingEffects[i]);
-                g_apPendingEffects[i] = 0;
+void UI_UsePendingQuickKeys() {                 // 0x00608b30
+    if (!g_pWorldController->GetMobilePlayer()->IsAttackingOrCasting()
+        && g_pWorldController->GetMobilePlayer()->m_aiEffectAttributes[EFFECT_ATTRIBUTE_PARALYZE] <= 0
+        && g_pWorldController->GetMobilePlayer()->IsNotKnockedDownOrOut()) {
+        for (int i = 0; i < PENDING_QUICK_KEYS; i++) {
+            if (g_aiPendingQuickKeys[i]) {
+                UI_UseQuickKey(g_aiPendingQuickKeys[i]);
+                g_aiPendingQuickKeys[i] = 0;
             }
         }
     }
 }
 
-struct ScaledItem {
-    char m_pad00[0x34];
-    float m_fValue;                             // +0x34
-};
-
-class SliderBank {
-public:
-    void ResetValues();                         // 0x0040e8a0
-    char m_pad00[0xA8];
-    ScaledItem* m_apItems[8];                   // +0xA8
-};
-
-void SliderBank::ResetValues() {
-    m_apItems[0]->m_fValue = 12.0f;
-    m_apItems[1]->m_fValue = 427.0f;
-    m_apItems[2]->m_fValue = 7.0f;
-    m_apItems[3]->m_fValue = 17.0f;
-    m_apItems[4]->m_fValue = 1.0f;
-    m_apItems[5]->m_fValue = 30.0f;
-    m_apItems[6]->m_fValue = 0.0f;
-    m_apItems[7]->m_fValue = 1.0f;
-    g_pMain->m_bFlagE1 = false;
-    g_pMain->m_bFlagE0 = false;
+void ResetWorld::ResetGlobals() {               // 0x0040e8a0
+    m_pGvarGameHour->SetFloatValue(12.0f);
+    m_pGvarYear->SetFloatValue(427.0f);
+    m_pGvarMonth->SetFloatValue(7.0f);
+    m_pGvarDay->SetFloatValue(17.0f);
+    m_pGvarDaysPassed->SetFloatValue(1.0f);
+    m_pGvarTimescale->SetFloatValue(30.0f);
+    m_pGvarCharGenState->SetFloatValue(0.0f);
+    m_pGvarMonthsToRespawn->SetFloatValue(1.0f);
+    g_pWorldController->m_bFlagLevitationDisabled = false;
+    g_pWorldController->m_bFlagTeleportingDisabled = false;
 }

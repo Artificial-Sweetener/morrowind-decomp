@@ -296,7 +296,7 @@ bool UI_PickSaveGame(int iFirst, int iSecond, int iThird, int iFourth, Element* 
         void* pItem = pMenu->GetProperty(kKey, 8, 0, 0).m_pPointer;
         if (pItem) {
             UI_SetPartSelectState1((Element*)pItem, false);
-            UpdateTextSelectColorForState((Element*)pItem, (short)0x8032, 0, 0, (Element*)pItem);
+            UpdateTextSelectColorForState((Element*)pItem, UI_PROPERTY_IDLE, 0, 0, (Element*)pItem);
         }
         UI_SetPartSelectState4(pElement, false);
         UI_RefreshTextSelectColour(pElement, 0, 0, 0, pElement);

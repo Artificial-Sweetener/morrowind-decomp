@@ -1,6 +1,7 @@
 // WorldController: the moving shine of enchanted items.
 #include <math.h>
 #include <stdio.h>
+#include <game/asset_files.h>
 #include <game/data_handler.h>
 #include <game/debug.h>
 #include <game/magic.h>
@@ -13,7 +14,6 @@
 #include <game/texture_effect.h>
 #include <game/world_controller.h>
 
-int ResolveAssetPath(const char* pcPath, char* pcOut);   // 0x0047a960: working name
 extern char g_szTextures[];                      // 0x00775a58
 
 enum { ENCHANTED_ITEM_FRAMES = 32 };

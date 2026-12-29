@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include <game/asset_files.h>
 #include <game/debug.h>
 #include <game/node_controllers.h>
 #include <game/node_properties.h>
@@ -12,7 +13,6 @@
 #include <game/texture.h>
 #include <game/water_controller.h>
 
-int ResolveAssetPath(const char* pcPath, char* pcFound);   // 0x0047a960
 extern const NiPoint3 g_kPaletteWhite;                     // 0x007de818
 
 // A ripple grows and fades, and turns a little, over its lifetime.

@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
+#include <game/asset_files.h>
 #include <game/debug.h>
 #include <game/load_screen_manager.h>
 #include <game/screen_polygon.h>
@@ -64,7 +65,6 @@ void LoadScreenManager::CloseSplash() {   // 0x004596c0
 }
 
 // 1 if the file is there, with the path it was found at in pcFound.
-int ResolveAssetPath(const char* pcPath, char* pcFound);   // 0x0047a960
 
 void LoadScreenManager::SetSplashImage(const char* pcPath) {   // 0x00459420
     if (!pcPath || !*pcPath) return;

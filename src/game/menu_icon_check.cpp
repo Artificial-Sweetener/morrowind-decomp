@@ -1,6 +1,7 @@
 // Whether an icon path (or the default icon) exists for an object or a record.
 #include <stdio.h>
 #include <string.h>
+#include <game/asset_files.h>
 #include <game/object.h>
 #include <game/string_buffer.h>
 
@@ -8,7 +9,6 @@ extern char g_szIconPathFormat[];               // 0x00775a78
 extern char g_szIconsDir[];                     // 0x00775a80
 extern char g_szDefaultIconFormat[];            // 0x00775a64
 
-int ResolveAssetPath(const char* pcPath, char* pcOut);
 
 bool UI_IconExistsForName(char* pcRecord) {
     const char* pcName = pcRecord + 0x1c;

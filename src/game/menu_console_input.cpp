@@ -17,9 +17,9 @@ bool UI_ConsoleTextInputEvent(Element* pMenu, int iA, int iB, int iC, int iD) {
         Element* pScroll = pMenu->FindChild(g_idMenuConsole_scroll_pane);
         Element* pPane = pMenu->FindChild(g_idPartScrollPane_pane);
         Element* pInput = pPane->CreateWidget(g_idMenuConsole_text_input, (int)&UI_CreatePartTextInput, 0);
-        PropertyValue kUsed;
-        kUsed.m_iInteger = (short)0x80BD;
-        pInput->SetProperty(g_idPartTextInput_no_limit, kUsed, 0x10);
+        PropertyValue kTrue;
+        kTrue.m_iInteger = UI_PROPERTY_TRUE;
+        pInput->SetProperty(g_idPartTextInput_no_limit, kTrue, 0x10);
         PropertyValue kOne;
         kOne.m_iInteger = 1;
         pInput->SetProperty(UI_PROPERTY_FONT, kOne, kOne.m_iInteger);

@@ -2,6 +2,7 @@
 #include <windows.h>
 #include <string.h>
 #include <game/active_file.h>
+#include <game/asset_files.h>
 #include <game/data_handler.h>
 #include <game/debug.h>
 #include <game/save_file_name.h>
@@ -17,7 +18,6 @@ enum SaveGameSetting {
     GMST_sChangedMastersMsg = 0x25F
 };
 
-int ResolveAssetPath(const char* pcPath, char* pcOut);   // 0x0047a960
 
 // ReportWarning with a question: the result is the button pressed (IDYES or
 // IDNO). Working name.

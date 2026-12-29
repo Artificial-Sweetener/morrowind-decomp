@@ -17,7 +17,7 @@ bool UI_PickEventClose(Element* pSource, int iB, int iC, int iD, Element* pEleme
         Element* pMenu = UI_FindMenu(g_idUnknown7D4570);
         if (pMenu) {
             PropertyValue kNone;
-            kNone.m_iInteger = (short)0x80B4;
+            kNone.m_iInteger = UI_PROPERTY_NULL;
             pMenu->SetProperty(UI_PROPERTY_DESTROY, kNone, 0x10);
             delete pMenu;
         }

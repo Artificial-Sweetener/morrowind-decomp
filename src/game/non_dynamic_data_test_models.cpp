@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <game/asset_files.h>
 #include <game/cell.h>
 #include <game/data_handler.h>
 #include <game/debug.h>
@@ -10,7 +11,6 @@
 #include <game/reference.h>
 #include <game/string_buffer.h>
 
-int ResolveAssetPath(const char* pcPath, char* pcOut);   // 0x0047a960
 
 // Objects whose model is there are fine. Otherwise the "x" version of the model
 // (the one with animations) has to be there, without embedded textures.

@@ -23,7 +23,7 @@ void __stdcall UI_ShowMenusHiddenBy(UI_ID idKeep) {
         if ((*pp)->GetProperty(UI_PROPERTY_FAMILY, 0x10, 0, 0).m_eProperty == idKeep) {
             (*pp)->TimingUpdate();
             PropertyValue kNone;
-            kNone.m_iInteger = (short)0x80B4;
+            kNone.m_iInteger = UI_PROPERTY_NULL;
             (*pp)->SetProperty(UI_PROPERTY_FAMILY, kNone, 0x10);
 
             (*pp)->SetVisible(true);

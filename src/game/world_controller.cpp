@@ -106,7 +106,7 @@ void WorldController::ResolveScriptReferences() {   // 0x0040fc40
     IteratedList* pScripts = g_pDataHandler->m_pNonDynamicData->m_pScripts;
     for (IteratedList::Node* p = pScripts->GetFirst(); p; p = pScripts->GetNext()) {
         IteratedList::Node* pCursor = pScripts->m_pCursor;
-        ((Script*)p->m_pData)->FUN_004fdb00();
+        ((Script*)p->m_pData)->ResolveReferences();
         pScripts->m_pCursor = pCursor;
     }
     for (p = m_pGlobalScripts->GetFirst(); p; p = m_pGlobalScripts->GetNext()) {

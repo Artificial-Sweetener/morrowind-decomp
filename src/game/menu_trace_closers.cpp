@@ -37,7 +37,7 @@ void UI_CloseMagicMenu() {
     if (pMenu) {
         DebugTrace(pMenu, UI_GetIDName(g_idMenuMagic));
         PropertyValue kNone;
-        kNone.m_iInteger = (short)0x80B4;
+        kNone.m_iInteger = UI_PROPERTY_NULL;
         pMenu->SetProperty(UI_PROPERTY_DESTROY, kNone, 0x10);
         UI_ClearBirthSignLists(pMenu);
         delete pMenu;
