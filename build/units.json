@@ -127932,6 +127932,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_player_werewolf.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0056c920",
+          "name": "?ChangeWerewolf@MobilePlayer@@UAEX_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_player_weapon.cpp",
       "functions": [
         {
