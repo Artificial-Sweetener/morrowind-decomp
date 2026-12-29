@@ -128067,6 +128067,10 @@
           "name": "??1PathGridNode@@QAE@XZ"
         },
         {
+          "address": "0x004f3f80",
+          "name": "?LoadObjectSpecific@PathGrid@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004f44a0",
           "name": "?ReleaseNodes@PathGrid@@QAEX_N@Z"
         }
