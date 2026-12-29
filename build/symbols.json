@@ -2385,7 +2385,6 @@
     "?g_ucScriptParamAnimGroup@@3EA": "0x007a91c0",
     "?g_aiWeaponSkills@@3PAHA": "0x007a8bf4",
     "?g_aiWeaponTypeSkills@@3PAHA": "0x007a8c0c",
-    "?UpdateCameraMode@PlayerAnimationController@@QAEXXZ": "0x00542570",
     "?FindPath@AIPath@@QAE_NHHHHHH@Z": "0x00545100",
     "?TraceNodes@AIPath@@QAEPAV?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@PAV23@PAVPathSearchNode@@@Z": "0x00545a00",
     "?clear@?$list@UWorldPoint@@V?$allocator@UWorldPoint@@@std@@@std@@QAEXXZ": "0x00546cf0",
@@ -3896,6 +3895,11 @@
     "??0SplashController@@QAE@XZ": "0x0054b390",
     "?TurnToward@ActorAnimationController@@QAE_NPAVNiPoint3@@0_N@Z": "0x0053ed30",
     "?ChooseWanderTarget@AIPackageWander@@QAEXXZ": "0x00533d00",
-    "?g_aiCounterEffects@@3PAY04HA": "0x00787950"
+    "?g_aiCounterEffects@@3PAY04HA": "0x00787950",
+    "?g_bPOVHeld@@3_NA": "0x007d00c4",
+    "?g_bPOVStartedInFirstPerson@@3_NA": "0x007d00d0",
+    "?g_fPOVHoldTime@@3MA": "0x007d00cc",
+    "?IsKindOf@CameraSceneObject@@QBE_NPBVNiRTTI@@@Z": "0x004113d0",
+    "?Reattach@PlayerSceneLight@@QAEXXZ": "0x0056bb30"
   }
 }

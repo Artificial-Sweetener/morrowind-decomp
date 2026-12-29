@@ -3145,3 +3145,7 @@ everywhere, so look at the structure with registers and slots masked first.
   `data_handler.h`: the tags of records without references are in `record_type.h`.
 - **`bad (original points to 0x006e9a00)` on a log call** means the empty `DebugTrace`, not
   `LogProgramFlow`.
+- **A deque iterator assigned from `begin()`** can give the right load order yet spill a flag
+  much earlier in the function. In `UpdateCameraMode` all four iterators shared one stack slot.
+  Moving the third-person hand lookup into the inline helper that calls the effect loop kept
+  `bAttacking` in `bl` and restored both the frame size and the projectile call registers.
