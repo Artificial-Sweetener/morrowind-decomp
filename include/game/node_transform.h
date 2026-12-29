@@ -13,6 +13,7 @@ struct NodeTransform {
     void SetLocalRotation(const NiMatrix3& kRotation) { ((NiMatrix3*)&m_pLocalRotation)->Assign(kRotation); }
 
     const NiPoint3& GetLocalPosition() const { return m_kLocalPosition; }
+    const NiPoint3& GetWorldPosition() const { return m_kWorldPosition; }   // 0x005199a0 out of line
     void SetLocalPosition(const NiPoint3& kPosition) { m_kLocalPosition = kPosition; }
     NiNode* GetParent() const { return m_pParent; }
 

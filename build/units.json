@@ -118271,6 +118271,10 @@
           "name": "?SpellEffectDisintegrateWeapon@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         },
         {
+          "address": "0x004608c0",
+          "name": "?SpellEffectDisintegrateArmor@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
           "address": "0x00465700",
           "name": "?RemoveItemFromReference@@YAXPAVReference@@PAVBaseObject@@PAVItemData@@_N@Z"
         },
@@ -119333,6 +119337,16 @@
         {
           "address": "0x00554960",
           "name": "?CombatPhysicalHitDetection@@YAXPAVMobileActor@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/combat_hit_distance.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00554f20",
+          "name": "?GetHitDistance@@YAMPAVMobileActor@@0PAVNiPoint3@@PAUWorldPoint@@1@Z"
         }
       ]
     },
@@ -120545,6 +120559,16 @@
       ]
     },
     {
+      "source": "src/game/magic_source_projectile_hit.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005175c0",
+          "name": "?ProjectileHit@MagicSourceInstance@@QAEXPAUCollision@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/magic_source_magnitude.cpp",
       "module": "game",
       "functions": [
@@ -121109,6 +121133,10 @@
         {
           "address": "0x005234a0",
           "name": "?OnActorCollision@MobileActor@@UAEXH@Z"
+        },
+        {
+          "address": "0x00523590",
+          "name": "?OnActivatorCollision@MobileActor@@UAE_NH@Z"
         },
         {
           "address": "0x0052b3d0",

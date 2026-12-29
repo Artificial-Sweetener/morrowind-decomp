@@ -52,22 +52,15 @@ void MobileActor::OnActorCollision(int iCollision) {
     }
 }
 
-// NOT MATCHING YET (0x00523590): 11 bytes. The original gives the
-// already-hit flag its own stack slot (push ecx; [esp+0x13]) and walks the
-// earlier collisions with the pointer in ebx and the index in edx; ours
-// keeps the flag in the dead iCollision argument slot and swaps the two
-// registers. Tried: pointer and index loops, the flag declared first, a copy
-// of the collision array pointer, and an inline search helper.
 // An object already hit earlier this frame (an earlier valid collision with
 // the same reference) gets the object response only; otherwise the actor
 // responds as well.
 bool MobileActor::OnActivatorCollision(int iCollision) {
     int iKind = GetMovementKind(m_usMovementFlags);
-    Collision* pCollision = &m_pCollisions[iCollision];
     bool bAlreadyHit = false;
-    Collision* pEarlier = m_pCollisions;
-    for (int i = 0; i < iCollision; i++, pEarlier++) {
-        if (pEarlier->m_bValid && pEarlier->m_pColliderRef == pCollision->m_pColliderRef) {
+    Collision* pCollision = &m_pCollisions[iCollision];
+    for (int i = 0; i < iCollision; i++) {
+        if (m_pCollisions[i].m_bValid && m_pCollisions[i].m_pColliderRef == pCollision->m_pColliderRef) {
             bAlreadyHit = true;
             break;
         }
