@@ -105,14 +105,49 @@ static inline float GetDepth(Reference* pReference) {
     NiPoint3 kMax;
     return pReference->GetBoundingBoxMax(&kMax)->y - pReference->GetBoundingBoxMin(&kMin)->y;
 }
+
+// A step off a ledge starts in the actor's horizontal plane. Once rotated
+// into world space its direction can have a vertical component.
+struct WalkingDirection : public UnitVector {
+    WalkingDirection& operator=(const NiPoint3& kPoint) {
+        UnitVector::operator=(kPoint);
+        return *this;
+    }
+
+    void UnitizeXY() {
+        float fX2 = x * x;
+        float fLength = (float)sqrt(fX2 + y * y);
+        if (fLength > 0.000001f) {
+            float fInverse = 1.0f / fLength;
+            float fX = x;
+            x = fX * fInverse;
+            y = GetY() * fInverse;
+        } else {
+            x = 0.0f;
+            y = 0.0f;
+        }
+        z = 0.0f;
+    }
+
+    void Unitize() {
+        float fX2 = x * x;
+        float fLength = (float)sqrt(fX2 + y * y + z * z);
+        if (fLength > 0.000001f) {
+            float fInverse = 1.0f / fLength;
+            x = GetX() * fInverse;
+            y = GetY() * fInverse;
+            z = GetZ() * fInverse;
+        } else {
+            x = 0.0f;
+            y = 0.0f;
+            z = 0.0f;
+        }
+    }
+};
+
 // Keeps an actor that walks on the ground: up steps, down small drops, and off
 // slopes that are too steep. A bigger drop starts a fall.
 // The message about the step height gives a string to its %2f, as in the original.
-// NOT MATCHING YET (0x00552290): right size; what differs is inside the two Unitize
-// calls. One that adds up (x * x) + y * y + z * z and copies x to a local leaves 2
-// bytes: the order of the product for x in the second call. With that call written
-// as x = GetX() * f all bytes are right, so the original may have two such functions;
-// no single one was found that fits both (about 750 variants).
 void CollisionResolver::ClampWalking(MobileActor* pActor, bool bAnyHeight) {   // 0x00552290
     pActor->m_uiActorFlags &= ~MOBILE_FLAG_GROUND_COLLISION;
     pActor->m_pCollidingReference = 0;
@@ -202,7 +237,7 @@ void CollisionResolver::ClampWalking(MobileActor* pActor, bool bAnyHeight) {   /
             if (bPush) {
                 pActor->m_uiActorFlags |= MOBILE_FLAG_PUSHED_ASIDE;
             } else {
-                UnitVector kVelocity;
+                WalkingDirection kVelocity;
                 kVelocity = *GetNodeWorldVelocity(pActor->m_pReference->m_spSceneNode);
                 pActor->StepBack();
                 if (pActor->m_kCollision1D4.m_bValid) return;
@@ -210,7 +245,7 @@ void CollisionResolver::ClampWalking(MobileActor* pActor, bool bAnyHeight) {   /
                 unsigned char ucCorners = pActor->m_ucGroundCorners;
                 if (ucCorners > ACTOR_CORNERS_MARK) ucCorners -= ACTOR_CORNERS_MARK;
                 if (!GetDirectionOffGround(ucCorners, kVelocity)) return;
-                kVelocity.Unitize();
+                kVelocity.UnitizeXY();
                 Reference* pReference = pActor->m_pReference;
                 kVelocity = pReference->GetRotationMatrix(false) * kVelocity;
                 if (kVelocity == NiPoint3::ZERO) return;

@@ -2154,7 +2154,6 @@
     "?Forward@C00550df0_005511b0@@QAEXHH@Z": "0x00550df0",
     "?Forward@C00551710_005516f0@@QAEXHH@Z": "0x00551710",
     "?IsInFrontOfDoor@CollisionResolver@@QAE_NPAVReference@@UVector3@@PAVNiPoint3@@@Z": "0x00551df0",
-    "?ClampWalking@CollisionResolver@@QAEXPAVMobileActor@@_N@Z": "0x00552290",
     "?ClampJumping@CollisionResolver@@QAEXPAVMobileActor@@_N@Z": "0x00552a20",
     "?Forward@C00552a40_00552a20@@QAEXHH@Z": "0x00552a40",
     "?Normalize@CollisionVector@@QAEMXZ": "0x00553b00",

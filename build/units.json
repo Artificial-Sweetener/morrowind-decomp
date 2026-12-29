@@ -120305,6 +120305,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00552290",
+          "name": "?ClampWalking@CollisionResolver@@QAEXPAVMobileActor@@_N@Z"
+        },
+        {
           "address": "0x00552a40",
           "name": "?ClampFalling@CollisionResolver@@QAEXPAVMobileActor@@_N@Z"
         },
