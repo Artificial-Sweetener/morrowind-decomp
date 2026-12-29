@@ -1228,6 +1228,9 @@ public:
     // Working names. What the next and previous spell keys do.
     void ReadyNextMagic();                                     // 0x0056c4e0
     void ReadyPreviousMagic();                                 // 0x0056c690
+    // Working names. What the next and previous weapon keys do.
+    void ReadyNextWeapon();                                    // 0x0056c090
+    void ReadyPreviousWeapon();                                // 0x0056c2a0
     void SetupCameras();                                       // 0x00566500 (MWSE)
     void UpdateFirstPersonBody();                              // 0x005684e0: working name
     float GetNightEye();                                       // 0x0056b8a0: working name

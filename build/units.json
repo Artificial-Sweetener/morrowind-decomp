@@ -124661,6 +124661,20 @@
       ]
     },
     {
+      "source": "src/game/mobile_player_weapon_keys.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0056c090",
+          "name": "?ReadyNextWeapon@MobilePlayer@@QAEXXZ"
+        },
+        {
+          "address": "0x0056c2a0",
+          "name": "?ReadyPreviousWeapon@MobilePlayer@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_player_magic_keys.cpp",
       "module": "game",
       "functions": [

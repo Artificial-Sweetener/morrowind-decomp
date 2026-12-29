@@ -1813,6 +1813,25 @@ In loops over a record's effects, helpers that take the record itself
 reference to the effect, decided which register the record and the effects got.
 A getter for one argument (`GetActor(this)`) did the rest (`RateAttackSpells`).
 
+## A local that is read once per pass, kept as a variable
+
+VC6 puts a local that is read only once into the expression that reads it. The
+load then takes the next free scratch register, not the one the original has.
+When the original loads such a pointer into the same register before the loop
+and at its end, bind a reference to the local and read it through that:
+
+```cpp
+ItemStack* pStack = (ItemStack*)pNode->m_pData;
+ItemStack*& rpStack = pStack;
+while (pTile->m_pItem != rpStack->m_pObject && !bWrapped) {
+    ...
+    pStack = (ItemStack*)pNode->m_pData;
+}
+```
+
+The pointer stays a variable and gets its register with the others
+(`MobilePlayer::ReadyNextWeapon`).
+
 ## A value reached through a list node's getter
 
 `mov eax,[eax+8]` followed by `mov ecx,eax` before a member call, where reading
