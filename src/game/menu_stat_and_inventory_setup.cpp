@@ -22,9 +22,9 @@ extern UI_ID g_idPartScrollBar_jump_x;              // 0x007d7ff8
 extern int g_iUnknown7D3B74;                        // 0x007d3b74
 
 void __cdecl UI_BuildMultiMenu(Element* pMenu);          // 0x005f3180
-void __cdecl UI_SaveLastMenu();                        // 0x005f4830
-void __cdecl UI_MultiMenuLeaveMenuMode();                        // 0x005f6b40
-void __cdecl UI_MultiMenuEnterMenuMode();                        // 0x005f6830
+void __cdecl UI_SaveLastMenu(Element* pElement);         // 0x005f4830
+bool __cdecl UI_MultiMenuLeaveMenuMode(Element* pOwner); // 0x005f6b40
+bool __cdecl UI_MultiMenuEnterMenuMode(Element* pOwner); // 0x005f6830
 bool UI_StatMessageClick(int, int, int, int, Element*);// 0x00627390
 void __cdecl UI_BuildInventoryMenu(Element* pMenu);          // 0x005c9f90
 void UI_TraceInventoryMenu(Element*);           // 0x005cab10
@@ -33,32 +33,42 @@ bool UI_HudResized(Element*);                   // 0x005f5c90
 void __cdecl UI_SetButtonState4(Element* pElement);   // 0x00639e40
 bool __cdecl UI_WidgetButton_UpdateStateColor(Element* pElement, int iProperty, int iA, int iB, Element* pSource);   // 0x00639e60
 
-#define STAT_BAR(bar, id, iNumber, stat) \
+static inline float GetMaxHealth(MobilePlayer* pPlayer) {
+    float fMax = pPlayer->m_kHealth.GetBase();
+    return fMax;
+}
+
+static inline float GetMaxMagicka(MobilePlayer* pPlayer) {
+    float fMax = pPlayer->m_kMagicka.GetBase();
+    return fMax;
+}
+
+static inline float GetMaxFatigue(MobilePlayer* pPlayer) {
+    float fMax = pPlayer->m_kFatigue.GetBase();
+    return fMax;
+}
+
+#define STAT_BAR(bar, id, iNumber, GetMax, stat) \
     Element* bar = pMenu->Get58(id); \
     bar->SetProperty(UI_PROPERTY_HELP, (int)UI_StatMessageClick, 0x20); \
     PropertyValue bar##Message; \
     bar##Message.m_iInteger = iNumber; \
     bar->SetProperty((Property)(unsigned short)g_idMenuStat_message, bar##Message, 1); \
     PropertyValue bar##Max; \
-    bar##Max.m_fFloat = g_pWorldController->GetMobilePlayer()->stat.GetBase(); \
+    bar##Max.m_fFloat = GetMax(g_pWorldController->GetMobilePlayer()); \
     bar->SetProperty((Property)(unsigned short)g_idPartFillbar_max, bar##Max, 2); \
     PropertyValue bar##Current; \
     bar##Current.m_fFloat = g_pWorldController->GetMobilePlayer()->stat.GetCurrent(); \
     bar->SetProperty((Property)(unsigned short)g_idPartFillbar_current, bar##Current, 2);
 
-// NOT MATCHING YET (0x005f2f50): 560 bytes. The original computes each statistic
-// with "lea ecx" and loads the property id before storing the value; ours use
-// "mov ecx,eax; add" (566 bytes). Tried: float locals, a pointer local, inline
-// accessors and setter helpers, inline helpers taking the statistic or the world
-// controller as an argument, and a float setter taking the value by argument.
-void UI_SetUpStatBars(Element* pMenu) {
+void UI_SetUpStatBars(Element* pMenu) {   // 0x005f2f50
     UI_BuildMultiMenu(pMenu);
     pMenu->SetProperty(UI_PROPERTY_DESTROY, (int)UI_SaveLastMenu, 8);
     pMenu->SetProperty(UI_PROPERTY_LEAVE_MENU_MODE, (int)UI_MultiMenuLeaveMenuMode, 0x20);
     pMenu->SetProperty(UI_PROPERTY_ENTER_MENU_MODE, (int)UI_MultiMenuEnterMenuMode, 0x20);
-    STAT_BAR(pHealth, g_idMenuStat_health_fillbar, 0, m_kHealth)
-    STAT_BAR(pMagicka, g_idMenuStat_magic_fillbar, 1, m_kMagicka)
-    STAT_BAR(pFatigue, g_idMenuStat_fatigue_fillbar, 2, m_kFatigue)
+    STAT_BAR(pHealth, g_idMenuStat_health_fillbar, 0, GetMaxHealth, m_kHealth)
+    STAT_BAR(pMagicka, g_idMenuStat_magic_fillbar, 1, GetMaxMagicka, m_kMagicka)
+    STAT_BAR(pFatigue, g_idMenuStat_fatigue_fillbar, 2, GetMaxFatigue, m_kFatigue)
 }
 
 #define FILTER_BUTTON(button, id) \

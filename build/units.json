@@ -126143,6 +126143,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x005f2f50",
+          "name": "?UI_SetUpStatBars@@YAXPAVElement@@@Z"
+        },
+        {
           "address": "0x005c9ca0",
           "name": "?UI_SetUpInventoryMenu@@YAXPAVElement@@@Z"
         }
