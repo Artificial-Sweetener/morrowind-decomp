@@ -3062,3 +3062,9 @@ everywhere, so look at the structure with registers and slots masked first.
   memory (`LoadActiveFiles`, `LoadGameInGame`).
 - **A float copied with `fld`/`fstp` instead of an integer register** has a float local or an
   inline setter in between (`fHoursRemaining` in `WriteRecords`, `SetEntry` for a matrix).
+
+## Lessons from the breathing check (`MobileActor::CanBreathe`, 0x005299f0)
+
+- **eax and ecx swapped for a reference and a height in a sum**: read the reference through the
+  inline `GetReference()` and write the sum inside the condition, with no local for it. With
+  the local, or with `m_pReference`, the registers stay swapped. Either order of the sum works.
