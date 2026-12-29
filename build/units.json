@@ -128061,6 +128061,16 @@
           "name": "?OnDeath@MobileActor@@UAEXXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_magic_item_charge.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e1db0",
+          "name": "?UI_UpdateItemCharge@@YAXPAVItemData@@_N@Z"
+        }
+      ]
     }
   ]
 }
