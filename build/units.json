@@ -126059,6 +126059,28 @@
       ]
     },
     {
+      "source": "src/game/book_text.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005aca60",
+          "name": "?UI_LayOutBookText@@YAXPAD_N@Z"
+        },
+        {
+          "address": "0x005acea0",
+          "name": "?UI_ParseBookTag@@YAHPAD@Z"
+        },
+        {
+          "address": "0x005ad340",
+          "name": "?UI_SplitBookPages@@YAX_N@Z"
+        },
+        {
+          "address": "0x005ad6f0",
+          "name": "?ShowBookPage@@YAXPAVElement@@H_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_book_zoom.cpp",
       "module": "game",
       "functions": [
