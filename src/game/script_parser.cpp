@@ -23,7 +23,7 @@ bool ScriptCompiler::Compile(const char* pcText) {
         if (!compileFunction(iFunction)) return false;
         if (m_pcCommand - pcText >= strlen(pcText)) break;
         iFunction = ParseFunctionName();
-        if (DAT_007cec0c != 2 && iFunction == 0xFFFF) return false;
+        if (g_iScriptCompileMode != SCRIPT_COMPILE_DIALOGUE && iFunction == 0xFFFF) return false;
     }
     m_kScriptHeader.m_uiDataSize = m_iCompiledScriptLength;
     return true;

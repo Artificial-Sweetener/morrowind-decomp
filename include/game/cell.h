@@ -238,6 +238,7 @@ class PathGrid : public BaseObject {
 public:
     PathGrid();                                       // 0x004f3b50
     virtual ~PathGrid();                              // 0x004f3c10
+    void Show();                                      // 0x004f4560
     void Hide();                                      // 0x004f48d0
     void ReleaseNodes(bool bForce);                   // 0x004f44a0: working name
     bool Load();                                      // 0x004f40e0: working name; true when loaded

@@ -14,7 +14,7 @@ public:
     virtual void Slot50(); virtual void Slot54(); virtual void Slot58(); virtual void Slot5C();
     virtual void Slot60(); virtual void Slot64(); virtual void Slot68(); virtual void Slot6C();
     virtual void Slot70(); virtual void Slot74(); virtual void Slot78(); virtual void Slot7C();
-    virtual void Slot80();
+    virtual void PurgeAllTextures(int iUnknown);        // 0x80
     virtual void PurgeTexture(NiRefObject* pTexture);   // 0x84
 };
 

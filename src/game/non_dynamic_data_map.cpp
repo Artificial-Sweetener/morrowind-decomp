@@ -44,7 +44,7 @@ bool NonDynamicData::SaveMapImage(TES3File* pFile) {
         MapImageHeader kHeader;
         kHeader.m_iSize = MAP_SIZE;
         kHeader.m_iCellSize = MAP_CELL_SIZE;
-        if (g_pDataHandler->m_bUnknownB4DD) pFile->WriteRecordHeader(0x50414D58 /* XMAP */);
+        if (g_pDataHandler->m_bCellTestRunning) pFile->WriteRecordHeader(0x50414D58 /* XMAP */);
         else pFile->WriteRecordHeader(0x50414D46 /* FMAP */);
         pFile->WriteChunkData(0x4850414D /* MAPH */, &kHeader, sizeof(kHeader));
         pFile->WriteChunkData(0x4450414D /* MAPD */, pucPixels, MAP_SIZE * MAP_SIZE * 3);

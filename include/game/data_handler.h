@@ -124,6 +124,10 @@ public:
     // Resets the visuals of the cell's references and fades it out; skips deleted cells. Working name.
     void ReleaseCell(Cell* pCell);                             // 0x004baaf0 (wraps 0x004bab00)
     TES3File* GetGameFile(const char* pcName);                 // 0x004baf80
+    // The console commands of these names.
+    void TestModels();                                         // 0x004c3d00
+    void OutputRefCounts();                                    // 0x004b9f30
+    void OutputObjCounts();                                    // 0x004b9d20
     const char* GetBaseAnimationFile(int iSex, int iFirstPerson);   // 0x004c2720
     NiNode* GetBaseSkeleton(int iSex, int iFirstPerson);       // 0x004c2760: null for iSex -1; working name
     NiNode* GetBaseBeastSkeleton(int iFirstPerson);            // 0x004c2780: working name
@@ -281,13 +285,23 @@ struct SoundEvent {
     SoundBuffer* m_pSoundBuffer;   // +0x08
 };
 
+// What DataHandler::CreateMaps goes through, named after the console commands
+// that ask for it.
+enum {
+    CELL_TEST_STOP = -1,
+    CELL_TEST_EXTERIORS = 1,
+    CELL_TEST_INTERIORS = 2,
+    CELL_TEST_THREAD = 3,
+    CELL_TEST_CREATE_MAPS = 4
+};
+
 class DataHandler {
 public:
     DataHandler(const char* pcDataFiles, NiNode* pA, NiNode* pB, NiNode* pC, NiNode* pD, NiNode* pE);   // 0x00483620
     void SetShowActorDrawBounds(unsigned char ucShow);   // 0x0048dcb0 (folded): working name
     // Goes on making the map pictures of the cells, one a frame, or with iMode
     // set starts it (the console's CreateMaps). Working name.
-    void CreateMaps(int iMode, const char* pcFile);   // 0x0048cfb0
+    void CreateMaps(int iMode, const char* pcFile);   // 0x0048cfb0: CELL_TEST_*
     void DisplayCells(float fTime);            // 0x00486ff0: the interior, or the nine exterior cells; working name
     bool GetCellChanged();                     // 0x0050e4d0: m_bCellChanged
     void UpdateWater();                        // 0x0048a540: working name
@@ -315,6 +329,7 @@ public:
     void SetActorCollisionBoxesDisplay(bool bShow, bool bWireframe);   // 0x0048dcc0
     void UpdateCollisionBoxes(NiNode* pRoot);        // shows or hides the collision boxes under a root
     void SetDisplayCellBorders(bool bShow);  // 0x0048e0e0
+    void RedrawMap();                        // 0x00485490: after its textures were purged; working name
     void UpdateAllIdles();                   // 0x0048aed0
     // Reattaches the dynamic lights of the loaded exterior cells.
     void UpdateAllLights();                  // 0x00485c50
@@ -378,6 +393,9 @@ public:
     Cell* GetCurrentCell();                    // the cell the player is in
     NonDynamicData* GetNonDynamicData() { return m_pNonDynamicData; }   // 0x00431170 out of line
     Cell* GetCurrentInteriorCell();            // 0x004dae60: m_pCurrentInteriorCell
+    // One of the nine loaded exterior cells; both run from 0 to 2.
+    ExteriorCellData* GetExteriorCellData(int iX, int iY) { return m_apExteriorCellData[iX * 3 + iY]; }
+    WaterController* GetWaterController() { return m_pWaterController; }
     // Loaded, or (unless bCurrentOnly) still held in a cell buffer.
     bool IsCellInMemory(Cell* pCell, bool bCurrentOnly);     // 0x00484af0
     void RemoveMobilesFromCell(Cell* pCell);                 // 0x00484d80
@@ -482,7 +500,7 @@ public:
     IteratedList* m_pTempSoundEvents;                      // +0xB4D4
     IteratedList* m_pLightSoundEvents;                     // +0xB4D8
     bool m_bShowActorDrawBounds;                           // +0xB4DC
-    bool m_bUnknownB4DD;                                   // +0xB4DD: while set, the map image is saved as an XMAP record
+    bool m_bCellTestRunning;                              // +0xB4DD: while set, the map image is saved as an XMAP record
     char m_acUnknownB4DE[6];                               // +0xB4DE
     bool m_bShowCellBorders;                               // +0xB4E4 (MWSE: unknown)
     char m_acUnknownB4E5[3];                               // +0xB4E5
@@ -496,7 +514,8 @@ public:
     int m_iMainThreadID;                                   // +0xB500
     void* m_hBackgroundThread;                             // +0xB504
     void* m_hMainThread;                                   // +0xB508
-    char m_acUnknownB50C[2];                               // +0xB50C
+    bool m_bUpdateGridString;                              // +0xB50C: the text ToggleGrid shows is out of date
+    bool m_bUnknownB50D;                                   // +0xB50D
     bool m_bStopBackgroundThread;                          // +0xB50E: working name
     bool m_bBackgroundThreadAbort;                         // +0xB50F: working name
     char m_acUnknownB510;                                  // +0xB510

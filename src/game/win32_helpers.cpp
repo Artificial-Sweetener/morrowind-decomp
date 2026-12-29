@@ -2,6 +2,7 @@
 // member names are working names unless a header already has the class.
 #include <new>
 #include <ni/NiRefObject.h>
+#include <game/tree_window.h>
 
 extern "C" {
 __declspec(dllimport) void* __cdecl calloc(unsigned int uiCount, unsigned int uiSize);
@@ -48,20 +49,8 @@ void DeleteEmptyWarningsFile() {                // 0x00476dd0
     }
 }
 
-class TreeWindow {
-public:
-    void Destroy();                             // 0x0047f830
-    char m_pad00[8];
-    void* m_hParent;                            // +0x08
-    void* m_hTree;                              // +0x0C
-    int m_iField10;
-    void* m_hImages;                            // +0x14
-    int m_iField18;
-    void* m_pItems;                             // +0x1C
-};
-
 void TreeWindow::Destroy() {
-    operator delete(m_pItems);
+    operator delete(m_pcTitle);
     SendMessageA(m_hTree, 0x1101, 0, 0xFFFF0000);
     ImageList_Destroy(m_hImages);
     DestroyWindow(m_hTree);
