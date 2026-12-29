@@ -3396,7 +3396,6 @@
     "?SetPlayerReputation@Faction@@QAEXH@Z": "0x0050fb60",
     "?SetUnknown70@ActorAnimationController@@QAEXVNiMatrix3@@@Z": "0x0045e9b0",
     "?SetVanityDisabled@MobilePlayer@@QAEX_N@Z": "0x0050fad0",
-    "?DetectPresence@ProcessManager@@QAE_NPAVMobileActor@@_N@Z": "0x00570a60",
     "?GetBaseNPC@NPCInstance@@QAEPAVNPC@@XZ": "0x004daec0",
     "?GetCount@IteratedList@@QAEIXZ": "0x0050fba0",
     "?GetProcessManager@MobManager@@QAEPAVProcessManager@@XZ": "0x0050f920",

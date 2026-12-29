@@ -2633,6 +2633,12 @@ member again further down (0x004f1670).
 - **A loop whose early exits each step the list themselves** (`p = GetNext();
   continue;`) gives other register priorities than one step at the end: VC6 merges
   the copies only later.
+- **A jump into the shared step just past its `lea`** shows such an early step. In
+  `lea ebx,[ebp+4]; L: mov ecx,ebx; call GetNext`, one branch jumps to `L` and the
+  others to the `lea`: that branch has a `GetNext()` of its own, and VC6 merged the
+  two. The second call is also what puts the list's address in a register at the
+  first `GetFirst()`. A pointer or reference to the list spills it instead
+  (`ProcessManager::DetectPresence`, 0x00570a60).
 - **An `unsigned char` parameter** passed from memory is `xor ecx, ecx; mov cl,
   [..]; push ecx`. With an `int` parameter the same call uses another register, and
   the registers after it shift.
