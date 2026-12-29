@@ -120771,6 +120771,20 @@
       ]
     },
     {
+      "source": "src/game/menu_dialog_session.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005bf7c0",
+          "name": "?UI_DialogueByeClick@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x005c0410",
+          "name": "?UI_DialogueAnswerClick@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_dialog_services.cpp",
       "module": "game",
       "functions": [
@@ -122205,6 +122219,16 @@
       ]
     },
     {
+      "source": "src/game/script_load.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ff700",
+          "name": "?LoadObjectSpecific@Script@@UAE_NPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_save.cpp",
       "module": "game",
       "functions": [
@@ -122376,6 +122400,10 @@
       "source": "src/game/inventory_sort.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00631ea0",
+          "name": "?SortTiles@InventoryData@@QAEXH@Z"
+        },
         {
           "address": "0x00634370",
           "name": "?_Sort@std@@YAXPAPAVInventoryTile@@0UInventoryTileLess@@0@Z"
