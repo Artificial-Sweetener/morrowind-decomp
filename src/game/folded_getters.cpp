@@ -2173,7 +2173,7 @@ class F00461340 {
 public:
     void Init();
 };
-void F00461340::Init() { ((I00461340*)0x007c81a8)->Ctor(); }// 0x0049a670
+void F00461340::Init() { ((I00461340*)0x007c81a8)->Ctor(); }// 0x004b93e0
 class I004b93e0 {
 public:
     void Ctor();
