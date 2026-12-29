@@ -30,6 +30,7 @@ public:
     MagicSourceInstance(Reference* pCaster, EquipmentStack* pStack, MagicSourceCombo* pCombo);   // 0x005122c0
     virtual ~MagicSourceInstance();
     void ProjectileHit(Collision* pCollision);   // 0x005175c0
+    bool SpellHit(Reference* pHitReference, int iEffectIndex);   // 0x00516d90 (MWSE spellHit)
     // A spell absorbed by Spell Absorption: the caster's magicka cost (or the
     // enchantment's charge cost) goes to the absorbing actor's magicka.
     void OnAbsorbedMagic(MobileActor* pMobile);  // 0x00519900

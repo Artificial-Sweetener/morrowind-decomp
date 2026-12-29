@@ -12,6 +12,7 @@ struct Quaternion {
     Quaternion& operator=(const Quaternion& kOther);                   // 0x006ed100 (folded)
     Quaternion* FromAngleAxis(float fAngle, const NiPoint3& kAxis);    // 0x006fb5d0
     void ToRotation(NiMatrix3& kMatrix);                               // 0x006fbef0
+    void FromRotation(const NiMatrix3& kMatrix);                       // 0x006fbfc0
 
     static const Quaternion IDENTITY;                                  // 0x007ded64
 
