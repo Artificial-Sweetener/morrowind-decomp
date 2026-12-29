@@ -1611,6 +1611,10 @@
           "name": "??1Faction@@UAE@XZ"
         },
         {
+          "address": "0x004ad110",
+          "name": "?CopyFrom@Faction@@QAEXPAV1@@Z"
+        },
+        {
           "address": "0x004acda0",
           "name": "?SaveRecordSpecific@Faction@@UAE_NPAVTES3File@@@Z"
         },
