@@ -2,6 +2,7 @@
 // pixels to a cell.
 #include <game/cell.h>
 #include <game/data_handler.h>
+#include <game/data_loader.h>
 #include <game/tes3_file.h>
 #include <game/world_map_image.h>
 
@@ -56,12 +57,12 @@ void NonDynamicData::DrawCellMapMarker(Cell* pCell, int iUnknown) {
     }
 }
 
-void NonDynamicData::SetMapPixel(int iX, int iY, float fRed, float fGreen, float fBlue) {
+void MapPainter::SetMapPixel(int iX, int iY, LightColor kColor) {
     if (iX >= 0 && iY >= 0 && iX < MAP_SIZE && iY < MAP_SIZE) {
         unsigned char* pucPixels = GetMapPixelData(this)->GetPixels(0);
         int iPixel = (iY * MAP_SIZE + iX) * 3;
-        pucPixels[iPixel] = (unsigned char)fRed;
-        pucPixels[iPixel + 1] = (unsigned char)fGreen;
-        pucPixels[iPixel + 2] = (unsigned char)fBlue;
+        pucPixels[iPixel] = (unsigned char)kColor.r;
+        pucPixels[iPixel + 1] = (unsigned char)kColor.g;
+        pucPixels[iPixel + 2] = (unsigned char)kColor.b;
     }
 }

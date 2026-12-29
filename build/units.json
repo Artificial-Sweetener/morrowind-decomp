@@ -3753,7 +3753,7 @@
         },
         {
           "address": "0x004c8a80",
-          "name": "?SetMapPixel@NonDynamicData@@QAEXHHMMM@Z"
+          "name": "?SetMapPixel@MapPainter@@QAEXHHVLightColor@@@Z"
         }
       ]
     },
@@ -4776,6 +4776,52 @@
         {
           "address": "0x004c3ae0",
           "name": "?DeleteAnimationGroups@@YAXPAVAnimationGroup@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_map_draw.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c8070",
+          "name": "?CreateMapTexture@NonDynamicData@@QAEXXZ"
+        },
+        {
+          "address": "0x004c81c0",
+          "name": "?DrawCellMapImage@MapPainter@@QAEXPAVCell@@@Z"
+        },
+        {
+          "address": "0x004c8750",
+          "name": "?DrawTravelLine@MapPainter@@QAEXPAVCell@@0H@Z"
+        },
+        {
+          "address": "0x004c8b50",
+          "name": "?DrawUnsavedMapParts@DataLoader@@QAEXPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_loader_references.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c6690",
+          "name": "?InitializeReferences@ReferenceLoader@@QAEXPAVReferenceList@@PAVCell@@_N@Z"
+        },
+        {
+          "address": "0x004c6af0",
+          "name": "?ReloadReferences@ReferenceLoader@@QAEXPAVReferenceList@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_loader_reset.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c6dc0",
+          "name": "?ResetAlteredStuff@DataLoader@@QAEX_N@Z"
         }
       ]
     },

@@ -75,6 +75,8 @@ MW_ASSERT_OFFSET(MagicSourceInstance, m_uiSerialNumber, 0xA8);
 
 class MagicInstanceController {
 public:
+    MagicInstanceController();                                 // 0x00453e40
+    ~MagicInstanceController();                                // 0x00454220
     // Working names, except where MWSE has one.
     void Save(TES3File* pFile);                                // 0x004544e0: the SPLM record
     void Load(TES3File* pFile);                                // 0x004545b0
@@ -108,6 +110,7 @@ public:
     // uiChance percent. MWSE name.
     void ClearSpellEffect(Reference* pReference, int iCastType, unsigned int uiChance, bool bRemoveSpell);   // 0x004556c0
     void RemoveSpellsByEffect(Reference* pReference, int iEffectID, unsigned int uiChance);   // 0x00455880 (MWSE)
+    void SetWorldSpellRoot(NiNode* pRoot) { m_pWorldSpellRoot = pRoot; }
 
     typedef std::map<unsigned int, MagicSourceInstance*> SerialMap;
     typedef std::map<ItemData*, unsigned int> ItemMap;
