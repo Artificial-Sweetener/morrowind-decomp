@@ -3145,3 +3145,30 @@ everywhere, so look at the structure with registers and slots masked first.
   `data_handler.h`: the tags of records without references are in `record_type.h`.
 - **`bad (original points to 0x006e9a00)` on a log call** means the empty `DebugTrace`, not
   `LogProgramFlow`.
+
+## Lessons from round 242 (the land)
+
+- **A counted pointer's destructor written `if (m_pObject != 0)`** uses more of the inlining budget
+  than `if (m_pObject)`. With it the destructors of the later items become calls (`LoadTexture`,
+  `UnloadTexture`, `ReleaseTextures`). Test this when only the calls of a small destructor are wrong.
+- **One more level of small inline function changes which calls are expanded**, without any other
+  trace: `RemoveProperty` calling `RemoveFrom(list, property)` made `RefreshTextures` call the
+  `NiPointer` constructor. Getters used *after* the place count too (`GetDefaultTexture()`).
+- **A sum gets its operand order from the variable that holds it**: `kSquare = Sum(a, b); kInto =
+  Sum(kSquare, c);` loads `a` first; `k = Sum(a, b); k = Sum(k, c);` loads `b.x` first
+  (`RefreshTextures`).
+- **`g_p->GetA()->GetB()` with both getters inline** gives `mov eax, [g]; mov eax, [eax]; mov eax,
+  [eax+n]`; with the fields written out the last load goes to another register.
+- **The same getter chain written twice in one call** keeps the two values apart; a local for the
+  common part joins them (the map's pixels and their size in `Landscape::LoadObjectSpecific`).
+- **Early `return` blocks that are joined although the original keeps them apart**: again only the
+  function's place at the top of its file (`LoadSquares`).
+- **`p ? Cast(p) : 0` at the call**, not a null test in the cast helper, when the original tests
+  before the pushes (`LoadTexture`).
+- **`if (f & 2) return true; return false;` as the last test** ends in `shr al, 1; and al, 1`
+  (`HasData`).
+- **`if (x % 2 ^ y % 2)`** gives `xor; je`; `!=` gives a compare (`CreateLandGeometry`).
+- **`memset(&field, 0, sizeof(field))` on four bytes** gives `lea eax; mov [eax], 0` (the
+  constructor of `Landscape`).
+- **A `static` array growth function can be a call in one function and expanded in the next**:
+  declare it and give the header an inline copy for the second (`SetAtGrow`, `GrowAndSetAt`).

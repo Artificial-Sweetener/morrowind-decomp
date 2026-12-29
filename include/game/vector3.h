@@ -12,6 +12,8 @@ struct Vector3 {
     float z;   // +0x08
 
     Vector3() {}
+    Vector3(const Vector3& kOther) { x = kOther.x; y = kOther.y; z = kOther.z; }
+    Vector3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
     Vector3(const NiPoint3& kPoint) {   // 0x0040a7e0 out of line
         x = kPoint.x;
         y = kPoint.y;
@@ -30,6 +32,7 @@ struct Vector3 {
     int operator==(const Vector3& kOther) const;   // 0x00442270: returns a full int
     float Normalize();                              // 0x00553b00: returns the old length; zero vector when it is tiny
     Vector3* Divide(Vector3* pResult, float fDivisor) const;   // 0x00659de0: working name
+    Vector3 operator/(float fDivisor) const;                   // 0x00659de0: the same function
     Vector3& operator+=(const Vector3& kOther);   // 0x005625e0
 };
 

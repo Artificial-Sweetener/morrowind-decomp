@@ -5,9 +5,9 @@
 #include <game/land_texture.h>
 #include <game/landscape_geometry.h>
 
-const int LAND_TEXTURE_FLAGS = 500;
+static inline LandTexture* GetTexture(IteratedList::Node* pNode) { return (LandTexture*)pNode->m_pData; }
 
-extern bool g_abLandTextureSeen[LAND_TEXTURE_FLAGS];    // 0x007ca9e0: by index; working name
+static inline LandTexture* GetDefaultTexture() { return g_pDefaultLandTexture; }
 
 // Forgets the uses that only the texture itself still knows of.
 static inline void RemoveUnusedUsers(LandTexture* pTexture) {
@@ -21,15 +21,11 @@ static inline void RemoveUnusedUsers(LandTexture* pTexture) {
     }
 }
 
-// NOT MATCHING YET (0x004cdee0): 536 bytes against 511. The original calls
-// ~NiPointer for a deleted user in both loops, and DecRefCount in the second;
-// ours inlines them. Tried the loop as a function, a member and written out,
-// TextureReference for the property, and accessors for the list and the count.
 void Landscape::ReleaseTextures() {   // 0x004cdee0
     IteratedList kTextures;
     memset(g_abLandTextureSeen, 0, sizeof(g_abLandTextureSeen));
-    if (m_uiDataFlags & 4) {
-        IteratedList* pLandTextures = g_pDataHandler->m_pNonDynamicData->m_pLandTextures;
+    if (m_uiDataFlags & LAND_HAS_TEXTURES) {
+        IteratedList* pLandTextures = g_pDataHandler->GetNonDynamicData()->GetLandTextures();
         if (!pLandTextures->GetCount()) return;
         for (int i = 0; i < LAND_SQUARES; i++) {
             for (int j = 0; j < LAND_SHAPES; j++) {
@@ -44,7 +40,7 @@ void Landscape::ReleaseTextures() {   // 0x004cdee0
     }
     RemoveUnusedUsers(g_pDefaultLandTexture);
     for (IteratedList::Node* pNode = kTextures.GetFirst(); pNode; pNode = kTextures.GetNext()) {
-        ((LandTexture*)pNode->m_pData)->UnloadTexture();
+        GetTexture(pNode)->UnloadTexture();
     }
-    g_pDefaultLandTexture->UnloadTexture();
+    GetDefaultTexture()->UnloadTexture();
 }

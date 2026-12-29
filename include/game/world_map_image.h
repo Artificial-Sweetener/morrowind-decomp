@@ -9,6 +9,7 @@
 // not lay out yet.
 struct MapPixelData {
     unsigned char* GetPixels(int iLevel) { return m_pucPixels + m_puiOffsets[iLevel]; }
+    unsigned int GetLevelSize(int iLevel) { return m_puiOffsets[iLevel + 1] - m_puiOffsets[iLevel]; }
 
     char m_pad00[0x2C];
     unsigned char* m_pucPixels;    // +0x2C

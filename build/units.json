@@ -4826,6 +4826,86 @@
       ]
     },
     {
+      "source": "src/game/landscape.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c9ff0",
+          "name": "??0Landscape@@QAE@XZ"
+        },
+        {
+          "address": "0x004ca1a0",
+          "name": "??1Landscape@@UAE@XZ"
+        },
+        {
+          "address": "0x004cac10",
+          "name": "?LoadObjectSpecific@Landscape@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004caf40",
+          "name": "?LoadSquares@Landscape@@QAE_NPAPAUShort3@@PAPAUSignedByte3@@PAPAUPackedColor@@@Z"
+        },
+        {
+          "address": "0x004cbba0",
+          "name": "?HasData@Landscape@@QAE_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/landscape_refresh.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004cc490",
+          "name": "?RefreshTextures@Landscape@@QAEXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/landscape_preload.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004cec60",
+          "name": "?PreloadTextures@Landscape@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/landscape_textures.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004cdee0",
+          "name": "?ReleaseTextures@Landscape@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/land_texture_property.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c9d50",
+          "name": "?GetProperty@LandTexture@@QAE?AV?$NiPointer@VNiProperty@@@@PAV1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/land_texture_load.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c9900",
+          "name": "?LoadTexture@LandTexture@@QAE_NXZ"
+        },
+        {
+          "address": "0x004c9ba0",
+          "name": "?UnloadTexture@LandTexture@@QAE_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_opcode.cpp",
       "module": "game",
       "functions": [
@@ -120566,7 +120646,7 @@
         },
         {
           "address": "0x004cd420",
-          "name": "?BlendTextureAtPosition@Landscape@@QAEXPBVNiPoint3@@H@Z"
+          "name": "?BlendTextureAtPosition@Landscape@@QAEXPBVNiPoint3@@PAPAV1@@Z"
         }
       ]
     },
