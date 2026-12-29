@@ -10,6 +10,7 @@
 #include <game/mobile_active.h>
 #include <game/mobile_actor_inline.h>
 #include <game/ni_matrix.h>
+#include <game/node_transform.h>
 #include <game/skill.h>
 #include <ni/NiNode.h>
 
@@ -72,13 +73,6 @@ static inline float GetProgress(Skill* pSkill, int iAction) {
     return fProgress;
 }
 
-// Local translation in the scene node, also used by the Move commands.
-struct CollisionNodeTransform {
-    char m_pad00[0x30];
-    NiPoint3 m_kTranslate;   // +0x30
-};
-MW_ASSERT_OFFSET(CollisionNodeTransform, m_kTranslate, 0x30);
-
 // The contact tests expand both the length and the normalization.
 struct ContactVector : public NiPoint3 {
     ContactVector(const NiPoint3& kPoint) {
@@ -133,7 +127,7 @@ bool MobileActor::IsStillBlocked() {   // 0x00522c00
 
     NiNode* pNode = m_pReference->m_spSceneNode;
     NiPoint3 kVelocity = GetNodeVelocity(pNode);
-    NiPoint3& kTranslate = ((CollisionNodeTransform*)pNode)->m_kTranslate;
+    NiPoint3& kTranslate = NODE_TRANSFORM(pNode)->m_kLocalPosition;
     NiPoint3 kPosition;
     kPosition = kTranslate;
     int iBlocking = (unsigned short)m_sBlockingCollisions;
