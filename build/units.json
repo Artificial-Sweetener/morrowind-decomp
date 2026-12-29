@@ -126767,6 +126767,20 @@
       ]
     },
     {
+      "source": "src/game/menu_journal_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d62b0",
+          "name": "?UI_ShowJournal@@YAXXZ"
+        },
+        {
+          "address": "0x005d6a10",
+          "name": "?UI_CloseJournal@@YA_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_journal_clicks.cpp",
       "module": "game",
       "functions": [

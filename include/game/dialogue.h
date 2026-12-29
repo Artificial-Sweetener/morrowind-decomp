@@ -86,6 +86,7 @@ class JournalHTML {
 public:
     // The text, marking it as shown.
     char* GetText();                   // 0x00415140: working name
+    void DoNothing();                  // 0x006e9a00: folded, empty
     void Load(TES3File* pFile);        // 0x00415040: the JOUR record; working name
     void UpdateJournal(DialogueInfo* pInfo, MobileActor* pActor);   // 0x00415150 (MWSE)
 
