@@ -11,14 +11,14 @@
 // m_ucAnimGroupMovement is the animation group it plays.
 static inline bool NeedsCollisions(MobileActor* pActor) {
     return pActor->GetAnimationController()->m_ucAnimGroupMovement > 0x11
-        || (pActor->IsDyingOrDeadAnim() && pActor->m_kActionData.m_ucAnimStateAttack != ATTACK_STATE_DEAD)
-        || pActor->m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_CORPSE_FLOATING_UP
+        || (pActor->IsDyingOrDeadAnim() && pActor->GetActionData().m_ucAnimStateAttack != ATTACK_STATE_DEAD)
+        || pActor->GetActionData().m_cAIBehaviorState == AI_BEHAVIOR_CORPSE_FLOATING_UP
         || pActor->IsAttackingOrCasting()
-        || pActor->m_kActionData.m_cAIBehaviorState == AI_BEHAVIOR_ATTACK
+        || pActor->GetActionData().m_cAIBehaviorState == AI_BEHAVIOR_ATTACK
         || pActor->GetMovementBit(MOVEMENT_BIT_JUMPING) || pActor->GetMovementBit(MOVEMENT_BIT_FALLING)   // jumping, falling
-        || pActor->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_KNOCKED_DOWN
-        || pActor->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_KNOCKED_OUT
-        || pActor->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DYING
+        || pActor->GetActionData().m_ucAnimStateAttack == ATTACK_STATE_KNOCKED_DOWN
+        || pActor->GetActionData().m_ucAnimStateAttack == ATTACK_STATE_KNOCKED_OUT
+        || pActor->GetActionData().m_ucAnimStateAttack == ATTACK_STATE_DYING
         || g_pWorldController->m_ucForcedCollisions > 0;
 }
 

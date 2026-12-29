@@ -249,7 +249,7 @@ public:
     // infinite x.
     void SetFootPoint(const NiPoint3& kPoint);                 // 0x00561960
     void SetFootHeight(float fHeight);                         // 0x00561a10: working name
-    void SetLastCollidePointZ(float fZ) { m_fLastCollidePointZ = fZ; }
+    void SetLastCollidePointZ(float fZ);   // inline in collision_resolver_clamp.cpp
     IteratedList* GetItemStacks();                                 // 0x00521620
     bool GetFlagWerewolf() { return (m_uiActorFlags >> 10) & 1; }   // 0x0050f6a0 out of line
     bool GetFlagInCombat() { return (m_uiActorFlags >> 16) & 1; }   // 0x0050f710 out of line
@@ -720,9 +720,11 @@ public:
     virtual void SetFacing(float fFacing);                     // 0x44 (override): 0x00524c50
     virtual NiMatrix3 GetOrientation();                        // 0x48 (override): 0x00524ca0
     bool IsActiveInline();   // IsActive as inlined by some callers: game/mobile_active.h
-    // Working name: playing, or past, the death animation.
+    ActionData& GetActionData() { return m_kActionData; }
+    // Working name: playing, or past, the death animation. Reading the state
+    // through the getter makes this dearer to inline than IsActiveInline.
     bool IsDyingOrDeadAnim() {
-        return m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DEAD || m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DYING;
+        return GetActionData().m_ucAnimStateAttack == ATTACK_STATE_DEAD || GetActionData().m_ucAnimStateAttack == ATTACK_STATE_DYING;
     }
     // Working names for the next five.
     void SetAnimationController(ActorAnimationController* pController);   // 0x00521670

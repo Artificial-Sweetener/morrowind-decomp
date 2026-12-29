@@ -119363,6 +119363,10 @@
           "name": "?TurnToPoint@MobileActor@@QAEXPAVNiPoint3@@@Z"
         },
         {
+          "address": "0x005268f0",
+          "name": "?KeepFacing@MobileActor@@QAE_NPAVNiPoint3@@M@Z"
+        },
+        {
           "address": "0x00526db0",
           "name": "?TurnToFace@MobileActor@@QAEXPAVNiPoint3@@@Z"
         }

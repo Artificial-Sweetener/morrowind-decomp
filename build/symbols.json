@@ -3720,7 +3720,6 @@
     "??1MobilePlayer@@UAE@XZ": "0x005662f0",
     "?ChooseAttackDirection@CombatSession@@QAEHXZ": "0x005373b0",
     "?TurnTowards@MobileActor@@QAE_NPBVNiPoint3@@M_N@Z": "0x005266d0",
-    "?KeepFacing@MobileActor@@QAE_NPAVNiPoint3@@M@Z": "0x005268f0",
     "?SwitchWeather@WeatherController@@QAEXHM@Z": "0x00441c40",
     "?LoadProjectiles@ProjectileManager@@QAEXPAVTES3File@@@Z": "0x005755e0",
     "?LoadPlayerData@MobilePlayer@@QAEXPAVTES3File@@@Z": "0x00567040",

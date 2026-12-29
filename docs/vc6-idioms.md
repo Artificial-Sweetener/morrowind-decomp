@@ -160,6 +160,20 @@ first as a direct `GetAttachment(...)` (judged against the full budget, not
 a share). Log the counts with the patched C2.DLL; the target count is
 usually exact to one site.
 
+Two inline calls next to each other in a nested helper are judged in order. When
+the original inlines the first and calls the second, the second must cost more
+than the first: more sites alone make VC6 refuse the first one as well. In
+`MobileActor::KeepFacing` (0x005268f0) `SetFacing` tests `IsActiveInline()` and
+then `IsDyingOrDeadAnim()`, and only the last use of the second is a call. Two
+things were needed: `IsDyingOrDeadAnim` reads its field through
+`GetActionData()`, and four inline calls follow the last `SetFacing`
+(`(GetMovementFlags(this) & LEFT) || (GetMovementFlags(this) & RIGHT)`, which VC6
+folds into one test, and `SetMovementFlags(this, GetMovementFlags(this) & ~...)`).
+To find such a pair, first add empty inline calls as a probe and read off how many
+sites the match needs, then look for the real calls. The dearer
+`IsDyingOrDeadAnim` also let `StartPathToActor` (0x0052fc50) call `StopFleeing`
+directly, where the cheap one had needed a helper around the call.
+
 The declared cost of a getter in a shared header matters as much as its use.
 `NiNode::GetAt` (0x0041ca30) is inlined in small functions and called in large
 ones, always with the node as `this`, so the node's own getter must be the dear
@@ -2931,6 +2945,11 @@ everywhere, so look at the structure with registers and slots masked first.
   BodyPart::CreateNode changes with the number of declarations in
   magic_effect.h: four anonymous unions there cost it 4 bytes. Only the full
   build shows this.
+  It goes by the total number of symbols, in bands: `SpellEffectOpen` (0x0045fb40)
+  swaps two loads with 2 to 16 more methods declared in mobile.h, and matches
+  with 0, 1, 24 or 32. A declaration, a parameter and an inline body each count, so
+  a new getter can be paid for by moving the body of a method with one user into
+  that user's file (`SetLastCollidePointZ`).
 
 ## Lessons from the magic instance controller (round 234)
 
