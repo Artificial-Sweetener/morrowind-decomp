@@ -29,7 +29,6 @@
     "?KillSounds@DataHandler@@QAEHH@Z": "0x0048ca60",
     "?CreateMaps@DataHandler@@QAEXHPBD@Z": "0x0048cfb0",
     "?SetShowActorDrawBounds@DataHandler@@QAEXE@Z": "0x0048dcb0",
-    "?UnequipItem@Actor@@QAEPAUEquipmentStack@@PAVBaseObject@@_NPAVMobileActor@@1PAVItemData@@@Z": "0x00496710",
     "?GetTopicName@Dialogue@@QAEPBDXZ": "0x004b3120",
     "?Close@TES3File@@QAEXXZ": "0x004b47c0",
     "?AddTail@StlList@@QAEXPAX@Z": "0x004d3fc0",
