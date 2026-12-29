@@ -2717,6 +2717,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004ed6c0",
+          "name": "??0MeshHolder@@QAE@PBD@Z"
+        },
+        {
           "address": "0x004edb70",
           "name": "??1MeshHolder@@QAE@XZ"
         },

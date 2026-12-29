@@ -25,22 +25,24 @@ KeyframeSequence* LoadKeyframeSequence(const char* pcPath, const char* pcName, i
 // their number. Working name.
 unsigned short CreateAnimationGroups(KeyframeSequence* pSequence, const char* pcPath, AnimationGroup** ppGroups);   // 0x004c30f0
 
-// NOT MATCHING YET (0x004ed6c0): 1108 of 1165 bytes. The compiler merges the two
-// copies of pcPath, which the original keeps apart, and pops the warning's
-// arguments later than the original. Tried: other forms of the copies and of the
-// clearing, helpers for either, the loading as a flag, gotos and a switch, an
-// accessor for the textures, and the SP5 compiler.
-MeshHolder::MeshHolder(const char* pcPath) {
+MeshHolder::~MeshHolder() {   // 0x004edb70
+    m_spMesh = 0;
+    delete m_pcPath;
+}
+
+// Defining the destructor first keeps VC6 from merging the two copies of pcPath.
+MeshHolder::MeshHolder(const char* pcPath) {   // 0x004ed6c0
     TES3::Stream kStream;
     bool bAttached = false;
     m_usReferenceCount = 0;
     m_pcPath = new char[strlen(pcPath) + 1];
     strcpy(m_pcPath, pcPath);
     SetTexturePath(g_szTextures);
-    kStream.SetTextureMap(g_pDataHandler->m_pTextures);
+    void* pTextures = g_pDataHandler->m_pTextures;
+    kStream.SetTextureMap(pTextures);
     char szPath[MAX_PATH];
     memset(szPath, 0, sizeof(szPath));
-    if (!strncmp(pcPath, "Meshes\\", 7)) {
+    if (!_strnicmp(pcPath, "Meshes\\", 7)) {
         strcpy(szPath, pcPath);
     } else if (m_pcPath[1] == ':') {
         strcpy(szPath, pcPath);
@@ -69,17 +71,17 @@ MeshHolder::MeshHolder(const char* pcPath) {
         } else {
             m_spMesh = pRoot;
         }
-        m_usReferenceCount++;
-        return;
-    }
-    // A file without a root node: everything in it that can be shown.
-    m_spMesh = new EmptyNode;
-    unsigned int uiChild = 0;
-    for (unsigned int i = 0; i < kStream.GetObjectCount(); i++) {
-        NiAVObject* pObject = (NiAVObject*)kStream.GetObjectAt(i);
-        if (pObject && (IsKindOf(pObject, &NiNode::m_RTTI) || IsKindOf(pObject, &NiGeometry::m_RTTI))) {
-            ((DetachingNode*)(NiNode*)m_spMesh)->SetChildAt(uiChild++, pObject);
-            bAttached = true;
+        bAttached = true;
+    } else {
+        // A file without a root node: everything in it that can be shown.
+        m_spMesh = new EmptyNode;
+        unsigned int uiChild = 0;
+        for (unsigned int i = 0; i < kStream.GetObjectCount(); i++) {
+            NiAVObject* pObject = (NiAVObject*)kStream.GetObjectAt(i);
+            if (pObject && (IsKindOf(pObject, &NiNode::m_RTTI) || IsKindOf(pObject, &NiGeometry::m_RTTI))) {
+                ((DetachingNode*)(NiNode*)m_spMesh)->SetChildAt(uiChild++, pObject);
+                bAttached = true;
+            }
         }
     }
     if (bAttached) {
@@ -87,11 +89,6 @@ MeshHolder::MeshHolder(const char* pcPath) {
     } else {
         m_spMesh = 0;
     }
-}
-
-MeshHolder::~MeshHolder() {   // 0x004edb70
-    m_spMesh = 0;
-    delete m_pcPath;
 }
 
 KeyframeDefinition::KeyframeDefinition(const char* pcPath, const char* pcName) {   // 0x004edbf0
