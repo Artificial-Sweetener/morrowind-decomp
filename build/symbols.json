@@ -3421,7 +3421,6 @@
     "?end@ActiveMagicEffectList@@QAE?AVActiveMagicEffectIterator@@XZ": "0x0050f430",
     "?ChangeWeather@Region@@QAEXH@Z": "0x004812f0",
     "?GetReferenceToThis@Object@@QAEPAVReference@@XZ": "0x0050e590",
-    "?RandomizeWeather@Region@@QAEXXZ": "0x004812a0",
     "?FadeOut@Fader@@QAEXMP6AXXZ@Z": "0x004092d0",
     "?GetIs3rdPerson@PlayerAnimationController@@QAE_NXZ": "0x0050fc50",
     "?GetTransitionFader@WorldController@@QAEPAVFader@@XZ": "0x0050f780",
