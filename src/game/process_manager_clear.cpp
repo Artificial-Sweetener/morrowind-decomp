@@ -7,20 +7,15 @@
 void ProcessManager::RemoveAllPlanners() {
     m_kCriticalSection.Enter("ProcessManager::RemoveAllPlanners");
     while (m_kAIPlanners.GetCount()) {
-        DeletePlanner((AIPlanner*)m_kAIPlanners.GetFirst()->m_pData);
+        RemovePlanner((AIPlanner*)m_kAIPlanners.GetFirst()->m_pData);
     }
     m_kCriticalSection.Leave();
 }
 
-// Starts with what RemoveAllPlanners does, under the same lock label.
 ProcessManager::~ProcessManager() {   // 0x0056e910
-    m_kCriticalSection.Enter("ProcessManager::RemoveAllPlanners");
-    while (m_kAIPlanners.GetCount()) {
-        DeletePlanner((AIPlanner*)m_kAIPlanners.GetFirst()->m_pData);
-    }
-    m_kCriticalSection.Leave();
+    RemoveAllPlanners();
     if (m_pMobilePlayer) {
-        DeletePlanner(m_pMobilePlayer->m_pAIPlanner);
+        RemovePlanner(m_pMobilePlayer->m_pAIPlanner);
         m_pMobilePlayer->m_pAIPlanner = 0;
         delete m_pMobilePlayer;
     }
