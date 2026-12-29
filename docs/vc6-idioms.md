@@ -3029,3 +3029,19 @@ everywhere, so look at the structure with registers and slots masked first.
 - **`tes3_file.h`, `debug.h` and `game_setting_ids.h` are as sensitive as `data_handler.h`**: two
   or three new names in them changed `BodyPart::CreateNode` and `SpellEffectOpen`. Names that one
   file needs are declared in that file.
+
+## An array element read twice shares its index's register
+
+`mov ecx,[eax+ecx*4+0Ch]; test ecx,ecx; je` puts an element that is only tested into the
+register that held its index. An expression used once is a temporary, and VC6 gives it a new
+register (`edx`) while the index is still held. An expression that the source has twice is
+kept like a variable, and may take the index's register, even when the second read is folded
+away and leaves no code:
+
+```cpp
+if (iCount && iCurrent != -1 && m_apItems[iCurrent]) return m_apItems[iCurrent];
+return 0;
+```
+
+A named local, getters for the fields, a `bool` result and the order of the headers all
+kept `edx` (`ShareFriends`, 0x005648e0).

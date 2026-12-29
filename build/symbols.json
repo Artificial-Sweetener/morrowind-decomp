@@ -2543,7 +2543,6 @@
     "?UpdateInteriorLighting@DataHandler@@QAEXPAVCell@@@Z": "0x0048a2d0",
     "??1CriticalSection@@QAE@XZ": "0x00693ef0",
     "?ContainsCollider@MobManager@@QAE_NPAVNiAVObject@@@Z": "0x00563d00",
-    "?ShareFriends@@YAXPAVMobileActor@@@Z": "0x005648e0",
     "??_7MobileProjectile@@6B@": "0x0074b2b4",
     "?g_bUpdatingProjectiles@@3EA": "0x007d1870",
     "?ShouldBodyFloat@@YA_NPAVMobileActor@@@Z": "0x0053b4c0",
