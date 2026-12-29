@@ -79,8 +79,8 @@ python3 tools/check_image.py      # confirm your Morrowind.exe is accepted
 python3 tools/build_and_match.py  # prove the toolchain works (all units OK)
 ```
 
-Toolchain: Python 3.10+, Wine (Linux/macOS), Visual C++ 6.0 (12.00.8168)
-at `$MW_MSVC_ROOT`, Visual C++ .NET 2002 (VC7.0) at
+Toolchain: Python 3.10+, Wine (Linux/macOS), Visual C++ 6.0 Service Pack 5
+(12.00.8804) at `$MW_MSVC_ROOT`, Visual C++ .NET 2002 (VC7.0) at
 `$MW_MSVC_ROOT_VC70` for most libjpeg units, Visual C++ .NET 2003 (VC7.1)
 at `$MW_MSVC_ROOT_VC71` for zlib, GNU binutils (`objdump`), and clang (for
 the tool tests).
