@@ -2888,3 +2888,30 @@ A parked function whose note names one of these is worth another try.
   (`CreateDefaultSquares`, 0x004cbc50).
 - **Three products stored before three sums** are a colour of their own, a local in
   each branch (`Landscape::DrawOnWorldMap`, 0x004ce800).
+
+## Lessons from MagicSourceInstance::Process
+
+What brought a 6,615-byte function from 6,610 bytes with 160 differences to
+exact (0x00514380). One wrong spot far down moved registers and stack slots
+everywhere, so look at the structure with registers and slots masked first.
+
+- **An expression written straight into nested `max(min(...))`** is evaluated
+  again each time the macro mentions it, and those extra uses decide the base of
+  a strength-reduced loop pointer (here `&pEffects[i].m_iDuration`) and which
+  variables get registers in the whole function. A local for the expression
+  gave the wrong ones.
+- **`a() == b()` calls `b` first.** Where the original calls `a` first, the test
+  is an inlined `bool IsX(p) { if (p == b()) return true; return false; }`. With
+  `return p == b();` a `sete` stays behind, also when it returns an int.
+- **A byte field read again rather than kept in a register** came from an
+  inlined getter that returns it as an int.
+- **An inlined getter for a call's argument** (`pSkill->GetSkill()`) takes one
+  more scratch register, which turns the `eax, ecx, edx` rotation for all the
+  code after it. When only that rotation is off, look at the last call before it.
+- **An inlined call with its own arguments** loads them before the call that
+  gives its object: `RemoveActiveEffect(GetMobile(), m_uiSerial, i)` against
+  `GetMobile()->m_kList.RemoveBySerial(m_uiSerial, i)`.
+- **A colour or point divided by an operator**: a const member `operator/` makes
+  its result in the argument's place; a free function builds it first and copies.
+- **`c ? A : B` for a message id one apart** becomes `setcc` and an add. Two
+  whole calls in an `if`/`else` give the two pushes and share the rest.

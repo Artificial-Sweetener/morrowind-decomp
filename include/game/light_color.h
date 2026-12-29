@@ -33,6 +33,13 @@ public:
         kSum.b = b + kOther.b;
         return kSum;
     }
+    LightColor operator/(float fDivisor) const {
+        LightColor kQuotient(*this);
+        kQuotient.r /= fDivisor;
+        kQuotient.g /= fDivisor;
+        kQuotient.b /= fDivisor;
+        return kQuotient;
+    }
     // Whether it is anything but black.
     bool IsLit() const { return r != 0.0f || g != 0.0f || b != 0.0f; }
 };

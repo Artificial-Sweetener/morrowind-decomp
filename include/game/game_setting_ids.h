@@ -189,6 +189,8 @@ enum GameSettingID {
     GMST_iBlockMinChance = 0x409,
     GMST_iBlockMaxChance = 0x40A,
     GMST_fEffectCostMult = 0x40D,
+    GMST_fFatigueSpellBase = 0x40F,
+    GMST_fFatigueSpellMult = 0x410,
     GMST_fPotionStrengthMult = 0x412,
     GMST_fPCbaseMagickaMult = 0x421,
     GMST_fNPCbaseMagickaMult = 0x422,
@@ -272,6 +274,9 @@ enum GameSettingID {
     GMST_iWereWolfFleeMod = 0x4E0,
     GMST_fWereWolfAcrobatics = 0x4E2,
     GMST_fCombatDistanceWerewolfMod = 0x501,
+    GMST_sMagicSkillFail = 0x5A5,
+    GMST_sMagicInsufficientSP = 0x5A6,
+    GMST_sMagicInsufficientCharge = 0x5A7,
     GMST_sPowerAlreadyUsed = 0x5A8,
     GMST_sMagicInvalidTarget = 0x5A9,
     GMST_sMagicLockSuccess = 0x5AA,
@@ -293,6 +298,7 @@ enum GameSettingID {
     GMST_sMagicBoundRightGauntletID = 0x5D2,
     GMST_fDiseaseXferChance = 0x5D3,
     GMST_fElementalShieldMult = 0x5D4,
+    GMST_sMagicCannotRecast = 0x5D6,
     GMST_fMagicSunBlockedMult = 0x5D7,
 };
 

@@ -1390,7 +1390,7 @@ public:
     virtual bool OnWaterCollision(int iCollision);             // 0x8C (overrides): 0x00574da0
     virtual void SetMagicInstanceSerial(unsigned int uiSerial);   // 0xA4
     virtual void SetRotationSpeed(float fSpeed);               // 0xA8
-    virtual void LaunchProjectile();                           // 0xAC
+    virtual void LaunchProjectile(float fSpeed);               // 0xAC
 
     // Fills a save record. 0x00574150 (vtable 0xA0): working name.
     void SaveSpellProjectile(char* pcRecord);

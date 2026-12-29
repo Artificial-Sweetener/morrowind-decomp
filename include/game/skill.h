@@ -56,6 +56,8 @@ public:
     void FreeDescription();                    // 0x004a8c60
 
     int GetSpecialization() { return m_iSpecialization; }
+    int GetSkill() { return m_iSkill; }
+    float GetProgressAction(int iAction) { return m_afProgressActions[iAction]; }
 
     int m_iSkill;                              // +0x10: SkillID
     int m_iGoverningAttribute;                 // +0x14
