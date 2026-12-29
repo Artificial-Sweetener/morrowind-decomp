@@ -11,6 +11,7 @@
 
 class Armor;
 class ItemData;
+class NiAVObject;
 class Statistic;
 class Static;
 struct VisualEffect;
@@ -123,11 +124,22 @@ extern bool g_bRecallRunning;             // 0x007c8320: working name
 // Adds fDelta to a statistic, or to its base too for an ability; whether that
 // changed anything. 0x00519850: working name.
 bool ModStatisticByEffect(Statistic* pStat, float fDelta, bool bModBase, bool bCapHigh, bool bCapLow);
-// Moves the caster's target to the nearest reference of the marker.
-// 0x00463740: working name.
-// Shows a spell's visual effect at a position (MWSE name).
-void PlaySpellVFX(MagicSourceInstance* pSource, float fScale, Vector3 kPosition, Reference* pReference, int iUnknown,
-                  Static* pVFX, int iEffectIndex, int iUnknown2);   // 0x00515d60
+
+// Shows an effect's model on a reference, or else on a scene object, or else at
+// kPosition. It plays once, or until it is removed with bEndless. Null when it could
+// not be made. MWSE name.
+VisualEffect* PlaySpellVFX(MagicSourceInstance* pSource, float fScale, Vector3 kPosition, Reference* pReference,
+                           NiAVObject* pObject, Static* pVFX, int iEffectIndex, bool bEndless);   // 0x00515d60
+
+// Works out how much of an effect its target resists. iResistAttribute picks the
+// target's resistance to that kind of effect. The name is in its debug text.
+void CheckResist(MagicSourceInstance* pSource, MagicEffectInstance* pInstance, int iEffectIndex,
+                 int iResistAttribute);   // 0x00517e40
+
+// Applies one frame of a magic effect to the value at pValue; see the function.
+bool AttributeSpellEffect(MagicSourceInstance* pSource, bool bIncreases, void* pValue, const type_info& kType,
+                          MagicEffectInstance* pInstance, float fDeltaTime, int iEffectIndex);   // 0x00519110
+
 extern Static* g_pVFXHands;         // 0x007cf100: "VFX_Hands"
 extern Static* g_pVFXSoulTrap;   // 0x007cf104: "VFX_Soul_Trap"
 extern Static* g_pVFXSummonStart;   // 0x007cf108: "VFX_Summon_Start"
@@ -137,7 +149,10 @@ extern Static* g_pVFXAbsorb;        // 0x007cf114: "VFX_Absorb"
 // Looks up the magic visual effects above. Working name.
 void LoadMagicVFX();                // 0x00512b10
 
+// Moves the caster's target to the nearest reference of the marker.
+// 0x00463740: working name.
 void TeleportToNearestMarker(MagicSourceInstance* pSource, Static* pMarker, int iEffectIndex);
+
 // The resistance check of Water Walking. 0x00466a10: working name.
 void CheckWaterWalking();
 

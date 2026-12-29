@@ -181,6 +181,8 @@ public:
     int CalculateEffectCost();                     // 0x004ab3f0: working name; sums the effect costs
     bool CanEnchant(Object* pObject);                   // 0x004ab360
     virtual void Copy(BaseObject* pFrom, int iUnused);  // 0x24 (override): 0x004ab530
+    // The effects as text, in the thread's shared buffer. Working name.
+    char* DescribeEffects();                            // 0x004ab5b0
     EnchantmentBlock* GetBlock() { return (EnchantmentBlock*)&m_ucCastType; }
 
     char* m_pcObjectID;           // +0x28

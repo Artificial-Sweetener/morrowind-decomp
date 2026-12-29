@@ -13,8 +13,16 @@ struct AlchemyStats {
     Effect m_akEffects[8];             // +0x08
 };
 
+// A potion's ALDT subrecord.
+struct AlchemyData {
+    float m_fWeight;                   // +0x00
+    int m_iValue;                      // +0x04
+    int m_iFlags;                      // +0x08
+};
+
 class Alchemy : public PhysicalObject {
 public:
+    virtual bool LoadObjectSpecific(TES3File* pFile);        // 0x04 (override): 0x004abd90
     virtual bool SaveRecordSpecific(TES3File* pFile);        // 0x08 (override): 0x004abc10
     Alchemy();                         // 0x004aba40
     virtual ~Alchemy();                // 0x004abb70

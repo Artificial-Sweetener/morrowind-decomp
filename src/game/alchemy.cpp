@@ -32,12 +32,6 @@ Alchemy::~Alchemy() {
     if (!GetSharedStrings() && m_pScript) free(m_pScript);
 }
 
-struct AlchemyData {
-    float m_fWeight;
-    int m_iValue;
-    int m_iFlags;
-};
-
 bool Alchemy::SaveRecordSpecific(TES3File* pFile) {
     AlchemyData kData;
     WriteFileHeader(pFile);

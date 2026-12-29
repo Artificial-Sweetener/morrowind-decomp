@@ -13,7 +13,7 @@ struct NiBoundingVolume {
     virtual ~NiBoundingVolume();         // 0x00
     virtual void Slot04();
     virtual void Slot08();
-    virtual void Slot0C();
+    virtual int GetType();               // 0x0C: working name; 1 for a box
     // Which of a union's volumes was hit; 0 for a single volume. Working name.
     virtual int GetHitPart();            // 0x10
 };

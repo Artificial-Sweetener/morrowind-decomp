@@ -121475,6 +121475,102 @@
       ]
     },
     {
+      "source": "src/game/hand_vfx_queues.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00511ed0",
+          "name": "_$E9"
+        },
+        {
+          "address": "0x00511f30",
+          "name": "_$E6"
+        },
+        {
+          "address": "0x00512030",
+          "name": "_$E14"
+        },
+        {
+          "address": "0x00512090",
+          "name": "_$E12"
+        }
+      ]
+    },
+    {
+      "source": "src/game/magic_source_hand_vfx.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00512c10",
+          "name": "?ShowHandVFX@MagicSourceInstance@@QAEXH@Z"
+        },
+        {
+          "address": "0x00512fe0",
+          "name": "?RemoveHandVFX@MagicSourceInstance@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/vfx_manager_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004697e0",
+          "name": "?UpdateEffects@VFXManager@@QAEXM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/alchemy_load.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004abd90",
+          "name": "?LoadObjectSpecific@Alchemy@@UAE_NPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/enchantment_describe.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ab5b0",
+          "name": "?DescribeEffects@Enchantment@@QAEPADXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/magic_check_resist.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00517e40",
+          "name": "?CheckResist@@YAXPAVMagicSourceInstance@@PAUMagicEffectInstance@@HH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/spell_effect_slow_fall.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0045f840",
+          "name": "?SpellEffectSlowFall@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/spell_effect_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0045fb40",
+          "name": "?SpellEffectOpen@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
