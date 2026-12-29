@@ -3062,3 +3062,16 @@ everywhere, so look at the structure with registers and slots masked first.
   memory (`LoadActiveFiles`, `LoadGameInGame`).
 - **A float copied with `fld`/`fstp` instead of an integer register** has a float local or an
   inline setter in between (`fHoursRemaining` in `WriteRecords`, `SetEntry` for a matrix).
+
+## Lessons from the player's visuals (`MobilePlayer::UpdateVisuals`, 0x005679e0)
+
+- **One pointer copied to several places, `mov ebp,eax; mov [n],eax; mov ebx,ebp`**, is an inline
+  getter called again for each use: `GetReference()->m_kPosition.x, GetReference()->m_kPosition.y`.
+  Reading the member each time, or a local, copies it less often.
+- **A point copied without its unused z** is declared first and assigned after,
+  `NiPoint3 k; k = *p;`. Initialising it, `NiPoint3 k = *p;`, copies all three.
+- **`fstp [n]` for the z of a difference whose length is taken, x and y staying on the stack**, is
+  an inline `operator-` that returns `Offset(a.x - b.x, a.y - b.y, a.z - b.z)`. A constructor that
+  takes the two points kept z on the stack too.
+- **`sar eax,0Dh; shl eax,0Dh`** is an inline `(int)f >> 13` multiplied by 8192. Shifted back
+  with `<< 13` it becomes one `and`.

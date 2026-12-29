@@ -1202,6 +1202,7 @@ public:
     virtual ~MobilePlayer();                                   // 0x005662f0 (MWSE)
     // Readies the weapon and lowers the spell. Working name.
     void SetWeaponReady();                                     // 0x0056a100
+    virtual void UpdateVisuals();                              // 0x1C (override): 0x005679e0
     virtual void SetPosition(float* pPosition);                // 0x40 (override): 0x00568700: the camera moves too
     virtual void OnDeath();                                    // 0xB8 (override): 0x0056a120 (MWSE)
     virtual void OnWeaponEquip();                              // 0xF0 (override): 0x0056a280
