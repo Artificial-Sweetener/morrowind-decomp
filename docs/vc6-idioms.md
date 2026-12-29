@@ -160,6 +160,12 @@ first as a direct `GetAttachment(...)` (judged against the full budget, not
 a share). Log the counts with the patched C2.DLL; the target count is
 usually exact to one site.
 
+Where an extra site goes matters. A getter between two nested sites lowers the
+share of the first one only. In `UI_ReportStolenBarterItem` (0x005a67d0) the
+original calls `_Eos` in a string assignment but inlines a later `push_back`:
+getters after the assignment and before the `push_back` gave that, while two
+more sites behind the `push_back` pushed its `insert` out of line as well.
+
 The declared cost of a getter in a shared header matters as much as its use.
 `NiNode::GetAt` (0x0041ca30) is inlined in small functions and called in large
 ones, always with the node as `this`, so the node's own getter must be the dear
