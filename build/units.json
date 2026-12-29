@@ -122391,6 +122391,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00498900",
+          "name": "?AddStack@Inventory@@QAEXPAUItemStack@@@Z"
+        },
+        {
           "address": "0x004997f0",
           "name": "?DeleteItemData@Inventory@@QAEXPAVBaseObject@@PAVItemData@@@Z"
         }
