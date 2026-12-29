@@ -123163,6 +123163,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00632ae0",
+          "name": "?SplitTile@InventoryData@@QAEPAVInventoryTile@@PAPAV2@H@Z"
+        },
+        {
           "address": "0x00631350",
           "name": "??0InventoryTile@@QAE@XZ"
         },
