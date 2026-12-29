@@ -1439,6 +1439,24 @@
       ]
     },
     {
+      "source": "src/game/journal_html.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00414fa0",
+          "name": "?Save@JournalHTML@@QAEXPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x00415040",
+          "name": "?Load@JournalHTML@@QAEXPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x00415150",
+          "name": "?UpdateJournal@JournalHTML@@QAEXPAVDialogueInfo@@PAVMobileActor@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/dialogue_info.cpp",
       "module": "game",
       "functions": [
