@@ -118271,6 +118271,10 @@
           "name": "?SpellEffectDisintegrateWeapon@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         },
         {
+          "address": "0x004608c0",
+          "name": "?SpellEffectDisintegrateArmor@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
           "address": "0x00465700",
           "name": "?RemoveItemFromReference@@YAXPAVReference@@PAVBaseObject@@PAVItemData@@_N@Z"
         },
