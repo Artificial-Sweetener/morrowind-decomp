@@ -7646,6 +7646,16 @@
       ]
     },
     {
+      "source": "src/game/menu_enchanting_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c3840",
+          "name": "?TES3_UI_UpdateEnchantingMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_repair_enchant_open.cpp",
       "module": "game",
       "functions": [
