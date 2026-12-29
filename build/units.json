@@ -7530,6 +7530,20 @@
       ]
     },
     {
+      "source": "src/game/menu_effect_reflow.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c2a30",
+          "name": "?UI_EnchantmentMenuUpdate@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x00621520",
+          "name": "?UI_SpellmakingReflow@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_shadow_slider.cpp",
       "module": "game",
       "functions": [
