@@ -22,23 +22,28 @@ static inline bool IsDeadOrDying(MobileActor* pMobile) {
     return pMobile->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DEAD || pMobile->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DYING;
 }
 
-// NOT MATCHING YET (0x005568f0, 1253 bytes; ours 1241): all sections line up
-// except (1) the silver tests, where the original zero-extends the flag byte
-// and shifts (xor ecx,ecx; mov cl,[w+0x70]; shr ecx,1; test cl,1) and every
-// shape tried so far folds to test byte,2; (2) bPlayerAttacks, which the
-// original computes with cmp byte [mem],2 / sete al straight into its slot;
-// (3) the item-data check's register; (4) the debug line, where the original
-// calls both GetObjectIDs before the float arguments.
+// A signed byte promoted before the shift keeps VC6 from folding this
+// to a direct memory test. Only the low bit of the result is used.
+static inline bool IsSilver(const Weapon* pWeapon) {
+    signed char cFlags = pWeapon->m_ucMaterialFlags;
+    return ((unsigned int)cFlags >> 1) & 1;
+}
+
+static inline void GetAttackWeapon(Weapon*& rpWeapon, MobileActor* pAttacker, MobileProjectile* pProjectile) {
+    rpWeapon = 0;
+    if (pProjectile) {
+        rpWeapon = pProjectile->m_pFiringWeapon;
+    } else if (pAttacker->m_pReadiedWeapon) {
+        rpWeapon = (Weapon*)pAttacker->m_pReadiedWeapon->m_pObject;
+    }
+}
+
 void MobileActor::ApplyPhysicalHit(MobileActor* pAttacker, MobileActor* pDefender, float fDamage, float fSwing, MobileProjectile* pProjectile, bool bAlwaysPlayHitVoice) {
     if (!pDefender || IsDeadOrDying(pDefender)) return;
     Weapon* pWeapon = 0;
     float fFinalDamage = fDamage;
     if (pAttacker && !IsDeadOrDying(pAttacker)) {
-        if (pProjectile) {
-            pWeapon = pProjectile->m_pFiringWeapon;
-        } else if (pAttacker->m_pReadiedWeapon) {
-            pWeapon = (Weapon*)pAttacker->m_pReadiedWeapon->m_pObject;
-        }
+        GetAttackWeapon(pWeapon, pAttacker, pProjectile);
         if (pWeapon && !(pWeapon->m_ucMaterialFlags & 1) && !pWeapon->GetEnchantment()) {
             Weapon* pAmmo = pProjectile ? (Weapon*)pProjectile->m_pReference->m_pBaseObject : 0;
             if (!pProjectile || (!(pAmmo->m_ucMaterialFlags & 1) && !pAmmo->GetEnchantment())) {
@@ -53,10 +58,10 @@ void MobileActor::ApplyPhysicalHit(MobileActor* pAttacker, MobileActor* pDefende
     }
     if (pDefender->GetFlagWerewolf()) {   // silver hurts a werewolf more
         if (pProjectile) {
-            if (((Weapon*)pProjectile->m_pReference->m_pBaseObject)->GetSilver()) {
+            if (IsSilver((Weapon*)pProjectile->m_pReference->m_pBaseObject)) {
                 fFinalDamage = g_pWorldController->GetFloatGameSetting(GMST_fWereWolfSilverWeaponDamageMult) * fFinalDamage;
             }
-        } else if (pWeapon && pWeapon->GetSilver()) {
+        } else if (pWeapon && IsSilver(pWeapon)) {
             fFinalDamage = g_pWorldController->GetFloatGameSetting(GMST_fWereWolfSilverWeaponDamageMult) * fFinalDamage;
         }
     }
@@ -77,7 +82,7 @@ void MobileActor::ApplyPhysicalHit(MobileActor* pAttacker, MobileActor* pDefende
             pDefender->PlayVoiceover(4);
         }
     }
-    ItemData* pItemData = pDefender->m_pReference->GetAttachedItemData();
+    ItemData* pItemData = pDefender->GetReference()->GetAttachedItemData();
     if (pItemData && pItemData->m_pVariables && pWeapon) {
         WeaponHitFlags* pHit = pItemData->m_pVariables->FindHitFlags(pWeapon);
         if (pHit && (pHit->m_ucFlags & 4)) pHit->m_ucFlags = (pHit->m_ucFlags & ~0x20) | 0x10;
@@ -111,8 +116,9 @@ void MobileActor::ApplyPhysicalHit(MobileActor* pAttacker, MobileActor* pDefende
             }
         }
         char* pcBuffer = g_kThreadSafeStringBuffer.Get();
-        sprintf(pcBuffer, "%s hit (%.0f/%.0f) %s", pAttacker->m_pReference->m_pBaseObject->GetObjectID(), fDamage,
-                (fScale + 1.0f) * fFinalDamage, pDefender->m_pReference->m_pBaseObject->GetObjectID());
+        const char* pcDefender = pDefender->m_pReference->m_pBaseObject->GetObjectID();
+        const char* pcAttacker = pAttacker->m_pReference->m_pBaseObject->GetObjectID();
+        sprintf(pcBuffer, "%s hit (%.0f/%.0f) %s", pcAttacker, fDamage, (fScale + 1.0f) * fFinalDamage, pcDefender);
         UI_ConsoleLogResult(pcBuffer, false);
     }
 }
