@@ -208,6 +208,8 @@ public:
     void Activate(Reference* pActivator, bool bUse);      // 0x004e9610
     Cell* GetCell();                                // 0x004eb670: working name
     PhysicalObject* GetBaseObject() { return m_pBaseObject; }   // 0x0050f580 out of line
+    unsigned int GetSourceID() { return m_uiSourceID; }
+    unsigned int GetTargetID() { return m_uiTargetID; }
     bool ReloadModelFromBase();                     // 0x004efd50: working name
     void SetPlacement(ReferencePlacement* pPlacement);   // 0x004e75b0: working name
     void Delete();                                  // 0x004e95a0: working name

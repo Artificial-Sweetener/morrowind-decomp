@@ -27,7 +27,7 @@ static inline ReferenceList* GetReferenceList(Cell* pCell, int iList) {
 void ExteriorCellData::Unload() {
     if (m_iLoadingState) {
         m_iLoadingState = 5;
-        g_pDataHandler->m_acUnknownB50C[0] = 1;
+        g_pDataHandler->m_bUpdateGridString = true;
         if (m_pCell) {
             m_pCell->PurgeMapTextures(0);
             int i;
@@ -58,7 +58,7 @@ void ExteriorCellData::Unload() {
             if (pPicks && g_pDataHandler->m_pWorldPickObjectRoot) g_pDataHandler->m_pWorldPickObjectRoot->DetachChild(pPicks);
         }
         m_iLoadingState = 0;
-        g_pDataHandler->m_acUnknownB50C[0] = 1;
+        g_pDataHandler->m_bUpdateGridString = true;
     }
     if (m_pLandRenderData) m_pLandRenderData->SetLand(0);
     m_pCell = 0;

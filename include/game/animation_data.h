@@ -82,6 +82,9 @@ public:
     // bRotate, and without the height if bFlat. False without a model.
     bool GetMovementDelta(NiPoint3* pResult, bool bRotate, bool bFlat);   // 0x00470400: working name
 
+    float GetMovementSpeed() { return m_fMovementSpeed; }
+    float GetWeaponSpeed() { return m_fWeaponSpeed; }
+    unsigned char GetCurrentGroup(int iBodyPart) { return m_acCurrentAnimGroup[iBodyPart]; }
     float GetLipsyncLevel();                 // 0x0050f560: m_fLipsyncLevel
     // -1 stops lip movement.
     void SetLipsyncLevel(float fLevel);      // 0x004706a0

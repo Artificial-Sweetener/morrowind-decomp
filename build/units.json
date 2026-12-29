@@ -121113,6 +121113,16 @@
       ]
     },
     {
+      "source": "src/game/script_execute.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005028a0",
+          "name": "?Execute@Script@@QAEXPAVReference@@PAVScriptVariables@@PAVDialogueInfo@@0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [

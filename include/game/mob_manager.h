@@ -92,6 +92,8 @@ class MobManager {
 public:
     MobManager();                         // 0x00563240
     MobilePlayer* GetMobilePlayer();      // 0x00563cc0
+    void ResetConstantVelocities();       // 0x00563990: the process manager's
+    void ClampAllActors();                // 0x00563cf0: the same; working name
     void UpdatePlayerCamera();            // 0x00563ce0: working name
     ProcessManager* GetProcessManager();  // 0x0050f920: m_pProcessManager
     void AddPlayerAsCollider();           // 0x00563640

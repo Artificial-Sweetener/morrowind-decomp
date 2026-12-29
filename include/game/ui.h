@@ -511,6 +511,8 @@ public:
     bool IsHudVisible();                    // 0x00596840
     void HideAllMenus();                    // 0x005966f0: HideCursor, called on the controller
     void SetStatsMenuEnabled(bool bEnabled);       // 0x005969b0
+    unsigned int GetGameplayFlags() { return m_uiGameplayFlags; }   // GAMEPLAY_FLAG_*
+    void RunMenuTest(const char* pcNumber);        // 0x0064dbb0: the console's MenuTest; working name
     void SetMagicMenuEnabled(bool bEnabled);       // 0x00596a90
     void SetMapMenuEnabled(bool bEnabled);         // 0x00596b70
 

@@ -198,7 +198,7 @@ void CollisionResolver::ClampWalking(MobileActor* pActor, bool bAnyHeight) {   /
     }
     if (bAnyHeight || bClamp) {
         if (fHeight == -FLT_MAX) {
-            if (!g_pDataHandler->m_bUnknownB4DD || pActor != g_pWorldController->GetMobilePlayer()) {
+            if (!g_pDataHandler->m_bCellTestRunning || pActor != g_pWorldController->GetMobilePlayer()) {
                 Cell* pCell = g_pDataHandler->GetCurrentCell();
                 const char* pcActor = pActor->m_pReference->m_pBaseObject->GetObjectID();
                 DebugTrace("Attempt to force a clamp on \"%s\" in \"%s\" to nothing! Setting objHeight to %.2f.",

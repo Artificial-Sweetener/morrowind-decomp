@@ -55,6 +55,6 @@ void DataHandler::ClearBackgroundLoadGrid() {
             m_apBackgroundLoadExteriorCellData[i * 5 + j]->m_iLoadingState = 0;
         }
     }
-    m_acUnknownB50C[0] = 1;
+    m_bUpdateGridString = true;
     for (int k = 0; k < m_iExteriorCellDataBufferSize; k++) m_pExteriorCellDataBuffer[k].SetLand(0);
 }

@@ -5,6 +5,7 @@
 #include <mw/common.h>
 #include <game/load_screen_manager.h>
 
+class NiNode;
 class Reference;
 
 class Game {
@@ -76,7 +77,17 @@ public:
     unsigned char m_ucVolumeFootsteps;       // +0x53
     float m_fMusicVolume;                    // +0x54
     unsigned char m_ucUnknown58;             // +0x58: passed to AudioController::SetUnknown18
-    char m_pad059[0xE4 - 0x59];              // MWSE Game; not declared yet
+    char m_pad059[0x94 - 0x59];              // MWSE Game; not declared yet
+    class TreeWindow* m_pSceneGraphWindow;   // +0x94: ShowScenegraph's
+    char m_pad098[0xAC - 0x98];
+    NiNode* m_pDebugRoot;                   // +0xAC: the debug text
+    class NiWireframeProperty* m_pWireframeProperty;   // +0xB0
+    char m_pad0B4[0xB8 - 0xB4];
+    NiNode* m_pGridString;                  // +0xB8: ToggleGrid's
+    NiNode* m_pCollideString;               // +0xBC: ToggleCollisionGrid's
+    char m_pad0C0[0xC8 - 0xC0];
+    NiNode* m_pTextureString;               // +0xC8
+    char m_pad0CC[0xE4 - 0xCC];
     void* m_pPlayerTargetPick;               // +0xE4: NiPick
     Reference* m_pPlayerTarget;              // +0xE8
     Reference* m_pTooltipTarget;             // +0xEC

@@ -22,7 +22,7 @@ int ResolveAssetPath(const char* pcPath, char* pcFound);   // 0x0047a960
 //
 // The last two arguments are never read. Without a path the screen goes black.
 void LoadScreenManager::ShowSplash(const char* pcPath, bool bUnknown2, bool bUnknown3) {
-    if (g_pDataHandler && g_pDataHandler->m_bUnknownB4DD) return;
+    if (g_pDataHandler && g_pDataHandler->m_bCellTestRunning) return;
     StopMovie(true);
     m_bSplashAfterMovie = false;
     if (m_iState == LOAD_SCREEN_SPLASH) {

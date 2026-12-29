@@ -62,9 +62,9 @@ void DataHandler::PrepareGridAroundCell(Cell* pCell) {
         m_bBackgroundThreadRunning = true;
         m_pCriticalSection->Leave();
         ResumeThread(m_hBackgroundThread);
-        m_acUnknownB50C[0] = 1;
+        m_bUpdateGridString = true;
         return;
     }
     m_pCriticalSection->Leave();
-    m_acUnknownB50C[0] = 1;
+    m_bUpdateGridString = true;
 }
