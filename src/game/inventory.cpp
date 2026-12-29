@@ -3,11 +3,24 @@
 #include <string.h>
 #include <game/actor.h>
 #include <game/apparatus.h>
+#include <game/creature.h>
+#include <game/inventory_data.h>
 #include <game/item_data.h>
 #include <game/misc_item.h>
+#include <game/mobile.h>
 #include <game/reference.h>
 #include <game/tes3_file.h>
+#include <game/ui.h>
 #include <game/weapon.h>
+#include <game/world_controller.h>
+
+enum {
+    GMST_fSoulGemMult = 0x40C,
+    GMST_sSoultrapSuccess = 0x36B
+};
+
+// Assign the filled gem to its inventory tile, splitting a stack if needed.
+void UI_UpdateSoulGemTile(BaseObject* pObject, ItemData* pData);   // 0x005d23b0
 
 // Deleted objects weigh nothing; restocking counts are negative.
 float Inventory::CalculateContainedWeight() {
@@ -232,4 +245,79 @@ void RemoveItemDataFromStack(ItemStack* pStack, ItemData* pItemData, bool bDelet
         }
     }
     if (bDelete) delete pItemData;
+}
+
+// A gem without a soul has the unset charge (-1.0f) in this union.
+// If the stack has more gems than instance records, the next slot is free.
+static inline void FindEmptyGem(ItemStack* pStack, unsigned int& uiIndex) {
+    ItemDataArray* pArray = pStack->m_pVariables;
+    if (pArray) {
+        for (unsigned int i = 0; i < pArray->m_uiSize; i++) {
+            ItemData* pData = pArray->m_pData[i];
+            if (pData->m_iSoul == (int)0xBF800000) {
+                uiIndex = i;
+                return;
+            }
+            uiIndex = pArray->m_uiSize < (unsigned int)abs(pStack->m_iCount) ? pArray->m_uiSize : -1;
+        }
+    } else uiIndex = 0;
+}
+
+// This accessor changes which parts of AddFirstEmpty VC6 inlines at each site.
+static inline unsigned int GetGemDataCount(ItemDataArray* pArray) {
+    return pArray->m_uiSize;
+}
+
+bool Inventory::TrapSoul(MobileActor* pVictim) {
+    bool bSuccess = false;
+    if (pVictim->IsDyingOrDeadAnim()) {
+        ItemStack* pBest = 0;
+        int iBestCapacity = -1;
+        unsigned int uiBestIndex = 0;
+        CreatureData* pStats = &((CreatureInstance*)pVictim->GetActorBase())->m_pCreature->m_kData;
+        int iSoul = pStats->m_iSoul;
+        IteratedList::Node* p = m_kItemStacks.GetFirst();
+        if (p) {
+            for (; p; p = m_kItemStacks.GetNext()) {
+                ItemStack* pStack = (ItemStack*)p->m_pData;
+                unsigned int uiIndex = 0;
+                if (IsSoulGem(pStack->m_pObject)) {
+                    FindEmptyGem(pStack, uiIndex);
+                    if (uiIndex == -1) continue;
+                    int iCapacity = (int)g_pWorldController->GetFloatGameSetting(GMST_fSoulGemMult)
+                        * pStack->m_pObject->GetValue();
+                    if ((iBestCapacity < 0 || iCapacity < iBestCapacity) && iCapacity >= iSoul) {
+                        pBest = pStack;
+                        iBestCapacity = iCapacity;
+                        uiBestIndex = uiIndex;
+                    }
+                }
+            }
+            if (pBest) {
+                ItemData* pData = 0;
+                if (!pBest->m_pVariables) {
+                    pData = new ItemData;
+                    pBest->m_pVariables = new ItemDataArray;
+                    pBest->m_pVariables->AddFirstEmpty(pData);
+                } else if (uiBestIndex >= GetGemDataCount(pBest->m_pVariables)) {
+                    pData = new ItemData;
+                    pBest->m_pVariables->AddFirstEmpty(pData);
+                } else {
+                    pData = pBest->m_pVariables->m_pData[uiBestIndex];
+                }
+
+                Actor* pActor = pVictim->GetActorBase();
+                if (pActor->IsActorInstance()) pData->m_iSoul = (int)pActor->GetBaseActor();
+                else pData->m_iSoul = (int)pActor;
+                UI_UpdateSoulGemTile(pBest->m_pObject, pData);
+                g_pWorldController->m_pInventoryData->ClearIcons(TILE_TYPE_INVENTORY);
+                g_pWorldController->m_pInventoryData->AddInventoryItems(this, TILE_TYPE_INVENTORY);
+                UI_UpdateInventoryTiles();
+                UI_UpdateInventoryWindowTitle();
+                bSuccess = true;
+                UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sSoultrapSuccess), 0, true);
+            } else return false;
+        }
+    }
+    return bSuccess;
 }
