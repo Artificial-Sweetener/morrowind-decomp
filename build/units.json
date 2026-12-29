@@ -2983,6 +2983,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_offhand.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052d5b0",
+          "name": "?UpdateOffhand@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_actor_drowning.cpp",
       "module": "game",
       "functions": [

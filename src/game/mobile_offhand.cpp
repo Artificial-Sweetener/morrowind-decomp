@@ -2,6 +2,7 @@
 #include <float.h>
 #include <game/anim_group.h>
 #include <game/actor.h>
+#include <game/armor.h>
 #include <game/mobile.h>
 #include <game/reference.h>
 #include <game/weapon.h>
@@ -11,7 +12,7 @@ static inline Actor* GetOwnActor(Reference* pReference) {
 }
 
 static inline void ReadyShield(MobileActor* pMobile) {
-    pMobile->m_pReadiedShield = GetOwnActor(pMobile->m_pReference)->GetEquippedArmorBySlot(8);
+    pMobile->m_pReadiedShield = GetOwnActor(pMobile->m_pReference)->GetEquippedArmorBySlot(ARMOR_SLOT_SHIELD);
     if (pMobile->m_pReadiedShield) pMobile->m_pReference->UpdateEquippedModel();
 }
 
@@ -24,38 +25,34 @@ static inline void ReadyLight(MobileActor* pMobile) {
     if (pLight) pMobile->m_pReference->UpdateEquippedModel();
 }
 
-static inline bool HasFlag(unsigned int uiFlags, int iBit) {
-    return (uiFlags >> iBit) & 1;
-}
-
 static inline bool TakesShield(EquipmentStack* pWeapon) {
     unsigned char ucGroup = g_aucWeaponTypeAnimationGroups[((Weapon*)pWeapon->m_pObject)->m_cWeaponType];
     return ucGroup >= ANIM_GROUP_THROW_WEAPON && ucGroup <= ANIM_GROUP_WEAPON_ONE_HAND;
 }
 
-// NOT MATCHING YET (0x0052d5b0): the original keeps the block that clears the
-// shield after the weapon test; VC6 puts ours after the spell test (349 bytes
-// against 341).
+static inline void ClearShield(MobileActor* pMobile) {
+    pMobile->m_pReadiedShield = 0;
+    pMobile->m_pReference->UpdateShield();
+}
+
 void MobileActor::UpdateOffhand() {
-    if (HasFlag(m_uiActorFlags, 13)) {
-        if (!m_pReadiedWeapon || !TakesShield(m_pReadiedWeapon)) {
-            m_pReadiedShield = 0;
-            m_pReference->UpdateShield();
-            return;
+    if (GetFlagWeaponDrawn()) {
+        // Keeping the null test separate lets VC6 share the first shield reset
+        // with the incompatible weapon and readied spell paths.
+        if (!m_pReadiedWeapon) {
+            ClearShield(this);
+        } else if (TakesShield(m_pReadiedWeapon)) {
+            if (!m_pReadiedShield) {
+                ReadyShield(this);
+                if (!m_pReadiedShield && !m_pTorchSlot) ReadyLight(this);
+            }
+        } else {
+            ClearShield(this);
         }
-        if (!m_pReadiedShield) {
-            ReadyShield(this);
-            if (!m_pReadiedShield && !m_pTorchSlot) ReadyLight(this);
-        }
-    } else {
-        if (HasFlag(m_uiActorFlags, 14)) {
-            m_pReadiedShield = 0;
-            m_pReference->UpdateShield();
-            return;
-        }
-        if (!m_pTorchSlot) {
-            ReadyLight(this);
-            if (!m_pTorchSlot && !m_pReadiedShield) ReadyShield(this);
-        }
+    } else if (GetFlagSpellReadied()) {
+        ClearShield(this);
+    } else if (!m_pTorchSlot) {
+        ReadyLight(this);
+        if (!m_pTorchSlot && !m_pReadiedShield) ReadyShield(this);
     }
 }
