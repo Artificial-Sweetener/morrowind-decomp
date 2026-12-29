@@ -120439,6 +120439,10 @@
           "name": "?CloneNewModelWithBodyParts@NPC@@UAEPAVNiNode@@PAVReference@@@Z"
         },
         {
+          "address": "0x004d9e10",
+          "name": "?SetupBodyParts@NPCInstance@@QAE_NPAVReference@@@Z"
+        },
+        {
           "address": "0x004da0f0",
           "name": "?CloneNewModelWithBodyParts@NPCInstance@@UAEPAVNiNode@@PAVReference@@@Z"
         }
