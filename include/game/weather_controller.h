@@ -43,7 +43,9 @@ struct Moon {
     char m_pad18[0x3C - 0x18];
     float m_fDailyIncrement;               // +0x3C: hours it rises later each day
     float m_fSpeed;                        // +0x40
-    char m_pad44[0x4C - 0x44];
+    char m_pad44[0x4A - 0x44];
+    bool m_bRed;                           // +0x4A: Secunda is, during a blood moon; working name
+    char m_pad4B;
     int m_iPhase;                          // +0x4C: 0-7
     char m_pad50[0x15C - 0x50];
 };

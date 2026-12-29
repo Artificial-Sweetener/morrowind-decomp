@@ -38,6 +38,7 @@ class WaterController;
 // MWSE ObjectMapContainer: a NetImmerse hash map from id to object.
 class ObjectMapContainer {
 public:
+    ObjectMapContainer(int iSize);          // 0x00481c60
     ~ObjectMapContainer();                  // 0x00481d10
     void Add(const char* pcID, BaseObject* pObject);   // 0x00481d80
     void Remove(const char* pcID);          // 0x00481e10
@@ -52,6 +53,7 @@ public:
 // fields in m_pObjects.
 class NonDynamicData {
 public:
+    NonDynamicData();                                          // 0x004b7900
     ~NonDynamicData();                                         // 0x004b7f70
     bool IsSavingOrLoading() { return m_bIsSavingOrLoading; }
     StlList* GetGameFiles() { return m_pGameFiles; }
@@ -105,7 +107,7 @@ public:
     Dialogue* FindDialogue(const char* pcID);                  // 0x004ba8d0
     // Topics already known by id are not added again.
     void AddDialogue(Dialogue* pDialogue);                     // 0x004ba8f0
-    void SaveObjectRecord(BaseObject* pObject, int i);             // writes the object's record
+    void SaveObjectRecord(BaseObject* pObject, bool bToMaster);    // writes the object's record
     Cell* GetCellByIndex(unsigned int uiIndex);                // 0x004ba950
     Cell* GetCellByName(const char* pcName);                   // 0x004ba9b0
     // Marks every exterior cell whose name starts with pcName.
@@ -178,8 +180,9 @@ public:
     // Opens a save game and checks its masters, asking the player whether to go
     // on when they are missing or changed; 0 when it is not to be loaded.
     TES3File* OpenSaveGame(const char* pcFileName);            // 0x004c4530: working name
-    // Writes every changed record to the save game. Working name.
-    int WriteRecords(int iUnknown1, int iUnknown2);            // 0x004bbc30
+    // Writes every changed record to the save game, or with bToMaster every
+    // record to a master file. Working name.
+    int WriteRecords(int iUnused, bool bToMaster);             // 0x004bbc30
     // Working names for the four below.
     // Unloads a cell's models, path grid nodes and map image; false for a
     // deleted cell.
@@ -194,7 +197,7 @@ public:
     // object, and loads the enchantment of equipment.
     bool RevertObject(Object* pObject);                        // 0x004ba470
 
-    int m_iActiveModCount;                         // +0x0000
+    unsigned int m_uiActiveModCount;               // +0x0000
     TES3File* m_pSaveGameDuringLoadSave;           // +0x0004
     TES3File* m_pLastLoadedOrSavedGame;            // +0x0008
     ReferenceList* m_pObjects;                     // +0x000C: every Object, linked like references

@@ -3029,3 +3029,36 @@ everywhere, so look at the structure with registers and slots masked first.
 - **`tes3_file.h`, `debug.h` and `game_setting_ids.h` are as sensitive as `data_handler.h`**: two
   or three new names in them changed `BodyPart::CreateNode` and `SpellEffectOpen`. Names that one
   file needs are declared in that file.
+
+## Lessons from round 238 (loading and saving)
+
+- **A run of calls that each clean up the stack** (`add esp,4` after every call instead of one
+  for all) can mean that the function takes `...`: with `LogProgramFlow(const char*, ...)` the
+  whole of `NonDynamicData::WriteRecords` fell into place. Look at the called function for
+  `vsprintf`.
+- **Registers used in an odd order around a call through a stand-in**: check the calling
+  convention first. `LoadGameInGame` declared `__stdcall` hid that it is a method, and
+  `UI_OnDeathMessageAnswer` (0x005fb5c0), parked for that, matched once it was called as one.
+- **A `static` file variable is not the same as a global.** No other file can change it, so
+  VC6 keeps it in a register over calls. All functions that use such a variable belong in one
+  file: `ConstructObject` and `LoadRecords` share `s_pLoadingCell`.
+- **The first function of a file gets its ending copied to an early `return`**; with any function
+  before it the returns share one ending (`LoadGameInGame`, `LoadGameMainMenu`).
+- **Step to the next node on both ways out of a loop body.** `if (!changed) { p = Next(p);
+  continue; } ...; p = Next(p);` is merged into the same code as a `for`, but the node is used
+  more often and gets its register first (the cells in `WriteRecords`).
+- **One variable for a value that is computed again and again** (`iPercent` for the loading bar)
+  gets the first stack slot; a new one in each inline copy goes behind the others.
+- **The depth of an inline getter decides the order of a long sum.** `GetGlobalCount(this)`, which
+  calls `GetCount(m_pGlobals)`, is added after the plain `GetCount` calls. The order of the terms
+  in the source and splitting the sum into statements changed nothing.
+- **Clear a member list through a helper that takes the pointer by reference**
+  (`IteratedList*& rpList`) when the original loads the member again for each node; by value it
+  stays in a register (`DataLoader::Clear`).
+- **How deep a helper is nested decides which calls stay calls.** If a small function that should
+  be called is inlined, put the lines around it in a named helper (`DataLoader::Clear`,
+  `DataLoader::LoadBaseAnimations`).
+- **`NiPoint3 kPoint; kPoint = x;` is not `NiPoint3 kPoint = x;`**: the first keeps the point in
+  memory (`LoadActiveFiles`, `LoadGameInGame`).
+- **A float copied with `fld`/`fstp` instead of an integer register** has a float local or an
+  inline setter in between (`fHoursRemaining` in `WriteRecords`, `SetEntry` for a matrix).

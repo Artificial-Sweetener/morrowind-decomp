@@ -2,6 +2,7 @@
 // working names.
 #include <string.h>
 #include <game/data_handler.h>
+#include <game/data_loader.h>
 #include <game/game.h>
 #include <game/string_buffer.h>
 #include <game/tes3_file.h>
@@ -26,10 +27,6 @@ struct SaveFileEntry {
     char m_szFileName[260];                         // +0x0C
 };
 
-struct SaveGameData {
-    bool LoadGame(const char* pcFileName);              // 0x004c4800: working name
-};
-
 int __cdecl UI_GetMessageBoxButton();               // 0x005f2160
 
 bool UI_LoadChosenSave() {   // 0x005dd4f0
@@ -47,7 +44,7 @@ bool UI_LoadChosenSave() {   // 0x005dd4f0
                 pLoad->PerformLayout(1);
                 UI_HideOptionsMenu();
                 g_pGame->RenderNextFrame(0);
-                if (((SaveGameData*)g_pDataHandler->m_pNonDynamicData)->LoadGame(pFile->m_szFileName)) {
+                if (((DataLoader*)g_pDataHandler->m_pNonDynamicData)->LoadGameInGame(pFile->m_szFileName)) {
                     Element* pList = UI_FindMenu(g_idMenuLoad);
                     if (pList) {
                         Element* pPane = WidgetScrollPane_GetContentPane(pList->FindChild(g_idMenuLoad_SaveScroll));

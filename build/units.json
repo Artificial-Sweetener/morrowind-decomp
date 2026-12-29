@@ -3642,6 +3642,10 @@
           "name": "?GetGameFile@NonDynamicData@@QAEPAVTES3File@@PBD@Z"
         },
         {
+          "address": "0x004bd3b0",
+          "name": "?LoadRecords@DataLoader@@QAEHPAVTES3File@@_NPAVIteratedList@@@Z"
+        },
+        {
           "address": "0x004c1980",
           "name": "?IsSourcelessObject@NonDynamicData@@QAE_NPAVBaseObject@@@Z"
         },
@@ -121709,8 +121713,102 @@
           "name": "?SaveGame@NonDynamicData@@QAE_NPBD0@Z"
         },
         {
+          "address": "0x004c4800",
+          "name": "?LoadGameInGame@DataLoader@@QAE_NPBD@Z"
+        },
+        {
+          "address": "0x004c4eb0",
+          "name": "?LoadGameMainMenu@DataLoader@@QAE_NPBD@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_constructor.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b7900",
+          "name": "??0NonDynamicData@@QAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_clear.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b8270",
+          "name": "?Clear@DataLoader@@QAEHXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_load_files.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004bb1d0",
+          "name": "?LoadActiveFiles@DataLoader@@QAEHXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_write_records.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004bbc30",
+          "name": "?WriteRecords@NonDynamicData@@QAEHH_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_built_in.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c1c00",
+          "name": "?CreateBuiltInObjects@DataLoader@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_base_animations.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c27c0",
+          "name": "?LoadBaseAnimations@DataLoader@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_open_save_game.cpp",
+      "module": "game",
+      "functions": [
+        {
           "address": "0x004c4530",
           "name": "?OpenSaveGame@NonDynamicData@@QAEPAVTES3File@@PBD@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/program_flow.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00477fa0",
+          "name": "?LogProgramFlow@@YAXPBDZZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_open_game_menu.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005fb5c0",
+          "name": "?UI_OnDeathMessageAnswer@@YA_NXZ"
         }
       ]
     },
