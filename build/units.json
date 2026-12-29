@@ -126865,6 +126865,16 @@
       ]
     },
     {
+      "source": "src/game/menu_journal_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d59d0",
+          "name": "?UI_BuildJournalMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_journal_clicks.cpp",
       "module": "game",
       "functions": [
