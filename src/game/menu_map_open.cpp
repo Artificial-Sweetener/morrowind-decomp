@@ -43,9 +43,6 @@ static inline void SetUpNewMap(Element* pMenu) {
     pMenu->SetEventHandler((unsigned short)g_idPartDragMenu_on_resizing, (void*)UI_MapMenuUpdateEvent);
 }
 
-// NOT MATCHING YET (0x005e95a0): 3 bytes short; the original cleans up the stack
-// separately after creating the menu and after the content check, ours merges the two.
-// Exact with Visual C++ 6 Service Pack 5's compiler, from this same source.
 void UI_OpenMapMenu() {   // 0x005e95a0
     Element* pMenu = UI_FindMenu(g_idMenuMap);
     if (!pMenu) {

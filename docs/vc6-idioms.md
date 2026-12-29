@@ -2734,27 +2734,32 @@ destructors too, where a `delete` comes before the members are let go.
   loop }`) is two assignments in the source; one before the `if` is not split
   (`GetSerialForTarget`, 0x004555b0).
 
-## Code that only Service Pack 5's compiler gives
+## What Service Pack 5 changes
 
-Some functions differ from the release compiler's output in ways no source change
-removes, and come out exact, from the same source, with the compiler of Visual C++ 6
-Service Pack 5. Seen so far:
+The project builds with Service Pack 5 (see `toolchain.md`). Notes written before
+December 2026 were tested with the original release, which differs in these ways:
 
 - An iterator that a call returns through a hidden pointer is read from the caller's
-  own copy (`mov eax,[esp+N]`), where the release compiler reads it through the
-  pointer (`mov eax,[eax]`): `RetireMagicCastedByActor` (0x00454ec0),
-  `ClearSpellEffect` (0x004556c0), `GetSerialForItem` (0x004554e0).
-- `cmp eax,[edi+0xc]` for a loop's end, where the release compiler loads the end into
-  a register first: `ProcessInstances` (0x00455290).
-
+  own copy (`mov eax,[esp+N]`); the release compiler reads it through the pointer
+  (`mov eax,[eax]`): `RetireMagicCastedByActor` (0x00454ec0), `ClearSpellEffect`
+  (0x004556c0), `GetSerialForItem` (0x004554e0).
+- `cmp eax,[edi+0xc]` for a loop's end; the release compiler loads the end into a
+  register first: `ProcessInstances` (0x00455290).
 - `eax`, `ecx` and `edx` rotated, or two saved registers swapped, in code that is
   otherwise the same: `AIPackageTravel::Update` (0x005349b0), `AIPath::Follow`
   (0x00546370), `Element::RemoveProperty` (0x00582a70).
-- The stack cleaned up after one more call than the release compiler does it:
-  `UI_OpenMapMenu` (0x005e95a0).
+- The stack is cleaned up after each call of a run of calls; the release compiler
+  joins the cleanups: `UI_OpenMapMenu` (0x005e95a0).
 
-The notes of the functions concerned say so. A parked function whose only difference
-is one of these is not worth more variants.
+A parked function whose note names one of these is worth another try.
+
+- **Every inline function that returns a value moves the next scratch register on by
+  one** (`eax`, `ecx`, `edx`, `eax`...). A block that is right except that these
+  three are rotated has an accessor too many or too few before it. A setter, or an
+  accessor that only returns a global, does not count.
+- **In `[base+index]` the operand whose variable was used first becomes the index.**
+  A pointer declared and set at the top of the function gives `[eax+edi]` where one
+  declared next to the loop gives `[edi+eax]` (`executeScriptOpCode`, 0x00505770).
 
 ## Lessons from the dialogue menu
 

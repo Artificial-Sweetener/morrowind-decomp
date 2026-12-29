@@ -10,11 +10,6 @@ void MobileActor::SetFacing(float fFacing) {
         m_pActorAnimationController->VirtualSlot0C();
 }
 
-// NOT MATCHING YET (0x00524ca0): 116 bytes against 95. The original has
-// GetRotation write straight into the caller's result; ours goes through a
-// temporary. With an empty destructor on NiMatrix3 it writes in place, but VC6
-// then also counts the constructed result on the stack (106 bytes).
-// Exact with Visual C++ 6 Service Pack 5's compiler, from this same source.
 NiMatrix3 MobileActor::GetOrientation() {
     if (IsActiveInline() && !IsDyingOrDeadAnim() && m_pActorAnimationController)
         return m_pActorAnimationController->GetRotation();

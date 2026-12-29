@@ -71,11 +71,6 @@ void AIPackageWander::ChooseIdle() {   // 0x00533be0
     }
 }
 
-// NOT MATCHING YET (0x00535250): 8 bytes. The original saves edi one
-// instruction later, which rotates eax and edx for the rest of the block. Tried
-// early return and nesting, setters for each store, the path in a local and
-// other ways to take the first point off (about 1300 variants).
-// Exact with Visual C++ 6 Service Pack 5's compiler, from this same source.
 void AIPackageEscort::ChooseDestination() {
     if (m_bMoving) return;
     if (m_pPath) {

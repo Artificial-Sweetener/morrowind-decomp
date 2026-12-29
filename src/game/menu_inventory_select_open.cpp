@@ -20,17 +20,8 @@ void __cdecl UI_IsConsoleEvent();                        // 0x0058f790
 // Fills the menu with the items to choose from; returns how many there are.
 int UI_FillInventorySelectMenu();                        // 0x005d3e70: working name
 
-// NOT MATCHING YET (0x005d35b0): 579 bytes against 582; only the menu
-// creation's argument is popped differently: the original pops it on its own
-// (add esp,4) while loading the next call's arguments, ours merges it into
-// that call's add esp,0x18. UI_OpenRestMenu (0x00610170) has the same
-// difference. Tried: the creator through an inline wrapper, its result in a
-// second local, the creator and UI_RestoreSavedLayout declared variadic, and the scroll
-// pane id in a local, and the setup call through an inline wrapper or in its
-// own block. TES3_ShowScrollMenu (0x006138a0) pops the same way.
 // Opens the menu on pObject's inventory; pfnPicked runs when an item is
 // chosen. With nothing to choose the menu closes again and says so.
-// Exact with Visual C++ 6 Service Pack 5's compiler, from this same source.
 void __cdecl TES3_UI_showInventorySelectMenu(void* pObject, void (*pfnPicked)(), const char* pcTitle) {   // 0x005d35b0
     Element* pMenu = UI_FindMenu(g_idMenuInventorySelect);
     if (!pMenu) {

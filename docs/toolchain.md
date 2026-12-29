@@ -1,11 +1,20 @@
-# Toolchain: Visual C++ 6.0
+# Toolchain: Visual C++ 6.0, Service Pack 5
 
 ## Why VC6
 
 `Morrowind.exe` 1.6.1820 was linked with linker version 6.0 and imports the VC6 runtime DLLs (`MSVCRT.dll`, `MSVCP60.dll`). Byte-identical output needs the same compiler.
 
-The game code matches with **VC6 12.00.8168** (the original release, no service pack) and **`/O2 /Ob2 /G6 /GX /MD`**: `/Ob2` (inline any suitable function) and `/G6` (Pentium Pro scheduling) were confirmed by the Statistic class, where both change the generated code. Third-party libraries were built differently: most linked libjpeg units match **Visual C++ .NET 2002 (VC7.0, 13.00.9466)**, zlib 1.1.3 matches **Visual C++ .NET 2003 (VC7.1, 13.10.3077)** exactly (see [zlib.md](zlib.md) and [libjpeg.md](libjpeg.md)).
+The game code matches with **VC6 Service Pack 5** (`CL.EXE` 12.00.8804, `C2.DLL` 12.0.8966) and **`/O2 /Ob2 /G6 /GX /MD`**: `/Ob2` (inline any suitable function) and `/G6` (Pentium Pro scheduling) were confirmed by the Statistic class, where both change the generated code. Third-party libraries were built differently: most linked libjpeg units match **Visual C++ .NET 2002 (VC7.0, 13.00.9466)**, zlib 1.1.3 matches **Visual C++ .NET 2003 (VC7.1, 13.10.3077)** exactly (see [zlib.md](zlib.md) and [libjpeg.md](libjpeg.md)).
 The exe carries no Rich header, so the compiler build cannot be read from the file.
+
+### Why Service Pack 5
+
+Until December 2026 this project used the original release (12.00.8168). It gives most of the game code, but not all:
+
+* Every function that matched with the release compiler also matches with Service Pack 5, a few of them after a small change to the source.
+* `Script::Execute` (0x005028a0, 11,558 bytes) and 17 smaller functions match with Service Pack 5 only, from the same source. In `Script::Execute` the original cleans up the stack after each of 42 `ConsolePrintf` calls in a row; the release compiler joins those cleanups whatever the source looks like.
+
+Other service packs have not been ruled out. The differences are described in [vc6-idioms.md](vc6-idioms.md), under "What Service Pack 5 changes". With the release compiler a full build reports mismatches: check the version that `get_vc6.py` prints, or run `CL.EXE` without arguments.
 
 ## Getting the compiler
 
@@ -21,11 +30,13 @@ With the media in hand, one command extracts just the compiler, checks it under 
 
 ```sh
 python3 tools/get_vc6.py /path/to/VS6_disc1.iso ~/vc6       # or a mounted disc / installed folder
-python3 tools/get_vc6.py --service-pack vs6sp5.exe ~/vc6    # optional: apply a service pack you have
+python3 tools/get_vc6.py --service-pack vs6sp5.exe ~/vc6    # apply Service Pack 5
 export MW_MSVC_ROOT=~/vc6/VC98
 ```
 
-It copies only `VC98/Bin`, `Include` and `Lib`, plus `MSPDB60.DLL` next to `CL.EXE`.
+The service pack is needed as well: `vs6sp5.exe`, or the Service Pack 5 disc that came with later copies and MSDN subscriptions. The second command lays its compiler files over the ones from the disc. To keep the release compiler too, copy the folder first and apply the service pack to the copy.
+
+The tool copies only `VC98/Bin`, `Include` and `Lib`, plus `MSPDB60.DLL` next to `CL.EXE`.
 If your disc stores the files compressed, install with its `SETUP.EXE` under Wine (`WINEPREFIX=~/.wine-vc6 wine SETUP.EXE`) and run the tool on the installed folder.
 
 ## Running under Wine (Linux and macOS)

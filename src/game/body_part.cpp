@@ -6,6 +6,7 @@
 #include <string.h>
 #include <game/body_part.h>
 #include <game/object_type.h>
+#include <game/string_buffer.h>
 #include <game/body_part_manager.h>
 #include <game/texture_effect.h>
 #include <game/util.h>
@@ -21,7 +22,6 @@
 #include <game/node_properties.h>
 #include <game/node_queries.h>
 #include <game/node_skin.h>
-#include <game/string_buffer.h>
 #include <game/tes3_file.h>
 #include <game/world_controller.h>
 #include <ni/NiClasses.h>

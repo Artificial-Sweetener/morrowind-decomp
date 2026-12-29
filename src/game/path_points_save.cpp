@@ -7,10 +7,6 @@
 // As many points as fit into a string buffer; the rest are not saved.
 enum { SAVED_POINTS_SIZE = 0x1000, MAX_SAVED_POINTS = SAVED_POINTS_SIZE / sizeof(NiPoint3) };
 
-// NOT MATCHING YET (0x00576aa0): 13 bytes differ, all of them ebx and ebp the
-// other way round (the list and the buffer). Tried other loops, counters and
-// null checks, a const list, and the buffer as char*.
-// Exact with Visual C++ 6 Service Pack 5's compiler, from this same source.
 void SavePathPoints(TES3File* pFile, std::list<NiPoint3>* pPoints) {   // 0x00576aa0
     if (!pPoints) return;
     unsigned int uiCount = pPoints->size();
