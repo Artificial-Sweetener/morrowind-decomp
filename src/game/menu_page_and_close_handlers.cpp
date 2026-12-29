@@ -1,6 +1,7 @@
 // Small menu handlers: page turning, closing, message answers, an option
 // toggle, an event dispatcher and the skills menu refresh. Function and member names are working names unless a header
 // already has them.
+#include <game/debug.h>
 #include <game/ui.h>
 
 extern "C" __declspec(dllimport) int __stdcall WritePrivateProfileStringA(const char* pcSection,
@@ -128,7 +129,6 @@ struct ActorRoot {
     ActorRecords* m_pRecords;
 };
 extern ActorRoot* g_pActorRoot;                 // 0x007c67e0
-void __cdecl DebugTrace(...);                   // 0x006e9a00: compiled to a bare ret
 void __cdecl LeaveServiceMode(int iUnknown);    // 0x00595270
 
 bool UI_CloseServiceMenu() {                    // 0x0062eb40

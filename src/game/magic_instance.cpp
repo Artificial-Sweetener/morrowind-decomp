@@ -24,8 +24,6 @@ MagicSourceInstance* MagicInstanceController::GetInstanceFromSerial(unsigned int
     return 0;
 }
 
-// NOT MATCHING YET (0x00454df0): exact with Visual C++ 6 Service Pack 5's compiler; the release
-// one reads the iterator find returns through the returned pointer, not from its own copy.
 void MagicInstanceController::RetireItemConstantEffect(ItemData* pItemData) {   // 0x00454df0
     MagicSourceInstance* pSource = GetInstanceFromSerial(GetSerialForItem(pItemData, 0));
     while (pSource) {
@@ -37,8 +35,6 @@ void MagicInstanceController::RetireItemConstantEffect(ItemData* pItemData) {   
     }
 }
 
-// NOT MATCHING YET (0x00454ec0): exact with Visual C++ 6 Service Pack 5's compiler; the release
-// one reads the iterator find returns through the returned pointer, not from its own copy.
 void MagicInstanceController::RetireMagicCastedByActor(Reference* pActor) {   // 0x00454ec0
     MagicSourceInstance* pSource = GetInstanceFromSerial(GetSerialForReference(pActor, 0));
     while (pSource) {
@@ -101,8 +97,6 @@ static inline bool HasCorprus(Spell* pSpell) {
 }
 
 // Corprus is a blight that a cure for blight leaves alone.
-// NOT MATCHING YET (0x004556c0): exact with Visual C++ 6 Service Pack 5's compiler; the release
-// one reads the iterator find returns through the returned pointer, not from its own copy.
 void MagicInstanceController::ClearSpellEffect(Reference* pReference, int iCastType, unsigned int uiChance, bool bRemoveSpell) {   // 0x004556c0
     if (!pReference->GetAttachedMobileObject() || !pReference->GetAttachedMobileObject()->IsActor()) return;
     MobileActor* pMobile = (MobileActor*)pReference->GetAttachedMobileObject();

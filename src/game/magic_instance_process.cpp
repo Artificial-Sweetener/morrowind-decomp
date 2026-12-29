@@ -15,8 +15,6 @@ void MagicInstanceController::ProcessHour() {   // 0x00455240
     }
 }
 
-// NOT MATCHING YET (0x00455290): exact with Visual C++ 6 Service Pack 5's compiler; the release
-// one loads the end of the map into a register for the comparison.
 void MagicInstanceController::ProcessInstances(float fDeltaTime) {   // 0x00455290
     if (m_bFlagNoProcess) return;
     SerialMap::iterator it;

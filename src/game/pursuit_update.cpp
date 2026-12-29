@@ -59,7 +59,7 @@ PursuitData::PursuitData(MobileActor* pActor, MobileActor* pQuarry, bool bMayUse
 }
 
 static inline void TakeNextPoint(PursuitData* pPursuit) {
-    pPursuit->m_kDestination = GetFirstPoint(pPursuit->m_kPath);
+    pPursuit->m_kDestination = pPursuit->m_kPath.front();
     pPursuit->m_kPath.pop_front();
     pPursuit->m_pActor->m_kActionData.m_kWalkDestination = pPursuit->m_kDestination;
     pPursuit->m_bHasDestination = true;

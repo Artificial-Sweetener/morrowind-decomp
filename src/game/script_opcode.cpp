@@ -226,10 +226,9 @@ static inline float GetFloatParam(int i) {
 
 // The inline budget runs out in Move: the helpers inlined up to there are
 // called out of line after it.
-// iWeather is set at the top although only ModRegion uses it: the compiler
-// numbers variables by their first use, and in an indexed address the one
-// with the lower number becomes the index, so this gives ModRegion's
-// [buffer+iWeather] instead of [i+buffer].
+// iWeather and pWanderConfig are set at the top although only ModRegion and
+// AIWander use them: the compiler numbers variables by their first use, and in
+// an indexed address the one with the lower number becomes the index.
 float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseObject* pObjectParam) {
     float fResult = 0.0f;
     int iWeather = 0;
@@ -238,6 +237,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     MobileNPC* pMobileNPC = 0;
     ItemData* pItemData = 0;
     AIConfig* pAIConfig = 0;
+    AIWanderConfig* pWanderConfig = 0;
     char* pcBuffer = g_kThreadSafeStringBuffer.Get();
     char* pcSecondaryBuffer = g_kThreadSafeStringBuffer.GetSecondary();
     int i;
@@ -2313,20 +2313,20 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     }
     case 0x10F9: {   // 0x0050a93d
         // AIWander
-        AIWanderConfig* pConfig = new AIWanderConfig;
-        pConfig->m_iType = 2;
-        pConfig->m_sDistance = (short)g_kScriptParamPosition.x;
-        pConfig->m_ucDuration = (unsigned char)g_kScriptParamPosition.y;
-        pConfig->m_ucTimeOfDay = (unsigned char)g_kScriptParamPosition.z;
-        pConfig->m_bReset = DAT_007ceba8 != 0;
-        memset(pConfig->m_aucIdles, 0, sizeof(pConfig->m_aucIdles));
+        pWanderConfig = new AIWanderConfig;
+        pWanderConfig->m_iType = 2;
+        pWanderConfig->m_sDistance = (short)g_kScriptParamPosition.x;
+        pWanderConfig->m_ucDuration = (unsigned char)g_kScriptParamPosition.y;
+        pWanderConfig->m_ucTimeOfDay = (unsigned char)g_kScriptParamPosition.z;
+        pWanderConfig->m_bReset = DAT_007ceba8 != 0;
+        memset(pWanderConfig->m_aucIdles, 0, sizeof(pWanderConfig->m_aucIdles));
         for (i = 0; i < g_iScriptMessageButtonCount; i++) {
-            pConfig->m_aucIdles[i] = (unsigned char)(int)g_apcScriptMessageButtons[i];
+            pWanderConfig->m_aucIdles[i] = (unsigned char)(int)g_apcScriptMessageButtons[i];
         }
         Actor* pActor = (Actor*)DAT_007cebec->GetPlacement()->m_pBaseObject;
         int iType = pActor->m_kObjectType.Get();
         if (iType != OBJECT_TYPE_CREATURE && iType != OBJECT_TYPE_NPC) break;
-        pActor->SetAIPackage((int)pConfig, DAT_007cebec);
+        pActor->SetAIPackage((int)pWanderConfig, DAT_007cebec);
         break;
     }
     case 0x10FA: {   // 0x0050a9f6

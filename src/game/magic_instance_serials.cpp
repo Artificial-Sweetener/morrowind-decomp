@@ -24,8 +24,6 @@ unsigned int MagicInstanceController::GetSerialForReference(Reference* pCaster, 
     return 0;
 }
 
-// NOT MATCHING YET (0x004554e0): exact with Visual C++ 6 Service Pack 5's compiler; the release
-// one reads the iterator find returns through the returned pointer, not from its own copy.
 unsigned int MagicInstanceController::GetSerialForItem(ItemData* pItemData, unsigned int uiPrevious) {   // 0x004554e0
     ItemMap::iterator it;
     it = m_mapItemDataToSerial.find(pItemData);

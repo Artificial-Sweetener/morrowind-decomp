@@ -2509,8 +2509,20 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00454df0",
+          "name": "?RetireItemConstantEffect@MagicInstanceController@@QAEXPAVItemData@@@Z"
+        },
+        {
+          "address": "0x00454ec0",
+          "name": "?RetireMagicCastedByActor@MagicInstanceController@@QAEXPAVReference@@@Z"
+        },
+        {
           "address": "0x004553b0",
           "name": "?GetInstanceFromSerial@MagicInstanceController@@QAEPAVMagicSourceInstance@@I@Z"
+        },
+        {
+          "address": "0x004556c0",
+          "name": "?ClearSpellEffect@MagicInstanceController@@QAEXPAVReference@@HI_N@Z"
         },
         {
           "address": "0x00456290",
@@ -5192,6 +5204,10 @@
         {
           "address": "0x00581400",
           "name": "?SetAutoHeight@Element@@QAEX_N@Z"
+        },
+        {
+          "address": "0x00582a70",
+          "name": "?RemoveProperty@Element@@QAEXF@Z"
         },
         {
           "address": "0x00582ad0",
@@ -118473,6 +118489,10 @@
           "name": "?ChooseDestination@AIPackageWander@@QAEXXZ"
         },
         {
+          "address": "0x00535250",
+          "name": "?ChooseDestination@AIPackageEscort@@QAEXXZ"
+        },
+        {
           "address": "0x00535a20",
           "name": "?ChooseDestination@AIPackageFollow@@QAEXXZ"
         }
@@ -119007,6 +119027,10 @@
           "name": "?Remove@VFXManager@@QAEXPAUVisualEffect@@@Z"
         },
         {
+          "address": "0x00468ea0",
+          "name": "?RemoveForReference@VFXManager@@QAEXPAVReference@@@Z"
+        },
+        {
           "address": "0x00469040",
           "name": "?RemoveFromAVObject@VFXManager@@QAEXPAVNiAVObject@@@Z"
         },
@@ -119239,6 +119263,10 @@
           "name": "?SetBounds@AIPath@@QAEXPAVCell@@@Z"
         },
         {
+          "address": "0x00546370",
+          "name": "?Follow@AIPath@@QAEXXZ"
+        },
+        {
           "address": "0x005464e0",
           "name": "?WalkToNextPoint@AIPath@@QAEXPAVNiPoint3@@@Z"
         }
@@ -119251,6 +119279,10 @@
         {
           "address": "0x00524c50",
           "name": "?SetFacing@MobileActor@@UAEXM@Z"
+        },
+        {
+          "address": "0x00524ca0",
+          "name": "?GetOrientation@MobileActor@@UAE?AVNiMatrix3@@XZ"
         },
         {
           "address": "0x005265a0",
@@ -120607,6 +120639,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004554e0",
+          "name": "?GetSerialForItem@MagicInstanceController@@QAEIPAVItemData@@I@Z"
+        },
+        {
           "address": "0x004555b0",
           "name": "?GetSerialForTarget@MagicInstanceController@@QAEIPAVMobileActor@@I@Z"
         },
@@ -120627,6 +120663,10 @@
         {
           "address": "0x00455240",
           "name": "?ProcessHour@MagicInstanceController@@QAEXXZ"
+        },
+        {
+          "address": "0x00455290",
+          "name": "?ProcessInstances@MagicInstanceController@@QAEXM@Z"
         },
         {
           "address": "0x00455a80",
@@ -121043,9 +121083,43 @@
       ]
     },
     {
+      "source": "src/game/menu_inventory_select_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d35b0",
+          "name": "?TES3_UI_showInventorySelectMenu@@YAXPAXP6AXXZPBD@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_map_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e95a0",
+          "name": "?UI_OpenMapMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/path_points_save.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00576aa0",
+          "name": "?SavePathPoints@@YAXPAVTES3File@@PAV?$list@VNiPoint3@@V?$allocator@VNiPoint3@@@std@@@std@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00537d40",
+          "name": "?WeighSpellsWithEffect@CombatSession@@QAEMF@Z"
+        },
         {
           "address": "0x00537e50",
           "name": "?WeighSpellsCuring@CombatSession@@QAEMUActiveMagicEffect@@@Z"
@@ -122759,6 +122833,10 @@
           "name": "?Update@AIPackageWander@@UAEXXZ"
         },
         {
+          "address": "0x005349b0",
+          "name": "?Update@AIPackageTravel@@UAEXXZ"
+        },
+        {
           "address": "0x00535330",
           "name": "?Update@AIPackageEscort@@UAEXXZ"
         },
@@ -123831,6 +123909,14 @@
         {
           "address": "0x00546e50",
           "name": "?insert@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAE?AViterator@12@V312@ABVPathSearchNode@@@Z"
+        },
+        {
+          "address": "0x00546eb0",
+          "name": "?erase@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAE?AViterator@12@V312@@Z"
+        },
+        {
+          "address": "0x00546f90",
+          "name": "?erase@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAE?AViterator@12@V312@0@Z"
         },
         {
           "address": "0x00547090",

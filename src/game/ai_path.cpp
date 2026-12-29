@@ -127,12 +127,6 @@ void AIPath::WalkToNextPoint(NiPoint3* pPoint) {   // 0x005464e0
     }
 }
 
-// NOT MATCHING YET (0x00546370): 4 bytes differ. Where pop_front makes its
-// iterator, the original loads the first node into edx and the iterator's
-// address into eax; ours has the two the other way round. pop_front by helper
-// or reference, erase(begin()), and all mixes of getters for the flags were
-// tried.
-// Exact with Visual C++ 6 Service Pack 5's compiler, from this same source.
 void AIPath::Follow() {
     if (!m_bStarted) {
         if (!m_bFinished) {

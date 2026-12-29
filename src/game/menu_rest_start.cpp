@@ -1,6 +1,7 @@
 // Starting to sleep or wait from the rest menu: the menu goes, the game is
 // auto-saved and the screen fades. Function names are working names.
 #include <game/data_handler.h>
+#include <game/debug.h>
 #include <game/fader.h>
 #include <game/game.h>
 #include <game/global_variable.h>
@@ -16,7 +17,6 @@ extern UI_ID g_idMenuRestWait_hours;                // 0x007d5a5c
 extern char g_acAutoSaveName[0x64];                 // 0x007d5aa4: working name
 extern bool g_bAutoSaveNameRead;                    // 0x007d5bbc: working name
 extern char g_acUnknown7D5C44[];                    // 0x007d5c44
-void DebugTrace(...);                               // 0x006e9a00
 void __cdecl UI_ShowTimePassMenu(int bSleep);              // 0x00634b90
 
 int __cdecl UI_HoursUntilHealed();                  // 0x0060f900: working name
