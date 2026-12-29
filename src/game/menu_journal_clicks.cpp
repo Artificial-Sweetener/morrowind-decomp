@@ -1,8 +1,10 @@
 // The journal's topic link. Function names are working names.
 #include <game/audio_controller.h>
 #include <game/data_handler.h>
+#include <game/dialogue.h>
 #include <game/iterated_list.h>
 #include <game/mouse_controller.h>
+#include <game/quest.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
 
@@ -40,8 +42,8 @@ extern bool g_bJournalShowingTopic;                 // 0x007d3e24: working name
 bool __cdecl UI_ScrollStepEvent(Element* pSource, int iA, int iB, int iC, Element* pLast);   // 0x00649bb0
 void __cdecl ShowBookPage(Element* pMenu, int iPage, int iUnknown);   // 0x005ad6f0
 int __cdecl GetGameLanguage();                      // 0x004678f0: working name
-void __cdecl UI_BuildJournalTopicText(const char* pcTopic);     // 0x005d67e0
-void __cdecl UI_BuildJournalQuestText(const char* pcQuest);     // 0x005d84d0
+void __cdecl UI_BuildJournalTopicText(Dialogue* pTopic);     // 0x005d67e0
+void __cdecl UI_BuildJournalQuestText(Quest* pQuest);     // 0x005d84d0
 void __cdecl UI_LayOutBookText(int iA, int iB);          // 0x005aca60
 void __cdecl UI_SplitBookPages(int iA);                  // 0x005ad340
 void UI_ShowJournalTopicLetters();                                // 0x005d76e0
@@ -157,7 +159,7 @@ void __cdecl UI_JournalOpenTopic(const char* pcTopic) {   // 0x005d6650
         pPressed->SetVisible(true);
         if (g_iJournalSavedPage == -1) g_iJournalSavedPage = g_iBookPage;
         g_iBookPage = 0;
-        UI_BuildJournalTopicText(pcTopic);
+        UI_BuildJournalTopicText((Dialogue*)pcTopic);
         UI_LayOutBookText(g_iJournalTopicPage, 0);
         UI_SplitBookPages(1);
         pMenu->TimingUpdate();
@@ -249,7 +251,7 @@ void __cdecl UI_JournalOpenQuest(const char* pcQuest) {   // 0x005d8360
         pPressed->SetVisible(true);
         if (g_iJournalSavedPage == -1) g_iJournalSavedPage = g_iBookPage;
         g_iBookPage = 0;
-        UI_BuildJournalQuestText(pcQuest);
+        UI_BuildJournalQuestText((Quest*)pcQuest);
         UI_LayOutBookText(g_iJournalTopicPage, 0);
         UI_SplitBookPages(1);
         pMenu->TimingUpdate();
