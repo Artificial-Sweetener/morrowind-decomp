@@ -3790,7 +3790,6 @@
     "??0Node@StlList@@QAE@XZ": "0x004d3fa0",
     "?ReleaseObjectRoots@Cell@@QAEX_N@Z": "0x004e2480",
     "?ReleaseNodes@PathGrid@@QAEX_N@Z": "0x004f44a0",
-    "?Show@PathGrid@@QAEXXZ": "0x004f4560",
     "?g_apcAnimationGroupNames@@3PAPBDA": "0x0078a970",
     "?g_aapcAnimationActionNames@@3PAY07PBDA": "0x0078abc8",
     "?g_aiAnimGroupAttackKind@@3PAHA": "0x0078b0a8",
@@ -3909,6 +3908,10 @@
     "??0SplashController@@QAE@XZ": "0x0054b390",
     "?TurnToward@ActorAnimationController@@QAE_NPAVNiPoint3@@0_N@Z": "0x0053ed30",
     "?ChooseWanderTarget@AIPackageWander@@QAEXXZ": "0x00533d00",
-    "?g_aiCounterEffects@@3PAY04HA": "0x00787950"
+    "?g_aiCounterEffects@@3PAY04HA": "0x00787950",
+    "?HasShapes@Landscape@@QAE_NXZ": "0x004cbbc0",
+    "?Show@PathGridNode@@QAEXPAVNiNode@@_N@Z": "0x004f32b0",
+    "?SetAtGrow@GrowingMapArray@@QAEXIABQAVTextureMap@@@Z": "0x004cf0b0",
+    "??_7VertexColorProperty@@6B@": "0x007464f8"
   }
 }

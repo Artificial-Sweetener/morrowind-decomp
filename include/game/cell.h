@@ -265,6 +265,7 @@ struct MapNote {
 struct PathGridNode {
     ~PathGridNode();                                  // 0x004f30c0
     void Hide();                                      // 0x004f31a0: takes its scene node away
+    void Show(NiNode* pParent, bool bShowConnections); // 0x004f32b0: working name
     void SetNodeName(int iIndex);                     // 0x004f3240: names the scene nodes, for the editor
     // Relative to the cell. Returns pResult. Working name.
     class NiPoint3* GetPosition(class NiPoint3* pResult) const;   // 0x004f3120
