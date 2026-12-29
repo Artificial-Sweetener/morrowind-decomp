@@ -2503,7 +2503,7 @@
     "?AddItemCount@Inventory@@QAEHPAVMobileActor@@PAVBaseObject@@HH@Z": "0x00497cd0",
     "?g_kPlayerWeapons@@3VIteratedList@@A": "0x007d3b30",
     "?g_akGoldPiles@@3PAUGoldPile@@A": "0x00791c58",
-    "?UI_UpdateContainerContents@@YAXH@Z": "0x005e3070",
+    "?UI_ShowMagicItemHelp@@YA_NPAVElement@@HHH0@Z": "0x005e4f60",
     "?AddItemByReference@Inventory@@QAEPAVItemData@@PAVMobileActor@@PAVReference@@PAH@Z": "0x00497bc0",
     "?GetBarterActor@@YAPAVMobileActor@@XZ": "0x005bfea0",
     "?_Destroy@?$vector@PAVElement@@V?$allocator@PAVElement@@@std@@@std@@IAEXPAPAVElement@@0@Z": "0x0058d230",
