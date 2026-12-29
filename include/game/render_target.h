@@ -7,6 +7,7 @@
 #include <game/d3d8_view.h>
 #include <game/iterated_list.h>
 #include <game/render_properties.h>
+#include <game/screen_polygon.h>
 #include <game/texture.h>
 #include <game/world_controller.h>
 #include <mw/common.h>
@@ -19,6 +20,13 @@ struct RenderedTexturePointer : public NiPointer<RenderedTexture> {
 
 class WorldControllerRenderTarget : public WorldControllerRenderCamera {
 public:
+    WorldControllerRenderTarget();                                                    // 0x0042d1e0
+    virtual ~WorldControllerRenderTarget();                                           // 0x0042d2a0
+    virtual void Release();                                                           // 0x0042dda0
+    void Clear();                                                                     // 0x0042d410
+    NiPointer<NiNode>& GetSceneRoot() { return m_spRoot; }
+    void SetScene(NiNode* pScene);                                                    // 0x0042ed30: null for m_spRoot
+    void Draw(bool bSkipReadback);                                                    // 0x0042e320
     void SetView(const RenderView* pView, int iSize);                                 // 0x0042eb30: working name
     // Copies a texture to memory; null for this target's own. MWSE names.
     D3DLockedRect* LockRenderTarget(NiPointer<RenderedTexture> spTexture);            // 0x0042f3f0
@@ -46,7 +54,7 @@ public:
     NiPointer<RenderedTexture> m_spRenderedTexture;  // +0x2C
     NiPointer<SourceTexture> m_spReadbackTexture;    // +0x30
     NiPointer<RenderedTexture> GetRenderedTexture(); // 0x0042eb10 (folded)
-    int m_iUnknown34;                                // +0x34
+    NiNode* m_pOtherScene;                           // +0x34: drawn in place of m_spRoot unless it is null
     unsigned int m_uiRendererWidth;                  // +0x38
     unsigned int m_uiRendererHeight;                 // +0x3C
     int m_iWidth;                                    // +0x40
@@ -55,8 +63,11 @@ public:
     NiPointer<ZBufferProperty> m_spZBuffer;          // +0x4C
     Direct3DSurface* m_pMemorySurface;               // +0x50: set while locked
     Direct3DSurface* m_pTextureSurface;              // +0x54
-    int m_aiUnknown58[4];                            // +0x58
-    void* m_pScreenPolygon;                          // +0x68
+    NiPointer<NiRefObject> m_spSorter;               // +0x58: the renderer's while this is drawn
+    bool m_bMap;                                     // +0x5C: the map's target, not the inventory's
+    NiPointer<NiRefObject> m_spLight;                // +0x60
+    void* m_pUnknown64;                              // +0x64
+    NiPointer<ScreenPolygon> m_spFogSquare;          // +0x68
     bool m_bPickingReady;                            // +0x6C
     unsigned char* m_pucPickPixels;                  // +0x70
     IteratedList* m_pSavedMaterials;                 // +0x74: what the parts have otherwise

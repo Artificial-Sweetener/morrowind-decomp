@@ -57,10 +57,11 @@ extern short g_asDaysInMonth[];           // 0x00775e3e
 // What a camera draws to. Working name.
 struct RenderView {
     NiRenderer* m_pRenderer;                 // +0x00
-    int m_aiUnknown04[2];                    // +0x04
+    NiCamera* m_pCamera;                     // +0x04: null to have one made
+    NiNode* m_pSceneRoot;                    // +0x08: null to have one made
     int m_iWidth;                            // +0x0C
     int m_iHeight;                           // +0x10
-    int m_iUnknown14;                        // +0x14
+    bool m_bCreateCamera;                    // +0x14: makes a camera when there is none
 };
 
 // A camera and the scene it renders (MWSE WorldControllerRenderCamera). The
@@ -75,21 +76,27 @@ struct WorldControllerRenderCamera {
         unsigned int m_uiViewportWidth;      // +0x14
         unsigned int m_uiViewportHeight;     // +0x18
 
+        CameraData();                        // 0x004044d0
+        ~CameraData();                       // 0x00404570
         NiPointer<NiCamera> GetCamera();     // 0x00430f70 (folded)
         void UpdateFrustum();                // 0x00404960
         void SetFOV(float fDegrees);         // 0x0050f8c0 (MWSE name)
     };
+    WorldControllerRenderCamera();           // 0x00432e60
     virtual void CreateSceneRoot();          // 0x00: 0x00433260
-    virtual void Virtual04();                // 0x04: 0x00433320
-    virtual void Virtual08();                // 0x08
-    virtual void Virtual0C();                // 0x0C: 0x00433030
+    virtual void CreateCameraRoot(const RenderView* pView);   // 0x04: 0x00433320
+    virtual ~WorldControllerRenderCamera();  // 0x08: 0x00432f10
+    virtual void Initialize(const RenderView* pView);         // 0x0C: 0x00433030
     virtual void SetView(const RenderView* pView);   // 0x10: 0x00433810
+    virtual void Release();                  // 0x14: 0x004331b0
 
     NiRenderer* m_pRenderer;                 // +0x04
     NiPointer<NiNode> m_spRoot;              // +0x08
     NiPointer<NiNode> m_spCameraRoot;        // +0x0C
     CameraData m_kCameraData;                // +0x10
 
+    // Puts the camera's branch last, so that it is drawn after the scene.
+    void MoveCameraRootToEnd();              // 0x00433610
     NiRenderer* GetRenderer() { return m_pRenderer; }
     CameraData* GetCameraData();             // 0x004c9560: &m_kCameraData
 };
