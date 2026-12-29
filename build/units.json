@@ -1425,6 +1425,10 @@
           "name": "?ResetResponses@Dialogue@@QAEXXZ"
         },
         {
+          "address": "0x004b2f00",
+          "name": "?CollectTopics@@YAHPAVMobileObject@@PAVIteratedList@@@Z"
+        },
+        {
           "address": "0x004b30f0",
           "name": "?HasBeenHeard@Dialogue@@QAE_NXZ"
         },
@@ -121179,6 +121183,16 @@
       ]
     },
     {
+      "source": "src/game/menu_topic_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00635fa0",
+          "name": "?UI_OpenTopicMenu@@YAXH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [
@@ -124663,6 +124677,18 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0065ed60",
+          "name": "?SetRenderState@RenderStateCache@@QAEXHK_N@Z"
+        },
+        {
+          "address": "0x0065eda0",
+          "name": "?SetPixelShader@RenderStateCache@@QAEXK_N@Z"
+        },
+        {
+          "address": "0x0065ede0",
+          "name": "?SetTextureStageState@RenderStateCache@@QAEXHHK_N@Z"
+        },
+        {
           "address": "0x0065ee30",
           "name": "?RestoreTextureStageState@RenderStateCache@@QAEXHH@Z"
         },
@@ -125515,6 +125541,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00610170",
+          "name": "?UI_OpenRestMenu@@YAXH@Z"
+        },
+        {
           "address": "0x0061eb20",
           "name": "?UI_SpellmakingPickSkill@@YA_NPAVElement@@@Z"
         },
@@ -125535,6 +125565,10 @@
         {
           "address": "0x005f2090",
           "name": "?UI_MessageButtonClick@@YA_NPAVElement@@HHHH@Z"
+        },
+        {
+          "address": "0x005f4830",
+          "name": "?UI_SaveLastMenu@@YAXPAVElement@@@Z"
         }
       ]
     },

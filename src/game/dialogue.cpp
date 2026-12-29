@@ -134,12 +134,12 @@ void StripHyperlinkMarks(char* pcText) {
     }
 }
 
-// NOT MATCHING YET (0x004b2f00): the topic list and the actor are swapped
-// between ebx and ebp. Tried: a player local, a reference local, a function
-// scope dialogue pointer and two forms of the clearing loop.
-int CollectTopics(MobileObject* pActor, IteratedList* pTopics) {
+// Fills the list with the topics the player knows that the actor has an answer to.
+// Returns their number.
+int CollectTopics(MobileObject* pActor, IteratedList* pTopics) {   // 0x004b2f00
     while (pTopics->m_uiCount) pTopics->RemoveNode(pTopics->GetFirst());
-    IteratedList* pList = g_pWorldController->GetMobilePlayer()->m_pDialogueList;
+    MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer();
+    IteratedList* pList = pPlayer->m_pDialogueList;
     for (IteratedList::Node* pNode = pList->GetFirst(); pNode; pNode = pList->GetNext()) {
         Dialogue* pDialogue = (Dialogue*)pNode->m_pData;
         if (pDialogue->GetFilteredInfo(pActor->m_pReference, pActor->m_pReference, false)) pTopics->AddTail(pDialogue);

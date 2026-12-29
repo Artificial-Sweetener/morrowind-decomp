@@ -2761,6 +2761,19 @@ A parked function whose note names one of these is worth another try.
   A pointer declared and set at the top of the function gives `[eax+edi]` where one
   declared next to the loop gives `[edi+eax]` (`executeScriptOpCode`, 0x00505770).
 
+- **A result that gets its own local is used up before the next argument is pushed.**
+  `f(p->Get(id), 0)` pushes the 0 before the inner call. With `Element* pPane =
+  p->Get(id); f(pPane, 0);` it is pushed after it, and the inner call's stack is
+  cleaned up on its own (`UI_OpenTopicMenu`, 0x00635fa0; `UI_SaveLastMenu`,
+  0x005f4830). A local for the object at the start of a pointer chain can also decide
+  which saved registers the rest of the function gets (`CollectTopics`, 0x004b2f00).
+- **Write "remember the old value, then set the new one" as one small method.** With the
+  two stores in the caller, the old and new value are loaded in the wrong order
+  (`RenderStateCache::SetRenderState`, 0x0065ed60).
+- **Bytes that differ while the instructions look the same are a wrong constant.** The
+  comparison lists it as `literal-bad`: `UI_OpenRestMenu` (0x00610170) tested the
+  character generation state for 0 instead of -1.
+
 ## Lessons from the dialogue menu
 
 - **Small inline property setters keep `vector::insert` a call.** With

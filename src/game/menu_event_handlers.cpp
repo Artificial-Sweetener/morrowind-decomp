@@ -86,13 +86,12 @@ bool __cdecl UI_MessageButtonClick(Element* pElement, int iA, int iEvent, int iC
     return true;
 }
 
-// NOT MATCHING YET (0x005f4830): one byte; the original loads the world
-// controller through eax before the last call. Tried locals and a bool return.
 void __cdecl UI_SaveLastMenu(Element* pElement) {   // 0x005f4830
     char* pcText = g_kThreadSafeStringBuffer.Get();
     PropertyKey kLast;
     kLast.m_id = g_idMenuMulti_last_menu;
-    sprintf(pcText, "%i", pElement->GetProperty(kLast, 1, 0, 0).m_iInteger);
+    int iLastMenu = pElement->GetProperty(kLast, 1, 0, 0).m_iInteger;
+    sprintf(pcText, "%i", iLastMenu);
     WritePrivateProfileStringA("MenuStates", "LastMenuUpWas", pcText, ".\\Morrowind.ini");
     ((MenuCursor*)g_pWorldController->m_pMenuController)->UI_ShowCursorAndRestoreMenus();
 }
