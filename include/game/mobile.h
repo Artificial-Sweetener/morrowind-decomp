@@ -768,6 +768,7 @@ public:
     // Working name.
     void UpdateHeldBreath(float fDeltaTime);                   // 0x005298e0
     bool CanBreathe();                                         // 0x005299f0: working name
+    bool Persuade(int iRoll, int iAction);                      // 0x00529d10 (MWSE persuade)
     void DriftWhileSwimming();                                 // 0x00528870: working name
     void DriftWhileFlying();                                   // 0x00528c10: working name
     // Working name. Up to 511 units away along each axis, or by the active
