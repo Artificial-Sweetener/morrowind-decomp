@@ -4770,6 +4770,16 @@
       ]
     },
     {
+      "source": "src/game/create_animation_groups.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c3ae0",
+          "name": "?DeleteAnimationGroups@@YAXPAVAnimationGroup@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_opcode.cpp",
       "module": "game",
       "functions": [
@@ -6722,10 +6732,6 @@
         {
           "address": "0x00410740",
           "name": "?RemoveByTarget@KeyedListOwnerB@@QAEXH@Z"
-        },
-        {
-          "address": "0x004928c0",
-          "name": "?Append@ChainNode@@QAEXPAU1@@Z"
         },
         {
           "address": "0x004f3140",
@@ -119485,8 +119491,36 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004927f0",
+          "name": "??0AnimationGroup@@QAE@E@Z"
+        },
+        {
+          "address": "0x00492880",
+          "name": "??1AnimationGroup@@UAE@XZ"
+        },
+        {
+          "address": "0x004928c0",
+          "name": "?Append@AnimationGroup@@QAEXPAV1@@Z"
+        },
+        {
+          "address": "0x004928f0",
+          "name": "?SetGroup@AnimationGroup@@QAEXE@Z"
+        },
+        {
+          "address": "0x00492980",
+          "name": "?SetSoundGenCount@AnimationGroup@@QAEXI@Z"
+        },
+        {
+          "address": "0x00492b20",
+          "name": "?SetSoundVolume@AnimationGroup@@QAEXIM@Z"
+        },
+        {
           "address": "0x00492b70",
           "name": "?CalculateTimes@AnimationGroup@@QAEXXZ"
+        },
+        {
+          "address": "0x00492c70",
+          "name": "?SetActionFrame@AnimationGroup@@QAE_NIH@Z"
         },
         {
           "address": "0x00492ce0",
@@ -120557,16 +120591,6 @@
         {
           "address": "0x004d32f0",
           "name": "?AttachLightToReference@@YAXPAVNiLight@@PAVReference@@HEH@Z"
-        }
-      ]
-    },
-    {
-      "source": "src/game/animation_group_delete.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x004c3ae0",
-          "name": "?DeleteAnimationGroups@@YAXPAVAnimationGroup@@@Z"
         }
       ]
     },

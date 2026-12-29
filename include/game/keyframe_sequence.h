@@ -9,6 +9,7 @@ class AnimationGroup;
 class NiAVObject;
 class NiKeyframeController;
 class NiNode;
+class NiRTTI;
 
 // An NiTArray that grows by itself. Working name.
 template <class T> struct SequenceArray {
@@ -18,6 +19,22 @@ template <class T> struct SequenceArray {
     unsigned int m_uiSize;                         // +0x0C
     unsigned int m_uiCount;                        // +0x10
     unsigned int m_uiGrowBy;                       // +0x14
+};
+
+// A note at a time of an animation, such as "Idle: Loop Start" or "Sound: ...".
+struct TextKey {
+    float m_fTime;                                 // +0x00: in seconds
+    char* m_pcText;                                // +0x04: may have several lines
+};
+
+// NiTextKeyExtraData.
+struct TextKeyData {
+    virtual ~TextKeyData();
+    virtual const NiRTTI* GetRTTI() const;
+
+    char m_pad04[0x14 - 4];
+    unsigned int m_uiKeyCount;                     // +0x14
+    TextKey* m_pKeys;                              // +0x18
 };
 
 class KeyframeSequence {
@@ -32,13 +49,19 @@ public:
     int m_iFileNumber;                             // +0x08
     SequenceArray<char*> m_kBoneNames;             // +0x0C
     SequenceArray<NiKeyframeController*> m_kControllers;   // +0x24: in the order of the names
-    char m_pad3C[0xC0 - 0x3C];
+    TextKeyData* m_pTextKeys;                      // +0x3C
+    char m_pad40[0xC0 - 0x40];
 };
 MW_ASSERT_OFFSET(KeyframeSequence, m_kControllers, 0x24);
+MW_ASSERT_OFFSET(KeyframeSequence, m_pTextKeys, 0x3C);
 MW_ASSERT_SIZE(KeyframeSequence, 0xC0);
 
 // Working name.
 KeyframeSequence* CopySequence(KeyframeSequence* pSequence, int iUnknown);   // 0x0070fbf0
+
+// Makes the animation groups that a sequence's notes describe and returns
+// their number. Working name.
+int CreateAnimationGroups(KeyframeSequence* pSequence, const char* pcPath, AnimationGroup** ppGroups);   // 0x004c30f0
 
 class KeyframeManager {
 public:

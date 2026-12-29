@@ -21,9 +21,6 @@ extern char g_acStreamError[];       // 0x007ddd58: working name
 void SetTexturePath(const char* pcPath);   // 0x006c4b30: working name
 // Reads a sequence from a .kf file; null if it cannot. Working name.
 KeyframeSequence* LoadKeyframeSequence(const char* pcPath, const char* pcName, int iUnused);   // 0x0070f8d0
-// Makes the animation groups described in a sequence's text keys and returns
-// their number. Working name.
-unsigned short CreateAnimationGroups(KeyframeSequence* pSequence, const char* pcPath, AnimationGroup** ppGroups);   // 0x004c30f0
 
 MeshHolder::~MeshHolder() {   // 0x004edb70
     m_spMesh = 0;
