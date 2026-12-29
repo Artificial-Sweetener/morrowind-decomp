@@ -3023,6 +3023,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_actor_can_fly.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005289d0",
+          "name": "?CanFlyAt@MobileActor@@QAE_NPBVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_offhand.cpp",
       "module": "game",
       "functions": [

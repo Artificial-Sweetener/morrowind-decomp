@@ -2619,6 +2619,9 @@ member again further down (0x004f1670).
   (`x = GetX() * f`) settles it. So does doing the whole product in a member that
   passes the parts on (`SetScaled(kPoint, f)`, `SetSum(kA, kB)`): the operands and
   the `lea` between them come out in the original's order.
+  Inside an inline function that returns a scaled point, call the getters on the
+  parameter itself: through a local reference to it the order changes for all
+  three parts (`MobileActor::CanFlyAt`, 0x005289d0).
 - **A chain of operators that return by value** (`(a + b) / t`, assigned through
   the out-of-line copy) is best written with operators declared on a type of the
   file's own, each with its address. The hidden results then get the right slots.

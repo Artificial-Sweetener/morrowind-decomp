@@ -2636,7 +2636,6 @@
     "?deallocate@?$allocator@VPathSearchNode@@@std@@QAEXPAXI@Z": "0x005471f0",
     "??0const_iterator@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAE@PAU_Node@12@@Z": "0x00547200",
     "??0iterator@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAE@PAU_Node@12@@Z": "0x00547200",
-    "?CanFlyAt@MobileActor@@QAE_NPBVNiPoint3@@@Z": "0x005289d0",
     "?_Ucopy@?$vector@IV?$allocator@I@std@@@std@@IAEPAIPBI0PAI@Z": "0x00421ed0",
     "?_Destroy@?$vector@IV?$allocator@I@std@@@std@@IAEXPAI0@Z": "0x0058d230",
     "?size@?$vector@IV?$allocator@I@std@@@std@@QBEIXZ": "0x00661120",
