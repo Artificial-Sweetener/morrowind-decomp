@@ -129,37 +129,32 @@ float MobileActor::GetFatigueTerm() {
     float fMax = g_pWorldController->GetFloatGameSetting(GMST_fFatigueBase);
     float fFraction = 1.0f - m_kFatigue.GetNormalized();
     float fTerm = fMax - g_pWorldController->GetFloatGameSetting(GMST_fFatigueMult) * fFraction;
-    if (fTerm < 0.0f) fTerm = 0.0f;
-    return fTerm;
+    return fTerm < 0.0f ? 0.0f : fTerm;
 }
 
-// NOT MATCHING YET (0x0052afd0): 2 bytes long; the formula and call order
-// match. Left: (1) the original packs its temporaries into the dead argument
-// slots in a different order from our locals; (2) the second fatigue term
-// is clamped with fstp st(0)/store 0 rather than fst; (3) the max-chance
-// clamp loads fChance first and keeps it (fld st(1); fcompp); (4) each
-// return is a bare setle al where ours zeroes a register first. Tried: four orders for the value term, a float-parameter helper, a
-// double literal, a two-step multiply (fixed the fimul), and lt/le/gt/ge
-// clamps with plain, ternary and flipped returns.
-bool MobileActor::Pickpocket(int iValue, MobileActor* pThief) {
+// The luck and agility terms use the same two variables for both actors.
+bool MobileActor::Pickpocket(int iValue, MobileActor* pThief) {   // 0x0052afd0
     float fThiefSneak = pThief->GetSkillValue(SKILL_SNEAK);
-    float fThiefLuck = pThief->m_akAttributes[ATTRIBUTE_LUCK].GetCurrent() * 0.1f;
-    float fThiefAgility = pThief->m_akAttributes[ATTRIBUTE_AGILITY].GetCurrent() * 0.2f;
-    float fThief = (fThiefSneak + fThiefAgility + fThiefLuck) * pThief->GetFatigueTerm();
+    float fLuck = pThief->m_akAttributes[ATTRIBUTE_LUCK].GetCurrent() * 0.1f;
+    float fAgility = pThief->m_akAttributes[ATTRIBUTE_AGILITY].GetCurrent() * 0.2f;
+    float fThief = (fThiefSneak + fAgility + fLuck) * pThief->GetFatigueTerm();
     float fSneak = GetSkillValue(SKILL_SNEAK);
-    float fLuck = m_akAttributes[ATTRIBUTE_LUCK].GetCurrent() * 0.1f;
-    float fAgility = m_akAttributes[ATTRIBUTE_AGILITY].GetCurrent() * 0.2f;
-    float fValueTerm = g_pWorldController->GetFloatGameSetting(GMST_fPickPocketMod) * 10.0f;
-    fValueTerm *= iValue;
+    fLuck = m_akAttributes[ATTRIBUTE_LUCK].GetCurrent() * 0.1f;
+    fAgility = m_akAttributes[ATTRIBUTE_AGILITY].GetCurrent() * 0.2f;
+    float fMod = g_pWorldController->GetFloatGameSetting(GMST_fPickPocketMod) * 10.0f;
+    float fValue = (float)iValue;
+    float fValueTerm = fMod * fValue;
     float fFatigue = GetFatigueTerm();
     int iRoll = TES3_Rand(0) % 100;
-    float fChance = fThief - (fValueTerm + fSneak + fLuck + fAgility) * fFatigue + fThief;
-    if (fThiefSneak / g_pWorldController->GetGameSettingValue(GMST_iPickMinChance) > fChance) {
-        return iRoll <= (int)(fThiefSneak / g_pWorldController->GetGameSettingValue(GMST_iPickMinChance));
+    float fChance = fThief - (fValueTerm + fSneak + fAgility + fLuck) * fFatigue + fThief;
+    float fResult = fChance;
+    if (fThiefSneak / g_pWorldController->GetGameSettingValue(GMST_iPickMinChance) > fResult) {
+        fResult = fThiefSneak / g_pWorldController->GetGameSettingValue(GMST_iPickMinChance);
+    } else if (fResult > g_pWorldController->GetGameSettingValue(GMST_iPickMaxChance)) {
+        fResult = g_pWorldController->GetGameSettingValue(GMST_iPickMaxChance);
     }
-    return iRoll <= (int)(fChance < g_pWorldController->GetGameSettingValue(GMST_iPickMaxChance) ? fChance : g_pWorldController->GetGameSettingValue(GMST_iPickMaxChance));
+    return iRoll <= (int)fResult ? true : false;
 }
-
 
 void MobileActor::ApplyJumpFatigueCost() {
     float fJumpBase = g_pWorldController->GetFloatGameSetting(GMST_fFatigueJumpBase);
