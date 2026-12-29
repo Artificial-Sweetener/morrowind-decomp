@@ -70,6 +70,8 @@ public:
     void CreateRipples(NiNode* pParent);      // 0x0051c9a0
     void CreateWaterNode();                   // 0x0051d790
 
+    void HideRipples();                       // 0x0051c440
+
     void DeleteRipples() {
         if (m_pRipples) {
             delete[] m_pRipples;

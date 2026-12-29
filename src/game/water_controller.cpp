@@ -213,3 +213,9 @@ void WaterController::SetRippleSpeed(Ripple* pRipple, float fScale, float fSpeed
         }
     }
 }
+
+void WaterController::HideRipples() {   // 0x0051c440
+    if (m_pRipples) {
+        for (unsigned int i = 0; i < m_uiMaxNumberRipples; i++) m_pRipples[i].m_spShape->SetAppCulled(true);
+    }
+}

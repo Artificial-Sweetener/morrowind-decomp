@@ -544,7 +544,7 @@ public:
     volatile bool m_bBackgroundThreadRunning;                       // +0xB511
     char m_acUnknownB512[2];                               // +0xB512
     int m_iUnknownB514;                                    // +0xB514
-    bool m_bUnknownB518;                                   // +0xB518: cleared when the thread resumes
+    volatile bool m_bBackgroundLoadCancelled;              // +0xB518: working name; cleared when the thread resumes
     char m_acUnknownB519[3];                               // +0xB519
     int m_iThreadSleepTime;                                // +0xB51C
     int m_iUnknownB520;                                    // +0xB520

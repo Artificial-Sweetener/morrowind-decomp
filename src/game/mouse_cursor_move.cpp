@@ -40,3 +40,8 @@ void MouseController::Move(int iDeltaX, int iDeltaY) {   // 0x00408820
     ((CursorNode*)(NiNode*)m_spCursorRoot)->m_kTranslate = *(NiPoint3*)&m_fCursorX;
     m_spCursorRoot->Update(0.0f, false, true);
 }
+
+void MouseController::DetachCarried() {   // 0x00408940
+    m_spCursorChildRoot->DetachChild(m_apCarried[0]);
+    m_apCarried[0] = 0;
+}

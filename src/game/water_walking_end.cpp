@@ -3,6 +3,8 @@
 #include <game/mobile.h>
 #include <game/ni_pick.h>
 #include <game/reference.h>
+#include <game/spell_effects.h>
+#include <game/ui.h>
 #include <game/water_controller.h>
 #include <game/world_controller.h>
 
@@ -44,6 +46,19 @@ bool CanEndWaterWalking(MobileActor* pMobile) {   // 0x00466a60
             if (kPick.m_kResults.m_uiESize > 0) bBlocked = true;
             if (pNode) pNode->SetAppCulled(false);
         }
+    }
+    return bBlocked;
+}
+
+static const int GMST_sMagicInvalidEffect = 0x5DA;
+
+// The resistance check of Water Walking. Tells the player why it does not work.
+// spell_effects.h still declares it without its parameters.
+bool CheckWaterWalking(MagicSourceInstance* pSource, MagicEffectInstance* pInstance) {   // 0x00466a10
+    MobileActor* pMobile = (MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject();
+    bool bBlocked = CanEndWaterWalking(pMobile);
+    if (bBlocked && pMobile == g_pWorldController->GetMobilePlayer()) {
+        UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sMagicInvalidEffect), 0, true);
     }
     return bBlocked;
 }

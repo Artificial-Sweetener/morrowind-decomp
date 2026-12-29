@@ -3,10 +3,13 @@
 #include <ni/NiPoint3.h>
 #include <float.h>
 
-// NOT MATCHING YET (0x0052e7a0): 6 bytes, the order of the first two
-// instructions. Tried: other positions for the state assignment, a member
-// initialiser and an inline setter.
-ActionData::ActionData() {
+static inline void CopyDirection(short* psTo, const short* psFrom) {
+    psTo[0] = psFrom[0];
+    psTo[1] = psFrom[1];
+    psTo[2] = psFrom[2];
+}
+
+ActionData::ActionData() {   // 0x0052e7a0
     m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
     m_ucAnimStateAttack = ATTACK_STATE_IDLE;
     m_ucBlockingState = 0;
@@ -30,9 +33,7 @@ ActionData::ActionData() {
     m_fSwingTimer = 0.0f;
     m_fPhysicalDamage = 0.0f;
     m_sCountAIPackages = -1;
-    m_asQuantizedHitAngle[0] = g_asZeroDirection[0];
-    m_asQuantizedHitAngle[1] = g_asZeroDirection[1];
-    m_asQuantizedHitAngle[2] = g_asZeroDirection[2];
+    CopyDirection(m_asQuantizedHitAngle, g_asZeroDirection);
     m_bAttackWasBlocked = false;
     m_kHomePosition.x = FLT_MAX;
     m_kHomePosition.y = 0.0f;

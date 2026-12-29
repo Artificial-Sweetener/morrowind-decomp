@@ -30,7 +30,7 @@ void DataHandler::WaitForBackgroundThread(int iMode, int iUnused) {
     int iCount = 0;
     int x, y;
     m_acUnknownB524[0] = 0;
-    if (m_bBackgroundThreadRunning && !m_bUnknownB518 && iMode) {
+    if (m_bBackgroundThreadRunning && !m_bBackgroundLoadCancelled && iMode) {
         ((PlayerAnimationController*)g_pWorldController->GetMobilePlayer()->GetAnimationController())->UpdateCameraPosition();
         g_pWorldController->m_kArmCamera.m_spRoot->Update(0.0f, false, true);
         g_pWorldController->m_kWorldCamera.m_spCameraRoot->Update(0.0f, false, true);

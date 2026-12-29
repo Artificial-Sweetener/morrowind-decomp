@@ -24,6 +24,8 @@ public:
     void SetDepth(float fDepth);                 // 0x00408760: working name
     void SetPosition(int iX, int iY);            // 0x00408790: working name
     void Move(int iDeltaX, int iDeltaY);         // 0x00408820: working name
+    // Takes off what was attached to the cursor. Working name.
+    void DetachCarried();                        // 0x00408940
 
     NiPointer<NiNode> m_aspCursors[5];           // +0x00
     int m_iCursor;                               // +0x14: the one shown; working name
@@ -38,7 +40,7 @@ public:
     float m_fMaxY;                               // +0x38
     NiPointer<NiNode> m_spCursorRoot;            // +0x3C
     NiPointer<NiNode> m_spCursorChildRoot;       // +0x40
-    int m_aiUnknown44[3];                        // +0x44
+    NiAVObject* m_apCarried[3];                  // +0x44: working name; only the first is attached
 };
 MW_ASSERT_OFFSET(MouseController, m_spCursorRoot, 0x3C);
 

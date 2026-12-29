@@ -54,20 +54,6 @@ void FilterSetter::SetFilters() {
     }
 }
 
-class CountedWriter {
-public:
-    int WriteRaw(const void* pData, int iSize); // 0x006942c0
-    int Write(const void* pData, int iSize);    // 0x00475830
-    char m_pad00[0x128];
-    int m_iWritten;                             // +0x128
-};
-
-int CountedWriter::Write(const void* pData, int iSize) {
-    int iCount = WriteRaw(pData, iSize);
-    m_iWritten += iCount;
-    return iCount;
-}
-
 struct CountedPair {
     void* m_pItem;
     CountedPair* m_pNext;                       // +0x04

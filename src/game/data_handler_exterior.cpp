@@ -153,12 +153,6 @@ void* DataHandler::FindLandRenderData(void* pOwner) {
     return 0;
 }
 
-// NOT MATCHING YET (0x0048a1f0): releases buffered exterior cells that are not
-// the current interior cell nor inside the 3x3 around the player. The original
-// keeps a redundant `test edi,edi` before the keep checks and lays the interior
-// branch out after the exterior one (180 bytes against our 176). Tried:
-// nested and continue forms, a goto to the loop end, exterior-first ordering,
-// min-corner locals.
 // True when a buffered cell is still needed: the current interior cell, or an
 // exterior cell in the 3x3 around the player while outside.
 static inline bool IsBufferedCellNeeded(DataHandler* pHandler, Cell* pCell) {
@@ -180,7 +174,7 @@ static inline bool IsBufferedCellNeeded(DataHandler* pHandler, Cell* pCell) {
     return false;
 }
 
-void DataHandler::ReleaseBufferedExteriorCells(bool bKeepNeeded) {
+void DataHandler::ReleaseBufferedExteriorCells(bool bKeepNeeded) {   // 0x0048a1f0
     for (unsigned int i = 0; i < g_uiExteriorCellBufferSize; i++) {
         if (!m_ppExteriorCellBuffer[i]) continue;
         if (bKeepNeeded && IsBufferedCellNeeded(this, m_ppExteriorCellBuffer[i])) continue;
@@ -355,7 +349,7 @@ void DataHandler::ResumeBackgroundThread() {
     if (!m_bBackgroundThreadRunning) {
         SetThreadPriority((HANDLE)m_hBackgroundThread, g_iBackgroundThreadPriority);
         DebugTrace("Resuming Background Thread %d\n", m_hBackgroundThread);
-        m_bUnknownB518 = false;
+        m_bBackgroundLoadCancelled = false;
         m_bBackgroundThreadRunning = true;
         m_pCriticalSection->Leave();
         ResumeThread((HANDLE)m_hBackgroundThread);

@@ -46,7 +46,7 @@ bool TES3File::LoadByPath(const char* pcPath, const char* pcFileName, int iMode,
             }
             m_pIOObject = CreateFileStream(szFilePath, iMode);
             if (m_pIOObject) {
-                m_pIOObject->VirtualSlot14();
+                m_pIOObject->Open();
                 if (!m_pIOObject->IsGood()) {
                     switch (errno) {
                     case EACCES:
