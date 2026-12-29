@@ -10,7 +10,15 @@ public:
     virtual ~MagicEffect();
     void* GetCastEffect();              // 0x004a9ec0: folded getter
     void* GetBoltEffect();              // 0x004a9ed0: folded getter
+    void* GetHitEffect();               // 0x004a9ee0: folded getter
     void* GetAreaEffect();              // 0x004a9ef0: folded getter
+    virtual bool LoadObjectSpecific(TES3File* pFile);   // 0x04 (override): 0x004a9520
+    virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a8ef0
+    // Replaces the ids of the visual effects by the objects they name (MWSE resolveLinks).
+    void ResolveLinks(NonDynamicData* pData);           // 0x004a9240
+    const char* GetDescription();                       // 0x004a9780: working name
+    // Reads the description from the source file, unless it is there already. Working name.
+    void ReadDescription();                             // 0x004a97a0
     void ClearData();   // 0x004a8d20 (MWSE: clearData)
     void CopyFromLoading(MagicEffect* pFrom);   // 0x004a9990 (MWSE copyFromLoading)
     Sound* GetSpellFailureSound();   // 0x004a9f00: the school's, else "Spell Failure"
@@ -28,8 +36,9 @@ public:
     char m_szBoltSound[32];             // +0x7C
     char m_szHitSound[32];              // +0x9C
     char m_szAreaSound[32];             // +0xBC
-    // Visual-effect objects; they hold the objects' ids (heap strings)
-    // until the ids are resolved.
+    // The visual effects: their ids (heap strings, while GetSharedStrings is
+    // false) until ResolveLinks puts the objects themselves
+    // here (each a PhysicalObject*).
     char* m_pcCastEffect;               // +0xDC
     char* m_pcBoltEffect;               // +0xE0
     char* m_pcHitEffect;                // +0xE4
@@ -49,6 +58,13 @@ MW_ASSERT_OFFSET(MagicEffect, m_szCastSound, 0x5C);
 MW_ASSERT_OFFSET(MagicEffect, m_pcCastEffect, 0xDC);
 MW_ASSERT_OFFSET(MagicEffect, m_iSchool, 0xEC);
 MW_ASSERT_SIZE(MagicEffect, 0x110);
+
+// The part of a MagicEffect that its record keeps as one block (MEDT): m_iSchool
+// and everything after it.
+#define MAGIC_EFFECT_DATA_SIZE 0x24
+
+// What stands for "no school" where one is looked for: the schools are 0 to 5.
+#define NO_MAGIC_SCHOOL 6
 
 // The sounds an effect falls back on, per school: cast, bolt, hit, area.
 extern const char* g_apcMagicSchoolSounds[6][4];   // 0x0079259c

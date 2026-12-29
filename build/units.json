@@ -2487,6 +2487,10 @@
           "name": "??1MagicEffect@@UAE@XZ"
         },
         {
+          "address": "0x004a9990",
+          "name": "?CopyFromLoading@MagicEffect@@QAEXPAV1@@Z"
+        },
+        {
           "address": "0x004a9e40",
           "name": "?GetCastSoundID@MagicEffect@@QAEPBDXZ"
         },
@@ -120665,6 +120669,52 @@
       ]
     },
     {
+      "source": "src/game/magic_effect_record.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004a8ef0",
+          "name": "?SaveRecordSpecific@MagicEffect@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004a9240",
+          "name": "?ResolveLinks@MagicEffect@@QAEXPAVNonDynamicData@@@Z"
+        },
+        {
+          "address": "0x004a9520",
+          "name": "?LoadObjectSpecific@MagicEffect@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004a97a0",
+          "name": "?ReadDescription@MagicEffect@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/enchantment_load.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004aaff0",
+          "name": "?LoadObjectSpecific@Enchantment@@UAE_NPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/spell_cast_chance.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004aa950",
+          "name": "?CalculateCastChance@Spell@@QAEMPAVMobileActor@@_NPAH@Z"
+        },
+        {
+          "address": "0x004aac00",
+          "name": "?CalculateCastChanceForNPC@Spell@@QAEMPAVNPC@@H@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/magic_source_process.cpp",
       "module": "game",
       "functions": [
@@ -124914,7 +124964,7 @@
         },
         {
           "address": "0x004a9780",
-          "name": "?Get@CachedValue@@QAEHXZ"
+          "name": "?GetDescription@MagicEffect@@QAEPBDXZ"
         },
         {
           "address": "0x0051c440",

@@ -1,5 +1,7 @@
 // Small helpers for files and a few lists. Class and
 // member names are working names unless a header already has the class.
+#include <game/data_handler.h>
+#include <game/magic_effect.h>
 #include <game/object_type.h>
 #include <ni/NiRefObject.h>
 
@@ -75,23 +77,9 @@ void __stdcall WakeIfSleeping(Sleeper* pSleeper, unsigned char bForce) {   // 0x
     if (bForce && pSleeper->m_ucState == 2) WakeSleeper(pSleeper, bForce);
 }
 
-struct Settings {
-    char m_pad00[0xB376];
-    bool m_bFrozen;                             // +0xB376
-};
-extern Settings** g_ppSettings;                 // 0x007c67e0
-
-class CachedValue {
-public:
-    int Get();                                  // 0x004a9780
-    void Update();                              // 0x004a97a0
-    char m_pad00[0x14];
-    int m_iValue;                               // +0x14
-};
-
-int CachedValue::Get() {
-    if (!(*g_ppSettings)->m_bFrozen) Update();
-    return m_iValue;
+const char* MagicEffect::GetDescription() {   // 0x004a9780
+    if (!g_pDataHandler->m_pNonDynamicData->m_bIsModifyingMasters) ReadDescription();
+    return m_pcDescription;
 }
 
 extern unsigned char g_ucGridEdgesLoading;      // 0x007c9a88
