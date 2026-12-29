@@ -208,11 +208,11 @@ ItemStack* Inventory::FindBestAmmo(Weapon* pWeapon) {
     return pBest;
 }
 
-// NOT MATCHING YET (0x0049b770): 5 bytes long; the best and the candidate
-// take each other's registers and the prologue pushes are placed differently.
-Apparatus* Inventory::FindBestApparatus(int iType) {
+// The best apparatus of a type (mortar, alembic, ...), by quality.
+Apparatus* Inventory::FindBestApparatus(int iType) {   // 0x0049b770
     Apparatus* pBest = 0;
     for (IteratedList::Node* p = m_kItemStacks.GetFirst(); p; p = m_kItemStacks.GetNext()) {
+        if (!p) break;   // redundant, but the original tests the first node twice
         ItemStack* pStack = (ItemStack*)p->m_pData;
         if (pStack->m_pObject->m_kObjectType.Get() == 'APPA') {
             Apparatus* pApparatus = (Apparatus*)pStack->m_pObject;
