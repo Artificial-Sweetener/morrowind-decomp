@@ -119905,6 +119905,16 @@
       ]
     },
     {
+      "source": "src/game/process_manager_sneak.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00570600",
+          "name": "?RollDetection@ProcessManager@@QAE_NPAVMobileActor@@0H@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/process_manager_update.cpp",
       "module": "game",
       "functions": [
