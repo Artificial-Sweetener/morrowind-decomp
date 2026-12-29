@@ -125947,6 +125947,16 @@
       ]
     },
     {
+      "source": "src/game/menu_time_pass_hour.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006350b0",
+          "name": "?UI_PassHour@@YAX_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_magic_time_pass_and_map_handlers.cpp",
       "module": "game",
       "functions": [
