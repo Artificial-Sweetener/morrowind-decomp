@@ -282,6 +282,7 @@ public:
     // While loading, an equipment entry holds its item's position in the
     // inventory; drops that position and shifts the later ones. Working name.
     void RemoveEquipmentIndex(int iIndex);                               // 0x00495630
+    void SaveWornList(TES3File* pFile);                                  // 0x00494fa0
     EquipmentStack* UnequipItem(BaseObject* pObject, bool bDeleteStack, MobileActor* pMobile,
                                 bool bUpdateGUI, ItemData* pItemData);   // 0x00496710
     EquipmentStack* GetEquippedItemExact(BaseObject* pObject, ItemData* pItemData);   // 0x00496d90
