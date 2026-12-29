@@ -27,7 +27,6 @@ struct SaveFileEntry {
 };
 
 struct SaveGameData {
-    bool SaveGame(const char* pcFileName, const char* pcName);   // 0x004c4250: working name
     bool LoadGame(const char* pcFileName);              // 0x004c4800: working name
 };
 
@@ -101,7 +100,7 @@ bool UI_OverwriteChosenSave() {   // 0x00611a60
         pSave->SetProperty((Property)(unsigned short)g_idMenuSave_file, kNone, 1);
         pSave->RemoveProperty((Property)(unsigned short)g_idMenuSave_file);
         g_pGame->RenderNextFrame(1);
-        SaveGameData* pData = (SaveGameData*)g_pDataHandler->m_pNonDynamicData;
+        NonDynamicData* pData = g_pDataHandler->m_pNonDynamicData;
         if (!pData->SaveGame(pcPath, pcName)) {
             char* pcMessage = g_kThreadSafeStringBuffer.Get();
             sprintf(pcMessage, g_acUnknown7D5C44);

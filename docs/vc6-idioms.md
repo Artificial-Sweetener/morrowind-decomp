@@ -3002,3 +3002,30 @@ everywhere, so look at the structure with registers and slots masked first.
   with a variable of its own for each message.
 - **`if (p) { if (p->A()) x; else y; } else x;`** has two copies of `x` that are merged
   differently from `if (p && !p->A()) y; else x;` (`ShowHandVFX`, 0x00512c10).
+
+## Lessons from round 237 (the record database)
+
+- **A `shr` for the last byte where the others use `sar`** (`sar ecx,8`, `sar ecx,10h`, `shr
+  eax,18h`) is masking before shifting: `(iTag & 0xFF00) >> 8`, ..., `(iTag & 0xFF000000) >> 24`.
+  The last mask is an unsigned constant, so only that shift is unsigned; the masks themselves
+  leave no code (`NonDynamicData::OutputObjCounts`).
+- **`cmp byte ptr [edi],0` before a loop that then loads the same byte again** is an index loop
+  (`pcName[i]`), not a stepped pointer: with `*pcName++` VC6 keeps the character in a register
+  (`CreateSaveFileName`).
+- **Two result buffers in the wrong stack order**: VC6 orders two locals of the same size by
+  itself, and swapping their declarations changes nothing. An array of two fixes the order
+  (`NonDynamicData::PlaceReference`).
+- **Write the last field through the same pointer as the others.** With the placement pointer
+  used for the position too (`pPlacement->m_kPosition`), the reference and the placement swap
+  registers into place (`NonDynamicData::CreateReference`).
+- **A search that ends when a round finds nothing** (`mov eax,[count]; test; jne top` and a second
+  test at the top) is `int iCells = 1; while (iCells && iMaxDistance)`; a `break` at the end of
+  the loop gives another layout (`NonDynamicData::FindNearestMarker`).
+- **Delete from a list and report when it was not there**: an inline helper that returns true or
+  false. A flag or a test of the loop pointer after the loop keeps one register too many
+  (`NonDynamicData::BuildFileList`).
+- **A function-local static whose destructor stub is already registered** in a generated file:
+  move the stub's registration to the unit with the static, under its `_$E<n>` name.
+- **`tes3_file.h`, `debug.h` and `game_setting_ids.h` are as sensitive as `data_handler.h`**: two
+  or three new names in them changed `BodyPart::CreateNode` and `SpellEffectOpen`. Names that one
+  file needs are declared in that file.

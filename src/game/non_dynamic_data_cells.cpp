@@ -132,14 +132,14 @@ bool NonDynamicData::AddNewObject(BaseObject* pObject) {
     char* pcID = g_kThreadSafeStringBuffer.Get();
     if (strlen(pObject->GetObjectID())) {
         strcpy(pcID, pObject->GetObjectID());
-        if (FindObjectByID(pcID)) {
+        if (GetTypeOfID(pcID)) {
             ReportWarning("AddNewObject can not add object '%s'.\n\nObject's ID is not unique!", pcID);
             return false;
         }
         DebugTrace("AddNewObject() Using new object's ID '%s'.", pcID);
     } else {
         sprintf(pcID, "%d%d%d%d", TES3_Rand(0), TES3_Rand(0), TES3_Rand(0), TES3_Rand(0));
-        while (FindObjectByID(pcID)) {
+        while (GetTypeOfID(pcID)) {
             DebugTrace("Generated ID '%s' is not unique...", pcID);
             sprintf(pcID, "%d%d%d%d", TES3_Rand(0), TES3_Rand(0), TES3_Rand(0), TES3_Rand(0));
         }
