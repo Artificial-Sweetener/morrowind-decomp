@@ -3484,7 +3484,6 @@
     "??4?$NiPointer@VTexture@@@@QAEAAV0@PAVTexture@@@Z": "0x00471b00",
     "??4?$NiPointer@VNiProperty@@@@QAEAAV0@PAVNiProperty@@@Z": "0x00471b00",
     "?DetachSoundNode@CreatureInstance@@QAEXPAVReference@@@Z": "0x0049edd0",
-    "?UpdateOffhand@MobileActor@@QAEXXZ": "0x0052d5b0",
     "?DetachEffectNode@CreatureInstance@@QAEXPAVReference@@@Z": "0x0049ee50",
     "?ModAlpha@Fader@@QAEXMM@Z": "0x004099c0",
     "??_R0X@8": "0x00788778",
