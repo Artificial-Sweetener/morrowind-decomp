@@ -7358,6 +7358,16 @@
       ]
     },
     {
+      "source": "src/game/menu_barter_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a3c00",
+          "name": "?UI_OpenBarterMenu@@YAXPAVActor@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_barter_close.cpp",
       "module": "game",
       "functions": [
