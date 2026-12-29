@@ -103574,14 +103574,6 @@
           "name": "?Get@F004b8907@@QAEHXZ"
         },
         {
-          "address": "0x004b93e0",
-          "name": "?Init@F004b93e0@@QAEXXZ"
-        },
-        {
-          "address": "0x004b96e0",
-          "name": "?Init@F004b96e0@@QAEXXZ"
-        },
-        {
           "address": "0x004ba940",
           "name": "?Forward@F004ba940@@QAEXXZ"
         },
@@ -105302,10 +105294,6 @@
         {
           "address": "0x004b62c0",
           "name": "?Set@S_004b62c0@@QAEX_N@Z"
-        },
-        {
-          "address": "0x004b96d0",
-          "name": "_F_004b96d0"
         },
         {
           "address": "0x004cbbf0",
@@ -121567,6 +121555,162 @@
         {
           "address": "0x0045fb40",
           "name": "?SpellEffectOpen@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/object_type_index.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0047b480",
+          "name": "?GetObjectTypeIndex@@YAHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_destructor.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b7f70",
+          "name": "??1NonDynamicData@@QAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_create_reference.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b8b80",
+          "name": "?CreateCell@NonDynamicData@@QAEPAVCell@@PBDHH@Z"
+        },
+        {
+          "address": "0x004c0e80",
+          "name": "?PlaceReference@NonDynamicData@@QAEPAVReference@@PAVPhysicalObject@@PAVNiPoint3@@1AA_NPAV2@PAVCell@@@Z"
+        },
+        {
+          "address": "0x004c1320",
+          "name": "?CreateReference@NonDynamicData@@QAEPAVReference@@PAVObject@@PAVNiPoint3@@1@Z"
+        },
+        {
+          "address": "0x004c1570",
+          "name": "?CreateReferenceWithModel@NonDynamicData@@QAEPAVReference@@PAVBaseObject@@ABVNiPoint3@@1_NPAV2@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_interior_search.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b9200",
+          "name": "?FindExteriorExit@NonDynamicData@@QAEPAVCell@@PAV2@PAVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x004b93e0",
+          "name": "_$E5"
+        },
+        {
+          "address": "0x004b93f0",
+          "name": "?FindMarkerFromInterior@NonDynamicData@@QAEPAVReference@@PAVCell@@PAVStatic@@@Z"
+        },
+        {
+          "address": "0x004b96d0",
+          "name": "_$E8"
+        },
+        {
+          "address": "0x004b96e0",
+          "name": "_$E7"
+        }
+      ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_nearest_marker.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b96f0",
+          "name": "?FindNearestMarker@NonDynamicData@@QAEPAVReference@@PAVStatic@@PBVNiPoint3@@_NH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_type_of_id.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b9a80",
+          "name": "?GetTypeOfID@NonDynamicData@@QAEHPBD@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_reports.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b9d20",
+          "name": "?OutputObjCounts@NonDynamicData@@QAEXXZ"
+        },
+        {
+          "address": "0x004b9f30",
+          "name": "?OutputRefCounts@NonDynamicData@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_file_list.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004babe0",
+          "name": "?BuildFileList@NonDynamicData@@QAEHPBD@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_test_models.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c3d00",
+          "name": "?TestModels@NonDynamicData@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_embedded_textures.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c3f00",
+          "name": "?CheckEmbeddedTextures@NonDynamicData@@QAEXPBD@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/save_file_name.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c4130",
+          "name": "?CreateSaveFileName@@YAXPBDPAD@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/non_dynamic_data_save_game.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c4250",
+          "name": "?SaveGame@NonDynamicData@@QAE_NPBD0@Z"
+        },
+        {
+          "address": "0x004c4530",
+          "name": "?OpenSaveGame@NonDynamicData@@QAEPAVTES3File@@PBD@Z"
         }
       ]
     },

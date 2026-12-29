@@ -306,7 +306,7 @@ Reference* DataHandler::FindMarkerNearPlayer(Static* pMarker) {
             kPosition.y = (float)(m_iLastExteriorCellPositionY << 13);
         }
         NonDynamicData* pData = g_pDataHandler->m_pNonDynamicData;
-        pResult = (Reference*)pData->FindNearestMarker(pMarker, &kPosition.x, 0, -1);
+        pResult = pData->FindNearestMarker(pMarker, &kPosition, false, -1);
     }
     return pResult;
 }

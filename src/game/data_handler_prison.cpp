@@ -17,7 +17,7 @@ void DataHandler::GetClosestPrisonReferences(Reference** ppMarker, Reference** p
         kPosition.x = (float)(m_iLastExteriorCellPositionX << 13);
         kPosition.y = (float)(m_iLastExteriorCellPositionY << 13);
     }
-    Reference* pMarker = (Reference*)m_pNonDynamicData->FindNearestMarker(g_pPrisonMarker, &kPosition.x, 0, -1);
+    Reference* pMarker = m_pNonDynamicData->FindNearestMarker(g_pPrisonMarker, &kPosition, false, -1);
     if (pMarker && pMarker->GetAttachedTravelDestination()) {
         *ppMarker = pMarker;
         *ppContainer = ((TravelDestination*)pMarker->GetAttachedTravelDestination())->m_pCell->FindReferenceOfID("Stolen_Goods", true);

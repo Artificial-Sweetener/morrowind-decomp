@@ -52,6 +52,7 @@ public:
 // fields in m_pObjects.
 class NonDynamicData {
 public:
+    ~NonDynamicData();                                         // 0x004b7f70
     bool IsSavingOrLoading() { return m_bIsSavingOrLoading; }
     StlList* GetGameFiles() { return m_pGameFiles; }
     MeshData* GetMeshData() { return m_pMeshData; }
@@ -64,14 +65,17 @@ public:
     Reference* CreateReferenceWithModel(BaseObject* pObject, const class NiPoint3& kPosition, const NiPoint3& kOrientation,
                                         bool bAddToCell, Reference* pExisting);   // 0x004c1570
     BaseObject* ResolveObject(const char* pcID);               // 0x004b8b60
-    // The object with this ID, if any. Working name.
-    BaseObject* FindObjectByID(const char* pcID);              // 0x004b9a80
+    // The record tag of whatever has this ID (an object, race, class, cell,
+    // sound...), or 0 when the ID is free. Working name.
+    int GetTypeOfID(const char* pcID);                         // 0x004b9a80
     // Adds a new object under its own ID, or a generated one when it has none;
     // false when there is no object or its ID is taken.
     bool AddNewObject(BaseObject* pObject);                    // 0x004b8980
-    // Working name: sets a new reference up from its record and puts it in a cell.
-    void PlaceReference(PhysicalObject* pObject, NiPoint3* pPosition, NiPoint3* pOrientation, bool& rbResult,
-                        Reference* pReference, Cell* pCell);   // 0x004c0e80
+    // Puts a reference to the object in a cell: a new one, or pReference set up
+    // again. Without a cell the exterior one at the position is used, made when
+    // there is none yet. Working name.
+    Reference* PlaceReference(PhysicalObject* pObject, NiPoint3* pPosition, NiPoint3* pOrientation, bool& rbCellCreated,
+                              Reference* pReference, Cell* pCell);   // 0x004c0e80
     bool AddReferenceToCell(Cell* pCell, Reference* pReference);   // 0x004c17f0: working name
     Reference* FindFirstInstanceOfObjectId(const char* pcID);   // 0x004b8f50
     Reference* ResolveReferenceBySourceID(unsigned int uiSourceID);   // 0x004b9180
@@ -83,6 +87,9 @@ public:
     // The list node of the exterior cell at the grid position. Working names.
     StlList::Node* FindExteriorCellNode(int iGridX, int iGridY);   // 0x004baa80
     void CloseGameFiles();                                     // 0x004b8940
+    // Lists the masters and plugins in the folder, masters first and each kind
+    // by date, and drops the files that are gone. The name is from the original.
+    int BuildFileList(const char* pcDataFilesPath);            // 0x004babe0
     // How many files are of a kind (0 to 4).
     int CountGameFiles(int iKind);                             // 0x004bafe0
     Skill* GetSkill(int iSkill);                               // 0x004ba570: 0 out of range
@@ -119,13 +126,19 @@ public:
     void ResolveRaceBodyParts();                               // 0x004c18a0
     void DeleteAllCellMapImages();                                       // calls Cell::DeleteMapImage(0) on every cell
     Cell* GetCellByGrid(int iX, int iY);                       // 0x004baa10
-    // Working name; the result is unused by its caller.
-    void* FindNearestMarker(Static* pMarker, const float* pfPosition, int iFlag, int iIndex);   // 0x004b96f0
+    // The nearest marker of a kind: from an interior through the doors, else in
+    // the exterior cells around the position, up to iMaxDistance cells away
+    // (-1 for no limit). Working names.
+    Reference* FindNearestMarker(Static* pMarker, const NiPoint3* pPosition, bool bOutdoorsOnly, int iMaxDistance);   // 0x004b96f0
+    Reference* FindMarkerFromInterior(Cell* pCell, Static* pMarker);   // 0x004b93f0
     // Resets the visuals of the cell's references and fades it out; skips deleted cells. Working name.
     void ReleaseCell(Cell* pCell);                             // 0x004baaf0 (wraps 0x004bab00)
     TES3File* GetGameFile(const char* pcName);                 // 0x004baf80
     // The console commands of these names.
+    // Warns about objects whose model is missing or has its textures inside.
     void TestModels();                                         // 0x004c3d00
+    // Warns when a model file holds raw image data. Working name.
+    void CheckEmbeddedTextures(const char* pcPath);            // 0x004c3f00
     void OutputRefCounts();                                    // 0x004b9f30
     void OutputObjCounts();                                    // 0x004b9d20
     const char* GetBaseAnimationFile(int iSex, int iFirstPerson);   // 0x004c2720
@@ -159,9 +172,14 @@ public:
     void ClearBaseAnimation(KeyframeDefinition* pAnimation);   // 0x004c2fa0
     // Makes nothing belong to the save game that is being loaded or saved.
     void DetachSaveGame();                                     // 0x004c7be0
-    // Warns about objects whose model is missing or has its textures inside.
-    void CheckModels();                                        // 0x004c3d00
-    void CheckEmbeddedTextures(const char* pcPath);            // 0x004c3f00
+    // Saves the game to Saves\pcFileName, or to a new file named after pcName
+    // when there is no file name. Working name.
+    bool SaveGame(const char* pcFileName, const char* pcName);   // 0x004c4250
+    // Opens a save game and checks its masters, asking the player whether to go
+    // on when they are missing or changed; 0 when it is not to be loaded.
+    TES3File* OpenSaveGame(const char* pcFileName);            // 0x004c4530: working name
+    // Writes every changed record to the save game. Working name.
+    int WriteRecords(int iUnknown1, int iUnknown2);            // 0x004bbc30
     // Working names for the four below.
     // Unloads a cell's models, path grid nodes and map image; false for a
     // deleted cell.
@@ -473,6 +491,7 @@ public:
     IteratedList* GetCollisionReferenceList(const float* pfPosition, int* piCellX, int* piCellY);   // 0x00488830
     // Asks the background thread to stop and sleeps until it has. Working name.
     void WaitForBackgroundThread();        // 0x0048eb10
+    void AllowBackgroundThread();          // 0x0048eb60: working name; undoes the stop that WaitForBackgroundThread asks for
 
     NonDynamicData* m_pNonDynamicData;                     // +0x0000
     ExteriorCellData* m_apExteriorCellData[9];             // +0x0004

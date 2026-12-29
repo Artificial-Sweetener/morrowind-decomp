@@ -21,9 +21,6 @@ void __cdecl UI_ShowTimePassMenu(int bSleep);              // 0x00634b90
 
 int __cdecl UI_HoursUntilHealed();                  // 0x0060f900: working name
 
-struct SaveGameData {
-    bool SaveGame(const char* pcFileName, const char* pcName);   // 0x004c4250: working name
-};
 struct RestPosition {
     float x, y, z;
     RestPosition(const NiPoint3& kFrom) : x(kFrom.x), y(kFrom.y), z(kFrom.z) {}
@@ -48,7 +45,7 @@ bool NAME() { \
             GetPrivateProfileStringA("SaveNames", "autosave", "autosave", g_acAutoSaveName, 0x64, ".\\Morrowind.ini"); \
             g_bAutoSaveNameRead = true; \
         } \
-        if (!((SaveGameData*)g_pDataHandler->m_pNonDynamicData)->SaveGame(g_acAutoSaveName, g_acAutoSaveName) && \
+        if (!g_pDataHandler->m_pNonDynamicData->SaveGame(g_acAutoSaveName, g_acAutoSaveName) && \
             !UI_FindMenu(g_idMenuMessage)) { \
             UI_ShowQuestionBox(g_acUnknown7D5C44, (const char*)g_pWorldController->GetGameSettingValue(GMST_sOK), 0); \
         } \
@@ -76,7 +73,7 @@ bool UI_StartRestingUntilHealed() {   // 0x00610640
             GetPrivateProfileStringA("SaveNames", "autosave", "autosave", g_acAutoSaveName, 0x64, ".\\Morrowind.ini");
             g_bAutoSaveNameRead = true;
         }
-        if (!((SaveGameData*)g_pDataHandler->m_pNonDynamicData)->SaveGame(g_acAutoSaveName, g_acAutoSaveName) &&
+        if (!g_pDataHandler->m_pNonDynamicData->SaveGame(g_acAutoSaveName, g_acAutoSaveName) &&
             !UI_FindMenu(g_idMenuMessage)) {
             UI_ShowQuestionBox(g_acUnknown7D5C44, (const char*)g_pWorldController->GetGameSettingValue(GMST_sOK), 0);
         }
