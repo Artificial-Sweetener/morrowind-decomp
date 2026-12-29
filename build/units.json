@@ -124113,6 +124113,16 @@
       ]
     },
     {
+      "source": "src/game/animation_select_movement.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00540a90",
+          "name": "?SelectMovementAnimationAndUpdate@ActorAnimationController@@QAEXMH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/animation_attack_release.cpp",
       "module": "game",
       "functions": [

@@ -17,6 +17,16 @@ class NiPoint3;
 // Applies an alpha to a scene graph. Working name.
 void SetNodeAlpha(NiNode* pNode, float fAlpha);      // 0x00467790
 
+// A group chosen for one part of the body. Working names.
+enum { ANIM_START_KEEP = 8 };                    // m_iStartFlag: leave what is playing
+struct QueuedAnimGroup {
+    unsigned char m_ucGroup;                     // +0x00: 0xFF for none
+    char m_pad01[3];
+    int m_iStartFlag;                            // +0x04: ANIM_START_*, or the step of an attack
+    float m_fTiming;                             // +0x08: where to go on from; below zero for nowhere
+    int m_iLoopCount;                            // +0x0C
+};
+
 class ActorAnimationController {
 public:
     ActorAnimationController();                  // 0x0053da30
@@ -97,7 +107,7 @@ public:
     char m_pad9B;
     int m_iShouldJump;                           // +0x9C: 1 to jump, 2 once it has
     int m_iUnknownA0;                            // +0xA0
-    char m_padA4[0xD4 - 0xA4];
+    QueuedAnimGroup m_akQueued[ANIM_PART_COUNT]; // +0xA4: what each part of the body plays next
 };
 MW_ASSERT_OFFSET(ActorAnimationController, m_pMobileActor, 0x38);
 MW_ASSERT_OFFSET(ActorAnimationController, m_spMaterialProperty, 0x44);
