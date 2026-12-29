@@ -90,6 +90,7 @@ public:
     bool AttachShield(Reference* pReference);                            // 0x0049eb30
     bool AttachLight(Reference* pReference);                             // 0x0049ec70
     virtual void ResolveInternalIDs(NonDynamicData* pData);              // 0xE0 (override): 0x0049e9c0
+    virtual bool SaveRecordSpecific(TES3File* pFile);                    // 0x08 (override): 0x0049e700
 
     Creature* m_pCreature;             // +0x6C: the base record
     BaseObject* m_pWeapon;             // +0x70: the shown weapon, probe or lockpick
