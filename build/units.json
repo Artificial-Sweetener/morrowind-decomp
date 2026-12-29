@@ -119945,6 +119945,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00560150",
+          "name": "?CollideWithTerrain@MobileObject@@QAEXM@Z"
+        },
+        {
           "address": "0x00560be0",
           "name": "?CollideWithWater@MobileObject@@QAEXM@Z"
         }
