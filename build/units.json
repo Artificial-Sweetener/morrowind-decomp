@@ -119193,6 +119193,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_projectile_stats.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00572970",
+          "name": "?InitStats@MobileProjectile@@UAEXMM@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_projectile_launch.cpp",
       "module": "game",
       "functions": [
