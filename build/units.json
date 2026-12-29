@@ -118033,6 +118033,10 @@
           "name": "?RemoveAll@Inventory@@QAEXXZ"
         },
         {
+          "address": "0x00498530",
+          "name": "?AddItem@Inventory@@QAEHPAVMobileActor@@PAVBaseObject@@H_NPAPAVItemData@@@Z"
+        },
+        {
           "address": "0x00499040",
           "name": "?RemoveStack@Inventory@@QAEXPAUItemStack@@_N@Z"
         },

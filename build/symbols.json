@@ -2349,7 +2349,6 @@
     "??_7NPCInstance@@6B@": "0x00749f68",
     "?ReevaluateEquipment@NPCInstance@@UAEXXZ": "0x004d9a20",
     "?GetReferencePosition@MobileObject@@QAEPAVNiPoint3@@XZ": "0x0055fe60",
-    "?AddItem@Inventory@@QAEXPAVMobileActor@@PAVBaseObject@@H_NPAPAVItemData@@@Z": "0x00498530",
     "?GetBoltEffect@MagicEffect@@QAEPAXXZ": "0x004a9ed0",
     "?GetAreaEffect@MagicEffect@@QAEPAXXZ": "0x004a9ef0",
     "??_7Actor@@6B@": "0x007478e0",
@@ -3909,6 +3908,7 @@
     "??0SplashController@@QAE@XZ": "0x0054b390",
     "?TurnToward@ActorAnimationController@@QAE_NPAVNiPoint3@@0_N@Z": "0x0053ed30",
     "?ChooseWanderTarget@AIPackageWander@@QAEXXZ": "0x00533d00",
-    "?g_aiCounterEffects@@3PAY04HA": "0x00787950"
+    "?g_aiCounterEffects@@3PAY04HA": "0x00787950",
+    "??_7ItemDataArray@@6B@": "0x00747a60"
   }
 }
