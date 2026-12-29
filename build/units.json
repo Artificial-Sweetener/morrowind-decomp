@@ -7367,7 +7367,7 @@
       "functions": [
         {
           "address": "0x005a5430",
-          "name": "?UI_BarterFilterShowsItem@@YA_NPAVInventoryTile@@PAVBaseObject@@@Z"
+          "name": "?TES3_FilterBarterTile@@YA_NPAVInventoryTile@@PAVBaseObject@@@Z"
         }
       ]
     },

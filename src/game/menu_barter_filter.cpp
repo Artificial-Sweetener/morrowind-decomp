@@ -1,5 +1,4 @@
-// Whether the barter menu's filter buttons let an item's tile show. Function
-// names are working names.
+// Whether the barter menu's filter buttons let an item's tile show. MWSE name.
 #include <game/inventory_data.h>
 #include <game/object.h>
 #include <game/object_type.h>
@@ -22,7 +21,7 @@ static inline int IsOn(Element* pButton, PropertyKey kKey) {
 // shows. Otherwise the item's category button must be on; an enchanted item also
 // shows under the magic button. The menu is used before it is tested (as in the
 // original).
-bool UI_BarterFilterShowsItem(InventoryTile* pTile, BaseObject* pItem) {   // 0x005a5430
+bool TES3_FilterBarterTile(InventoryTile* pTile, BaseObject* pItem) {   // 0x005a5430
     bool bShow = true;
     Element* pMenu = UI_FindMenu(g_idMenuBarter);
     Element* pWorn = pMenu->Get58(g_idMenuBarter_Wornfilter);
