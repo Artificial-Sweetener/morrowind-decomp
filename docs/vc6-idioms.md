@@ -3062,3 +3062,6 @@ everywhere, so look at the structure with registers and slots masked first.
   memory (`LoadActiveFiles`, `LoadGameInGame`).
 - **A float copied with `fld`/`fstp` instead of an integer register** has a float local or an
   inline setter in between (`fHoursRemaining` in `WriteRecords`, `SetEntry` for a matrix).
+- **Scratch registers that are one step off from an argument on** (`mov ecx,[esi+14h]; push ecx`
+  where the original uses eax, and every scratch register after it moved too): read the member
+  into a local first and pass the local (`AIPackageWander::WalkToTarget`).
