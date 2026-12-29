@@ -323,6 +323,7 @@ enum MobileActorFlag {
     MOBILE_FLAG_COLLISION_ACTIVE = 0x20,
     MOBILE_FLAG_LIT = 0x80,   // working name: UpdateLighting has lit the reference; cleared when a light on it changes
     MOBILE_FLAG_USES_UNION_BV = 0x100,
+    MOBILE_FLAG_KEEPS_VELOCITY = 0x200,   // working name: the AI does not stop the actor, which falls slowly
     MOBILE_FLAG_WEREWOLF = 0x400,
     MOBILE_FLAG_UNDERWATER = 0x800,
     MOBILE_FLAG_TALKED_TO = 0x1000,

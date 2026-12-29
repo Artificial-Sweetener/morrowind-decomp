@@ -2977,3 +2977,28 @@ everywhere, so look at the structure with registers and slots masked first.
   away (`MobileActor::StartDialogue`, 0x00529260).
 - **A named `PropertyKey` for the id** moves the address of the result from `edx` to `ecx`
   (`TES3_alchemySkillRoll`, 0x0059d610).
+
+## Lessons from round 236
+
+- **A destructor of a global that tests and sets a bit first** (`mov cl,[guard]; test al,cl;
+  jne`) belongs to a static member of a class. A plain or `static` global of the same type has
+  no guard (`HandVFXQueues`, 0x00511f30).
+- **A new name in a shared header can change functions that never use it.** One method in
+  `data_handler.h` and 25 enumerators in `game_setting_ids.h` together moved
+  `BodyPart::CreateNode` (0x004a1760) and `UI_EquipInventoryTileToPlayer` (0x005ce130);
+  either one alone did not. Includes do the same: two effects that matched inside
+  `spell_effects.cpp` needed headers that broke 23 others there, so they have their own files.
+- **A point declared first and assigned from a temporary** (`NiPoint3 kFall; kFall =
+  NiPoint3(..);`) sets the order of the additions after it (`SpellEffectSlowFall`,
+  0x0045f840). Built in its declaration, the two sides of each `fadd` change places.
+- **`fld; fstp` for copying one float** is a getter that returns it; a plain copy goes
+  through an integer register.
+- **Step a pointer in the `for`** (`i++, pEffect++`) to keep the base at offset 0. An index,
+  or a pointer made in the loop, makes VC6 take a field in the middle as the base
+  (`Enchantment::DescribeEffects`, 0x004ab5b0).
+- **Two early returns with the same body** are merged, but still choose other registers than
+  one condition with `||` (`CheckResist`, 0x00517e40).
+- **A debug line fetches its buffer first:** `char* pcText = Get(); sprintf(pcText, ..)`,
+  with a variable of its own for each message.
+- **`if (p) { if (p->A()) x; else y; } else x;`** has two copies of `x` that are merged
+  differently from `if (p && !p->A()) y; else x;` (`ShowHandVFX`, 0x00512c10).
