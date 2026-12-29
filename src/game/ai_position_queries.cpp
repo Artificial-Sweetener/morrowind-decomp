@@ -9,13 +9,15 @@
 #include <game/object.h>
 #include <game/reference.h>
 
-float GetModelDepth(MobileObject* pMobile) {
+// The second test of the reference is the original's. It leaves no code, but decides a
+// register in GetDistanceToActorBounds.
+float GetModelDepth(MobileObject* pMobile) {   // 0x0053b440
     if (!pMobile) return 0.0f;
+    if (!pMobile->m_pReference) return 0.0f;
     Reference* pReference = pMobile->m_pReference;
     if (!pReference) return 0.0f;
-    NiPoint3 kBound;
-    float fMin = ((PhysicalObject*)pReference->m_pBaseObject)->GetBoundingBoxMin(&kBound)->y;
-    return ((PhysicalObject*)pReference->m_pBaseObject)->GetBoundingBoxMax(&kBound)->y - fMin;
+    float fMin = ((PhysicalObject*)pReference->m_pBaseObject)->GetBoundingBoxMin().y;
+    return ((PhysicalObject*)pReference->m_pBaseObject)->GetBoundingBoxMax().y - fMin;
 }
 
 // NOT MATCHING YET (0x0053ba20): the original spills the z difference to the
@@ -48,16 +50,9 @@ static inline float GetDistance(const NiPoint3& kFrom, const NiPoint3& kTo) {
     return fDistance;
 }
 
-// NOT MATCHING YET (0x0053add0): the original keeps pTarget's reference in esi
-// where ours reuses edi, and GetModelDepth's point is 12 bytes lower on the
-// stack (6 bytes in all). Tried the reference as an argument, one variable for
-// both references, and the depths halved in a helper.
-// With GetBoundingBoxMin and Max returning a NiPoint3 by value the point is right
-// (4 bytes left), but Reference's two wrappers rule that out: VC6 always copies
-// such a result, and they pass their own pointer on.
 // Between the two models, front to back; FLT_MAX when they are in different
 // interiors. Without bKeepHeight the height difference is taken off again.
-float GetDistanceToActorBounds(MobileActor* pActor, MobileActor* pTarget, bool bKeepHeight) {
+float GetDistanceToActorBounds(MobileActor* pActor, MobileActor* pTarget, bool bKeepHeight) {   // 0x0053add0
     if (pActor && pTarget) {
         if (!g_pDataHandler->GetCurrentCell()->IsInterior() || pActor->GetCell() == pTarget->GetCell()) {
             NiPoint3 kFrom = *pActor->GetReferencePosition();

@@ -124103,6 +124103,10 @@
         {
           "address": "0x0053c2a0",
           "name": "?GetExteriorCellAt@@YAPAVCell@@PBVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x0053add0",
+          "name": "?GetDistanceToActorBounds@@YAMPAVMobileActor@@0_N@Z"
         }
       ]
     },
