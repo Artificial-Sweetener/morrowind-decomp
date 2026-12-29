@@ -20,12 +20,12 @@ AIPackageWander::AIPackageWander() {
     m_bReset = true;
     m_bUnknown4F = false;
     m_pDestinationCell = 0;
-    m_iUnknown54 = 0;
+    m_pPathGrid = 0;
     m_pPath = 0;
     m_kTargetPosition.x = FLT_MAX;
     m_kStayPoint = NiPoint3::ZERO;
     m_kStayPoint.x = FLT_MAX;
-    m_sUnknown4C = 0;
+    m_sFailedPaths = 0;
     m_fStartGameHour = 0.0f;
     for (int i = 1; i <= 8; ++i) {
         m_aIdles[i - 1].m_ucIdle = i;

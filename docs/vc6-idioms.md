@@ -3029,3 +3029,6 @@ everywhere, so look at the structure with registers and slots masked first.
 - **`tes3_file.h`, `debug.h` and `game_setting_ids.h` are as sensitive as `data_handler.h`**: two
   or three new names in them changed `BodyPart::CreateNode` and `SpellEffectOpen`. Names that one
   file needs are declared in that file.
+- **A member loaded before the call it is compared with** (`mov edi,[esi+1Ch]`, the call, then
+  `fild qword`) is a local of its own, `unsigned int uiDistance = m_iDistance;`. Written straight
+  into the comparison it is loaded after the call (`AIPackageWander::ChooseWanderTarget`).
