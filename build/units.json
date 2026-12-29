@@ -5982,6 +5982,16 @@
       ]
     },
     {
+      "source": "src/game/menu_enchantment_create.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c3d90",
+          "name": "?TES3_AttemptCreateEnchantedItem@@YA_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_enchantment_input.cpp",
       "module": "game",
       "functions": [
