@@ -222,6 +222,9 @@ public:
     float CalculateContainedWeight();                // 0x0049a080
     void CopyFrom(const Inventory* pFrom);           // 0x0049a000: working name
     bool Save(TES3File* pFile, int iUnused);         // 0x004998e0: working name
+    // After loading: replaces the names in the stacks by the objects, and drops
+    // the items that do not exist. Working name.
+    void ResolveItems(NonDynamicData* pData, Object* pOwner);   // 0x00499bd0
     ItemStack* FindItemStack(BaseObject* pObject);   // 0x0049a6c0
     // Replaces every leveled item stack with items picked from the list.
     void ResolveLeveledLists(MobileActor* pMobile);   // 0x0049a190

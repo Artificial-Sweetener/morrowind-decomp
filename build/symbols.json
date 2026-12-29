@@ -2304,7 +2304,6 @@
     "?Set@ObjectTypeTag@@QAEXH@Z": "0x004ee8c0",
     "?SetFlag400@BaseObject@@QAEX_N@Z": "0x004eed10",
     "?Save@Inventory@@QAE_NPAVTES3File@@H@Z": "0x004998e0",
-    "?ResolveItems@LoadedInventory@@QAEXPAVNonDynamicData@@PAVObject@@@Z": "0x00499bd0",
     "?CreateScriptedItemData@Inventory@@QAEXXZ": "0x0049a2b0",
     "?CalculateDisposition@NPC@@QAEH_N@Z": "0x004da330",
     "??_C@_00A@?$AA@": "0x007c6180",

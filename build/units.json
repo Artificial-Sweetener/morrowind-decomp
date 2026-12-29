@@ -2147,6 +2147,16 @@
       ]
     },
     {
+      "source": "src/game/inventory_resolve.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00499bd0",
+          "name": "?ResolveItems@Inventory@@QAEXPAVNonDynamicData@@PAVObject@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/inventory_data.cpp",
       "module": "game",
       "functions": [
