@@ -121918,7 +121918,7 @@
         },
         {
           "address": "0x0053f100",
-          "name": "?GetRotation@ActorAnimationController@@QAE?AVNiMatrix3@@XZ"
+          "name": "?GetRotation@ActorAnimationController@@UAE?AVNiMatrix3@@XZ"
         }
       ]
     },
@@ -121993,6 +121993,16 @@
         {
           "address": "0x00526f70",
           "name": "?CalculateWalkSpeed@MobileNPC@@UAEMXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/animation_movement_physics.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053e270",
+          "name": "?MovementPhysics@ActorAnimationController@@QAEXXZ"
         }
       ]
     },
@@ -124090,7 +124100,7 @@
         },
         {
           "address": "0x0053eed0",
-          "name": "?GetMovementDelta@ActorAnimationController@@QAEXPAVNiPoint3@@@Z"
+          "name": "?GetMovementDelta@ActorAnimationController@@UAEXPAVNiPoint3@@@Z"
         },
         {
           "address": "0x0053ef10",

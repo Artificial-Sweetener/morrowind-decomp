@@ -12,7 +12,7 @@ void MobileActor::SetFacing(float fFacing) {
 
 NiMatrix3 MobileActor::GetOrientation() {
     if (IsActiveInline() && !IsDyingOrDeadAnim() && m_pActorAnimationController)
-        return m_pActorAnimationController->GetRotation();
+        return m_pActorAnimationController->ActorAnimationController::GetRotation();
     return g_kDefaultOrientation;
 }
 

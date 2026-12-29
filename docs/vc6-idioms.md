@@ -3062,3 +3062,19 @@ everywhere, so look at the structure with registers and slots masked first.
   memory (`LoadActiveFiles`, `LoadGameInGame`).
 - **A float copied with `fld`/`fstp` instead of an integer register** has a float local or an
   inline setter in between (`fHoursRemaining` in `WriteRecords`, `SetEntry` for a matrix).
+
+## Lessons from the movement physics (`MovementPhysics`, 0x0053e270)
+
+- **The order in which VC6 adds squares or products follows its numbering of the function's
+  locals and temporaries**, not the order in the source: all six orders of `x * x + y * y + z * z`
+  gave the same code, and one local more or less, anywhere in the function, changed it. When
+  only such an order is left, first remove locals that need no name.
+- **Brackets round the factors of one term (`(z) * (z)`) can move just that term.** Round x or
+  y they did nothing here, and `(z * z)` gave quite different code. The wind and the movement
+  are normalised by two functions; only the wind's has the brackets.
+- **`lea edi,[eax+2CCh]; mov eax,[edi]` for a member with a vtable** is an inline getter called
+  twice, `GetEncumbrance(p).GetCurrent() > GetEncumbrance(p).GetBase()`. A local pointer gives
+  `add edi,2CCh` after the vtable is loaded.
+- **`test dl,1` with no jump after it** is an `if` whose two branches were the same.
+- **The registers of a reference and a height swapped in a sum**: read the reference through
+  `GetReference()` and write both water-level tests in one condition.
