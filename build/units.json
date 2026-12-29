@@ -125039,6 +125039,10 @@
         {
           "address": "0x00545830",
           "name": "?BuildPoints@AIPath@@QAEXPAVPathSearchNode@@@Z"
+        },
+        {
+          "address": "0x005460d0",
+          "name": "?AddNeighbors@AIPath@@QAEXPAVPathSearchNode@@@Z"
         }
       ]
     },

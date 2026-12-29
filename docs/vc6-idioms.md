@@ -1965,6 +1965,23 @@ assignments to members into setters moved `StartPathTo` from 767 differing bytes
 to its last 19. A setter on a freshly created object also changes the next scratch
 register (`ActorAnimationController`'s constructor).
 
+## An early return shows how much of the budget is left
+
+A local with an inlined destructor is destroyed at every exit, and each copy is
+inlined on its own. The copy at an early `return` comes first and gets a smaller
+share the more inline calls follow it. In `AIPath::AddNeighbors` (0x005460d0) that
+copy has `list::clear` inlined but calls the `begin` and `erase` inside it, while the
+copy at the end goes one level deeper. Compare the first copy with ours before
+anything else: it tells whether the rest of the function has too many inline calls
+or too few.
+
+Accessors that add no code change the share: `p != pList->GetEnd()` for `p`, a
+setter for one field, `GetChildren()` in the shared destructor. Which
+ones the function used follows from trying them together; here it no longer matches
+with any one of them left out. A class change has to be tried on every function
+that inlines the class, because a body that matches one spelling of the destructor
+does not match another.
+
 ## A shared reset function in constructors and destructors
 
 A constructor and destructor that both store the same fields in the same order

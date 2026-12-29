@@ -59,10 +59,14 @@ public:
     PathSearchNode(const PathSearchNode& kOther);             // 0x00544780
     void Assign(const PathSearchNode& kOther);                // 0x00546db0: working name
     ~PathSearchNode() {                                       // 0x00544870
-        m_pChildren->clear();
+        GetChildren()->clear();
         delete m_pChildren;
         m_pChildren = 0;
     }
+    std::list<PathSearchNode>* GetChildren() const { return m_pChildren; }
+    int GetSteps() const { return m_iSteps; }
+    int GetDistance() const { return m_iDistance; }
+    void SetSteps(int iSteps) { m_iSteps = iSteps; }
     // Equal when they are at the same point; ordered by cost.
     bool operator==(const PathSearchNode& kOther) const { return m_kPoint == kOther.m_kPoint; }
     bool operator!=(const PathSearchNode& kOther) const { return !(*this == kOther); }
@@ -94,11 +98,15 @@ public:
     // Fills m_kPoints; whether there is a way.
     bool FindPath(int iFromX, int iFromY, int iFromZ, int iToX, int iToY, int iToZ);   // 0x00545100
     void ToGridPoint(float fX, float fY, float fZ, PathGridPoint* pPoint);   // 0x00544e80
+    void ToGridPoint(WorldPoint kPoint, PathGridPoint* pPoint);              // 0x00544e80 (the same function)
     WorldPoint ToWorld(const PathGridPoint* pPoint);                         // 0x00544eb0
     // Fills m_kPoints from the goal back to the start.
     void BuildPoints(PathSearchNode* pGoal);                                 // 0x00545830
     // Adds pNode and the nodes the way to it came through to pNodes.
     std::list<PathSearchNode>* TraceNodes(std::list<PathSearchNode>* pNodes, PathSearchNode* pNode);   // 0x00545a00
+    // Gives pNode a child for each point of the grid that its own is linked to,
+    // with the steps so far and the distance still to go. Working name.
+    void AddNeighbors(PathSearchNode* pNode);                                // 0x005460d0
     // Keeps the actor walking from point to point until the path is finished.
     void Follow();                                                           // 0x00546370
     // Moves the actor on towards pPoint, the next point of the path.

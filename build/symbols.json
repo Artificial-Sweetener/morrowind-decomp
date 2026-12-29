@@ -15,6 +15,8 @@
     "?OnSceneGraphCommand@@YAHHPAVNiNode@@HH@Z": "0x0041d8a0",
     "?Resize@MapController@@QAEXHH@Z": "0x0041eea0",
     "?GetPosition@PathGridNode@@QBE?AVNiPoint3@@XZ": "0x004f3120",
+    "?GetPosition@GridNode@@QBE?AUWorldPoint@@XZ": "0x004f3120",
+    "?ToGridPoint@AIPath@@QAEXUWorldPoint@@PAUPathGridPoint@@@Z": "0x00544e80",
     "?GetPosition@FileStream@@QAEIXZ": "0x00475850",
     "?ReportWarning@@YAXPBDZZ": "0x00477400",
     "?AskWarning@@YAHPBDZZ": "0x00477b50",
