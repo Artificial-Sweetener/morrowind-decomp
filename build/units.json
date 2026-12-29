@@ -119337,6 +119337,16 @@
       ]
     },
     {
+      "source": "src/game/combat_hit_distance.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00554f20",
+          "name": "?GetHitDistance@@YAMPAVMobileActor@@0PAVNiPoint3@@PAUWorldPoint@@1@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/process_manager_detection.cpp",
       "module": "game",
       "functions": [
