@@ -709,6 +709,14 @@ If two saved registers are exchanged (say a parameter and a result that starts
 at zero), move the result's declaration down past the early returns, to just
 before the code that first needs it.
 
+## A branch that returns, laid out behind a later loop
+
+When `if (n) { if (Contains(x)) return 100; } else { ... }` keeps both branches in line
+and the original jumps far ahead for the first, turn the test round: `if (!n) { ... }
+else if (Contains(x)) { return 100; }` (`MobileActor::GetActionWeightFight`,
+0x00530a20). The same function writes its werewolf condition out twice; an inline helper
+for it makes a `bool` first and comes out 15 bytes long.
+
 ## std::list methods come out whole from an explicit instantiation
 
 A run of small functions that unlink nodes, `operator new` a fixed node size and

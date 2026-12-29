@@ -3783,7 +3783,6 @@
     "?insert@?$vector@PAVInventoryTile@@V?$allocator@PAVInventoryTile@@@std@@@std@@QAEXPAPAVInventoryTile@@IABQAV3@@Z": "0x004228a0",
     "?insert@?$vector@PAVElement@@V?$allocator@PAVElement@@@std@@@std@@QAEXPAPAVElement@@IABQAV3@@Z": "0x004228a0",
     "?UI_AttachTileToCursor@@YAXPAVInventoryTile@@H@Z": "0x005d14f0",
-    "?GetActionWeightFight@MobileActor@@QAEMPAV1@@Z": "0x00530a20",
     "?insert@?$list@VNiPoint3@@V?$allocator@VNiPoint3@@@std@@@std@@QAE?AViterator@12@V312@ABVNiPoint3@@@Z": "0x005322a0",
     "?UI_NameProperty@@YAXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@F@Z": "0x0057aee0",
     "?g_kMoonScriptColor@@3UWeatherColor@@A": "0x007c7b30",
