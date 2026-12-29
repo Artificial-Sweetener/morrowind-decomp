@@ -6,6 +6,7 @@
 #include <game/util.h>
 #include <windows.h>
 #include <game/tes3_file.h>
+#include <game/saved_records.h>
 #include <game/script.h>
 #include <game/record_script.h>
 #include <game/debug.h>
@@ -61,12 +62,6 @@ void Container::Copy(BaseObject* pFrom, int iUnused) {
         SetSharedStrings(pFrom->GetSharedStrings());
     }
 }
-
-// The NPCO chunk: one starting item.
-struct ContainerItemData {
-    int m_iCount;
-    char m_szID[32];
-};
 
 // The CNDT chunk of older files, which holds the flags too.
 struct OldContainerData {

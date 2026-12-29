@@ -117583,6 +117583,16 @@
       "compiler": "vc70"
     },
     {
+      "source": "src/game/creature_load.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049c680",
+          "name": "?LoadObjectSpecific@Creature@@UAE_NPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/creature.cpp",
       "module": "game",
       "functions": [

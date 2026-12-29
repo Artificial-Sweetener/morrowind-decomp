@@ -15,6 +15,7 @@ enum CreatureFlag {
     CREATURE_FLAG_BIPED = 0x1,
     CREATURE_FLAG_WEAPON_AND_SHIELD = 0x4,   // can hold a weapon, shield or light
     CREATURE_FLAG_SWIMS = 0x10,
+    CREATURE_FLAG_FLIES = 0x20,
     CREATURE_FLAG_WALKS = 0x40
 };
 
@@ -48,6 +49,7 @@ class Creature : public Actor {
 public:
     Creature();                                               // 0x0049c0c0
     virtual ~Creature();                                      // 0x0049c280
+    virtual bool LoadObjectSpecific(TES3File* pFile);         // 0x04 (override): 0x0049c680
     virtual bool CanSwim();                                   // 0x168 (override): 0x0049c3a0
     virtual bool CanWalk();                                   // 0x16C (override): 0x0049c3b0
     bool IsFlyingNonBiped();                                  // 0x0049c3c0: working name
