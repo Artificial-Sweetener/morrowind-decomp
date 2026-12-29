@@ -116,7 +116,8 @@ void ClearDialogueEntries() {
 
 // NOT MATCHING YET (0x004b2c30): right size; the mark count and first loop
 // index are swapped between esi and edi. Tried: declaration order, a function
-// scope index, a switch, and reusing or dropping the new-length local.
+// scope index, a switch, reusing or dropping the new-length local, and inline
+// helpers for the mark test and the count.
 void StripHyperlinkMarks(char* pcText) {
     int iLength = strlen(pcText);
     int iMarks = 0;

@@ -202,20 +202,15 @@ SPELL_EFFECT(SpellEffectRestoreHealth) {
 
 #define CHANGE_VALUE(bIncreases, pValue, kType, eResist) \
     SpellEffectEvent(pSource, fDeltaTime, pInstance, iEffectIndex, bIncreases, APPLIED_ONCE, pValue, kType, eResist, 0)
-// Inline helpers keep the original's evaluation order: the player is asked for
-// first, and both values are read into temporaries.
+// Reads both values before the call, as the original does.
 namespace {
-inline bool Same(MobileObject* pMobile, MobileObject* pOther) {
-    return pMobile == pOther;
-}
-
 inline void UpdateBar(const UI_ID& id, Statistic* const& pStat) {
     float fBase = pStat->GetBase();
     float fCurrent = pStat->GetCurrent();
     UI_UpdateFillBar(id, fCurrent, fBase);
 }
 }
-#define IS_PLAYER(pReference) Same((pReference)->GetAttachedMobileObject(), g_pWorldController->GetMobilePlayer())
+#define IS_PLAYER(pReference) ((pReference)->GetAttachedMobileObject() == g_pWorldController->GetMobilePlayer())
 #define UPDATE_BAR(id, pStat) UpdateBar(id, pStat)
 
 // Spell Absorption and Reflect (effects 67 and 68). Nothing changes here: the
@@ -628,12 +623,6 @@ RESTORE_BAR_EFFECT(SpellEffectRestoreFatigue, m_kFatigue, g_idMenuStat_fatigue_f
         return; \
     }
 
-// NOT MATCHING YET (0x00460040): VC6 gives the statistic, the attribute and the
-// instance different registers from the original's, one byte shorter. Tried the
-// lookup through a pointer, a reference and a signed char, and the update
-// through a helper.
-// NOT MATCHING YET (0x00462330): the same, and the original also keeps the
-// player on the stack across the comparison.
 #define ATTRIBUTE_EFFECT(name, bIncreases, eResist) \
     SPELL_EFFECT(name) { \
         CHOSEN_OR_RETIRE(iAttribute, m_cAttributeID) \
@@ -645,7 +634,6 @@ RESTORE_BAR_EFFECT(SpellEffectRestoreFatigue, m_kFatigue, g_idMenuStat_fatigue_f
 ATTRIBUTE_EFFECT(SpellEffectDamageAttribute, false, EFFECT_ATTRIBUTE_RESIST_MAGICKA)
 ATTRIBUTE_EFFECT(SpellEffectFortifyAttribute, true, NO_RESIST_ATTRIBUTE)
 
-// NOT MATCHING YET (0x00461f40): the same register choice, three bytes shorter.
 SPELL_EFFECT(SpellEffectRestoreAttribute) {
     CHOSEN_OR_RETIRE(iAttribute, m_cAttributeID)
     Statistic* pStat = &Target(pInstance)->m_akAttributes[iAttribute];
@@ -949,9 +937,6 @@ SPELL_EFFECT(SpellEffectRestoreSkill) {
     }
 }
 
-// NOT MATCHING YET (0x004627f0): the instance and the player swap esi and edi in
-// the first player test (5 bytes). Tried locals, a reference to the caster and
-// both operand orders.
 SPELL_EFFECT(SpellEffectAbsorbAttribute) {
     int iAttribute = pSource->m_kSourceCombo.GetSourceEffects()[iEffectIndex].m_cAttributeID;
     ABSORB_PAIR(m_akAttributes[iAttribute])
@@ -961,8 +946,6 @@ SPELL_EFFECT(SpellEffectAbsorbAttribute) {
     if (pCasterMobile == g_pWorldController->GetMobilePlayer() && bChanged) UI_UpdatePlayerAttribute(apStats[1]->GetCurrent(), iAttribute);
 }
 
-// NOT MATCHING YET (0x00462cc0): the same register choice as Absorb Attribute,
-// one byte longer.
 SPELL_EFFECT(SpellEffectAbsorbSkill) {
     int iSkill = pSource->m_kSourceCombo.GetSourceEffects()[iEffectIndex].m_cSkillID;
     Statistic* apStats[2];

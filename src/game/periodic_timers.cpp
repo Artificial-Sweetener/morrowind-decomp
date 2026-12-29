@@ -29,6 +29,7 @@ PeriodicTimers::~PeriodicTimers() {
 // (Maintenance round) also tried an inline tick helper and an else branch.
 // Retried with a goto out of the search to a found block (90 bytes at best), and
 // with the search as a function and the timer advanced inside the loop.
+// Endless loops with either test first give 90 or 103 bytes.
 bool PeriodicTimers::Advance(const PeriodicTimer& kTimer) {
     PeriodicTimer* pTimer = 0;
     if (m_kTimers.size()) {

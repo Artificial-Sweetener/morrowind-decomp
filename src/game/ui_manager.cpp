@@ -69,10 +69,9 @@ Element* UI_FindMenu(UI_ID id) {
     return 0;
 }
 
-int UI_IsMenuVisible(UI_ID id) {
+bool UI_IsMenuVisible(UI_ID id) {
     Element* pMenu = UI_FindMenu(id);
-    if (pMenu && pMenu->m_bVisible) return 1;
-    return 0;
+    return pMenu && pMenu->m_bVisible;
 }
 
 // Inlines UI_FindMenu and ignores the result.

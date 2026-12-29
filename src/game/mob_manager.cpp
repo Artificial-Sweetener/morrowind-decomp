@@ -193,7 +193,7 @@ void MobManager::RemoveProps() {
 // NOT MATCHING YET (0x00563c10): the original calls the last
 // ResetCollisionGroup instead of jumping to it (2 bytes). Tried: a reference or
 // pointer to the process manager, GetMobilePlayer and an inline helper, and an
-// explicit return after the call.
+// explicit return after the call. No compiler flag changes it.
 void MobManager::RemoveAllMobs() {
     m_kCriticalSectionMobs.Enter("MobManager::RemoveAllMobs(pMovingCollisions)");
     if (m_pMobCollisionGroup) m_pMobCollisionGroup->RemoveAll();

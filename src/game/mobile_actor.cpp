@@ -388,13 +388,6 @@ void MobileActor::SetReadiedWeapon(EquipmentStack* pStack) {
     m_sReadiedAmmoCount = abs(pAmmo->m_iCount);
 }
 
-// NOT MATCHING YET (0x00529260): 2 bytes. (1) The original tests pInfo
-// again after the greeting loop; ours knows it is null there and returns
-// straight away. Tried: for with break, do/while with the test in the
-// condition, the test in the for condition, an if around the rest, and an
-// inline search helper. (2) The original tests only al after
-// UI_IsMenuVisible, so it returns bool there; ours is declared int, and its
-// definition in ui_manager.cpp is under another worker's claim.
 void MobileActor::StartDialogue() {
     if (IsDyingOrDeadAnim()) return;
     if (m_kFatigue.GetCurrent() < 0.0f) return;
@@ -406,7 +399,7 @@ void MobileActor::StartDialogue() {
     if (GetFlagWerewolf()) return;
     UpdateCrimeGoldGlobals();
     Dialogue* pDialogue;
-    DialogueInfo* pInfo;
+    DialogueInfo* pInfo = 0;
     for (int i = 0; i < 10; i++) {
         pDialogue = GetDialogue(2, i);
         pInfo = pDialogue->GetFilteredInfo(m_pReference->m_pBaseObject, m_pReference, true);

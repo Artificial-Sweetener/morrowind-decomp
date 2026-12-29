@@ -84,7 +84,7 @@ void UI_FillControlsList() {
                 pHilite->SetAutoHeight(true);
                 pHilite->SetColourFields(1.0f, 0.0f, 0.0f, 0.0f);
                 Element* pKey = pHilite->CreateLabel(g_idMenuCtrls_key,
-                    g_pWorldController->m_pInputController->GetBindingName(i), 0, 0, 0);
+                    g_pWorldController->m_pInputController->GetBindingName(i), 0, 0);
                 pKey->SetProperty(UI_PROPERTY_CLICK, kPass, 0x10);
                 pKey->SetProperty((Property)(unsigned short)g_idMenuCtrls_action_number, i, 1);
                 pKey->m_iBorderRight = 6;

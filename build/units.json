@@ -2781,6 +2781,10 @@
         {
           "address": "0x004a67a0",
           "name": "?Copy@Misc@@UAEXPAVBaseObject@@H@Z"
+        },
+        {
+          "address": "0x004a68c0",
+          "name": "?IsKey@Misc@@QAE_NXZ"
         }
       ]
     },
@@ -2854,6 +2858,10 @@
       "source": "src/game/mobile_actor.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00529260",
+          "name": "?StartDialogue@MobileActor@@QAEXXZ"
+        },
         {
           "address": "0x005293b0",
           "name": "?IsUnderwater@MobileActor@@QAE_NM@Z"
@@ -5304,6 +5312,10 @@
         {
           "address": "0x00586b00",
           "name": "?UpdateAbsolutePosition@Element@@QAEXXZ"
+        },
+        {
+          "address": "0x00586c00",
+          "name": "?UpdateClipRectTree@Element@@QAEXXZ"
         },
         {
           "address": "0x00587160",
@@ -8161,7 +8173,7 @@
         },
         {
           "address": "0x005953b0",
-          "name": "?UI_IsMenuVisible@@YAHF@Z"
+          "name": "?UI_IsMenuVisible@@YA_NF@Z"
         },
         {
           "address": "0x00595400",
@@ -118015,6 +118027,10 @@
           "name": "?SpellEffectFrostDamage@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         },
         {
+          "address": "0x00460040",
+          "name": "?SpellEffectDamageAttribute@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
           "address": "0x00460120",
           "name": "?SpellEffectDamageHealth@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         },
@@ -118143,6 +118159,10 @@
           "name": "?SpellEffectCurePoison@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         },
         {
+          "address": "0x00461f40",
+          "name": "?SpellEffectRestoreAttribute@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
           "address": "0x00462030",
           "name": "?SpellEffectRestoreHealth@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         },
@@ -118157,6 +118177,10 @@
         {
           "address": "0x00462250",
           "name": "?SpellEffectRestoreSkill@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00462330",
+          "name": "?SpellEffectFortifyAttribute@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         },
         {
           "address": "0x00462410",
@@ -118179,6 +118203,10 @@
           "name": "?SpellEffectFortifyMagickaMultiplier@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         },
         {
+          "address": "0x004627f0",
+          "name": "?SpellEffectAbsorbAttribute@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
           "address": "0x00462940",
           "name": "?SpellEffectAbsorbHealth@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         },
@@ -118189,6 +118217,10 @@
         {
           "address": "0x00462b60",
           "name": "?SpellEffectAbsorbFatigue@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00462cc0",
+          "name": "?SpellEffectAbsorbSkill@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         },
         {
           "address": "0x00462e00",
@@ -121419,6 +121451,26 @@
         {
           "address": "0x00460ed0",
           "name": "?SpellEffectLight@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_stat_review_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0062ffe0",
+          "name": "?UI_ShowSwimFillBar@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_alchemy_roll.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0059d610",
+          "name": "?TES3_alchemySkillRoll@@YAMXZ"
         }
       ]
     },
@@ -125346,7 +125398,7 @@
         },
         {
           "address": "0x005fcf90",
-          "name": "?UI_OptionsLoadButton@@YA_NXZ"
+          "name": "?UI_OptionsSaveButton@@YA_NXZ"
         },
         {
           "address": "0x005fdcd0",
@@ -125786,7 +125838,7 @@
       "functions": [
         {
           "address": "0x00610170",
-          "name": "?UI_OpenRestMenu@@YAXH@Z"
+          "name": "?UI_ShowRestMenu@@YAX_N@Z"
         },
         {
           "address": "0x0061eb20",

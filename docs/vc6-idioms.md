@@ -2954,3 +2954,26 @@ everywhere, so look at the structure with registers and slots masked first.
   0x00460ed0).
 - **`and eax,0xffff` at the end of a function** whose last store was a `short` is a return
   value: `m_usChargeCost = ...; return m_usChargeCost;` in a function that returns `int`.
+
+## Lessons from maintenance round 235
+
+- **An inline helper for a plain comparison costs registers.** `Same(a(), b())` around
+  `a() == b()` gives the same calls in the same order but keeps its two parameters as
+  extra variables, so `esi`, `edi` and `ebx` move elsewhere in the function. The plain
+  comparison matched five spell effects at once (`SpellEffectDamageAttribute`,
+  0x00460040, and its neighbours).
+- **Check the constants before the registers.** Two functions from one macro had each
+  other's addresses, so every retry compared them with the wrong original. The pushed
+  arguments (resistance 2 or none, increase or decrease) show which is which.
+- **Bit 0 as a `bool`:** `if (m_uiFlags & 1) return true; return false;` is
+  `mov eax,[..]; and al,1`. `return m_uiFlags & 1;`, with or without `!= 0`, is
+  `and eax,1` (`Misc::IsKey`, 0x004a68c0).
+- **`a && b` or `a || b` as a `bool` value is made in all of `eax`** (`xor eax,eax` or
+  `mov eax,1`), so a function that ends that way can still return `bool`; the caller's
+  `test al,al` tells (`UI_IsMenuVisible`, 0x005953b0). `bChanged |= a || b || c;` gives
+  `or cl,al` after it (`Element::UpdateClipRectTree`, 0x00586c00).
+- **`pInfo = 0` before a search loop keeps the null test after it.** Without the
+  initialiser VC6 knows the pointer is null when the loop runs out and returns straight
+  away (`MobileActor::StartDialogue`, 0x00529260).
+- **A named `PropertyKey` for the id** moves the address of the result from `edx` to `ecx`
+  (`TES3_alchemySkillRoll`, 0x0059d610).

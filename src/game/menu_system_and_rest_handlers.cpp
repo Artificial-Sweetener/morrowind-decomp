@@ -1,4 +1,4 @@
-// The game menu's buttons (load, new, exit), the save menu close, item list
+// The game menu's buttons (save, return), the save menu close, item list
 // sliders and related handlers. Function names are working names unless a
 // header already has them.
 #include <math.h>
@@ -44,10 +44,10 @@ bool UI_CancelSaveMenu() {                      // 0x00611c70
 }
 
 extern bool g_bUnknown7D4194;                   // 0x007d4194
-void __cdecl UI_ShowLoadGameMenu();             // 0x00611540
+void __cdecl UI_OpenSaveMenu();             // 0x00611540
 void __cdecl UI_DetachOptionsBackground(Element* pMenu);      // 0x005fcb30
 
-bool UI_OptionsLoadButton() {                   // 0x005fcf90
+bool UI_OptionsSaveButton() {                   // 0x005fcf90
     g_pWorldController->m_pMenuController->PlayMenuClick();
     if (g_bUnknown7D4194) {
         UI_ShowQuestionBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sLoadFailedMessage),
@@ -56,7 +56,7 @@ bool UI_OptionsLoadButton() {                   // 0x005fcf90
         && !(g_pWorldController->GetMobilePlayer() && g_pWorldController->GetMobilePlayer()->IsDyingOrDeadAnim())) {
         Element* pMenu = UI_FindMenu(g_idMenuOptions);
         if (pMenu) pMenu->HideWithEvent(true);
-        UI_ShowLoadGameMenu();
+        UI_OpenSaveMenu();
     } else {
         UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sSaveGameDenied), 0, true);
     }
