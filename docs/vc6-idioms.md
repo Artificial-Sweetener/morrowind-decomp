@@ -170,6 +170,21 @@ such a change against every user of the header at once. The `BodyPartManager`
 constructor then also needs its real accessors (`SetNode`, `SetRotation`,
 `GetLocalPosition`): each is one more site, and they bring the share down.
 
+An inlined constructor's own statements count as well. `AIPath::TraceNodes`
+(0x00545a00) calls the point copy inside the first inlined
+`PathSearchNode::operator=`, and the list's deleting destructor after it, only
+when the node's inlined constructor is heavy enough. `SetDistance(0); SetSteps(0);
+SetCost(GetSteps() + GetDistance());` folds to the same three zero stores as
+`m_iCost = m_iSteps = m_iDistance = 0;`, so the out-of-line constructor
+(0x005446f0) matches with either and the weight shows only where it is inlined.
+Extra statements in the caller itself changed nothing.
+
+Before tuning a budget, fix the class from its own out-of-line copies. An
+`operator=` that returns `*this` is two bytes longer than a `void` one (0x00546d60
+and 0x00546db0 are `void`), and callers that test `al` show that `operator==`
+returns `bool`. A form that matches one caller with the wrong return type breaks
+the list's own functions.
+
 A smart pointer that ends every path as null should lose its final release. If
 yours keeps it, look for a search loop written out in the function: moving the
 loop to a helper that returns the found link can let VC6 fold the release

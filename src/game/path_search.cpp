@@ -39,7 +39,7 @@ void AIPath::Start(PathGrid* pGrid, Cell* pCell) {   // 0x00544920
     m_bStarted = false;
 }
 
-PathSearchNode __stdcall FindNodeAtPoint(std::list<PathSearchNode>* pList, const PathSearchNode* pNode) {
+PathSearchNode AIPath::FindNodeAtPoint(std::list<PathSearchNode>* pList, const PathSearchNode* pNode) {
     for (std::list<PathSearchNode>::iterator it = pList->begin(); it != pList->end(); ++it) {
         if (it->m_kPoint == pNode->m_kPoint) return *it;
     }

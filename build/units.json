@@ -124807,10 +124807,6 @@
         {
           "address": "0x00544780",
           "name": "??0PathSearchNode@@QAE@ABV0@@Z"
-        },
-        {
-          "address": "0x00546db0",
-          "name": "?Assign@PathSearchNode@@QAEXABV1@@Z"
         }
       ]
     },
@@ -124953,20 +124949,6 @@
       ]
     },
     {
-      "source": "src/game/path_grid_point.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x00546d60",
-          "name": "?Set@PathGridPoint@@QAEXABU1@@Z"
-        },
-        {
-          "address": "0x00546d80",
-          "name": "?IsSame@PathGridPoint@@QBEHABU1@@Z"
-        }
-      ]
-    },
-    {
       "source": "src/game/path_grid_point_search.cpp",
       "module": "game",
       "functions": [
@@ -125006,7 +124988,7 @@
         },
         {
           "address": "0x00545010",
-          "name": "?FindNodeAtPoint@@YG?AVPathSearchNode@@PAV?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@PBV1@@Z"
+          "name": "?FindNodeAtPoint@AIPath@@QAE?AVPathSearchNode@@PAV?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@PBV2@@Z"
         },
         {
           "address": "0x00545080",
@@ -127899,6 +127881,28 @@
         {
           "address": "0x00523aa0",
           "name": "?OnDeath@MobileActor@@UAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/path_search_trace.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00545a00",
+          "name": "?TraceNodes@AIPath@@QAEPAV?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@PAV23@PAVPathSearchNode@@@Z"
+        },
+        {
+          "address": "0x00546d60",
+          "name": "??4PathGridPoint@@QAEXABU0@@Z"
+        },
+        {
+          "address": "0x00546d80",
+          "name": "??8PathGridPoint@@QBE_NABU0@@Z"
+        },
+        {
+          "address": "0x00546db0",
+          "name": "??4PathSearchNode@@QAEXABV0@@Z"
         }
       ]
     }
