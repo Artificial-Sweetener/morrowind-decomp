@@ -119849,6 +119849,16 @@
       ]
     },
     {
+      "source": "src/game/spell_effect_event.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00518460",
+          "name": "?SpellEffectEvent@@YA_NPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H_N2PAXABVtype_info@@H3@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/spell_effect_vampirism.cpp",
       "module": "game",
       "functions": [
