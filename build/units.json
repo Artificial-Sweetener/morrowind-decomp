@@ -122177,6 +122177,16 @@
       ]
     },
     {
+      "source": "src/game/script_load.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ff700",
+          "name": "?LoadObjectSpecific@Script@@UAE_NPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_save.cpp",
       "module": "game",
       "functions": [
