@@ -2357,6 +2357,10 @@
           "name": "?ResolveInternalIDs@LeveledItem@@UAEXPAVNonDynamicData@@@Z"
         },
         {
+          "address": "0x004d0bd0",
+          "name": "?PickItem@LeveledItem@@QAEPAVBaseObject@@XZ"
+        },
+        {
           "address": "0x004d0e60",
           "name": "?RemoveEntry@LeveledItem@@QAE_NPAVBaseObject@@G@Z"
         },

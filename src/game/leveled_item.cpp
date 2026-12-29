@@ -6,6 +6,12 @@
 #include <game/tes3_file.h>
 #include <game/data_handler.h>
 #include <game/debug.h>
+#include <game/actor.h>
+#include <game/mobile.h>
+#include <game/script.h>
+#include <game/ui.h>
+#include <game/util.h>
+#include <game/world_controller.h>
 #include <game/object_type.h>
 
 LeveledItem::LeveledItem() {
@@ -203,4 +209,76 @@ void LeveledItem::ResolveInternalIDs(NonDynamicData* pData) {
         free(pEntries);
         SetSharedStrings(true);
     }
+}
+
+// The trace's indentation: one '-' per nested list, and '*' in the last place.
+// The depth is not a field beside the marks: a store to the array would then
+// make VC6 read it again.
+extern char g_acItemTraceIndent[20];         // 0x007cb144
+extern signed char g_cItemTraceDepth;        // 0x007cb158
+
+static inline void IndentItemTrace() {
+    if (g_cItemTraceDepth == 19) g_acItemTraceIndent[19] = '*';
+    else if (g_cItemTraceDepth < 20) g_acItemTraceIndent[g_cItemTraceDepth] = '-';
+    g_cItemTraceDepth++;
+}
+
+static inline void UnindentItemTrace() {
+    if (g_cItemTraceDepth < 20) g_acItemTraceIndent[g_cItemTraceDepth] = 0;
+    if (g_cItemTraceDepth) g_cItemTraceDepth--;
+}
+
+// Picks among the entries at the highest level the player has reached (or at
+// every level up to it, with flag 2). Bit 24 of the gameplay flags traces it.
+BaseObject* LeveledItem::PickItem() {
+    if (!GetSharedStrings() || !m_pItemList || !m_pItemList->m_uiCount) return 0;
+    if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_FULL_HELP) IndentItemTrace();
+    if (m_cChanceForNothing > 0) {
+        int iRand = TES3_Rand(0);
+        int iRoll = iRand % 100;
+        if (iRoll < m_cChanceForNothing) {
+            if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_FULL_HELP) {
+                ConsolePrintf(g_pWorldController, "%sILI '%s' - rand %i, shift %i/%i -NO ITEM-", g_acItemTraceIndent, GetObjectID(), iRand, iRoll, 100);
+            }
+            if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_FULL_HELP) UnindentItemTrace();
+            return 0;
+        }
+    }
+    int iLevel = g_pWorldController->GetMobilePlayer()->GetNPCInstance()->GetLevel();
+    int iCount = 1;
+    int iBestLevel = 0;
+    int iStart = -1;
+    int iIndex = 0;
+    for (IteratedList::Node* pNode = m_pItemList->GetFirst(); pNode; pNode = m_pItemList->GetNext()) {
+        LeveledListNode* pEntry = (LeveledListNode*)pNode->m_pData;
+        if (pEntry) {
+            int iEntryLevel = pEntry->m_usLevel;
+            if (iEntryLevel > iLevel) break;
+            if (iEntryLevel > iBestLevel && (!iBestLevel || !(m_uiFlags & 2))) {
+                iCount = 1;
+                iStart = iIndex;
+                iBestLevel = iEntryLevel;
+            } else {
+                iCount++;
+            }
+        }
+        iIndex++;
+    }
+    BaseObject* pResult = 0;
+    if (iStart != -1) {
+        int iRand = TES3_Rand(0);
+        int iShift = iRand % iCount;
+        LeveledListNode* pPick = (LeveledListNode*)m_pItemList->GetAt(iStart + iShift)->GetData();
+        pResult = pPick->m_pObject;
+        if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_FULL_HELP) {
+            ConsolePrintf(g_pWorldController, "%sILI '%s'- rand %i, shift %i/%i -%s-", g_acItemTraceIndent, GetObjectID(), iRand, iShift, iCount, pResult->GetObjectID());
+        }
+        if (pResult->m_kObjectType.Get() == 'IVEL') pResult = ((LeveledItem*)pResult)->PickItem();
+    } else {
+        if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_FULL_HELP) {
+            ConsolePrintf(g_pWorldController, "%sILI '%s' failed level check. -NO ITEM-", g_acItemTraceIndent, GetObjectID());
+        }
+    }
+    if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_FULL_HELP) UnindentItemTrace();
+    return pResult;
 }
