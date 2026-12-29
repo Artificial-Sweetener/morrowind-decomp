@@ -136,7 +136,11 @@ public:
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004aa280
     Effect* GetLeastProficientEffect(NPC* pNPC);              // 0x004aa850
     int GetLeastProficientSchool(NPC* pNPC);                  // 0x004aa910
-    float CalculateCastChance(MobileActor* pCaster, bool bUnknown, int* piSchool);   // 0x004aa950: working name
+    // How likely pCaster is to cast the spell, in percent before any roll: 0 with
+    // too little magicka (when bCheckMagicka) or while silenced. piSchool gets the
+    // school of the effect the caster is worst at. Working name.
+    float CalculateCastChance(MobileActor* pCaster, bool bCheckMagicka, int* piSchool);   // 0x004aa950
+    float CalculateCastChanceForNPC(NPC* pNPC, int iSchool);   // 0x004aac00: working name
     // Working names.
     bool HasOnlyUnflaggedTouchEffects();                      // 0x004aa1a0
     virtual void SetID(const char* pcID);                     // 0x28 (override): 0x004aa1e0
@@ -170,12 +174,15 @@ class Enchantment : public Object {
 public:
     Enchantment();                // 0x004aada0
     virtual ~Enchantment();       // 0x004aaea0
+    virtual bool LoadObjectSpecific(TES3File* pFile);   // 0x04 (override): 0x004aaff0
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004aaf40
     // Working names.
     void CalculateAutoCost(int iUnused);                // 0x004ab2e0
     void CalculateEffectCost();                    // 0x004ab3f0: working name; sums the effect costs
     bool CanEnchant(Object* pObject);                   // 0x004ab360
     virtual void Copy(BaseObject* pFrom, int iUnused);  // 0x24 (override): 0x004ab530
+    EnchantmentBlock* GetBlock() { return (EnchantmentBlock*)&m_ucCastType; }
+
     char* m_pcObjectID;           // +0x28
     unsigned char m_ucCastType;   // +0x2C (EnchantmentCastType)
     char m_pad2D;

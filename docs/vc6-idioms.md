@@ -2915,3 +2915,18 @@ everywhere, so look at the structure with registers and slots masked first.
   its result in the argument's place; a free function builds it first and copies.
 - **`c ? A : B` for a message id one apart** becomes `setcc` and an add. Two
   whole calls in an `if`/`else` give the two pushes and share the rest.
+
+## Lessons from the spell and magic effect records (round 233)
+
+- **An exit written `return 100.0f;` in several places**: those that jump to one
+  shared copy at the end came from nested conditions falling through to a single
+  last `return`; an early `return` leaves its own copy (Spell::CalculateCastChance).
+- **A pointer into the object taken before the first tests**
+  (`unsigned char* pucSkills = pNPC->m_aucSkills;`) makes the parameter load
+  early, ahead of the exits that don't need it.
+- **An existing getter for one read** (`pFile->GetChunkSize()`) can settle which
+  scratch registers every later `case` uses.
+- **Shared headers can move a function that never uses what was added.**
+  BodyPart::CreateNode changes with the number of declarations in
+  magic_effect.h: four anonymous unions there cost it 4 bytes. Only the full
+  build shows this.

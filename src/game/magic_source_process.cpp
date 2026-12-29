@@ -54,10 +54,6 @@ const short EFFECT_ID_OPEN = 13;
 const signed char EFFECT_RANGE_TOUCH = 1;
 const signed char EFFECT_RANGE_TARGET = 2;
 
-// CalculateCastChance gives the school of the spell; this is what it leaves
-// when there is none.
-const int NO_MAGIC_SCHOOL = 6;
-
 // The actions that exercise a skill (Skill::m_afProgressActions).
 const int MAGIC_ACTION_SUCCESSFUL_CAST = 0;
 const int ENCHANT_ACTION_USE_ITEM = 1;

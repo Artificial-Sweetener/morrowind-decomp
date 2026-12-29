@@ -3,6 +3,7 @@
 #include <string.h>
 #include <game/data_handler.h>
 #include <game/magic_effect.h>
+#include <game/string_buffer.h>
 
 void MagicEffect::ClearData() {
     memset(m_szIcon, 0, sizeof(m_szIcon));
@@ -22,7 +23,7 @@ void MagicEffect::ClearData() {
     m_pcBoltEffect = 0;
     m_pcHitEffect = 0;
     m_pcAreaEffect = 0;
-    memset(&m_iSchool, 0, 0x24);
+    memset(&m_iSchool, 0, MAGIC_EFFECT_DATA_SIZE);
     m_fSpeed = 1.0f;
     m_fSize = 1.0f;
     m_iID = -1;
@@ -91,4 +92,72 @@ const char* MagicEffect::GetHitSoundID() {
 const char* MagicEffect::GetAreaSoundID() {
     if (m_szAreaSound[0]) return m_szAreaSound;
     return g_apcMagicSchoolSounds[m_iSchool][3];
+}
+
+// GetDescription, which lives in another file, where the original has it inlined.
+static inline const char* ReadyDescription(MagicEffect* pEffect) {
+    if (!g_pDataHandler->GetNonDynamicData()->m_bIsModifyingMasters) pEffect->ReadDescription();
+    return pEffect->m_pcDescription;
+}
+
+// Keeps a copy; no description for an empty one.
+static inline void SetDescription(MagicEffect* pEffect, const char* pcDescription) {
+    if (pEffect->m_pcDescription) free(pEffect->m_pcDescription);
+    pEffect->m_pcDescription = 0;
+    if (pcDescription) {
+        unsigned int uiLength = strlen(pcDescription);
+        if (uiLength) {
+            pEffect->m_pcDescription = (char*)calloc(1, uiLength + 1);
+            strcpy(pEffect->m_pcDescription, pcDescription);
+        }
+    }
+}
+
+// Takes over what a file just loaded says about an effect.
+void MagicEffect::CopyFromLoading(MagicEffect* pFrom) {   // 0x004a9990
+    char* pcID = g_kThreadSafeStringBuffer.Get();
+    memcpy(&m_iSchool, &pFrom->m_iSchool, MAGIC_EFFECT_DATA_SIZE);
+    strcpy(m_szIcon, pFrom->m_szIcon);
+    strcpy(m_szParticleTexture, pFrom->m_szParticleTexture);
+    strcpy(m_szBoltSound, pFrom->GetBoltSoundID());
+    strcpy(m_szCastSound, pFrom->GetCastSoundID());
+    strcpy(m_szHitSound, pFrom->GetHitSoundID());
+    strcpy(m_szAreaSound, pFrom->GetAreaSoundID());
+    SetDescription(this, ReadyDescription(pFrom));
+    if (!GetSharedStrings()) {
+        if (m_pcCastEffect) free(m_pcCastEffect);
+        if (m_pcBoltEffect) free(m_pcBoltEffect);
+        if (m_pcHitEffect) free(m_pcHitEffect);
+        if (m_pcAreaEffect) free(m_pcAreaEffect);
+    }
+    if (!pFrom->GetSharedStrings()) {
+        if (pFrom->m_pcCastEffect) {
+            strcpy(pcID, pFrom->m_pcCastEffect);
+            m_pcCastEffect = (char*)malloc(strlen(pcID) + 1);
+            strcpy(m_pcCastEffect, pcID);
+        } else m_pcCastEffect = 0;
+        if (pFrom->m_pcBoltEffect) {
+            strcpy(pcID, pFrom->m_pcBoltEffect);
+            m_pcBoltEffect = (char*)malloc(strlen(pcID) + 1);
+            strcpy(m_pcBoltEffect, pcID);
+        } else m_pcBoltEffect = 0;
+        if (pFrom->m_pcHitEffect) {
+            strcpy(pcID, pFrom->m_pcHitEffect);
+            m_pcHitEffect = (char*)malloc(strlen(pcID) + 1);
+            strcpy(m_pcHitEffect, pcID);
+        } else m_pcHitEffect = 0;
+        if (pFrom->m_pcAreaEffect) {
+            strcpy(pcID, pFrom->m_pcAreaEffect);
+            m_pcAreaEffect = (char*)malloc(strlen(pcID) + 1);
+            strcpy(m_pcAreaEffect, pcID);
+        } else m_pcAreaEffect = 0;
+    } else {
+        m_pcCastEffect = pFrom->m_pcCastEffect;
+        m_pcBoltEffect = pFrom->m_pcBoltEffect;
+        m_pcHitEffect = pFrom->m_pcHitEffect;
+        m_pcAreaEffect = pFrom->m_pcAreaEffect;
+    }
+    SetSourceMod(pFrom->GetSourceMod());
+    m_iDescriptionFileOffset = pFrom->m_iDescriptionFileOffset;
+    SetSharedStrings(pFrom->GetSharedStrings());
 }
