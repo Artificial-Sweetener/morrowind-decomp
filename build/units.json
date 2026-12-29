@@ -120661,6 +120661,34 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x005befd0",
+          "name": "?UI_DialogueBarterClick@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x005bf130",
+          "name": "?UI_DialogueRepairClick@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x005bf210",
+          "name": "?UI_DialogueSpellsClick@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x005bf2f0",
+          "name": "?UI_DialogueTrainingClick@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x005bf3f0",
+          "name": "?UI_DialogueTravelClick@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x005bf4d0",
+          "name": "?UI_DialogueSpellmakingClick@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x005bf5e0",
+          "name": "?UI_DialogueEnchantingClick@@YA_NPAVElement@@@Z"
+        },
+        {
           "address": "0x005bf6f0",
           "name": "?UI_DialogueShareClick@@YA_NPAVElement@@@Z"
         }

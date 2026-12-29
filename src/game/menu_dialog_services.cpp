@@ -51,11 +51,6 @@ static inline void HideDialogueMenu() {
     }
 }
 
-// The seven services below match byte for byte, but build/function_index.json
-// lists each of them as two functions (cut at +0x2A, after the first return),
-// so they cannot be registered yet.
-
-// NOT MATCHING YET (0x005befd0): only the index's boundary is in the way.
 bool UI_DialogueBarterClick(Element* pElement) {
     Element* pMenu = pElement->GetTopLevelParent();
     if (pMenu->FindChild(g_idMenuDialog_answer_block) && g_bGoodbyeChoice) return true;
@@ -73,7 +68,6 @@ bool UI_DialogueBarterClick(Element* pElement) {
     return true;
 }
 
-// NOT MATCHING YET (0x005bf130): only the index's boundary is in the way.
 bool UI_DialogueRepairClick(Element* pElement) {
     Element* pMenu = pElement->GetTopLevelParent();
     if (pMenu->FindChild(g_idMenuDialog_answer_block) && g_bGoodbyeChoice) return true;
@@ -81,7 +75,6 @@ bool UI_DialogueRepairClick(Element* pElement) {
     return true;
 }
 
-// NOT MATCHING YET (0x005bf210): only the index's boundary is in the way.
 bool UI_DialogueSpellsClick(Element* pElement) {
     Element* pMenu = pElement->GetTopLevelParent();
     if (pMenu->FindChild(g_idMenuDialog_answer_block) && g_bGoodbyeChoice) return true;
@@ -89,7 +82,6 @@ bool UI_DialogueSpellsClick(Element* pElement) {
     return true;
 }
 
-// NOT MATCHING YET (0x005bf2f0): only the index's boundary is in the way.
 bool UI_DialogueTrainingClick(Element* pElement) {
     Element* pMenu = pElement->GetTopLevelParent();
     if (pMenu->FindChild(g_idMenuDialog_answer_block) && g_bGoodbyeChoice) return true;
@@ -100,7 +92,6 @@ bool UI_DialogueTrainingClick(Element* pElement) {
     return true;
 }
 
-// NOT MATCHING YET (0x005bf3f0): only the index's boundary is in the way.
 bool UI_DialogueTravelClick(Element* pElement) {
     Element* pMenu = pElement->GetTopLevelParent();
     if (pMenu->FindChild(g_idMenuDialog_answer_block) && g_bGoodbyeChoice) return true;
@@ -108,7 +99,6 @@ bool UI_DialogueTravelClick(Element* pElement) {
     return true;
 }
 
-// NOT MATCHING YET (0x005bf4d0): only the index's boundary is in the way.
 bool UI_DialogueSpellmakingClick(Element* pElement) {
     Element* pMenu = pElement->GetTopLevelParent();
     if (pMenu->FindChild(g_idMenuDialog_answer_block) && g_bGoodbyeChoice) return true;
@@ -124,7 +114,6 @@ bool UI_DialogueSpellmakingClick(Element* pElement) {
     return true;
 }
 
-// NOT MATCHING YET (0x005bf5e0): only the index's boundary is in the way.
 // The error message is the spellmaking one in the original too.
 bool UI_DialogueEnchantingClick(Element* pElement) {
     Element* pMenu = pElement->GetTopLevelParent();
