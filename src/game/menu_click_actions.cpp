@@ -24,7 +24,7 @@ extern int g_iRestEnabled;                          // 0x007d5bb8: working name
 
 Element* __cdecl CreateSkillsMenu(UI_ID id);        // 0x00595400
 void __cdecl UI_BuildRestMenu(Element* pMenu);          // 0x0060fc40
-void __cdecl UI_RefreshRestMenu(int iMode);               // 0x00610290
+void __cdecl UI_RefreshRestMenu(bool bRest);              // 0x00610290
 void UI_OnDeleteSpellAnswer();                      // 0x005e6170: working name
 
 bool __cdecl UI_SpellmakingPickSkill(Element* pSource) {   // 0x0061eb20
@@ -87,7 +87,7 @@ bool __cdecl UI_DeleteSpellClick(Element* pSource) {   // 0x005e6020
 }
 
 // Resting is allowed once character generation is over (its state is -1 then).
-void __cdecl UI_OpenRestMenu(int iMode) {   // 0x00610170
+void UI_ShowRestMenu(bool bResting) {   // 0x00610170
     if (g_pWorldController->m_pGvarCharGenState->m_fValue == -1.0f) g_iRestEnabled = 1;
     if (g_iRestEnabled) {
         Element* pMenu = UI_FindMenu(g_idMenuRestWait);
@@ -99,7 +99,7 @@ void __cdecl UI_OpenRestMenu(int iMode) {   // 0x00610170
                 UI_BuildRestMenu(pMenu);
         }
         UI_RequestMenuModeOn(g_idMenuRestWait);
-        UI_RefreshRestMenu(iMode);
+        UI_RefreshRestMenu(bResting);
         pMenu->TimingUpdate();
         PropertyValue kOne;
         kOne.m_iInteger = 1;

@@ -18,7 +18,8 @@ static inline const char* GetEffectName(Element* pRow, const UI_ID& idProperty) 
 }
 
 // NOT MATCHING YET (0x005c36d0, 0x00621eb0): the same instructions with eax,
-// ecx and edx assigned differently (359 bytes against 360).
+// ecx and edx assigned differently (359 bytes against 360). A named PropertyKey
+// for the scroll pane matches up to the pane's lookup, but no further.
 #define SORT_EFFECTS(Name, menu, scroll, row) \
 void Name() { \
     Element* pMenu = UI_FindMenu(menu); \

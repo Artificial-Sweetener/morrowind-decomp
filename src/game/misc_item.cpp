@@ -130,10 +130,7 @@ void Misc::Copy(BaseObject* pFrom, int iUnused) {
     }
 }
 
-// NOT MATCHING YET (0x004a68c0): the original loads the dword and masks al;
-// ours is a byte longer. Only returning the masked value through a union of
-// an unsigned int and a bool matches; casts, bit fields and a char result do
-// not.
 bool Misc::IsKey() {
-    return m_uiFlags & 1;
+    if (m_uiFlags & 1) return true;
+    return false;
 }

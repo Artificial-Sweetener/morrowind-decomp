@@ -729,7 +729,7 @@ void UI_ShowCursorAndRestoreMenus();           // 0x00596790
 Element* UI_GetMenuOnTop();
 bool UI_IsMenuOnTop(UI_ID id);                  // 0x005952c0
 bool UI_IsElementOnTop(Element* pMenu);         // 0x00595310
-int UI_IsMenuVisible(UI_ID id);                 // 0x005953b0
+bool UI_IsMenuVisible(UI_ID id);                // 0x005953b0
 void UI_MoveMenuToFront(Element* pElement);
 bool UI_RequestMenuModeOn(UI_ID idMenu);
 bool UI_RequestMenuModeOff(UI_ID idMenu);      // 0x00595270: the id is unused

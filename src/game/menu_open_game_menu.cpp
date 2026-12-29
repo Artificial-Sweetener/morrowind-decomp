@@ -12,7 +12,8 @@ bool __stdcall LoadGameInGame(const char* pcPath);          // 0x004c4800
 // NOT MATCHING YET (0x005fb5c0): the right size, 16 bytes different: from the last
 // saved game on, the original uses ecx, eax, edx, eax, ecx where ours uses edx, eax,
 // eax, ecx, edx. Tried: accessors and helpers for every pointer in case 0, loading
-// the game as an inline function, either case first, and the SP5 compiler.
+// the game as an inline function, either case first, the SP5 compiler, the test the
+// other way round, and other compiler flags.
 //
 // 0 loads the last saved game; 1, or no game to load, opens the game menu.
 bool UI_OnDeathMessageAnswer() {
