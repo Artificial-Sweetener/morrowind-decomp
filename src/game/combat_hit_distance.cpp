@@ -28,8 +28,9 @@ static inline void Unitize(NiPoint3& kPoint) {
 // The same, with the length worked out in place.
 struct Direction : public Vector3 {
     void Unitize() {
-        float fSquared = y * y;
-        fSquared = z * z + fSquared;
+        float fY = y;
+        float fSquared = z * z;
+        fSquared = fY * fY + fSquared;
         fSquared = x * x + fSquared;
         float fLength = (float)sqrt(fSquared);
         if (fLength > 0.000001f) {
@@ -60,7 +61,9 @@ static inline bool PointsAtBody(MobileActor* pAttacker, MobileActor* pTarget, Ni
     kFeet.z = kFeet.z - kHead.z;
     kHead.x = kFeet.x;
     kHead.y = kFeet.y;
-    kHead.z = kFeet.z + GetHeight(pTarget);
+    // The head height uses the stored float, after rounding the feet's z on x87.
+    const volatile float& fFeetZ = kFeet.z;
+    kHead.z = fFeetZ + GetHeight(pTarget);
     kFeet.Unitize();
     kHead.Normalize();
     float fMaximum = g_pWorldController->GetFloatGameSetting(GMST_fCombatAngleZ);
@@ -69,10 +72,6 @@ static inline bool PointsAtBody(MobileActor* pAttacker, MobileActor* pTarget, Ni
     return kHead.z >= -fMaximum && kFeet.z <= fMaximum;
 }
 
-// NOT MATCHING YET (0x00554f20): 4 bytes, the order in which the squares of z
-// and y are added up in Direction::Unitize. Tried every order and grouping of
-// the sum, a separate length function, and doubles; written as one expression
-// it is the right size with 45 bytes different.
 // The target must be within reach and in front, and, unless the attacker flies
 // or swims, the direction must point at its body. *pAngle gets the sine and
 // cosine of the angle to it and the height of the direction.
