@@ -123573,6 +123573,10 @@
         {
           "address": "0x00536550",
           "name": "?insert@?$list@UWorldPoint@@V?$allocator@UWorldPoint@@@std@@@std@@QAEXViterator@12@Vconst_iterator@12@1@Z"
+        },
+        {
+          "address": "0x00533750",
+          "name": "?IsRunning@AIPackageWander@@UAE_NXZ"
         }
       ]
     },

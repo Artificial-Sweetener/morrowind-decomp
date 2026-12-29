@@ -2651,6 +2651,8 @@ member again further down (0x004f1670).
 - **Test a named `bool`.** `cmp al, bl` on a call's result instead of `test al, al`,
   in a function that keeps 0 in `ebx`, is `bool bBehind = IsInFrontOfDoor(...); if
   (bBehind)` (`ActorHitObjectGround`).
+  An inline helper that returns the call's `bool` does the same (`CanWalk` in
+  `AIPackageWander::IsRunning`).
 - **An inline setter holds back what comes after it.** When a store of a constant
   byte stays in front of a load or an `or` that VC6 could move above it, it was made
   through a setter (`ActionData::SetAnimStateAttack`), not to the field.
@@ -3062,3 +3064,6 @@ everywhere, so look at the structure with registers and slots masked first.
   memory (`LoadActiveFiles`, `LoadGameInGame`).
 - **A float copied with `fld`/`fstp` instead of an integer register** has a float local or an
   inline setter in between (`fHoursRemaining` in `WriteRecords`, `SetEntry` for a matrix).
+- **A member loaded between a null test and its branch** (`cmp esi,ebx; mov ecx,[edi+34h]; je`) is
+  read into a local before the `if`: `MobileActor* pActor = m_pOwningActor; if (pCell &&
+  pActor->GetCell() != pCell)` (`AIPackageWander::IsRunning`).

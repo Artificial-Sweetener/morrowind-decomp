@@ -104,6 +104,7 @@ public:
     virtual ~AIPackageWander();                                 // 0x00533340
     AIPackageWander();                                          // 0x00533270
     virtual void Update();                                      // 0x04: 0x005340f0
+    virtual bool IsRunning();                                   // 0x0C: 0x00533750
     virtual void Finalize();                                    // 0x10: 0x00534080
     void SetIdleChance(unsigned char ucIdle, signed char cChance);   // 0x00533bb0: working name
     // Working names for the next three.
@@ -113,11 +114,11 @@ public:
 
     NiPoint3 m_kStayPoint;              // +0x3C: FLT_MAX x for none
     char m_pad48[0x4C - 0x48];
-    short m_sUnknown4C;                 // +0x4C
+    short m_sFailedPaths;               // +0x4C: working name
     bool m_bIdling;                     // +0x4E: playing an idle; working name
     bool m_bUnknown4F;                  // +0x4F
     AIPath* m_pPath;                    // +0x50
-    int m_iUnknown54;                   // +0x54
+    PathGrid* m_pPathGrid;              // +0x54
     struct Idle {
         unsigned char m_ucIdle;         // 1 to 8
         int m_iChance;
