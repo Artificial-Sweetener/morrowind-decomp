@@ -23,14 +23,6 @@ bool MobileProjectile::OnTerrainCollision(int iCollision) {
     return true;
 }
 
-bool MobileProjectile::OnObjectCollision(int iCollision, bool bUnknown) {
-    if (bUnknown) return false;
-    CastAreaEnchantment(&m_pCollisions[iCollision]);
-    EnterLeaveSimulation(false);
-    m_ucFlagExpire = true;
-    return true;
-}
-
 bool MobileSpellProjectile::OnWaterCollision(int iCollision) {
     if (!IsActive(this)) return false;
     MagicSourceInstance* pInstance = g_pWorldController->m_pMagicInstanceController->GetInstanceFromSerial(m_uiSpellInstanceSerial);
