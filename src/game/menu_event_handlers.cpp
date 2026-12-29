@@ -34,10 +34,10 @@ static inline void CheckScrollRelease(Element* pElement, int iType) {
     PropertyValue kValue = pElement->GetProperty(kFlow, 0x10, 0, 0);
     if (iType == 2 && (short)kValue.m_eProperty == g_idPartScrollBar_align) {
         PropertyKey kLast = *(PropertyKey*)&g_idPartScrollBar_last_current;
-        if ((short)pElement->GetProperty(kLast, 0x10, 0, 0).m_eProperty == (short)0x80BD) {
-            PropertyValue kNone;
-            kNone.m_iInteger = UI_PROPERTY_FALSE;
-            pElement->SetProperty((Property)(unsigned short)g_idPartScrollBar_last_current, kNone, 0x10);
+        if ((short)pElement->GetProperty(kLast, 0x10, 0, 0).m_eProperty == UI_PROPERTY_TRUE) {
+            PropertyValue kFalse;
+            kFalse.m_iInteger = UI_PROPERTY_FALSE;
+            pElement->SetProperty((Property)(unsigned short)g_idPartScrollBar_last_current, kFalse, 0x10);
             pElement->DispatchInputEvent(g_idPartScrollBar_changed, 0, 0, pElement);
         }
     }

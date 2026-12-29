@@ -10,7 +10,7 @@
 
 #define INI_FILE ".\\Morrowind.ini"
 
-extern void* g_apPendingEffects[4];             // 0x007d5598
+extern int g_aiPendingQuickKeys[4];             // 0x007d5598: ACTION_QUICK_* or 0
 extern bool g_bOptionJoystickXTurns;            // 0x007d16dc
 // DirectInput axes, as numbered in the ini file. Working names.
 extern unsigned char g_ucJoystickLookUpDown;    // 0x007b2180
@@ -40,7 +40,7 @@ MobilePlayer::MobilePlayer() : MobileNPC(0) {   // 0x00565b80
     m_uiActorFlags &= ~MOBILE_FLAG_COMMANDED;
     memset(m_aiLevelupPerAttributeCount, 0, sizeof(m_aiLevelupPerAttributeCount));
     memset(m_aiLevelupPerSpecialization, 0, sizeof(m_aiLevelupPerSpecialization));
-    memset(g_apPendingEffects, 0, sizeof(g_apPendingEffects));
+    memset(g_aiPendingQuickKeys, 0, sizeof(g_aiPendingQuickKeys));
     m_pad5BF = 0;
     m_bSleeping = false;
     m_cUnknown5BA = 0;

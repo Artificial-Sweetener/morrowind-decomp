@@ -3,12 +3,12 @@
 #include <windows.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <game/asset_files.h>
 #include <game/debug.h>
 #include <game/string_buffer.h>
 #include <game/weather_controller.h>
 #include <ni/NiNode.h>
 
-int ResolveAssetPath(const char* pcPath, char* pcResolved);   // 0x0047a960
 extern WeatherColor g_kMoonScriptColor;   // 0x007c7b30: what TurnMoonRed colours the moon; working name
 
 // Into the buffer pcValue.

@@ -22,8 +22,10 @@ const int EFFECT_RANGE_TOUCH = 1;
 // NOT MATCHING YET (0x00517b40): 781 of 764 bytes. The original keeps the effect's
 // address and the loop counter in edi and ebp and stores pEffects once without
 // reading it again; ours reaches the effect through a pointer to its m_iRadius.
-// Tried: helpers for each test, a nested if, a walking pointer, a reference to the
-// collider.
+// With any function before it in the file it is 762 bytes, and with a walking pointer
+// as well 764, but the registers still differ and one stack slot is missing. After
+// ProjectileHit, its neighbour in the game, it is 759 to 761. Tried: helpers for each test, a
+// nested if, a reference to the collider, in about 450 combinations.
 bool MagicSourceInstance::TouchHit(Collision* pCollision) {   // 0x00517b40
     bool bHitPlayer = false;
     IteratedList kActors;

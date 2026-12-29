@@ -14,12 +14,12 @@ bool UI_JournalTopicsBookmarkState(int iUnused, short sEvent) {
     Element* pMenu = UI_FindMenu(g_idMenuJournal);
     bool bHadRequest = pMenu->m_iUpdateReqTimestamp != 0;
     pMenu->TimingUpdate();
-    Element* p0x8032 = pMenu->FindChild(g_idMenuJournal_button_bookmark_topics_idle);
-    if (sEvent == (short)0x8032) p0x8032->SetFlag57F2(1); else p0x8032->SetFlag57F2(0);
-    Element* p0x8033 = pMenu->FindChild(g_idMenuJournal_button_bookmark_topics_over);
-    if (sEvent == (short)0x8033) p0x8033->SetFlag57F2(1); else p0x8033->SetFlag57F2(0);
-    Element* p0x8034 = pMenu->FindChild(g_idMenuJournal_button_bookmark_topics_pressed);
-    if (sEvent == (short)0x8034) p0x8034->SetFlag57F2(1); else p0x8034->SetFlag57F2(0);
+    Element* pIdle = pMenu->FindChild(g_idMenuJournal_button_bookmark_topics_idle);
+    if (sEvent == UI_PROPERTY_IDLE) pIdle->SetFlag57F2(1); else pIdle->SetFlag57F2(0);
+    Element* pOver = pMenu->FindChild(g_idMenuJournal_button_bookmark_topics_over);
+    if (sEvent == UI_PROPERTY_OVER) pOver->SetFlag57F2(1); else pOver->SetFlag57F2(0);
+    Element* pPressed = pMenu->FindChild(g_idMenuJournal_button_bookmark_topics_pressed);
+    if (sEvent == UI_PROPERTY_PRESSED) pPressed->SetFlag57F2(1); else pPressed->SetFlag57F2(0);
     if (!bHadRequest && pMenu->m_iUpdateReqTimestamp) pMenu->PerformLayout(1);
     return true;
 }
@@ -29,12 +29,12 @@ bool UI_JournalQuestsBookmarkState(int iUnused, short sEvent) {
     Element* pMenu = UI_FindMenu(g_idMenuJournal);
     bool bHadRequest = pMenu->m_iUpdateReqTimestamp != 0;
     pMenu->TimingUpdate();
-    Element* p0x8032 = pMenu->FindChild(g_idMenuJournal_button_bookmark_quests_idle);
-    if (sEvent == (short)0x8032) p0x8032->SetFlag57F2(1); else p0x8032->SetFlag57F2(0);
-    Element* p0x8033 = pMenu->FindChild(g_idMenuJournal_button_bookmark_quests_over);
-    if (sEvent == (short)0x8033) p0x8033->SetFlag57F2(1); else p0x8033->SetFlag57F2(0);
-    Element* p0x8034 = pMenu->FindChild(g_idMenuJournal_button_bookmark_quests_pressed);
-    if (sEvent == (short)0x8034) p0x8034->SetFlag57F2(1); else p0x8034->SetFlag57F2(0);
+    Element* pIdle = pMenu->FindChild(g_idMenuJournal_button_bookmark_quests_idle);
+    if (sEvent == UI_PROPERTY_IDLE) pIdle->SetFlag57F2(1); else pIdle->SetFlag57F2(0);
+    Element* pOver = pMenu->FindChild(g_idMenuJournal_button_bookmark_quests_over);
+    if (sEvent == UI_PROPERTY_OVER) pOver->SetFlag57F2(1); else pOver->SetFlag57F2(0);
+    Element* pPressed = pMenu->FindChild(g_idMenuJournal_button_bookmark_quests_pressed);
+    if (sEvent == UI_PROPERTY_PRESSED) pPressed->SetFlag57F2(1); else pPressed->SetFlag57F2(0);
     if (!bHadRequest && pMenu->m_iUpdateReqTimestamp) pMenu->PerformLayout(1);
     return true;
 }

@@ -80,7 +80,7 @@ void Script::SetToCompiledResult(ScriptHeader* pHeader, void* pMachineCode, cons
         memcpy(m_pucMachineCode, pMachineCode, m_kHeader.m_uiDataSize);
     }
     ResetEventsAndVars();
-    if (bUnknown) FUN_004fdb00();
+    if (bUnknown) ResolveReferences();
 }
 
 ScriptVariables::ScriptVariables() {

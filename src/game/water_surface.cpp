@@ -3,6 +3,7 @@
 #include <new>
 #include <stdio.h>
 
+#include <game/asset_files.h>
 #include <game/d3d8_view.h>
 #include <game/debug.h>
 #include <game/node_cast.h>
@@ -14,7 +15,6 @@
 #include <game/water_controller.h>
 #include <game/world_controller.h>
 
-int ResolveAssetPath(const char* pcPath, char* pcFound);   // 0x0047a960
 
 void WaterController::CreateSurfaceTiles() {
     unsigned int uiTiles = m_uiSurfaceTileCount * m_uiSurfaceTileCount;

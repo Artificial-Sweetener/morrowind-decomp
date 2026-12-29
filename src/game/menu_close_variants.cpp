@@ -59,9 +59,9 @@ void UI_SetSpecializationSpecial(void* pSpecial) {
 
 bool UI_RepairClearEvent() {
     Element* pMenu = UI_FindMenu(g_idMenuRepair);
-    PropertyValue kNone;
-    kNone.m_iInteger = (short)0x80BD;
-    pMenu->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kNone, 0x10);
+    PropertyValue kTrue;
+    kTrue.m_iInteger = UI_PROPERTY_TRUE;
+    pMenu->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kTrue, 0x10);
     return true;
 }
 

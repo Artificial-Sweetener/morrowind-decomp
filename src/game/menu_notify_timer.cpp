@@ -9,9 +9,9 @@ bool UI_NotifyCountdown(Element* pElement) {
     PropertyKey kKey = *(PropertyKey*)&g_idMenuNotify_timestamp;
     float fRemaining = pElement->GetProperty(kKey, 2, 0, 0).m_fFloat - g_pWorldController->m_fDeltaTime;
     if (fRemaining <= 0.0f) {
-        PropertyValue kNone;
-        kNone.m_iInteger = (short)0x80BE;
-        pElement->SetProperty(g_idMenuNotify_timestamp, kNone, 0x10);
+        PropertyValue kFalse;
+        kFalse.m_iInteger = UI_PROPERTY_FALSE;
+        pElement->SetProperty(g_idMenuNotify_timestamp, kFalse, 0x10);
         UI_ExpireNotifications(0, 0);
         return true;
     }

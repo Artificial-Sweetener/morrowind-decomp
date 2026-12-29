@@ -15,15 +15,15 @@ typedef void (*InventorySelectFunc)(Element* pMenu, int iEvent, int iA, int iB, 
 bool UI_InventorySelectDone(int iA, int iB, int iC, int iD, int iConfirm) {
     Element* pMenu = UI_FindMenu(g_idMenuInventorySelect);
     if (pMenu && iConfirm) {
-        { PropertyValue kEvent; kEvent.m_iInteger = (short)0x80B4;
+        { PropertyValue kEvent; kEvent.m_iInteger = UI_PROPERTY_NULL;
           pMenu->SetProperty(g_idMenuInventorySelect_object, kEvent, 0x10); }
-        { PropertyValue kEvent; kEvent.m_iInteger = (short)0x80B4;
+        { PropertyValue kEvent; kEvent.m_iInteger = UI_PROPERTY_NULL;
           pMenu->SetProperty(g_idMenuInventorySelect_extra, kEvent, 0x10); }
         { PropertyValue kZero; kZero.m_iInteger = 0;
           pMenu->SetProperty(g_idMenuInventorySelect_count, kZero, 1); }
-        { PropertyValue kEvent; kEvent.m_iInteger = (short)0x80B4;
+        { PropertyValue kEvent; kEvent.m_iInteger = UI_PROPERTY_NULL;
           pMenu->SetProperty(g_idMenuInventorySelect_container, kEvent, 0x10); }
-        { PropertyValue kEvent; kEvent.m_iInteger = (short)0x80B4;
+        { PropertyValue kEvent; kEvent.m_iInteger = UI_PROPERTY_NULL;
           pMenu->SetProperty(g_idMenuInventorySelect_container_object, kEvent, 0x10); }
         InventorySelectFunc pFunc = (InventorySelectFunc)pMenu->GetProperty((unsigned short)g_idMenuInventorySelect_func, 0x20, 0, 0).m_pPointer;
         if (pFunc) pFunc(pMenu, UI_PROPERTY_NULL, 0, 0, pMenu);

@@ -26,7 +26,7 @@ void __cdecl UI_ApplyTransparency(Element* pElement);   // 0x00602200: working n
 // Applies the menu transparency to a root element and its children.
 inline void UI_SetRootTransparency(Element* pRoot) {
     if (pRoot) {
-        if ((short)pRoot->GetProperty((int)UI_PROPERTY_USE_GLOBAL_ALPHA, 0x10, 0, 0).m_eProperty == (short)0x80BD) {
+        if ((short)pRoot->GetProperty((int)UI_PROPERTY_USE_GLOBAL_ALPHA, 0x10, 0, 0).m_eProperty == UI_PROPERTY_TRUE) {
             pRoot->SetMenuAlpha(g_pWorldController->m_fMenuAlpha);
             pRoot->UpdateSceneColour();
             pRoot->UpdateSceneNodeIfShown(true);
@@ -53,7 +53,7 @@ bool UI_OnTransparencySlider() {   // 0x00602030
 
 bool __cdecl UI_ShowMapNoteHelp(int iA, int iB, int iC, int iD, Element* pSource) {   // 0x005ef720
     PropertyKey kMarker = *(PropertyKey*)&g_idMenuMap_note_marker;
-    if ((short)pSource->GetProperty(kMarker, 0x10, 0, 0).m_eProperty == (short)0x80BD) {
+    if ((short)pSource->GetProperty(kMarker, 0x10, 0, 0).m_eProperty == UI_PROPERTY_TRUE) {
         PropertyKey kCell = *(PropertyKey*)&g_idMenuMap_cell;
         Cell* pCell = (Cell*)pSource->GetProperty(kCell, 8, 0, 0).m_pPointer;
         float afPosition[2];

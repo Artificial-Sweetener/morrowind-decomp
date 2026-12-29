@@ -4906,6 +4906,16 @@
       ]
     },
     {
+      "source": "src/game/node_propagation.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00405600",
+          "name": "?SetPropagationModeOfAll@@YAXPAVNiAVObject@@H@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_opcode.cpp",
       "module": "game",
       "functions": [
@@ -105591,7 +105601,7 @@
         },
         {
           "address": "0x005fcd00",
-          "name": "?InitUI005fcd00@@YA_NXZ"
+          "name": "?UI_ShowNewButtonPressed@@YA_NXZ"
         },
         {
           "address": "0x00653d90",
@@ -125646,7 +125656,7 @@
         },
         {
           "address": "0x004408e0",
-          "name": "?ReleaseBoth@ReleasablePair@@QAEXXZ"
+          "name": "?ReleaseWeathers@ResetWeather@@QAEXXZ"
         },
         {
           "address": "0x00425e60",
@@ -125662,7 +125672,7 @@
         },
         {
           "address": "0x004244a0",
-          "name": "?RunThreadWorker@@YGKPAVThreadWorker@@@Z"
+          "name": "?PlayMovieThread@@YGKPAVMoviePlayer@@@Z"
         },
         {
           "address": "0x00476c40",
@@ -125674,11 +125684,11 @@
         },
         {
           "address": "0x0040f9f0",
-          "name": "?DeleteAll@OwningList@@QAEXXZ"
+          "name": "?DeleteGlobalScripts@ResetWorld@@QAEXXZ"
         },
         {
           "address": "0x00410c30",
-          "name": "?AttachTo@AttachSource@@QAEXPAUTarget@@@Z"
+          "name": "?RemoveEffectTexture@WorldController@@QAEXPAVNiNode@@@Z"
         }
       ]
     },
@@ -125854,7 +125864,7 @@
         },
         {
           "address": "0x004534a0",
-          "name": "?Count@CountedPair@@QAEHXZ"
+          "name": "?GetCount@CountedPropertyList@@QAEHXZ"
         },
         {
           "address": "0x0042dc80",
@@ -125866,11 +125876,11 @@
         },
         {
           "address": "0x00608b30",
-          "name": "?ClearPendingEffects@@YAXXZ"
+          "name": "?UI_UsePendingQuickKeys@@YAXXZ"
         },
         {
           "address": "0x0040e8a0",
-          "name": "?ResetValues@SliderBank@@QAEXXZ"
+          "name": "?ResetGlobals@ResetWorld@@QAEXXZ"
         }
       ]
     },

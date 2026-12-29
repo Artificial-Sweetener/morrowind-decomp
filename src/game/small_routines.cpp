@@ -1,5 +1,6 @@
 // Small standalone game routines reconstructed one at a time.
 #include <game/small_routines.h>
+#include <game/ui.h>
 
 // Copies 16-byte structures until the source reaches pEnd; returns pDst.
 Quad* CopyQuads(Quad* pSource, Quad* pEnd, Quad* pDst) {
@@ -134,31 +135,22 @@ void RecordHolder::Assign(const MixedRecord* pSource) {
     m_kRecord.m_i14 = pSource->m_i14;
 }
 
-// UI init skeleton (21 instances share it; operands vary per caller).
-extern "C" unsigned short g_us7d4f10;
-extern "C" unsigned short g_us7d4fe6;
-extern "C" unsigned short g_us7d4f28;
-extern "C" unsigned short g_us7d4f5c;
-class Element {
-public:
-    Element* Get58(int iId);
-    void Init58();
-    void SetFlag57F2(int iValue);
-    void PerformLayout(int iMode);
-    char m_pad00[0x70];
-    void* m_p70;
-};
-extern "C" Element* FUN_595370(unsigned short usId);
-bool __cdecl InitUI005fcd00() {
-    Element* pMain = FUN_595370(g_us7d4f10);
-    Element* pA = pMain->Get58(g_us7d4fe6);
-    Element* pB = pMain->Get58(g_us7d4f28);
-    Element* pC = pMain->Get58(g_us7d4f5c);
-    bool bDirty = pMain->m_p70 != 0;
-    pMain->Init58();
-    pA->SetFlag57F2(0);
-    pB->SetFlag57F2(0);
-    pC->SetFlag57F2(1);
-    if (!bDirty) pMain->PerformLayout(1);
+extern UI_ID g_idMenuOptions;                      // 0x007d4f10
+extern UI_ID g_idMenuOptions_Newidlebutton;        // 0x007d4fe6
+extern UI_ID g_idMenuOptions_Newoverbutton;        // 0x007d4f28
+extern UI_ID g_idMenuOptions_Newpressedbutton;     // 0x007d4f5c
+
+// Shows the pressed picture of the New button in the main menu.
+bool UI_ShowNewButtonPressed() {                   // 0x005fcd00
+    Element* pMenu = UI_FindMenu(g_idMenuOptions);
+    Element* pIdle = pMenu->FindChild(g_idMenuOptions_Newidlebutton);
+    Element* pOver = pMenu->FindChild(g_idMenuOptions_Newoverbutton);
+    Element* pPressed = pMenu->FindChild(g_idMenuOptions_Newpressedbutton);
+    bool bUpdating = pMenu->m_iUpdateReqTimestamp != 0;
+    pMenu->TimingUpdate();
+    pIdle->SetFlag57F2(0);
+    pOver->SetFlag57F2(0);
+    pPressed->SetFlag57F2(1);
+    if (!bUpdating) pMenu->PerformLayout(1);
     return true;
 }

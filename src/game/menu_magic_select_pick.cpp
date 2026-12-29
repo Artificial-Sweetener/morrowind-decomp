@@ -11,7 +11,7 @@ bool UI_MagicSelectPick(Element* pElement) {
         Element* pMenu = UI_FindMenu(g_idMenuMagicSelect);
         if (pMenu) {
             PropertyValue kNone;
-            kNone.m_iInteger = (short)0x80B4;
+            kNone.m_iInteger = UI_PROPERTY_NULL;
             pMenu->SetProperty(UI_PROPERTY_DESTROY, kNone, 0x10);
             delete pMenu;
         }

@@ -1,5 +1,6 @@
 // LoadScreenManager::ShowSplash: puts a picture over the whole screen.
 #include <windows.h>
+#include <game/asset_files.h>
 #include <game/data_handler.h>
 #include <game/debug.h>
 #include <game/load_screen_manager.h>
@@ -9,7 +10,6 @@
 extern const NiPoint3 g_kPaletteWhite;                     // 0x007de818
 
 // 1 if the file is there, with the path it was found at in pcFound.
-int ResolveAssetPath(const char* pcPath, char* pcFound);   // 0x0047a960
 
 #define SPLASH_CAMERA \
     ((DrawingCamera*)(NiCamera*)g_pWorldController->m_kSplashscreenCamera.m_kCameraData.GetCamera())

@@ -3,11 +3,19 @@
 // header already has them.
 #include <stdlib.h>
 #include <string.h>
-#include <game/menu_dialog.h>
+#include <game/actor.h>
+#include <game/audio_controller.h>
+#include <game/class.h>
+#include <game/data_handler.h>
 #include <game/debug.h>
+#include <game/inventory_data.h>
 #include <game/iterated_list.h>
-#include <game/ui.h>
+#include <game/menu_dialog.h>
+#include <game/mobile.h>
 #include <game/object_type.h>
+#include <game/reference.h>
+#include <game/ui.h>
+#include <game/world_controller.h>
 
 #pragma intrinsic(abs, memset)
 
@@ -30,48 +38,28 @@ bool UI_SaveMenuGeometry(Element* pSource, int iFirst, int iSecond, int iThird, 
     kY.m_iInteger = pMenu->m_iPositionY;
     pMenu->SetProperty(UI_PROPERTY_MOVED_Y, kY, 1);
     PropertyValue kValue;
-    kValue.m_iInteger = (short)0x80BE;
+    kValue.m_iInteger = UI_PROPERTY_FALSE;
     pMenu->SetProperty(UI_PROPERTY_MENU_IS_HOME, kValue, 0x10);
     UI_SaveMenuPosition(pMenu, 0);
     return true;
 }
 #pragma auto_inline(on)
 
-struct EffectSource {
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
-    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14();
-    virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
-    virtual int* GetPairs();                    // 0x64
-};
-struct SkillOwner {
-    EffectSource* GetSource() { return m_pSource; }
-    char m_pad00[0x560];
-    EffectSource* m_pSource;                    // +0x560
-};
-struct SkillGame {
-    SkillOwner* GetPlayer();                    // 0x0040ff20
-};
-extern SkillGame* g_pSkillGame;                 // 0x007c67dc
+const int CLASS_SKILL_PAIRS = 5;    // of a minor and a major skill
+
 extern int g_aiUnusedSkills[];                  // 0x007d7098
 
-struct SkillPairs {
-    char m_pad00[0x5C];
-    int m_aiPairs[5][2];                        // +0x5C
-};
-
 void UI_ListUnusedSkills() {                    // 0x0062cdf0
-    SkillPairs* pClass = (SkillPairs*)g_pSkillGame->GetPlayer()->GetSource()->GetPairs();
-    int (*paiPairs)[2] = pClass->m_aiPairs;
-    char acUsed[0x1B];
+    Class* pClass = g_pWorldController->GetMobilePlayer()->GetNPCInstance()->GetClass();
+    int (*paiPairs)[2] = (int(*)[2])pClass->m_aiSkills;
+    char acUsed[SKILL_COUNT];
     memset(acUsed, 1, sizeof(acUsed));
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < CLASS_SKILL_PAIRS; i++) {
         acUsed[paiPairs[i][0]] = 0;
         acUsed[paiPairs[i][1]] = 0;
     }
     int iCount = 0;
-    for (int j = 0; j < 0x1B; j++) {
+    for (int j = 0; j < SKILL_COUNT; j++) {
         if (acUsed[j]) g_aiUnusedSkills[iCount++] = j;
     }
 }
@@ -79,36 +67,23 @@ void UI_ListUnusedSkills() {                    // 0x0062cdf0
 extern UI_ID g_idPartParagraphInput_scroll_pane;               // 0x007d7f98
 extern UI_ID g_idPartParagraphInput_text_input;            // 0x007d7f60
 bool __cdecl UI_ScrollPaneReflow(Element* pElement, int iProperty, int iFirst, int iSecond, Element* pSource);   // 0x00649360
-struct FocusMenu {
-    char m_pad00[0x88];
-    Element* m_pFocus;                          // +0x88
-};
-struct FocusOwner {
-    char m_pad00[0x10];
-    FocusMenu* m_pMenu;                         // +0x10
-};
-struct FocusGame {
-    char m_pad00[0x2E4];
-    FocusOwner* m_pOwner;                       // +0x2E4
-};
-extern FocusGame* g_pFocusGame;                 // 0x007c67dc
 
 bool UI_ActivateOption(Element* pSource, int iKey, int iFirst, int iSecond, Element* pLast) {   // 0x00645090
     Element* pMenu = pSource->GetTopLevelParent();
     Element* pTarget = pSource->Get58(g_idPartParagraphInput_scroll_pane);
     bool bHandled = UI_ScrollPaneReflow(pTarget, UI_PROPERTY_NULL, iFirst, iSecond, pTarget);
-    if (bHandled && (short)iKey == (short)0x8044) {
+    if (bHandled && (short)iKey == UI_PROPERTY_UPDATE) {
         Element* pButton = pSource->Get58(g_idPartParagraphInput_text_input);
         PropertyValue kBusy;
-        kBusy.m_iInteger = (short)0x80BD;
+        kBusy.m_iInteger = UI_PROPERTY_TRUE;
         pMenu->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kBusy, 0x10);
         pMenu->TimingUpdate();
         pButton->m_bFlagContentChanged = true;
         pMenu->PerformLayout(1);
         PropertyValue kDone;
-        kDone.m_iInteger = (short)0x80BE;
+        kDone.m_iInteger = UI_PROPERTY_FALSE;
         pMenu->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kDone, 0x10);
-        if (UI_IsElementOnTop(pMenu)) g_pFocusGame->m_pOwner->m_pMenu->m_pFocus = pButton;
+        if (UI_IsElementOnTop(pMenu)) g_pWorldController->m_pMenuController->m_pMenuInputController->m_pTextInputFocus = pButton;
     }
     return bHandled;
 }
@@ -116,23 +91,10 @@ bool UI_ActivateOption(Element* pSource, int iKey, int iFirst, int iSecond, Elem
 extern bool g_bKeepServiceActor;                   // 0x007d32d4
 extern UI_ID g_idMenuServiceWindow;             // 0x007d6f1e
 extern UI_ID g_idMenuClassMessage;                  // 0x007d2dcc
-void __cdecl LeaveServiceMode(int id);            // 0x00595270
 void __cdecl UI_FinishBirthSignMenu(int iA, int iB, int iC, int iD, int iE);   // 0x005a9150
 void __cdecl UI_CloseStatReview();                    // 0x0062cda0
 void __cdecl UI_OpenStatReviewMenu();                    // 0x0062cd30
-struct ServiceState {
-    char m_pad00[0xA2];
-    bool m_bUnknownA2;                          // +0xA2
-};
-struct ServiceOwner {
-    char m_pad00[0x10];
-    ServiceState* m_pState;                    // +0x10
-};
-struct ServiceGame {
-    char m_pad00[0x2E4];
-    ServiceOwner* m_pOwner;                    // +0x2E4
-};
-extern ServiceGame* g_pServiceGame;           // 0x007c67dc
+static inline MenuInputController* GetMenuInput() { return g_pWorldController->m_pMenuController->m_pMenuInputController; }
 
 static inline void DestroyClassMessage() {
     Element* pMenu = UI_FindMenu(g_idMenuClassMessage);
@@ -141,7 +103,7 @@ static inline void DestroyClassMessage() {
 
 bool UI_CloseClassMessage(int iA, int iB, int iC, int iD, int iE) {   // 0x005b1600
     g_bKeepServiceActor = false;
-    if (g_pServiceGame->m_pOwner->m_pState->m_bUnknownA2) {
+    if (GetMenuInput()->m_bChargenClassDone) {
         if (UI_FindMenu(g_idMenuServiceWindow)) {
             UI_FinishBirthSignMenu(iA, iB, iC, iD, iE);
             UI_CloseStatReview();
@@ -150,10 +112,10 @@ bool UI_CloseClassMessage(int iA, int iB, int iC, int iD, int iE) {   // 0x005b1
             UI_OpenBirthSignMenu();
         }
     } else {
-        LeaveServiceMode((unsigned short)g_idMenuClassMessage);
+        UI_RequestMenuModeOff(g_idMenuClassMessage);
     }
     DestroyClassMessage();
-    if (!g_pServiceGame->m_pOwner->m_pState->m_bUnknownA2) g_pServiceGame->m_pOwner->m_pState->m_bUnknownA2 = true;
+    if (!GetMenuInput()->m_bChargenClassDone) GetMenuInput()->m_bChargenClassDone = true;
     return true;
 }
 
@@ -161,25 +123,9 @@ extern IteratedList* g_pMagicEntries;           // 0x007d2b14
 extern int g_iBookPage;                         // 0x007d2b20
 extern UI_ID g_idMenuBook;                      // 0x007d2a18
 void __cdecl ShowBookPage(Element* pMenu, int iPage, int iFlag);   // 0x005ad6f0
-struct MenuSoundPlayer {
-    void Play(const char* pcName, int iFirst, int iSecond, int iThird, float fVolume, int iFlag);   // 0x0048bcb0
-};
-extern MenuSoundPlayer* g_pMenuSounds;          // 0x007c67e0
-struct VolumeSettings {
-    char m_pad000[0x290];
-    unsigned char m_ucMasterVolume;             // +0x290
-    char m_pad291[7];
-    unsigned char m_ucEffectVolume;             // +0x298
-};
-struct VolumeGame {
-    char m_pad00[0x34];
-    VolumeSettings* m_pSettings;                // +0x34
-};
-extern VolumeGame* g_pVolumeGame;               // 0x007c67dc
-
-static inline void PlayPageSound(const char* pcName) {
-    g_pMenuSounds->Play(pcName, 0, 0,
-        g_pVolumeGame->m_pSettings->m_ucEffectVolume * g_pVolumeGame->m_pSettings->m_ucMasterVolume / 250, 1.0f, 0);
+static inline void PlayPageSound(const char* pcSoundID) {
+    g_pDataHandler->AddSoundById(pcSoundID, 0, 0,
+        g_pWorldController->m_pAudioController->m_ucVolumeEffects * g_pWorldController->m_pAudioController->m_ucVolumeMaster / 250, 1.0f, 0);
 }
 
 bool UI_BookNextPage() {                        // 0x005ac970
@@ -220,7 +166,7 @@ bool UI_CloseScroll() {                     // 0x00613a60
     UI_FindMenu(g_idMenuInventory);
     CancelDeferredCall(0, 0, 0, 0, 0);
     if (g_pScrollReference || g_bUnknown7D5EF0) {
-        LeaveServiceMode((unsigned short)g_idMenuScroll);
+        UI_RequestMenuModeOff(g_idMenuScroll);
     }
     g_pScrollReference = 0;
     g_bUnknown7D5EF0 = false;
@@ -259,51 +205,9 @@ bool UI_CloseSetValues() {                      // 0x0061c830
     return true;
 }
 
-struct RecordTag {
-    int GetTag();                               // 0x004ee8b0
-};
-struct OpenReference {
-    char m_pad00[0x28];
-    char* m_pRecord;                            // +0x28
-};
 extern UI_ID g_idMenuContents_ObjectRefr;       // 0x007d3048
 extern void* g_pContentsUnknown;                // 0x007d317c
 void __cdecl UI_ReportContentsTheft();                    // 0x005b7c50
-struct ContainerRecordView {
-    virtual void V00(); virtual void V01(); virtual void V02(); virtual void V03(); virtual void V04();
-    virtual void V05(); virtual void V06(); virtual void V07(); virtual void V08(); virtual void V09();
-    virtual void V10(); virtual void V11(); virtual void V12(); virtual void V13(); virtual void V14();
-    virtual void V15(); virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    virtual void V20(); virtual void V21(); virtual void V22(); virtual void V23(); virtual void V24();
-    virtual void V25(); virtual void V26(); virtual void V27(); virtual void V28(); virtual void V29();
-    virtual void V30(); virtual void V31(); virtual void V32(); virtual void V33(); virtual void V34();
-    virtual void V35(); virtual void V36(); virtual void V37(); virtual void V38(); virtual void V39();
-    virtual void V40(); virtual void V41(); virtual void V42(); virtual void V43(); virtual void V44();
-    virtual void V45(); virtual void V46(); virtual void V47(); virtual void V48(); virtual void V49();
-    virtual void V50(); virtual void V51(); virtual void V52(); virtual void V53(); virtual void V54();
-    virtual void V55(); virtual void V56(); virtual void V57(); virtual void V58(); virtual void V59();
-    virtual void V60(); virtual void V61(); virtual void V62(); virtual void V63(); virtual void V64();
-    virtual void V65(); virtual void V66(); virtual void V67(); virtual void V68(); virtual void V69();
-    virtual void V70(); virtual void V71(); virtual void V72(); virtual void V73(); virtual void V74();
-    virtual void V75(); virtual void V76(); virtual void V77(); virtual void V78(); virtual void V79();
-    virtual void V80(); virtual void V81(); virtual void V82(); virtual void V83(); virtual void V84();
-    virtual void V85(); virtual void V86(); virtual void V87();
-    virtual void OnClose(OpenReference* pReference, int iFlag);   // 0x160
-    char m_pad04[4];
-};
-struct TaggedRecord {
-    int m_iField0;
-    RecordTag m_kTag;                           // +0x04
-};
-struct ContentsSink {
-    void Play(int iKind);                       // 0x00632270
-};
-struct ContentsRoot {
-    char m_pad00[0x2E8];
-    ContentsSink* m_pSink;                      // +0x2E8
-};
-extern ContentsRoot* g_pContentsRoot;           // 0x007c67dc
-
 void UI_CloseContentsMenu() {                   // 0x005b46b0
     Element* pMenu = UI_FindMenu(g_idMenuContents);
     if (pMenu) {
@@ -311,12 +215,12 @@ void UI_CloseContentsMenu() {                   // 0x005b46b0
         Element* pOpen = UI_FindMenu(g_idMenuContents);
         UI_SaveMenuPosition(pOpen, 0);
         PropertyKey kKey = *(PropertyKey*)&g_idMenuContents_ObjectRefr;
-        OpenReference* pReference = (OpenReference*)pOpen->GetProperty(kKey, 8, 0, 0).m_pPointer;
-        if (((TaggedRecord*)pReference->m_pRecord)->m_kTag.GetTag() == OBJECT_TYPE_CONTAINER) {
-            ((ContainerRecordView*)pReference->m_pRecord)->OnClose(pReference, 0);
+        Reference* pReference = (Reference*)pOpen->GetProperty(kKey, 8, 0, 0).m_pPointer;
+        if (pReference->m_pBaseObject->m_kObjectType.Get() == OBJECT_TYPE_CONTAINER) {
+            ((Actor*)pReference->m_pBaseObject)->OnCloseInventory(pReference, 0);
         }
-        g_pContentsRoot->m_pSink->Play(4);
-        LeaveServiceMode((unsigned short)g_idMenuContents);
+        g_pWorldController->m_pInventoryData->ClearIcons(4);
+        UI_RequestMenuModeOff(g_idMenuContents);
         if (pOpen) DebugTrace(pOpen, UI_GetIDName(g_idMenuContents));
         delete pMenu;
     }

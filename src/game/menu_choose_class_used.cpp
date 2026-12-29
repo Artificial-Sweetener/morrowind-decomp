@@ -10,9 +10,9 @@ bool UI_ChooseClassUsed(Element* pElement) {
     if (pElement) {
         g_bUnknown7D32D4 = false;
         Element* pFound = UI_FindMenu(g_idMenuChooseClass);
-        PropertyValue kUsed;
-        kUsed.m_iInteger = (short)0x80BD;
-        pFound->SetProperty(g_idMenuChooseClass_Used, kUsed, 0x10);
+        PropertyValue kTrue;
+        kTrue.m_iInteger = UI_PROPERTY_TRUE;
+        pFound->SetProperty(g_idMenuChooseClass_Used, kTrue, 0x10);
         Element* pMenu = UI_FindMenu(g_idMenuChooseClass);
         if (pMenu) delete pMenu;
         MenuInputController* pInput = g_pWorldController->m_pMenuController->m_pMenuInputController;
@@ -28,9 +28,9 @@ bool UI_ChooseClassUsedAndForward(Element* pElement, int iB, int iC, int iD, int
     if (pElement) {
         g_bUnknown7D32D4 = false;
         Element* pFound = UI_FindMenu(g_idMenuChooseClass);
-        PropertyValue kUsed;
-        kUsed.m_iInteger = (short)0x80BD;
-        pFound->SetProperty(g_idMenuChooseClass_Used, kUsed, 0x10);
+        PropertyValue kTrue;
+        kTrue.m_iInteger = UI_PROPERTY_TRUE;
+        pFound->SetProperty(g_idMenuChooseClass_Used, kTrue, 0x10);
         Element* pMenu = UI_FindMenu(g_idMenuChooseClass);
         if (pMenu) delete pMenu;
         if (UI_FindMenu(g_idMenuStatReview)) {

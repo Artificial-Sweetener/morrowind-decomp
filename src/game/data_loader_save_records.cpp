@@ -10,6 +10,7 @@
 #include <game/fader.h>
 #include <game/faction.h>
 #include <game/iterated_list.h>
+#include <game/loaded_records.h>
 #include <game/loading_bar.h>
 #include <game/magic_instance.h>
 #include <game/mob_manager.h>
@@ -38,12 +39,6 @@ enum SaveGameSetting {
 
 // These have methods of the classes that they derive from; see data_loader.h
 // for why they are not there. Working names.
-struct LoadedInventory : public Inventory {
-    void ResolveItems(NonDynamicData* pData, Object* pOwner);   // 0x00499bd0
-};
-struct LoadedActor : public Actor {
-    void ResolveEquipment(NonDynamicData* pData);   // 0x00495110
-};
 struct LoadedWorld : public WorldController {
     void InitGlobals();                     // 0x0040e920 (MWSE)
 };

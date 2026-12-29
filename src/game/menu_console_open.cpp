@@ -19,12 +19,12 @@ void UI_OpenConsoleMenu() {
     }
     if (!g_pWorldController->m_bFlagMenuMode) {
         PropertyValue kValue;
-        kValue.m_iInteger = (short)0x80BE;
+        kValue.m_iInteger = UI_PROPERTY_FALSE;
         pMenu->SetProperty(g_idMenuConsole_was_in_menu_mode, kValue, 0x10);
         UI_RequestMenuModeOn(g_idMenuConsole);
     } else {
         PropertyValue kValue;
-        kValue.m_iInteger = (short)0x80BD;
+        kValue.m_iInteger = UI_PROPERTY_TRUE;
         pMenu->SetProperty(g_idMenuConsole_was_in_menu_mode, kValue, 0x10);
     }
     LoadMenuPosition(pMenu, 0);

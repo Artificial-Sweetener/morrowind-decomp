@@ -136,7 +136,8 @@ struct SpellListID {
 
 // NOT MATCHING YET (0x004aca60): same size, 9 bytes of register choice (the
 // original keeps eax and cl where we get ecx and dl). Tried: a local for this
-// list, the source list declared after RemoveAll, and copying the id inline.
+// list, the source list declared after RemoveAll or not at all (215 bytes), copying
+// the id inline, the branches swapped, and one local for the node's data.
 void SpellList::CopyFrom(SpellList* pFrom) {
     IteratedList* pList = &pFrom->m_kList;
     RemoveAll();

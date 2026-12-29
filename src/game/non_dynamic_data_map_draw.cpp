@@ -108,10 +108,6 @@ void MapPainter::DrawTravelLine(Cell* pFrom, Cell* pTo, int iKind) {   // 0x004c
     }
 }
 
-static inline unsigned int GetLevelSize(MapPixelData* pPixelData, int iLevel) {
-    return pPixelData->m_puiOffsets[iLevel + 1] - pPixelData->m_puiOffsets[iLevel];
-}
-
 // Whether a pixel of the world map has one of the colours of the sea.
 static inline bool IsSeaColor(const unsigned char* pucPixels, int iPixel) {
     return pucPixels[iPixel] >= 24 && pucPixels[iPixel] <= 38
@@ -132,8 +128,8 @@ void MapPainter::DrawCellMapImage(Cell* pCell) {   // 0x004c81c0
         unsigned char* pucCell = pCellPixels->GetPixels(0);
         if (pucCell) {
             float fScale = g_pWorldController->m_iMapImageHeight / MAP_CELL_SIZE;
-            int iWorldSize = GetLevelSize(GetMapPixelData(this), 0);
-            int iCellSize = GetLevelSize(pCellPixels, 0);
+            int iWorldSize = GetMapPixelData(this)->GetLevelSize(0);
+            int iCellSize = pCellPixels->GetLevelSize(0);
             for (int iX = 0; iX < MAP_CELL_SIZE; iX++) {
                 for (int iY = 0; iY < MAP_CELL_SIZE; iY++) {
                     int iWorldPixel = ((iTop + iY) * MAP_SIZE + iX + iLeft) * 3;

@@ -2,11 +2,9 @@
 // reference has instanced ItemData for its base object's script.
 #include <game/actor.h>
 #include <game/item_data.h>
+#include <game/object_type.h>
 #include <game/reference.h>
 #include <game/script.h>
-
-// Built by the reference's variables setup; the call is out of line.
-ItemData* FUN_004e7750(BaseObject* pObject);
 
 // The original inlined Reference::GetAttachment at every call here; spell
 // the search out so this unit reproduces that (the out-of-line copy lives
@@ -35,7 +33,7 @@ void Reference::EnsureScriptDataIsInstanced() {
                 if (pOldData) delete pOldData;
                 RemoveAttachment(pOld);
             }
-            SetAttachedItemData(FUN_004e7750(m_pBaseObject));
+            SetAttachedItemData(CreateItemData(m_pBaseObject));
         }
         pAttachment = FindAttachment(this, ATTACHMENT_VARIABLES);
     }
@@ -46,7 +44,7 @@ void Reference::EnsureScriptDataIsInstanced() {
     }
 tail:
     int iType = pBaseObject->m_kObjectType.Get();
-    if (iType == 0x41455243 || iType == 0x544E4F43 || iType == 0x5F43504E) {
+    if (iType == OBJECT_TYPE_CREATURE || iType == OBJECT_TYPE_CONTAINER || iType == OBJECT_TYPE_NPC) {
         ((Actor*)pBaseObject)->m_kInventory.CreateScriptedItemData();
     }
 }

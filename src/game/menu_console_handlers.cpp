@@ -17,13 +17,13 @@ bool UI_CloseClassMessageMenu() {
 bool UI_RefreshConsoleMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuConsole);
     if (pMenu) {
-        PropertyValue kOff;
-        kOff.m_iInteger = (short)0x80BD;
-        pMenu->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kOff, 0x10);
+        PropertyValue kTrue;
+        kTrue.m_iInteger = UI_PROPERTY_TRUE;
+        pMenu->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kTrue, 0x10);
         UI_ScrollPane_UpdateScrollBars(pMenu);
-        PropertyValue kOn;
-        kOn.m_iInteger = (short)0x80BE;
-        pMenu->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kOn, 0x10);
+        PropertyValue kFalse;
+        kFalse.m_iInteger = UI_PROPERTY_FALSE;
+        pMenu->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kFalse, 0x10);
     }
     return true;
 }
