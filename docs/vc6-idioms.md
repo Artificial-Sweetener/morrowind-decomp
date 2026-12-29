@@ -3172,3 +3172,9 @@ everywhere, so look at the structure with registers and slots masked first.
   constructor of `Landscape`).
 - **A `static` array growth function can be a call in one function and expanded in the next**:
   declare it and give the header an inline copy for the second (`SetAtGrow`, `GrowAndSetAt`).
+- **Grouping the squared components** changes x87 stack use in `CameraOrbit::ClipOffset`.
+  For the clearance vector, `sqrt((x * x + z * z) + y * y)` consumes z early and keeps x
+  live for the scaling step. The ungrouped sum was two bytes shorter.
+- **A local for the picked node** before calling `GetNodeReference` selects the registers
+  for the flag tests and distance store in both pick loops. The two scene-node lookups
+  use `GetReference()` to put the virtual receiver directly in ECX.

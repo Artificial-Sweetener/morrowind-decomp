@@ -128051,6 +128051,16 @@
           "name": "?OnDeath@MobileActor@@UAEXXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/player_camera_clip.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005434f0",
+          "name": "?ClipOffset@CameraOrbit@@QAEMVPointArgument@@PAVNiPoint3@@@Z"
+        }
+      ]
     }
   ]
 }
