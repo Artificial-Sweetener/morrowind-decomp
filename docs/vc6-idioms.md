@@ -3091,3 +3091,14 @@ everywhere, so look at the structure with registers and slots masked first.
   before believing it: `UI_OpenDialogueMenu` was one byte off with a call in the wrong block.
 - **A new function with parameters in `spell_effects.h` changes `SpellEffectOpen`**: declare it
   where it is used.
+
+## Lessons from the facing (`ActorAnimationController::GetFacingTo`, 0x0053efa0)
+
+- **`fld [n]; fmul [f]` for one part of a vector and `fld [f]; fmul [m]` for another** when both are
+  scaled by the same float: the vector is a copy of an earlier one, `kZero = ZERO; kAxis = kZero;
+  kAxis.y = 1.0f;`. Copied straight from the constant, every part had the float first.
+- **Two values popped after a dot product is stored, where ours pops one**: one part was a constant.
+  Set it on the copy (`kAxis.y = 1.0f` after `kAxis = kZero`), not on the vector it is copied from.
+- **A normalized vector in another slot than the difference it comes from** is a second variable,
+  filled part by part in both branches. Normalizing the difference in place reuses its slot.
+- **`x * x` before `y * y`, both read from memory**, came from `y * y + x * x + z * z`.

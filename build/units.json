@@ -121413,6 +121413,16 @@
       ]
     },
     {
+      "source": "src/game/actor_animation_facing_to.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053efa0",
+          "name": "?GetFacingTo@ActorAnimationController@@QAEMPAVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/animation_data_split.cpp",
       "module": "game",
       "functions": [
