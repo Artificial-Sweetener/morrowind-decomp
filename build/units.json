@@ -124549,6 +124549,16 @@
       ]
     },
     {
+      "source": "src/game/mob_manager_add.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005636a0",
+          "name": "?AddMob@MobManager@@QAEXPAVReference@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mob_manager_create.cpp",
       "module": "game",
       "functions": [

@@ -3397,7 +3397,7 @@
     "?GetStats@NPCInstance@@QAEPAUNPCStats@@XZ": "0x0050f940",
     "?SetJournalIndex@Dialogue@@QAEXH@Z": "0x0050f8b0",
     "?UpdateBipedParts@Reference@@QAEXXZ": "0x004e8b50",
-    "?AddMob@MobManager@@QAEXPAVReference@@@Z": "0x005636a0",
+    "?ContainsCollider@NiCollisionGroup@@QAE_NPAVNiAVObject@@@Z": "0x006fd800",
     "?ResetConstantVelocities@MobManager@@QAEXXZ": "0x00563990",
     "?GetAttackDisabled@MobilePlayer@@QAE_NXZ": "0x0050fae0",
     "?GetControlsDisabled@MobilePlayer@@QAE_NXZ": "0x0050fa40",
