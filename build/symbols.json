@@ -1585,7 +1585,6 @@
     "?m_RTTI@NiKeyframeController@@2VNiRTTI@@B": "0x007df000",
     "??1InfixToPostfix@@QAE@XZ": "0x006e9a00",
     "?Parse@InfixToPostfix@@QAEPADPBD_N@Z": "0x00478620",
-    "?ParseVariableReference@ScriptCompiler@@QAEDPAHH@Z": "0x004fc900",
     "?GetVariableType@ScriptCompiler@@QAEHPBD@Z": "0x004fc090",
     "?FindFirstInstanceOfObjectId@NonDynamicData@@QAEPAVReference@@PBD@Z": "0x004b8f50",
     "?FUN_004ffcc0@Script@@QAEHXZ": "0x004ffcc0",
