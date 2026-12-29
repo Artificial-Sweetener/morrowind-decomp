@@ -119229,6 +119229,10 @@
           "name": "?TurnToFacing@MobileActor@@QAE_NM@Z"
         },
         {
+          "address": "0x0052fc50",
+          "name": "?StartPathToActor@MobileActor@@QAEXPAV1@@Z"
+        },
+        {
           "address": "0x00530040",
           "name": "?StartPathTo@MobileActor@@QAEXUVector3@@@Z"
         }
