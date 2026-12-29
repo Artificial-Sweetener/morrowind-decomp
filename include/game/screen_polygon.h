@@ -72,25 +72,15 @@ MW_ASSERT_SIZE(ScreenPolygon, 0x1C);
 // NiTArray's smart pointers, with the array's own assignment.
 struct ScreenPolygonPointer : public NiPointer<ScreenPolygon> {
     ScreenPolygonPointer(ScreenPolygon* pPolygon = 0) : NiPointer<ScreenPolygon>(pPolygon) {}
-    ScreenPolygonPointer& operator=(const ScreenPolygonPointer& spOther);   // 0x00490bf0 (folded)
-    bool operator==(const ScreenPolygonPointer& spOther) const { return m_pObject == spOther.m_pObject; }
+    ScreenPolygonPointer& operator=(const NiPointer<ScreenPolygon>& spOther);   // 0x00490bf0 (folded)
 };
 
+static inline bool operator==(const NiPointer<ScreenPolygon>& spLeft, const NiPointer<ScreenPolygon>& spRight) {
+    return spLeft.m_pObject == spRight.m_pObject;
+}
+
 struct ScreenPolygonArray {
-    int SetAtGrow(unsigned int uiIndex, const ScreenPolygonPointer& spPolygon);   // 0x00459e00 (folded)
-    // In the first free slot.
-    void AddFirstEmpty(ScreenPolygon* pPolygon) {
-        ScreenPolygonPointer spPolygon(pPolygon);
-        if (spPolygon == ScreenPolygonPointer(0)) return;
-        for (unsigned int i = 0; i < m_uiSize; i++) {
-            if (m_pspPolygons[i] == ScreenPolygonPointer(0)) {
-                m_pspPolygons[i] = spPolygon;
-                m_uiCount++;
-                return;
-            }
-        }
-        SetAtGrow(m_uiSize, spPolygon);
-    }
+    int SetAtGrow(unsigned int uiIndex, const NiPointer<ScreenPolygon>& spPolygon);   // 0x00459e00 (folded)
 
     void* m_pVTable;                                       // +0x00
     ScreenPolygonPointer* m_pspPolygons;                   // +0x04
@@ -126,6 +116,22 @@ public:
 
     void Clear(int iMode);                                 // 0x006cc780
     void Click(bool bUnknown);                             // 0x006cc7b0: draws the scene (NiCamera::Click)
+
+    // The camera takes a counted reference before looking for a free slot.
+    void AddScreenPolygon(ScreenPolygon* pPolygon) {
+        NiPointer<ScreenPolygon> spPolygon(pPolygon);
+        ScreenPolygonArray* pList = &m_kScreenPolygons;
+        if (spPolygon == NiPointer<ScreenPolygon>(0)) return;
+        for (unsigned int i = 0; i < pList->m_uiSize; i++) {
+            if (pList->m_pspPolygons[i] == NiPointer<ScreenPolygon>(0)) {
+                pList->m_pspPolygons[i] = spPolygon;
+                pList->m_uiCount++;
+                return;
+            }
+        }
+        pList->SetAtGrow(pList->m_uiSize, spPolygon);
+    }
+
     void RemoveScreenPolygon(ScreenPolygon* pPolygon);     // 0x006cdbe0
 
     static float ms_fMinNearPlane;                         // 0x007c47f8

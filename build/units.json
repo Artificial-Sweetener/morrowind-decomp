@@ -119143,8 +119143,20 @@
           "name": "??0PackedColor@@QAE@MMMM@Z"
         },
         {
+          "address": "0x00405960",
+          "name": "?SetFlag@FlagProperty@@QAEX_NE@Z"
+        },
+        {
+          "address": "0x00405990",
+          "name": "??0FlagProperty@@QAE@XZ"
+        },
+        {
           "address": "0x0042dcd0",
           "name": "??0TextureMap@@QAE@XZ"
+        },
+        {
+          "address": "0x00458dd0",
+          "name": "?ShowSplash@LoadScreenManager@@QAEXPBD_N1@Z"
         }
       ]
     },
