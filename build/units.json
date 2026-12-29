@@ -3167,6 +3167,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00573820",
+          "name": "?OnObjectCollision@MobileProjectile@@UAE_NH_N@Z"
+        },
+        {
           "address": "0x00573860",
           "name": "?OnActorCollision@MobileProjectile@@UAEXH@Z"
         }
