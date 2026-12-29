@@ -7,8 +7,8 @@
 #include <game/body_part.h>
 #include <game/object_type.h>
 #include <game/string_buffer.h>
-#include <game/body_part_manager.h>
 #include <game/texture_effect.h>
+#include <game/body_part_manager.h>
 #include <game/util.h>
 #include <stdio.h>
 #include <game/debug.h>
