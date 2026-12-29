@@ -416,10 +416,14 @@ inline void ChooseArmorToDisintegrate(MagicEffectInstance* pInstance, Actor* pAc
             switch (iChosenSlot) { case 1: case 8: continue; }
             break;
         case 3:
-            switch (iChosenSlot) { case 1: case 2: case 8: continue; }
+            if (iChosenSlot <= ARMOR_SLOT_HELMET) break;
+            if (iChosenSlot <= ARMOR_SLOT_LEFT_PAULDRON) continue;
+            if (iChosenSlot == ARMOR_SLOT_SHIELD) continue;
             break;
         case 9:
-            switch (iChosenSlot) { case 1: case 2: case 3: case 8: continue; }
+            if (iChosenSlot <= ARMOR_SLOT_HELMET) break;
+            if (iChosenSlot <= ARMOR_SLOT_RIGHT_PAULDRON) continue;
+            if (iChosenSlot == ARMOR_SLOT_SHIELD) continue;
             break;
         case 10:
             switch (iChosenSlot) { case 1: case 2: case 3: case 8: case 9: continue; }
@@ -450,11 +454,6 @@ inline void ChooseArmorToDisintegrate(MagicEffectInstance* pInstance, Actor* pAc
     }
 }
 
-// NOT MATCHING YET (0x004608c0): 6 bytes. Same size; in the inner switches for
-// slots 3 and 9 the original tests "== 8" with je to the skip and jmp to the
-// choose block, ours with jne/jmp the other way. Tried: default: break, the 8
-// case first, split case groups, if chains (three forms) and an inverted
-// switch. The outer case order (1,2,3,9,10,6,7,0,4,5,8) is already right.
 // Disintegrate Armor (effect 38): wears down a piece of an NPC's armour and
 // unequips it once it breaks. Any other target retires the effect.
 SPELL_EFFECT(SpellEffectDisintegrateArmor) {
