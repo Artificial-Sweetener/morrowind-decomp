@@ -120663,10 +120663,6 @@
           "name": "?GetPosition@PathGridNode@@QBEPAVNiPoint3@@PAV2@@Z"
         },
         {
-          "address": "0x004f31a0",
-          "name": "?Hide@PathGridNode@@QAEXXZ"
-        },
-        {
           "address": "0x004f3240",
           "name": "?SetNodeName@PathGridNode@@QAEXH@Z"
         }
@@ -128049,6 +128045,20 @@
         {
           "address": "0x00523aa0",
           "name": "?OnDeath@MobileActor@@UAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/path_grid_hide.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f31a0",
+          "name": "?Hide@PathGridNode@@QAEXXZ"
+        },
+        {
+          "address": "0x004f48d0",
+          "name": "?Hide@PathGrid@@QAEXXZ"
         }
       ]
     }
