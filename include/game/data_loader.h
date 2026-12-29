@@ -8,6 +8,7 @@
 #define GAME_DATA_LOADER_H
 
 #include <game/data_handler.h>
+#include <game/light_color.h>
 
 class DataLoader : public NonDynamicData {
 public:
@@ -35,6 +36,30 @@ public:
     // Draws the lands of the files that the save game does not know on the
     // world map.
     void DrawUnsavedMapParts(TES3File* pSaveGame);  // 0x004c8b50
+};
+
+// Drawing on the world map, also methods of NonDynamicData. Working names.
+class MapPainter : public NonDynamicData {
+public:
+    // Copies the picture of a cell's local map onto the world map, except over
+    // the sea, and marks the cell if it has a name.
+    void DrawCellMapImage(Cell* pCell);                     // 0x004c81c0
+    // Draws the line of a travel service between two cells, if Morrowind.ini
+    // asks for them ([Map] Show Travel Lines).
+    void DrawTravelLine(Cell* pFrom, Cell* pTo, int iKind); // 0x004c8750
+    void SetMapPixel(int iX, int iY, LightColor kColor);    // 0x004c8a80
+};
+
+// What loading a save game does with the references, also methods of
+// NonDynamicData. Working names.
+class ReferenceLoader : public NonDynamicData {
+public:
+    // Resolves the ids in the references that the save game changed. With
+    // bShown, those of a cell around the player get their models and mobiles.
+    void InitializeReferences(ReferenceList* pList, Cell* pCell, bool bShown);   // 0x004c6690
+    // Loads the changed references from their plugins again, and deletes those
+    // that only the save game has.
+    void ReloadReferences(ReferenceList* pList);            // 0x004c6af0
 };
 
 #endif // GAME_DATA_LOADER_H

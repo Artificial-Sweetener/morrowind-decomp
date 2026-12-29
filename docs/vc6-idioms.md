@@ -3120,3 +3120,28 @@ everywhere, so look at the structure with registers and slots masked first.
   arguments twice and shares the call; one `f(Find(), i)` joins before the pushes.
 - **The place of a variable on the stack depends on how often it is used**, counted more in loops,
   not on where it is declared. When only the offsets differ, look for a use too many or too few.
+
+## Lessons from round 241
+
+- **An inline setter for the last store of a block** (`p->SetWorldSpellRoot(pRoot)`, not
+  `p->m_pWorldSpellRoot = pRoot`) moved the registers of the pointer loads *after* the block one
+  step on (`ResetAlteredStuff`, where only three loads differed).
+- **`cmp eax` against several constants after one call to a type getter**: read the type into a
+  local in an inline test (`HasInventory`). `a.Get() == X || a.Get() == Y` calls it every time.
+- **`mov al, [p]; and al, bl; mov [p], al` with 0xDF in `bl`** is a byte-wide `&= ~0x20`; the same on
+  the whole flags word uses 32-bit registers.
+- **A float argument that also gets a stack slot** came from an inline getter (`GetDeltaTime()`).
+- **Several early `return`s, not one nested `if`**, choose which saved registers are pushed late
+  (`DrawUnsavedMapParts`).
+- **A temporary used once is computed at its use, unless another expression with a call comes
+  after it**: read both whole coordinates first, then make the floats (`DrawTravelLine`).
+- **`f = a; f += b; f += c;`** keeps the integer loads in that order; one sum does not
+  (`DrawCellMapImage`).
+- **An inline test on an array takes the array and the index**; a pointer to the element gives it a
+  register of its own (`IsSeaColor`).
+- **Call the second factor first through a local**: `float b = base->GetScale(); fabs(r->GetScale() * b)`
+  (`InitializeReferences`).
+- **New names in `object_type.h` and `texture.h` change `BodyPart::CreateNode`**, as in
+  `data_handler.h`: the tags of records without references are in `record_type.h`.
+- **`bad (original points to 0x006e9a00)` on a log call** means the empty `DebugTrace`, not
+  `LogProgramFlow`.

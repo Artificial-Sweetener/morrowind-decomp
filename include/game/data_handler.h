@@ -163,7 +163,7 @@ public:
     // Working names for the three below.
     bool SaveMapImage(TES3File* pFile);                        // 0x004c7f10
     void CreateMapTexture();                                   // 0x004c8070
-    void SetMapPixel(int iX, int iY, float fRed, float fGreen, float fBlue);   // 0x004c8a80
+    void SetMapPixel(int iX, int iY, float fRed, float fGreen, float fBlue);   // 0x004c8a80: not used; see MapPainter in data_loader.h
     // Working names for those below.
     // The first exterior cell the doors of pCell lead to, through other
     // interiors when needed, and the position of the way out.
