@@ -3580,7 +3580,7 @@
     "?SetWeaponReady@MobilePlayer@@QAEXXZ": "0x0056a100",
     "?ReloadModel@BaseObject@@QAE_NXZ": "0x004efd50",
     "?TrapSoul@Inventory@@QAE_NPAVMobileActor@@@Z": "0x0049ac30",
-    "?DropItem@Inventory@@QAEXPAVMobileActor@@PAVBaseObject@@PAVItemData@@HVPointArgument@@3_N@Z": "0x0049b090",
+    "?UpdateAllLights@DataHandler@@QAEXXZ": "0x00485c50",
     "??0RenderedTexturePointer@@QAE@ABU0@@Z": "0x0049bc80",
     "?PlaySpellVFX@@YAPAUVisualEffect@@PAVMagicSourceInstance@@MUVector3@@PAVReference@@PAVNiAVObject@@PAVStatic@@H_N@Z": "0x00515d60",
     "?CreateMagicProjectile@@YAXPAVMagicSourceInstance@@HHH@Z": "0x005165b0",
