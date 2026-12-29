@@ -128061,6 +128061,16 @@
           "name": "?OnDeath@MobileActor@@UAEXXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_magic_spells.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e3d10",
+          "name": "?UI_UpdateSpellsList@@YAXPAVSpell@@@Z"
+        }
+      ]
     }
   ]
 }
