@@ -122349,6 +122349,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00631ea0",
+          "name": "?SortTiles@InventoryData@@QAEXH@Z"
+        },
+        {
           "address": "0x00634370",
           "name": "?_Sort@std@@YAXPAPAVInventoryTile@@0UInventoryTileLess@@0@Z"
         },
