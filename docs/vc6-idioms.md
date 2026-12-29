@@ -3044,6 +3044,11 @@ everywhere, so look at the structure with registers and slots masked first.
   file: `ConstructObject` and `LoadRecords` share `s_pLoadingCell`.
 - **The first function of a file gets its ending copied to an early `return`**; with any function
   before it the returns share one ending (`LoadGameInGame`, `LoadGameMainMenu`).
+  The cases of a `switch` do the same: `CalculateBarterItemValue` (0x005a46e0) came out 36 bytes too
+  long as the first function of its file, with the scaling written out in three cases.
+- **`mov ecx, eax; cmp ecx, 0BF800000h` is a float compared with -1.0**, not an integer: write
+  `m_fCharge != -1.0f`. Comparing the bits of the same field through its integer or pointer member
+  leaves out the copy and picks another register (`CalculateBarterItemValue`).
 - **Step to the next node on both ways out of a loop body.** `if (!changed) { p = Next(p);
   continue; } ...; p = Next(p);` is merged into the same code as a `for`, but the node is used
   more often and gets its register first (the cells in `WriteRecords`).
