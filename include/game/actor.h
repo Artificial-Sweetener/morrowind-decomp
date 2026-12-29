@@ -253,6 +253,8 @@ public:
     Actor();                                                             // 0x00494b50
     virtual ~Actor();                                                    // 0x00494be0
     void CopyFromBaseActor(Actor* pBase, int i);                             // takes on the base record's data
+    // The base's id with the clone count behind it. Working name.
+    void SetCloneID(Actor* pBase);                                       // 0x00494db0
     // Actor flag bit 3. Working name.
     bool GetCloneShared() { return (m_uiActorFlags >> 3) & 1; }
     virtual Actor* GetBaseActor();                                       // 0x14C: working name

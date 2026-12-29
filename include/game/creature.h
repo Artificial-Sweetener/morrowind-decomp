@@ -76,6 +76,7 @@ public:
     CreatureInstance();                                                  // 0x0049d410
     CreatureInstance(Creature* pCreature, Reference* pReference);        // 0x0049d4f0
     virtual ~CreatureInstance();                                         // 0x0049d5f0
+    virtual bool LoadObjectSpecific(TES3File* pFile);                    // 0x04 (override): 0x0049d6e0
     virtual void Copy(BaseObject* pFrom, int iUnused);                   // 0x24 (override): 0x0049e8b0
     virtual NiNode* CloneNewModelWithBodyParts(Reference* pReference);   // 0x13C (override): 0x0049f070
     virtual void ReevaluateEquipment();                                  // 0x110 (override): 0x0049ef60
