@@ -271,8 +271,8 @@ public:
     // MWSE setAIPackage. The config pointer is passed as an int: with a pointer
     // parameter Script::executeScriptOpCode no longer matches.
     virtual void SetAIPackage(int iConfig, Reference* pReference);   // 0x17C
-    // Working name.
-    void EquipItem(BaseObject* pObject, ItemData* pItemData, EquipmentStack** ppStack, MobileActor* pMobile);   // 0x004958b0
+    // Returns the displaced object, if any.
+    BaseObject* EquipItem(BaseObject* pObject, ItemData* pItemData, EquipmentStack** ppStack, MobileActor* pMobile);   // 0x004958b0
     // Without a mobile the stacks are simply dropped.
     void UnequipAllItems(MobileActor* pMobile);                          // 0x00496680
     // Gives a placed base actor its own instance; null if it shares the base.
