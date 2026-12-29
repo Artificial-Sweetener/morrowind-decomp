@@ -1,4 +1,4 @@
-// MobileProjectile: hitting an actor.
+// MobileProjectile: hitting an object or an actor.
 #include <list>
 #include <stdlib.h>
 #include <windows.h>
@@ -26,6 +26,8 @@
 #define HIT_FLAG_HIT 0x10
 #define HIT_FLAG_ATTEMPT 0x20
 
+static inline MobileActor* FiringActorOf(MobileProjectile* pProjectile) { return pProjectile->m_pFiringActor; }
+static inline MagicInstanceController* GetMagicController(WorldController* pWorld) { return pWorld->m_pMagicInstanceController; }
 static inline Reference* ReferenceOf(MobileObject* pMobile) { return pMobile->m_pReference; }
 static inline ProcessManager* GetProcessManager(MobManager* pMobManager) { return pMobManager->m_pProcessManager; }
 
@@ -35,14 +37,16 @@ static inline WeaponHitFlags* FindHitFlags(MobileActor* pTarget, MobileProjectil
     return 0;
 }
 
+bool MobileProjectile::OnObjectCollision(int iCollision, bool bUnknown) {   // 0x00573820
+    if (bUnknown) return false;
+    CastAreaEnchantment(&m_pCollisions[iCollision]);
+    EnterLeaveSimulation(false);
+    m_ucFlagExpire = true;
+    return true;
+}
+
 // An arrow, bolt or thrown weapon hits something. Shooting at someone who has
 // done nothing is a crime, for everyone who noticed.
-// NOT MATCHING YET (0x00573860): with another function before it in this file
-// and about eight more small getters after the crime (they decide what gets
-// inlined), all of it is the same but one register: the vtable of the
-// EnterLeaveSimulation call in the weapon case is loaded into edx in the
-// original, into eax here. No form of the guards, the switch or that case
-// changed it.
 void MobileProjectile::OnActorCollision(int iCollision) {   // 0x00573860
     if (!IsActive(this)) return;
     Reference* pHit = m_pCollisions[iCollision].m_pColliderRef;
@@ -53,11 +57,7 @@ void MobileProjectile::OnActorCollision(int iCollision) {   // 0x00573860
     switch (pHit->m_pBaseObject->m_kObjectType.Get()) {
     case OBJECT_TYPE_AMMO:
     case OBJECT_TYPE_WEAPON:
-        if (pHit->GetAttachedMobileObject()) {
-            CastAreaEnchantment(&m_pCollisions[iCollision]);
-            EnterLeaveSimulation(false);
-            return;
-        }
+        if (pHit->GetAttachedMobileObject()) CastAreaEnchantment(&m_pCollisions[iCollision]);
         break;
     case OBJECT_TYPE_CREATURE:
     case OBJECT_TYPE_NPC: {
@@ -95,14 +95,14 @@ void MobileProjectile::OnActorCollision(int iCollision) {   // 0x00573860
                 kCrime.m_pWitnesses->AddTail(pTarget->m_pAIPlanner);
                 if (kCrime.m_pWitnesses->m_uiCount) AsStdList(m_pFiringActor->m_kCommittedCrimes).push_back(kCrime);
             }
-            if (!pTarget->m_kActionData.m_pTarget) pTarget->m_kActionData.SetTarget(m_pFiringActor, 0);
-            m_pFiringActor->m_kActionData.SetHitTarget(pTarget, 0);
+            if (!pTarget->m_kActionData.GetTarget()) pTarget->m_kActionData.SetTarget(FiringActorOf(this), 0);
+            FiringActorOf(this)->m_kActionData.SetHitTarget(pTarget, 0);
             bool bHit = CombatHitRoll(m_pFiringActor, (int)this, 0);
             if (bHit) {
                 if (pTarget->GetFlagCrittable() || pTarget->IsKnockedDown() || pTarget->IsKnockedOut()) {
                     m_fDamage *= g_pWorldController->GetFloatGameSetting(GMST_fCombatKODamageMult);
                 }
-                pTarget->ApplyPhysicalHit(m_pFiringActor, pTarget, m_fDamage, m_fAttackSwing, this, false);
+                pTarget->ApplyPhysicalHit(FiringActorOf(this), pTarget, m_fDamage, m_fAttackSwing, this, false);
                 WeaponHitFlags* pFlags = FindHitFlags(pTarget, this);
                 if (pFlags && (pFlags->m_ucFlags & HIT_FLAG_WANTS_HITS)) {
                     pFlags->m_ucFlags = (pFlags->m_ucFlags & ~HIT_FLAG_ATTEMPT) | HIT_FLAG_HIT;
@@ -121,9 +121,9 @@ void MobileProjectile::OnActorCollision(int iCollision) {   // 0x00573860
                     pStack->m_pObject = ReferenceOf(this)->m_pBaseObject;
                     pStack->m_pItemData = CreateItemData(ReferenceOf(this)->m_pBaseObject);
                     unsigned int uiSerial = g_pWorldController->m_pMagicInstanceController->ActivateSpell(
-                        ReferenceOf(m_pFiringActor), pStack, &kSource);
+                        ReferenceOf(FiringActorOf(this)), pStack, &kSource);
                     delete pStack;
-                    MagicSourceInstance* pInstance = g_pWorldController->m_pMagicInstanceController->GetInstanceFromSerial(uiSerial);
+                    MagicSourceInstance* pInstance = GetMagicController(g_pWorldController)->GetInstanceFromSerial(uiSerial);
                     if (pInstance) {
                         pInstance->Process(0.0f);
                         pInstance->m_pMagicProjectile = this;
@@ -134,7 +134,7 @@ void MobileProjectile::OnActorCollision(int iCollision) {   // 0x00573860
             }
             if (bHit) {
                 // It may end up with the target, which then can be looted for it.
-                if (!pEnchantment && pTarget != g_pWorldController->GetMobilePlayer() && pTarget != m_pFiringActor) {
+                if (!pEnchantment && pTarget != g_pWorldController->GetMobilePlayer() && pTarget != FiringActorOf(this)) {
                     float fChance = g_pWorldController->GetFloatGameSetting(GMST_fProjectileThrownStoreChance);
                     if (rand() * (100.0f / RAND_MAX) <= fChance) {
                         Actor* pActor = pTarget->GetActorBase();
