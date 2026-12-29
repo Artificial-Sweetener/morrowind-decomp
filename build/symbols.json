@@ -3729,7 +3729,6 @@
     "?SetLand@LandRenderData@@QAEXPAVLandscape@@@Z": "0x004133a0",
     "?Remove@PropertyList@@QAEXV?$NiPointer@VNiProperty@@@@@Z": "0x00413910",
     "?AddExteriorCellToBuffer@DataHandler@@QAEXPAVCell@@@Z": "0x00489ec0",
-    "?Load@PathGrid@@QAE_NXZ": "0x004f40e0",
     "?GetPathGrid@Cell@@QAEPAVPathGrid@@XZ": "0x004e2850",
     "?GetOrCreateExteriorCell@ExteriorCellSource@@QAEPAVCell@@VPointArgument@@PA_N@Z": "0x004c1730",
     "?GetBaseSkeleton@NonDynamicData@@QAEPAVNiNode@@HH@Z": "0x004c2760",

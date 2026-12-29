@@ -263,6 +263,8 @@ struct MapNote {
 };
 // A point of a path grid (MWSE PathGrid::Node). Working names.
 struct PathGridNode {
+    PathGridNode();
+    void Link(PathGridNode* pOther, bool bReverse);   // 0x004f3140: working name
     ~PathGridNode();                                  // 0x004f30c0
     void Hide();                                      // 0x004f31a0: takes its scene node away
     void SetNodeName(int iIndex);                     // 0x004f3240: names the scene nodes, for the editor
@@ -275,9 +277,13 @@ struct PathGridNode {
     int m_iZ;                          // +0x08
     IteratedList* m_pConnections;      // +0x0C: a pointer to a node in each
     class PathGrid* m_pPathGrid;       // +0x10
-    int m_iUnknown14;                  // +0x14
+    unsigned char m_ucConnectionCount; // +0x14: number of indices in the file
+    char m_pad15[3];
     NiNode* m_pSceneNode;              // +0x18: while the grid is shown
 };
+
+MW_ASSERT_OFFSET(PathGridNode, m_ucConnectionCount, 0x14);
+MW_ASSERT_SIZE(PathGridNode, 0x1C);
 
 class PathGrid : public BaseObject {
 public:
