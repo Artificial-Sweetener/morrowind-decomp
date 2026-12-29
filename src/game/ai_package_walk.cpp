@@ -56,27 +56,23 @@ void AIPackageWander::Finalize() {
     m_fStartGameHour = 0.0f;
 }
 
-// NOT MATCHING YET (0x005330a0): 261 bytes against 259. The original keeps the
-// range ((distance - 0x80), tested for zero) and both offsets in registers
-// (ebp, edi, ebx) and reads 0x80 for the first add from a register copy, so
-// it saves four registers where ours saves three. Tried the range first or
-// last, a shared base variable, a goto, an array and a struct for the offsets.
-void AIPackage::ChooseRandomTarget() {
+// The signs are chosen at random also when the distance leaves no range.
+void AIPackage::ChooseRandomTarget() {   // 0x005330a0
     int iRange = m_iDistance - 0x80;
     int iOffsetX = 0x80;
     int iOffsetY = 0x80;
     if (iRange != 0) {
         iOffsetX = TES3_Rand(0) % iRange + 0x80;
         iOffsetY = TES3_Rand(0) % iRange + 0x80;
-        int iRoll = TES3_Rand(0) % 100;
-        if (iRoll < 25) {
-            iOffsetX = -iOffsetX;
-        } else if (iRoll < 50) {
-            iOffsetY = -iOffsetY;
-        } else if (iRoll < 75) {
-            iOffsetX = -iOffsetX;
-            iOffsetY = -iOffsetY;
-        }
+    }
+    int iRoll = TES3_Rand(0) % 100;
+    if (iRoll < 25) {
+        iOffsetX = -iOffsetX;
+    } else if (iRoll < 50) {
+        iOffsetY = -iOffsetY;
+    } else if (iRoll < 75) {
+        iOffsetX = -iOffsetX;
+        iOffsetY = -iOffsetY;
     }
     m_pOwningActor->DriftWhileSwimming();
     m_pOwningActor->DriftWhileFlying();

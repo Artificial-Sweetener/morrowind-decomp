@@ -118509,6 +118509,10 @@
         {
           "address": "0x00534080",
           "name": "?Finalize@AIPackageWander@@UAEXXZ"
+        },
+        {
+          "address": "0x005330a0",
+          "name": "?ChooseRandomTarget@AIPackage@@QAEXXZ"
         }
       ]
     },
