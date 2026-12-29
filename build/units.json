@@ -3149,10 +3149,6 @@
           "name": "?OnTerrainCollision@MobileProjectile@@UAE_NH@Z"
         },
         {
-          "address": "0x00573820",
-          "name": "?OnObjectCollision@MobileProjectile@@UAE_NH_N@Z"
-        },
-        {
           "address": "0x00574da0",
           "name": "?OnWaterCollision@MobileSpellProjectile@@UAE_NH@Z"
         },
@@ -3163,6 +3159,16 @@
         {
           "address": "0x00574eb0",
           "name": "?OnObjectCollision@MobileSpellProjectile@@UAE_NH_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_projectile_hit.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00573860",
+          "name": "?OnActorCollision@MobileProjectile@@UAEXH@Z"
         }
       ]
     },
