@@ -26,6 +26,7 @@
 #include <game/power_map.h>
 #include <game/reference.h>
 #include <game/saved_actor_data.h>
+#include <game/saved_records.h>
 #include <game/script.h>
 #include <game/string_buffer.h>
 #include <game/tes3_file.h>
@@ -42,43 +43,10 @@ unsigned char RemapIndex(unsigned char ucIndex);                         // 0x00
 void AppendPoints(int iCount, const NiPoint3* pPoints, PointList* pList);   // 0x00576b60: working name
 
 // The subrecords as they are in the file. Working names.
-struct SavedPlace {                    // DATA, DODT, STPR
-    NiPoint3 m_kPosition;
-    NiPoint3 m_kOrientation;
-};
-
 struct SavedPlaceOld {                 // DATA of any size but 24
     int m_iUnknown00;
     float m_afOrientation[3];
     float m_afPosition[3];
-};
-
-struct SavedActivatePackage {          // AI_A
-    char m_szTarget[32];
-    bool m_bReset;
-};
-
-#pragma pack(push, 1)
-struct SavedFollowPackage {            // AI_E and AI_F
-    NiPoint3 m_kDestination;
-    unsigned short m_usDuration;       // in hours, or in hundredths if above 24
-    char m_szTarget[32];
-    bool m_bReset;
-    unsigned char m_ucPad;
-};
-
-struct SavedWanderPackage {            // AI_W
-    short m_sDistance;
-    unsigned short m_usDuration;       // as above
-    unsigned char m_ucTimeOfDay;
-    unsigned char m_aucIdles[8];
-    bool m_bReset;
-};
-#pragma pack(pop)
-
-struct SavedTravelPackage {            // AI_T
-    NiPoint3 m_kDestination;
-    bool m_bReset;
 };
 
 struct SavedCreatureSkills {           // CRED: current and base value of each
