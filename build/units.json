@@ -7641,7 +7641,7 @@
       "functions": [
         {
           "address": "0x006224e0",
-          "name": "?UI_UpdateSpellmakingChance@@YAXXZ"
+          "name": "?UI_UpdateSpellmakingChance@@YAXHHH@Z"
         }
       ]
     },

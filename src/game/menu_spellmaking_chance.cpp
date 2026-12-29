@@ -25,7 +25,8 @@ static inline SkillStatistic* GetSchoolSkill(int iSchool) {
     return g_pWorldController->GetMobilePlayer()->GetSkillStatistic(g_aiSpellmakingSchoolSkills[iSchool]);
 }
 
-void UI_UpdateSpellmakingChance() {                 // 0x006224e0
+// The caller passes three zeros, which are not used.
+void UI_UpdateSpellmakingChance(int iA, int iB, int iC) {   // 0x006224e0
     Element* pMenu = UI_FindMenu(g_idMenuSpellmaking);
     float fLowest = 5000.0f;
     Element* pCost = GetElementProperty(pMenu, *(PropertyKey*)&g_idMenuSpellmaking_SpellPointCost);
