@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <game/animation_group.h>
+#include <game/asset_files.h>
 #include <game/data_handler.h>
 #include <game/debug.h>
 #include <game/empty_node.h>
@@ -18,7 +19,6 @@ extern char g_szTextures[];          // 0x00775a58
 extern char g_acStreamError[];       // 0x007ddd58: working name
 
 void SetTexturePath(const char* pcPath);   // 0x006c4b30: working name
-void GetSplitModelPath(const char* pcModelPath, const char* pcExtension, char* pcResult, bool bWithDataFiles);   // 0x0047d870
 // Reads a sequence from a .kf file; null if it cannot. Working name.
 KeyframeSequence* LoadKeyframeSequence(const char* pcPath, const char* pcName, int iUnused);   // 0x0070f8d0
 // Makes the animation groups described in a sequence's text keys and returns

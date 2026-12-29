@@ -4602,6 +4602,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004754f0",
+          "name": "??0DiskFile@@QAE@PBDHI@Z"
+        },
+        {
           "address": "0x00475650",
           "name": "?Exists@DiskFile@@UAE_NXZ"
         },
@@ -4674,6 +4678,94 @@
         {
           "address": "0x0061e9c0",
           "name": "?UI_ShowSkillServiceList@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/archive.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00493730",
+          "name": "??0TES3Archive@@QAE@PBD@Z"
+        },
+        {
+          "address": "0x00493a70",
+          "name": "??1TES3Archive@@UAE@XZ"
+        },
+        {
+          "address": "0x00493cd0",
+          "name": "?GetArchiveFile@TES3Archive@@QAEPAVTES3ArchiveFile@@I@Z"
+        },
+        {
+          "address": "0x00493dd0",
+          "name": "?DropOldFiles@TES3Archive@@QAEXXZ"
+        },
+        {
+          "address": "0x00493f70",
+          "name": "?DropOldFilesInFolder@TES3Archive@@QAEXPBDPBU_FILETIME@@@Z"
+        },
+        {
+          "address": "0x00494380",
+          "name": "?Set@FileNameHash@@QAEXPBD@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/archive_list.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004934a0",
+          "name": "??1ArchiveList@@QAE@XZ"
+        },
+        {
+          "address": "0x004934d0",
+          "name": "?Add@ArchiveList@@QAE_NPBD@Z"
+        },
+        {
+          "address": "0x00493580",
+          "name": "?DropFile@ArchiveList@@QAE_NPBD@Z"
+        },
+        {
+          "address": "0x00493600",
+          "name": "?OpenFile@ArchiveList@@QAEPAVTES3ArchiveFile@@PBDPAVTES3Archive@@@Z"
+        },
+        {
+          "address": "0x004936a0",
+          "name": "?HasFile@ArchiveList@@QAE_NPBDPAVTES3Archive@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/asset_files.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0047a600",
+          "name": "?OpenArchives@@YAXXZ"
+        },
+        {
+          "address": "0x0047a7e0",
+          "name": "?CloseArchives@@YAXXZ"
+        },
+        {
+          "address": "0x0047a810",
+          "name": "?OpenAssetFile@@YAPAVFileStream@@PBDHI@Z"
+        },
+        {
+          "address": "0x0047a960",
+          "name": "?ResolveAssetPath@@YAHPBDPAD@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/model_path.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0047d870",
+          "name": "?GetSplitModelPath@@YAXPBD0PAD_N@Z"
         }
       ]
     },
@@ -125433,10 +125525,6 @@
         {
           "address": "0x0040f9f0",
           "name": "?DeleteAll@OwningList@@QAEXXZ"
-        },
-        {
-          "address": "0x0047a7e0",
-          "name": "?DeleteOwnedObject@@YAXXZ"
         },
         {
           "address": "0x00410c30",

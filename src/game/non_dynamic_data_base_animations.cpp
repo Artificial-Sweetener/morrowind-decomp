@@ -3,6 +3,7 @@
 #include <string.h>
 #include <game/anim_group.h>
 #include <game/animation_group.h>
+#include <game/asset_files.h>
 #include <game/body_part_nodes.h>
 #include <game/data_loader.h>
 #include <game/debug.h>
@@ -11,9 +12,6 @@
 #include <game/node_properties.h>
 #include <game/string_buffer.h>
 #include <ni/NiNode.h>
-
-bool HasKeyframeFile(const char* pcModelPath);   // 0x0047d640
-void GetSplitModelPath(const char* pcModelPath, const char* pcExtension, char* pcResult, bool bWithDataFiles);   // 0x0047d870
 
 extern const char* g_apcSexNames[2];   // 0x00792674
 

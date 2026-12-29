@@ -7,6 +7,7 @@
 #include <windows.h>
 #include <game/actor.h>
 #include <game/animation_group.h>
+#include <game/asset_files.h>
 #include <game/body_part.h>
 #include <game/bounding_box.h>
 #include <game/data_handler.h>
@@ -29,11 +30,6 @@
 #include <game/world_controller.h>
 #include <ni/NiCollisionGroup.h>
 #include <ni/NiNode.h>
-
-// Whether a model has an animation file, and the path of one of the two files
-// that such a model is split into ("X" goes before the file name). Working names.
-bool HasKeyframeFile(const char* pcModelPath);         // 0x0047d640
-void GetSplitModelPath(const char* pcModelPath, const char* pcExtension, char* pcResult, bool bWithDataFiles);   // 0x0047d870
 
 KeyframeDefinition::~KeyframeDefinition() {   // 0x004edcd0
     delete[] (char*)m_pcName;

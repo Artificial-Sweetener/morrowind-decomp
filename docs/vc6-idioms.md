@@ -3091,3 +3091,21 @@ everywhere, so look at the structure with registers and slots masked first.
   before believing it: `UI_OpenDialogueMenu` was one byte off with a call in the wrong block.
 - **A new function with parameters in `spell_effects.h` changes `SpellEffectOpen`**: declare it
   where it is used.
+
+## Lessons from round 240
+
+- **A "constructor" that does not return `this`** is a `Set` method that an inline constructor
+  calls (`FileNameHash::Set`).
+- **`do { p = next(); if (p) { ... } } while (p);`** gives a loop with its call at the top and one
+  `jmp` back to it (the `fgets` loop of `OpenArchives`).
+- **`while (p) { ...; p = p->m_pNext; if (!p) break; }`** gives the `test; je out; jmp body` ending
+  that the loop without the `break` lacks (`ArchiveList::DropFile`).
+- **One result variable, set in nested `if`s, and one `return`** gives the shared zero register;
+  early returns do not (`OpenAssetFile`). `ResolveAssetPath` was four bytes and a block order off
+  as an endless loop with `break`s and exact as `do { ... } while (iPlace == ASSET_NOT_FOUND)`.
+- **Two `sprintf` calls in an `if`/`else`, not one with `?:` for an argument**, when the original
+  pushes the argument in two places and joins before the next push (`GetSplitModelPath`).
+- **A shift count computed twice** comes from writing the shift in both branches:
+  `c ? (a + 0x20) << s : a << s`.
+- **A name getter that can return null** (`m_pcNames ? m_pcNames + offset : 0`) leaves a second null
+  test after inlining (`TES3Archive::GetFileName`).
