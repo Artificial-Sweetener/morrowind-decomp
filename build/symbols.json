@@ -3873,6 +3873,8 @@
     "?ExtinguishLightModel@@YAXPAVNiNode@@@Z": "0x004d26d0",
     "?AttachLightToModel@Light@@QAEXPAVReference@@PAVNiNode@@@Z": "0x004d27e0",
     "?g_kFloorPick@@3UNiPick@@A": "0x007cfbf0",
+    "?g_fLastCrimeTimestamp@@3MA": "0x007cfda8",
+    "?g_bLastCrimeReported@@3_NA": "0x007cfdac",
     "??4PackedNormal@@QAEAAU0@ABU0@@Z": "0x00553b60",
     "?NearlyEqual@@YA_NMM@Z": "0x005547e0",
     "?WalkTo@MobileActor@@QAE_NPAVNiPoint3@@@Z": "0x00547e30",
