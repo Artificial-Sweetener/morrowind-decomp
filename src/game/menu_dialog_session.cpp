@@ -10,10 +10,16 @@
 void UI_HideWindows();                              // 0x005964b0
 void UI_PrintConsoleLine(const char* pcText, bool bDefaultColour);   // 0x005b2c20
 
-// NOT MATCHING YET (0x005be3d0): 476 bytes against 478. The original keeps the
-// actor in esi and the menu in edi (the other way round here) and works out the
-// spare height in a register of its own. Tried about 60 forms: inline height
-// helpers, "%", chained border assignments and reusing the locals.
+// What is left over when only whole lines are shown.
+static inline int GetSpare(int iInner, int iLine) {
+    return iInner - iInner / iLine * iLine;
+}
+
+// NOT MATCHING YET (0x005be3d0): the size is right, but the actor is in edi and
+// the menu in esi, and the original has them the other way round (38 bytes).
+// With the first TimingUpdate only for a new menu the registers are right, but
+// the original calls it always. Tried: helpers for getting the menu and
+// setting the actor, early return, and other locals.
 void UI_OpenDialogueMenu(MobileActor* pActor) {
     Element* pOpen = UI_FindMenu(g_idMenuDialog);
     if (pOpen) UI_SetIntegerOf(pOpen, g_idMenuDialog_answer, -1);
@@ -44,12 +50,11 @@ void UI_OpenDialogueMenu(MobileActor* pActor) {
         int iTop = pFrame->m_iPaddingTop > 0 ? pFrame->m_iPaddingTop : pFrame->m_iPaddingAllSides;
         int iInner = iHeight - iTop - iBottom;
         int iLine = (int)UI_LineHeight();
-        int iSpare = iInner - iInner / iLine * iLine;
-        int iHalf = iSpare / 2;
+        int iHalf = GetSpare(iInner, iLine) / 2;
         pFrame->m_iBorderTop = iHalf;
         pFrame->m_iBorderLeft = iHalf;
         pFrame->m_iBorderRight = iHalf;
-        pFrame->m_iBorderBottom = iHalf + (iHalf * 2 != iSpare);
+        pFrame->m_iBorderBottom = iHalf + (iHalf * 2 != GetSpare(iInner, iLine));
         pMenu->PerformLayout(1);
         g_bGoodbyeChoice = false;
     }

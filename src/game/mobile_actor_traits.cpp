@@ -129,3 +129,7 @@ void MobileActor::ApplyBlockFatigueCost(float fWeaponWeight) {
     float fWeaponMult = g_pWorldController->GetFloatGameSetting(GMST_fWeaponFatigueBlockMult);
     ModFatigue(-(fCost + fWeaponWeight * fWeaponMult), true);
 }
+
+Collision MobileActor::GetLastCollision() {   // 0x005370f0
+    return m_kCollision1D4;
+}

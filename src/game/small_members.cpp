@@ -138,25 +138,6 @@ void ReceiverOwner::Pass(NiRefObject* pObject) {
     m_kReceiver.Receive(pObject);
 }
 
-struct ListItem {
-    void Visit(int iValue);                     // 0x00438df0
-};
-
-class ListVisitor {
-public:
-    void VisitAll(int iValue);                  // 0x00434fe0
-    char m_pad00[4];
-    IteratedList* m_pList;                      // +0x04
-};
-
-void ListVisitor::VisitAll(int iValue) {
-    if (m_pList) {
-        for (IteratedList::Node* p = m_pList->GetFirst(); p; p = m_pList->GetNext()) {
-            ((ListItem*)p->m_pData)->Visit(iValue);
-        }
-    }
-}
-
 struct ChainNode {
     int m_iField0;
     ChainNode* m_pNext;                         // +0x04
@@ -190,26 +171,6 @@ unsigned long __stdcall RunThreadWorker(ThreadWorker* pWorker) {   // 0x004244a0
         Sleep(1);
     }
     return 0;
-}
-
-class CountingStream {
-public:
-    virtual void Slot00(); virtual void Slot04(); virtual void Slot08(); virtual void Slot0C();
-    virtual void Slot10();
-    virtual void Open();                        // 0x14
-    int WriteBytes(const void* pData, int iSize);   // 0x006941a0
-    int Write(const void* pData, int iSize);    // 0x00475800
-    char m_pad04[0x10];
-    void* m_pHandle;                            // +0x14
-    char m_pad18[0x110];
-    int m_iWritten;                             // +0x128
-};
-
-int CountingStream::Write(const void* pData, int iSize) {
-    if (!m_pHandle) Open();
-    int iCount = WriteBytes(pData, iSize);
-    m_iWritten += iCount;
-    return iCount;
 }
 
 void __cdecl ShowWarning(const char* pcFormat, ...);   // 0x00477400

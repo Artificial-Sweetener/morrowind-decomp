@@ -3062,3 +3062,32 @@ everywhere, so look at the structure with registers and slots masked first.
   memory (`LoadActiveFiles`, `LoadGameInGame`).
 - **A float copied with `fld`/`fstp` instead of an integer register** has a float local or an
   inline setter in between (`fHoursRemaining` in `WriteRecords`, `SetEntry` for a matrix).
+
+## Lessons from round 239 (maintenance)
+
+- **A parked function may be matched already, under its real name.** Look its address up in
+  `build/units.json` and the headers before working on it; four were old copies with invented
+  classes.
+- **Several small classes with a list at the same offset can be one class.** Six stand-ins turned
+  out to be `ShadowEntry` and `ShadowVolume`; as one file with the real classes, eight more
+  functions matched, most at the first try. The vtable names a class's methods: slots 2 to 7 of
+  the table with `Read` and `Write` gave the whole of `DiskFile`.
+- **A named local for a value that goes straight into a call** can decide the order inside a later
+  loop: the list pane in `UI_ShowSkillServiceList`.
+- **A local array belongs at the start of the loop body**, not in the `if` that uses it, when the
+  original loads the source pointer again for the second element (`Creature::SaveRecordSpecific`).
+- **Three shorts copied through a helper that takes pointers** (`CopyDirection`) and three copied
+  as array members give the same loads and stores, but move the start of the function
+  (`ActionData`).
+- **When a tree's `_Min` should be a call and is inlined**, an inline helper that takes the map's
+  entry (`GetCaster(*it)`) uses up what is needed of the inline budget
+  (`GetSerialForReference`). A helper that takes the iterator does not. In a destructor, a getter
+  for a member did the same (`~ShadowEntry`).
+- **An early return instead of a block** (`if (!bFound) { flag = false; return; }`) keeps one
+  shared ending, where the block gave two (`ShadowEntry::UpdateNode`).
+- **`if (p) return IsExactly(p, k); return false;` keeps the `sete`/`test`** that `p && IsExactly(p,
+  k)` drops (`ShadowEntry::AddVolume`).
+- **A change that fixes the registers but moves a jump target is wrong.** Look at the last byte
+  before believing it: `UI_OpenDialogueMenu` was one byte off with a call in the wrong block.
+- **A new function with parameters in `spell_effects.h` changes `SpellEffectOpen`**: declare it
+  where it is used.

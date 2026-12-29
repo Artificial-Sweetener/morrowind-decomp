@@ -58,7 +58,7 @@ void DataHandler::PrepareGridAroundCell(Cell* pCell) {
     if (!m_bBackgroundThreadRunning) {
         SetThreadPriority(m_hBackgroundThread, g_iBackgroundThreadPriority);
         DebugTrace("Resuming Background Thread %d\n", m_hBackgroundThread);
-        m_bUnknownB518 = false;
+        m_bBackgroundLoadCancelled = false;
         m_bBackgroundThreadRunning = true;
         m_pCriticalSection->Leave();
         ResumeThread(m_hBackgroundThread);

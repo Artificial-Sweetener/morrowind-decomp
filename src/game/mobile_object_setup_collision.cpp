@@ -4,12 +4,12 @@
 #include <game/data_handler.h>
 #include <game/mobile.h>
 #include <game/node_cast.h>
+#include <game/node_propagation.h>
 #include <game/reference.h>
 #include <ni/NiPoint3.h>
 
 // Working names.
 void ShowBoundingBox(NiNode* pNode, bool bShow);        // 0x0048ded0
-void SetFlagRecursive(NiNode* pNode, int iValue);       // 0x00405600
 int CollideMobileObject(NodeCollideRecord* pRecord);    // 0x0055f300
 
 // The unit axes and (1, 1, 1).
@@ -88,7 +88,7 @@ void MobileObject::SetupCollision() {   // 0x0055fa20
         kCentre.z += kMin.z;
         NiBoxBV* pBox = new NiBoxBV(g_kUnitAll, NiPoint3::ZERO, g_kUnitX, g_kHeadingAxis, g_kVfxUpAxis);
         SetBox(pBox, kCentre, fSizeX, fSizeY, fSizeZ);
-        SetFlagRecursive(pNode, 0);
+        SetPropagationModeOfAll(pNode, 0);
         pCollision->SetModelVolume(pBox);
     }
     WatchCollisions(this, pNode);
@@ -133,7 +133,7 @@ void MobileProjectile::SetupCollision() {   // 0x00572670
         kCentre.z += fSizeZ;
         NiBoxBV* pBox = new NiBoxBV(g_kUnitAll, NiPoint3::ZERO, g_kUnitX, g_kHeadingAxis, g_kVfxUpAxis);
         SetBox(pBox, kCentre, fSizeX, fSizeY, fSizeZ);
-        SetFlagRecursive(pNode, 0);
+        SetPropagationModeOfAll(pNode, 0);
         pCollision->SetModelVolume(pBox);
     }
     WatchCollisions(this, pNode);

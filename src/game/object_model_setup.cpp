@@ -4,6 +4,7 @@
 #include <game/light.h>
 #include <game/node_cast.h>
 #include <game/node_children.h>
+#include <game/node_propagation.h>
 #include <game/node_properties.h>
 #include <game/node_transform.h>
 #include <game/object.h>
@@ -107,9 +108,6 @@ void Object::AddToCollisionGroup(NiCollisionGroup* pGroup) {   // 0x004f1670
     ApplyCollisionMode(AsNode(m_spSceneNode), 1, pGroup);
 }
 
-// Sets a flag on a scene object and everything under it. Working name.
-void SetFlagOnAll(class WalkObject* pObject);   // 0x00405680
-
 void Object::ApplyCollisionMode(NiNode* pNode, int iMode, NiCollisionGroup* pGroup) {   // 0x004f17f0
     switch (m_kObjectType.m_iType) {
     case OBJECT_TYPE_LIGHT:
@@ -125,7 +123,7 @@ void Object::ApplyCollisionMode(NiNode* pNode, int iMode, NiCollisionGroup* pGro
         return;
     }
     pNode->UpdateWorldVertices();
-    SetFlagOnAll((WalkObject*)pNode);
+    EnablePropagationOfAll(pNode);
 }
 
 bool Object::ReloadScene(const char* pcName) {   // 0x004f1850

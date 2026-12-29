@@ -20,11 +20,7 @@ extern "C" void UI_CreatePartTextSelect();                     // 0x0064c180
 bool UI_SpellmakingPickSkill(Element*);         // 0x0061eb20
 bool UI_BeginRebind(Element*, int, int, int, Element*);// 0x005bc800
 
-// NOT MATCHING YET (0x0061e9c0): 19 bytes differ; the original loads the world
-// controller and saves the new row before computing 0x380 + i. Tried: reusing the
-// row variable and the other operand order.
-// Retried with named PropertyKey locals: still differs.
-void UI_ShowSkillServiceList(Element* pActorElement) {
+void UI_ShowSkillServiceList(Element* pActorElement) {   // 0x0061e9c0
     Element* pMenu = UI_FindMenu(g_idMenuSkillsList);
     if (!pMenu) {
         pMenu = CreateSkillsMenu(g_idMenuSkillsList);
@@ -39,7 +35,8 @@ void UI_ShowSkillServiceList(Element* pActorElement) {
     pMenu->TimingUpdate();
     pMenu->SetProperty((Property)(unsigned short)g_idMenuSkillsList_Brick, (int)pActorElement, 8);
     PropertyKey kList = *(PropertyKey*)&g_idMenuSkillsList_ServiceList;
-    Element* pContent = WidgetScrollPane_GetContentPane((Element*)pMenu->GetProperty(kList, 8, 0, 0).m_pPointer);
+    Element* pList = (Element*)pMenu->GetProperty(kList, 8, 0, 0).m_pPointer;
+    Element* pContent = WidgetScrollPane_GetContentPane(pList);
     for (int i = 0; i < 0x1B; i++) {
         Element* pRow = pContent->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
         pRow->SetAutoWidth(true);

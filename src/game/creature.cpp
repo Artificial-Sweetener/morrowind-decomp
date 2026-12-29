@@ -78,11 +78,7 @@ bool Creature::IsFlyingNonBiped() {
     return false;
 }
 
-// NOT MATCHING YET (0x0049c3f0): 10 bytes short; all that is left is that the
-// original loads the marker again for the orientation and copies that through a
-// pointer. Copying it with memcpy or as a Vector3 gives the pointer but not the
-// second load; getters, a struct for the pair and constructors give neither.
-bool Creature::SaveRecordSpecific(TES3File* pFile) {
+bool Creature::SaveRecordSpecific(TES3File* pFile) {   // 0x0049c3f0
     WriteFileHeader(pFile);
     pFile->WriteChunkData('EMAN', PhysicalObject::GetObjectID(), lstrlenA(PhysicalObject::GetObjectID()) + 1);
     pFile->WriteChunkData('LDOM', GetModelPath(), lstrlenA(GetModelPath()) + 1);
@@ -108,9 +104,9 @@ bool Creature::SaveRecordSpecific(TES3File* pFile) {
     if (m_pAIConfig->m_pTravelDestinations) {
         for (IteratedList::Node* pNode = m_pAIConfig->m_pTravelDestinations->GetFirst(); pNode;
              pNode = m_pAIConfig->m_pTravelDestinations->GetNext()) {
+            NiPoint3 akPlacement[2];
             TravelDestination* pDestination = (TravelDestination*)pNode->m_pData;
             if (pDestination->m_pMarker) {
-                NiPoint3 akPlacement[2];
                 akPlacement[0] = pDestination->m_pMarker->m_kPosition;
                 akPlacement[1] = pDestination->m_pMarker->m_kOrientation;
                 pFile->WriteChunkData('TDOD', akPlacement, sizeof(akPlacement));

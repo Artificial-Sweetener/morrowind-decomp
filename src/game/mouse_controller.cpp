@@ -25,7 +25,7 @@ MouseController::MouseController() {   // 0x004080e0
     pZBuffer->SetTesting(false);
     pZBuffer->SetWriting(true);
     NODE_PROPERTIES(m_spCursorRoot)->AttachProperty(pZBuffer);
-    memset(m_aiUnknown44, 0, sizeof(m_aiUnknown44));
+    memset(m_apCarried, 0, sizeof(m_apCarried));
     m_spCursorChildRoot = new EmptyNode;
     NODE_PROPERTIES(m_spCursorRoot)->SetName("cursorRoot");
     NODE_PROPERTIES(m_spCursorChildRoot)->SetName("cursorChildRoot");

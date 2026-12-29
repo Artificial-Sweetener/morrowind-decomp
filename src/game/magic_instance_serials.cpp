@@ -3,10 +3,10 @@
 #include <game/magic_instance.h>
 #include <game/mobile.h>
 
+static inline Reference* GetCaster(const MagicInstanceController::CasterMap::value_type& kEntry) { return kEntry.first; }
+
 // Original bug: when the cast after uiPrevious is not pCaster's, the last loop
 // never steps on and never ends.
-// NOT MATCHING YET (0x00455410): 206 of 198 bytes with Service Pack 5: the original calls the
-// tree's _Min for the third step, ours is inlined.
 unsigned int MagicInstanceController::GetSerialForReference(Reference* pCaster, unsigned int uiPrevious) {   // 0x00455410
     CasterMap::iterator it;
     it = m_mapReferenceToSerial.find(pCaster);
@@ -18,7 +18,7 @@ unsigned int MagicInstanceController::GetSerialForReference(Reference* pCaster, 
     if (it != m_mapReferenceToSerial.end()) {
         ++it;
         while (it != m_mapReferenceToSerial.end()) {
-            if (pCaster == it->first) return it->second;
+            if (pCaster == GetCaster(*it)) return it->second;
         }
     }
     return 0;

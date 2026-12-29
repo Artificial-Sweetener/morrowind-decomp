@@ -14,7 +14,7 @@ int TES3ArchiveFile::Read(void* pBuffer, unsigned int uiSize) {   // 0x00494250
 
 void TES3ArchiveFile::Seek(unsigned int uiPosition, int iOrigin) {   // 0x004942d0
     m_pLock->Enter("TES3ArchiveFile::Seek");
-    m_pArchive->VirtualSlot14();
+    m_pArchive->Open();
     if (iOrigin == SEEK_CUR) {
         m_iPosition += uiPosition;
     } else if (iOrigin == SEEK_END) {

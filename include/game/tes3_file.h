@@ -29,7 +29,7 @@ public:
     virtual int Read(void* pBuffer, unsigned int uiSize);                  // +0x08
     virtual unsigned int Write(const void* pBuffer, unsigned int uiSize);  // +0x0C
     virtual void Seek(unsigned int uiPosition, int iOrigin);              // +0x10
-    virtual void VirtualSlot14();
+    virtual bool Open();                                                   // +0x14: working name
     virtual unsigned int GetFileSize();                                    // +0x18: working name
     unsigned int GetPosition();   // 0x00475850
     bool IsGood();                // 0x00694100

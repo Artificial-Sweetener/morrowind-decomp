@@ -4598,6 +4598,86 @@
       ]
     },
     {
+      "source": "src/game/disk_file.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00475650",
+          "name": "?Exists@DiskFile@@UAE_NXZ"
+        },
+        {
+          "address": "0x00475670",
+          "name": "?GetFileSize@DiskFile@@UAEIXZ"
+        },
+        {
+          "address": "0x004756c0",
+          "name": "?Open@DiskFile@@UAE_NXZ"
+        },
+        {
+          "address": "0x00475770",
+          "name": "?Seek@DiskFile@@UAEXIH@Z"
+        },
+        {
+          "address": "0x00475800",
+          "name": "?Read@DiskFile@@UAEHPAXI@Z"
+        },
+        {
+          "address": "0x00475830",
+          "name": "?Write@DiskFile@@UAEIPBXI@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/render_target_release.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0042dda0",
+          "name": "?Release@WorldControllerRenderTarget@@UAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/actor_set_ai_package.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00497150",
+          "name": "?SetAIPackage@Actor@@UAEXHPAVReference@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_handler_background_cancel.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0048f900",
+          "name": "?CancelBackgroundLoad@DataHandler@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/node_propagation_enable.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00405680",
+          "name": "?EnablePropagationOfAll@@YAXPAVNiAVObject@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_list_builders.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0061e9c0",
+          "name": "?UI_ShowSkillServiceList@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_opcode.cpp",
       "module": "game",
       "functions": [
@@ -4662,8 +4742,68 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00434f60",
+          "name": "?Remove@ShadowManager@@QAEXPAVNiNode@@@Z"
+        },
+        {
+          "address": "0x00434fe0",
+          "name": "?UpdateCaster@ShadowManager@@QAEXPAVNiNode@@@Z"
+        },
+        {
+          "address": "0x00435020",
+          "name": "?Find@ShadowManager@@QAEPAVShadowEntry@@PAVNiNode@@@Z"
+        },
+        {
+          "address": "0x004350a0",
+          "name": "?Unmark@ShadowManager@@QAEXXZ"
+        },
+        {
           "address": "0x004360f0",
           "name": "?SetUseRealtimeShadows@ShadowManager@@QAEX_N@Z"
+        },
+        {
+          "address": "0x00436170",
+          "name": "??0ShadowVolume@@QAE@PAVNiNode@@PAVNiAVObject@@0H@Z"
+        },
+        {
+          "address": "0x00436220",
+          "name": "??1ShadowVolume@@QAE@XZ"
+        },
+        {
+          "address": "0x00436500",
+          "name": "?Reset@ShadowVolume@@QAEX_N@Z"
+        },
+        {
+          "address": "0x00436de0",
+          "name": "?CreateMesh@ShadowVolume@@QAEXH@Z"
+        },
+        {
+          "address": "0x00438370",
+          "name": "??1ShadowEntry@@QAE@XZ"
+        },
+        {
+          "address": "0x004384d0",
+          "name": "?AddVolumes@ShadowEntry@@QAEXPAVNiNode@@00_N@Z"
+        },
+        {
+          "address": "0x00438670",
+          "name": "?AddVolume@ShadowEntry@@QAEXPAVNiAVObject@@PAVNiNode@@1@Z"
+        },
+        {
+          "address": "0x00438df0",
+          "name": "?UpdateNode@ShadowEntry@@QAEXPAVNiNode@@@Z"
+        },
+        {
+          "address": "0x00438ed0",
+          "name": "?MarkVolumes@ShadowEntry@@QAEX_N@Z"
+        },
+        {
+          "address": "0x00438f00",
+          "name": "?FindVolume@ShadowEntry@@QAEPAUNode@IteratedList@@PAVShadowVolume@@@Z"
+        },
+        {
+          "address": "0x00438f40",
+          "name": "?NextNode@ShadowEntry@@QAEPAVNiNode@@_N@Z"
         }
       ]
     },
@@ -6434,14 +6574,6 @@
           "name": "?ClearMovie@LoadScreenOwner@@QAEXXZ"
         },
         {
-          "address": "0x00438ed0",
-          "name": "?SetFlag24ForAll@ListOwner38@@QAEX_N@Z"
-        },
-        {
-          "address": "0x00438f00",
-          "name": "?FindData@ListFlagSetter@@QAEPAXPAX@Z"
-        },
-        {
           "address": "0x0050e020",
           "name": "?SetMatrix@MatrixHolder2C@@QAEXABVNiMatrix3@@@Z"
         }
@@ -6520,10 +6652,6 @@
         {
           "address": "0x004277d0",
           "name": "?FreeBuffers@TwoBuffers@@QAEXXZ"
-        },
-        {
-          "address": "0x00436500",
-          "name": "?Reset@ResettableBuffers@@QAEX_N@Z"
         },
         {
           "address": "0x0045c8c0",
@@ -117603,6 +117731,10 @@
           "name": "?IsFlyingNonBiped@Creature@@QAE_NXZ"
         },
         {
+          "address": "0x0049c3f0",
+          "name": "?SaveRecordSpecific@Creature@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x0049d030",
           "name": "?ResolveInternalIDs@Creature@@UAEXPAVNonDynamicData@@@Z"
         },
@@ -118959,16 +119091,6 @@
       ]
     },
     {
-      "source": "src/game/shadow_volume.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x00436de0",
-          "name": "?CreateMesh@ShadowVolume@@QAEXH@Z"
-        }
-      ]
-    },
-    {
       "source": "src/game/render_target.cpp",
       "module": "game",
       "functions": [
@@ -118997,6 +119119,10 @@
         {
           "address": "0x00430ef0",
           "name": "?Set@PropertyList@@QAEXV?$NiPointer@VNiProperty@@@@@Z"
+        },
+        {
+          "address": "0x004534c0",
+          "name": "?RemoveAll@PropertyList@@QAEXXZ"
         }
       ]
     },
@@ -119572,6 +119698,10 @@
       "source": "src/game/water_walking_end.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00466a10",
+          "name": "?CheckWaterWalking@@YA_NPAVMagicSourceInstance@@PAUMagicEffectInstance@@@Z"
+        },
         {
           "address": "0x00466a60",
           "name": "?CanEndWaterWalking@@YA_NPAVMobileActor@@@Z"
@@ -120623,6 +120753,10 @@
           "name": "?CreateRipple@WaterController@@QAEXMMMM_N@Z"
         },
         {
+          "address": "0x0051c440",
+          "name": "?HideRipples@WaterController@@QAEXXZ"
+        },
+        {
           "address": "0x0051c880",
           "name": "?Update@WaterController@@QAEXXZ"
         },
@@ -120776,6 +120910,10 @@
       "source": "src/game/magic_instance_serials.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00455410",
+          "name": "?GetSerialForReference@MagicInstanceController@@QAEIPAVReference@@I@Z"
+        },
         {
           "address": "0x004554e0",
           "name": "?GetSerialForItem@MagicInstanceController@@QAEIPAVItemData@@I@Z"
@@ -123141,6 +123279,10 @@
         {
           "address": "0x0052ea80",
           "name": "?ResetScanTimer@MobileActor@@QAEXXZ"
+        },
+        {
+          "address": "0x005370f0",
+          "name": "?GetLastCollision@MobileActor@@QAE?AUCollision@@XZ"
         }
       ]
     },
@@ -123774,6 +123916,10 @@
       "source": "src/game/action_data.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x0052e7a0",
+          "name": "??0ActionData@@QAE@XZ"
+        },
         {
           "address": "0x0052e870",
           "name": "?SetTarget@ActionData@@QAEXPAVMobileActor@@H@Z"
@@ -125269,20 +125415,12 @@
           "name": "?Pass@ReceiverOwner@@QAEXPAVNiRefObject@@@Z"
         },
         {
-          "address": "0x00434fe0",
-          "name": "?VisitAll@ListVisitor@@QAEXH@Z"
-        },
-        {
           "address": "0x004113d0",
           "name": "?Contains@ChainOwner@@QAE_NPAUChainNode@@@Z"
         },
         {
           "address": "0x004244a0",
           "name": "?RunThreadWorker@@YGKPAVThreadWorker@@@Z"
-        },
-        {
-          "address": "0x00475800",
-          "name": "?Write@CountingStream@@QAEHPBXH@Z"
         },
         {
           "address": "0x00476c40",
@@ -125409,36 +125547,12 @@
       "module": "game",
       "functions": [
         {
-          "address": "0x00475670",
-          "name": "?GetLength@SizedFile@@QAEJXZ"
-        },
-        {
           "address": "0x004a9780",
           "name": "?GetDescription@MagicEffect@@QAEPBDXZ"
         },
         {
-          "address": "0x0051c440",
-          "name": "?EnableAll@SwitchTable@@QAEXXZ"
-        },
-        {
-          "address": "0x0042dda0",
-          "name": "?Destroy@BufferSet@@QAEXXZ"
-        },
-        {
-          "address": "0x00408940",
-          "name": "?DetachCurrent@ChildHolder@@QAEXXZ"
-        },
-        {
           "address": "0x004d9dd0",
           "name": "?Attach@ReferenceHolder@@QAE_NXZ"
-        },
-        {
-          "address": "0x00497150",
-          "name": "?Send@TargetFinder@@QAEXHH@Z"
-        },
-        {
-          "address": "0x005370f0",
-          "name": "?GetValue@SharedValueOwner@@QAE?AUSharedValue@@XZ"
         }
       ]
     },
@@ -125501,10 +125615,6 @@
           "name": "?SetFilters@FilterSetter@@QAEXXZ"
         },
         {
-          "address": "0x00475830",
-          "name": "?Write@CountedWriter@@QAEHPBXH@Z"
-        },
-        {
           "address": "0x004534a0",
           "name": "?Count@CountedPair@@QAEHXZ"
         },
@@ -125523,40 +125633,6 @@
         {
           "address": "0x0040e8a0",
           "name": "?ResetValues@SliderBank@@QAEXXZ"
-        }
-      ]
-    },
-    {
-      "source": "src/game/target_list_helpers.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x00435020",
-          "name": "?Find@TrackerSet@@QAEPAVTracker@@PAVNiRefObject@@@Z"
-        },
-        {
-          "address": "0x00434f60",
-          "name": "?Remove@TrackerSet@@QAEXPAVNiRefObject@@@Z"
-        },
-        {
-          "address": "0x004350a0",
-          "name": "?Unmark@TrackerSet@@QAEXXZ"
-        },
-        {
-          "address": "0x00438f40",
-          "name": "?NextGroup@TrackerCursor@@QAEH_N@Z"
-        },
-        {
-          "address": "0x00405680",
-          "name": "?SetFlagOnAll@@YAXPAVWalkObject@@@Z"
-        },
-        {
-          "address": "0x004534c0",
-          "name": "?Clear@ChainHolder@@QAEXXZ"
-        },
-        {
-          "address": "0x00466a10",
-          "name": "?CheckWaterWalkingEnd@@YA_NHPAPAURestReference@@@Z"
         }
       ]
     },
@@ -126571,6 +126647,10 @@
         {
           "address": "0x00408820",
           "name": "?Move@MouseController@@QAEXHH@Z"
+        },
+        {
+          "address": "0x00408940",
+          "name": "?DetachCarried@MouseController@@QAEXXZ"
         }
       ]
     },
@@ -126655,16 +126735,6 @@
         {
           "address": "0x00605240",
           "name": "?UI_AnswerClassQuestion@@YA_NPAVElement@@@Z"
-        }
-      ]
-    },
-    {
-      "source": "src/game/device_and_file_helpers.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x0048f900",
-          "name": "?Cancel@PendingOwner@@QAEXXZ"
         }
       ]
     },

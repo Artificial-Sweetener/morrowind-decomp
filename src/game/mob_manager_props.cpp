@@ -3,13 +3,12 @@
 #include <game/critical_section.h>
 #include <game/iterated_list.h>
 #include <game/mob_manager.h>
+#include <game/node_propagation.h>
 #include <game/node_transform.h>
 #include <game/reference.h>
 #include <ni/NiCollisionGroup.h>
 #include <ni/NiNode.h>
 #include <ni/NiPoint3.h>
-
-void SetFlagRecursive(NiNode* pNode, int iValue);   // 0x00405600
 
 // The part of an NiAVObject that says how it collides.
 struct ColliderFlags {
@@ -25,7 +24,7 @@ void MobManager::AddProp(Reference* pReference, int iKeepUnmodified) {   // 0x00
         if (!(unsigned char)iKeepUnmodified) pReference->SetObjectModified(true);
         NiNode* pCollider = pReference->m_spSceneCollisionRoot;
         if (!pCollider) pCollider = pReference->m_spSceneNode;
-        if ((((ColliderFlags*)pCollider)->m_ucFlags & 6) != 2) SetFlagRecursive(pCollider, 1);
+        if ((((ColliderFlags*)pCollider)->m_ucFlags & 6) != 2) SetPropagationModeOfAll(pCollider, 1);
         m_kCriticalSectionMobs.Enter("MobManager::AddProp(AddCollider)");
         m_pMobCollisionGroup->AddCollider(pCollider, -1, 1);
         m_kCriticalSectionMobs.Leave();

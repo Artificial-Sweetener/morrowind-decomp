@@ -24,10 +24,3 @@ void WeatherRain::StopAmbientSound() {
         m_pRainSound->Release(0);
     }
 }
-
-// NOT MATCHING YET (0x00442570): the sunglare fader strength at an hour (0
-// outside sunrise..sunset, else (1 - distance from midday / half span) times the
-// fader maximum). Matches except for one instruction pair: for the morning half
-// the original computes the span as `fld sunrise; fsubr middle`, ours as
-// `fld middle; fsub sunrise`. Tried a negated reversed difference, a span local
-// and a zero-minus form.
