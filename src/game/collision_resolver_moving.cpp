@@ -54,49 +54,56 @@ bool CollisionResolver::ResolveMovingFalling(MobileObject* pMobile, Collision* p
     return false;
 }
 
+static inline float GetZ(const NiPoint3& kPoint) { return kPoint.z; }
+
 // One on the ground: it goes up to the other mobile and is put back in front of it.
 // One that walks straight at the other's front is also turned aside a little. One
 // that follows somebody and starts out in the other's box is pushed out of it, for
 // a few times at most.
-// NOT MATCHING YET (0x005511d0): 1318 bytes for 1311. The original keeps the scene
-// node on the stack and this in a register, where ours does the opposite, and it
-// loads the sideways vector's parts in another order. About 90 variants tried.
 bool CollisionResolver::ActorGround(MobileObject* pMobile, Collision* pCollision) {   // 0x005511d0
-    MovingNode* pNode = (MovingNode*)(NiNode*)pMobile->m_pReference->m_spSceneNode;
+    // Keep the node with its step and the pairs of vectors together for VC6's stack layout.
+    struct Motion {
+        MovingNode* pNode;
+        CollisionVector kStep;
+    } kMotion;
+    kMotion.pNode = (MovingNode*)(NiNode*)pMobile->m_pReference->m_spSceneNode;
     NiPoint3 kVelocity;
-    kVelocity = GetNodeVelocity(pNode);
-    CollisionVector kStep;
-    kStep.SetScaled(kVelocity, pMobile->m_fCollisionDeltaTime);
+    kVelocity = GetNodeVelocity(kMotion.pNode);
+    kMotion.kStep.SetScaled(kVelocity, pMobile->m_fCollisionDeltaTime);
     CollisionVector kTaken;
     kTaken.SetScaled(kVelocity, pCollision->m_fTime);
-    CollisionVector kLeft(kStep.x - kTaken.x, kStep.y - kTaken.y, kStep.z - kTaken.z);
+    CollisionVector kLeft(kMotion.kStep.x - kTaken.x, kMotion.kStep.y - kTaken.y, kMotion.kStep.z - kTaken.z);
     const NiPoint3& kPoint = pCollision->m_kPoint;
     CollisionVector kEnd(kPoint.x + kLeft.x, kPoint.y + kLeft.y, kPoint.z + kLeft.z);
     CollisionVector kNormal;
     UnpackNormal(kNormal, pCollision->m_kNormal);
-    CollisionVector kFacing;
-    kFacing = kNormal;
-    CollisionVector kHeading;
-    kHeading = pCollision->m_kVelocity;
-    kFacing.Unitize();
-    kHeading.Unitize();
-    if (kFacing.Dot(kHeading) < HEAD_ON && ((MobileActor*)pMobile)->m_cActorType != ACTOR_TYPE_PLAYER) {
+
+    struct Contact { CollisionVector kFacing, kHeading; } kContact;
+    kContact.kFacing = kNormal;
+    kContact.kHeading = pCollision->m_kVelocity;
+    kContact.kFacing.Unitize();
+    kContact.kHeading.Unitize();
+    if (kContact.kFacing.Dot(kContact.kHeading) < HEAD_ON && ((MobileActor*)pMobile)->m_cActorType != ACTOR_TYPE_PLAYER) {
         // Half of the normal turned left. It is scaled in two steps, as in the original.
         CollisionVector kSide;
-        kSide = NiPoint3(kNormal.y * -0.5f, kNormal.x * 0.5f, NiPoint3::ZERO.z);
-        kSide.SetScaled(kSide, 0.5f);
-        kNormal.x += kSide.x;
-        kNormal.y += kSide.y;
-        kNormal.z += kSide.z;
-        kNormal.Unitize();
+        const float& fZ = GetZ(NiPoint3::ZERO);
+        kSide.x = kNormal.y * -0.5f;
+        kSide.y = kNormal.x * 0.5f;
+        kSide.Set(kSide.x * 0.5f, kSide.y * 0.5f, fZ * 0.5f);
+        float fX = kSide.x;
+        kNormal.x += fX;
+        kNormal.y += kSide.GetY();
+        kNormal.z += kSide.GetZ();
+        kNormal.UnitizeInPlace();
     }
-    CollisionVector kSlanted;
-    kSlanted = kNormal;
+
+    struct Plane { CollisionVector kSlanted, kInFront; } kPlane;
+    kPlane.kSlanted = kNormal;
     kNormal.z = 0.0f;
-    if (IsNearZero(kNormal.Normalize())) CopyPoint(&kNormal, &kSlanted);
-    CollisionVector kInFront(0.0f, 0.0f, 0.0f);
-    if (IntersectRayPlane(&kEnd, &kNormal, &kPoint, &kNormal, &kInFront)) {
-        CopyPoint(&kLeft, &(kInFront - kPoint));
+    if (IsNearZero(kNormal.Normalize())) CopyPoint(&kNormal, &kPlane.kSlanted);
+    kPlane.kInFront.Set(0.0f, 0.0f, 0.0f);
+    if (IntersectRayPlane(&kEnd, &kNormal, &kPoint, &kNormal, &kPlane.kInFront)) {
+        CopyPoint(&kLeft, &(kPlane.kInFront - kPoint));
         float fLength = kTaken.Normalize() * STEP_FACTOR;
         CopyPoint(&kTaken, &(kTaken * fLength));
         CollisionVector kPush(NiPoint3::ZERO);
@@ -105,7 +112,12 @@ bool CollisionResolver::ActorGround(MobileObject* pMobile, Collision* pCollision
             GetPushApart(pMobile, pCollision, &kPush, true);
             g_pWorldController->m_ucForcedCollisions--;
         }
-        CopyPoint(&kVelocity, &((kTaken + kLeft + kPush) / pMobile->m_fCollisionDeltaTime));
+
+        struct Displacement { CollisionVector kTotal, kSum; } kMove;
+        CopyPoint(&kVelocity, &(static_cast<CollisionVector&>(kTaken.Add(kMove.kSum, kLeft).Add(kMove.kTotal, kPush)) /
+                                pMobile->m_fCollisionDeltaTime));
+        const Motion& kResult = kMotion;
+        MovingNode* pNode = kResult.pNode;
         pNode->SetVelocity(kVelocity);
         if (_isnan(pNode->GetVelocity()->x)) ReportWarning("Velocity qnan %s", ((MobileActor*)pMobile)->GetBaseObjectName());
     }
