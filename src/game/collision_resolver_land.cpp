@@ -44,9 +44,6 @@ bool CollisionResolver::TerrainSwimming(MobileObject* pMobile, Collision* pColli
     return false;
 }
 
-// NOT MATCHING YET (0x0054f140): right size, 18 bytes. What is left is the order of
-// two pairs of instructions: the store of the plane's distance in IntersectPlane
-// and the push after it, and bTooSteep = false and a pop. About 100 variants tried.
 bool CollisionResolver::TerrainFalling(MobileObject* pMobile, Collision* pCollision) {   // 0x0054f140
     NiNode* pNode = pMobile->m_pReference->m_spSceneNode;
     NiPoint3 kVelocity;
@@ -77,16 +74,13 @@ bool CollisionResolver::TerrainFalling(MobileObject* pMobile, Collision* pCollis
             kVelocity.y = 0.0f;
         }
         pNode->SetVelocity(kVelocity);
-        if (bTooSteep && !pMobile->GetActorBit(MOBILE_BIT_OBJECT_COLLISION_KEPT)) ((MobileActor*)pMobile)->m_kCollision1D4 = *pCollision;
     } else {
         bTooSteep = false;
     }
+    if (bTooSteep && !pMobile->GetActorBit(MOBILE_BIT_OBJECT_COLLISION_KEPT)) ((MobileActor*)pMobile)->m_kCollision1D4 = *pCollision;
     return bTooSteep;
 }
 
-// NOT MATCHING YET (0x0054ec30): right size, 49 bytes. Only which scratch register
-// the last two flag tests use, and that the first early return goes to the end that
-// returns false. Loops, gotos and one condition around the rest give the same.
 bool CollisionResolver::TerrainGround(MobileObject* pMobile, Collision* pCollision) {   // 0x0054ec30
     NiNode* pNode = pMobile->m_pReference->m_spSceneNode;
     NiPoint3 kVelocity;
@@ -108,33 +102,38 @@ bool CollisionResolver::TerrainGround(MobileObject* pMobile, Collision* pCollisi
         CopyPoint(&kNormal, &kUnpacked);
     }
     bool bTooSteep = !IsWalkable(kNormal);
-    if (!bTooSteep && !pMobile->GetMovementBit(MOVEMENT_BIT_SLIDING)) return bTooSteep;
-    if (!pMobile->GetMovementBit(MOVEMENT_BIT_SLIDING)) {
-        CollisionVector kSlanted;
-        kSlanted = kNormal;
-        kNormal.z = 0.0f;
-        if (IsNearZero(kNormal.UnitizeInPlace())) kNormal = kSlanted;
-        pMobile->m_sBlockingCollisions++;
-    }
-    NiPoint3 kOnGround(0.0f, 0.0f, 0.0f);
-    if (IntersectPlane(kEnd, kNormal, kPoint, kNormal, &kOnGround)) {
-        {
-            CollisionVector kDifference(kOnGround.x - kPoint.x, kOnGround.y - kPoint.y, kOnGround.z - kPoint.z);
-            CopyPoint(&kLeft, &kDifference);
+    if (bTooSteep || pMobile->GetMovementBit(MOVEMENT_BIT_SLIDING)) {
+        if (!pMobile->GetMovementBit(MOVEMENT_BIT_SLIDING)) {
+            CollisionVector kSlanted;
+            kSlanted = kNormal;
+            kNormal.z = 0.0f;
+            if (IsNearZero(kNormal.UnitizeInPlace())) kNormal = kSlanted;
+            pMobile->m_sBlockingCollisions++;
         }
-        if (!bTooSteep) {
-            kLeft.Normalize();
-            CopyPoint(&kLeft, &(kLeft * fLength));
+        NiPoint3 kOnGround(0.0f, 0.0f, 0.0f);
+        bool bHit = IntersectPlane(kEnd, kNormal, kPoint, kNormal, &kOnGround);
+        if (bHit) {
+            {
+                CollisionVector kDifference(kOnGround.x - kPoint.x, kOnGround.y - kPoint.y, kOnGround.z - kPoint.z);
+                CopyPoint(&kLeft, &kDifference);
+            }
+            if (!bTooSteep) {
+                kLeft.Normalize();
+                CopyPoint(&kLeft, &(kLeft * fLength));
+            }
+            fLength = kTaken.Normalize() * STEP_FACTOR;
+            CopyPoint(&kTaken, &(kTaken * fLength));
+            CollisionVector kPush(NiPoint3::ZERO);
+            CopyPoint(&kVelocity, &((kTaken + kLeft + kPush) / pMobile->m_fCollisionDeltaTime));
+            if (kVelocity.z > 0.0f && pMobile->GetMovementBit(MOVEMENT_BIT_SLIDING)) kVelocity.z = fRise;
+            pNode->SetVelocity(kVelocity);
         }
-        fLength = kTaken.Normalize() * STEP_FACTOR;
-        CopyPoint(&kTaken, &(kTaken * fLength));
-        CollisionVector kPush(NiPoint3::ZERO);
-        CopyPoint(&kVelocity, &((kTaken + kLeft + kPush) / pMobile->m_fCollisionDeltaTime));
-        if (kVelocity.z > 0.0f && pMobile->GetMovementBit(MOVEMENT_BIT_SLIDING)) kVelocity.z = fRise;
-        pNode->SetVelocity(kVelocity);
+        // A separate test keeps the two final flag checks in the original register order.
+        if (!bHit) {
+            if (bTooSteep && !pMobile->GetMovementBit(MOVEMENT_BIT_SLIDING)) pMobile->m_sBlockingCollisions--;
+            return false;
+        }
         if (bTooSteep && !pMobile->GetActorBit(MOBILE_BIT_OBJECT_COLLISION_KEPT)) ((MobileActor*)pMobile)->m_kCollision1D4 = *pCollision;
-        return bTooSteep;
     }
-    if (bTooSteep && !pMobile->GetMovementBit(MOVEMENT_BIT_SLIDING)) pMobile->m_sBlockingCollisions--;
-    return false;
+    return bTooSteep;
 }

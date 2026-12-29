@@ -5,10 +5,14 @@
 #include <game/actor_animation_controller.h>
 #include <game/ai_behavior.h>
 #include <game/attack_state.h>
+#include <game/collision_step.h>
 #include <game/debug.h>
 #include <game/mobile_active.h>
 #include <game/mobile_actor_inline.h>
+#include <game/ni_matrix.h>
+#include <game/node_transform.h>
 #include <game/skill.h>
+#include <ni/NiNode.h>
 
 #define PLAYER_POSITIONS 30
 
@@ -69,11 +73,134 @@ static inline float GetProgress(Skill* pSkill, int iAction) {
     return fProgress;
 }
 
-// NOT MATCHING YET (0x00522c00): MobileActor::IsStillBlocked, 1454 of 1489 bytes.
-// It gathers the collisions once more with no velocity and tests the way the
-// actor took against each normal. The blocks are right; the original keeps the
-// flattened normal's x on the x87 stack where every version tried so far stores
-// it.
+// The contact tests expand both the length and the normalization.
+struct ContactVector : public NiPoint3 {
+    ContactVector(const NiPoint3& kPoint) {
+        x = kPoint.x;
+        y = kPoint.y;
+        z = kPoint.z;
+    }
+
+    float Dot(const NiPoint3& kOther) const { return x * kOther.x + y * kOther.y + z * kOther.z; }
+
+    float Magnitude() const {
+        float fSquared = y * y;
+        fSquared += x * x;
+        fSquared += z * z;
+        return (float)sqrt(fSquared);
+    }
+
+    void Normalize() {
+        float fLength = (float)sqrt(x * x + y * y + z * z);
+        if (fLength > 0.000001f) {
+            float fInverse = 1.0f / fLength;
+            x *= fInverse;
+            y *= fInverse;
+            z *= fInverse;
+        } else {
+            x = 0.0f;
+            y = 0.0f;
+            z = 0.0f;
+        }
+    }
+};
+
+// Access the packed components through the collision to keep one pointer in the loop.
+static inline NiPoint3 GetContactNormal(const Collision& kHit) {
+    NiPoint3 kNormal;
+    kNormal.x = kHit.m_kNormal.m_sX * (1.0f / 32767.0f);
+    kNormal.y = kHit.m_kNormal.m_sY * (1.0f / 32767.0f);
+    kNormal.z = kHit.m_kNormal.m_sZ * (1.0f / 32767.0f);
+    return kNormal;
+}
+
+// Check the actor at the end of its step with the scene node at rest.
+bool MobileActor::IsStillBlocked() {   // 0x00522c00
+    if (!GetActorBit(MOBILE_BIT_COLLISION_ACTIVE) || !g_pWorldController->m_bCollisionEnabled) return false;
+    if (IsPureSwimmer()) {
+        Cell* pInterior = g_pDataHandler->m_pCurrentInteriorCell;
+        float fWaterLevel = 0.0f;
+        if (pInterior && (pInterior->m_uiCellFlags & CELL_FLAG_HAS_WATER)) fWaterLevel = pInterior->GetWaterLevel();
+        if (fWaterLevel - g_pWorldController->GetFloatGameSetting(GMST_fSwimHeightScale) * (m_usHeightRescaled * 0.03125f)
+            < m_kLastGoodPosition.z) return false;
+    }
+
+    NiNode* pNode = m_pReference->m_spSceneNode;
+    NiPoint3 kVelocity = GetNodeVelocity(pNode);
+    NiPoint3& kTranslate = NODE_TRANSFORM(pNode)->m_kLocalPosition;
+    NiPoint3 kPosition;
+    kPosition = kTranslate;
+    int iBlocking = (unsigned short)m_sBlockingCollisions;
+    pNode->SetVelocity(NiPoint3::ZERO);
+    CopyPoint(&kTranslate, &m_pReference->m_kPosition);
+    pNode->Update(0.0f, false, false);
+    pNode->UpdateCollisionData();
+    GatherCollisions(0.0f);
+    pNode->SetVelocity(kVelocity);
+    CopyPoint(&kTranslate, &kPosition);
+    m_sBlockingCollisions = (short)iBlocking;
+
+    bool bBlocked = false;
+    NiPoint3 kBlockingNormal;
+    kBlockingNormal = NiPoint3::ZERO;
+    if (m_ucCountCollisionResults > 0) {
+        CollisionVector kDirection;
+        kDirection = NiPoint3::ZERO;
+        if (GetActorBit(3) || GetMovementBit(MOVEMENT_BIT_JUMPING)) {
+            kDirection.x = m_afImpulseVelocity[0];
+            kDirection.y = m_afImpulseVelocity[1];
+            kDirection.z = m_afImpulseVelocity[2];
+            kDirection.Unitize();
+        }
+        if (kDirection.x == NiPoint3::ZERO.x && kDirection.y == NiPoint3::ZERO.y && kDirection.z == NiPoint3::ZERO.z) {
+            kDirection.x = 0.0f;
+            kDirection.y = 1.0f;
+            kDirection.z = 0.0f;
+            kDirection = GetOrientation() * kDirection;
+        }
+
+        ContactVector kPrevious(NiPoint3::ZERO);
+        int iCount = m_ucCountCollisionResults;
+        for (int i = 0; i < iCount; i++) {
+            const Collision& kHit = m_pCollisions[i];
+            if (!kHit.m_bValid) continue;
+            if (!kHit.m_ucProcessingState && !GetMovementBit(MOVEMENT_BIT_FLYING)) continue;
+            if (kHit.m_ucCollisionType == COLLISION_TYPE_AVOID) continue;
+            if (kHit.m_ucProcessingState == 1 && GetMovementBit(MOVEMENT_BIT_FALLING)
+                && fabs(kVelocity.x) > 2.0 && fabs(kVelocity.y) > 2.0) continue;
+
+            NiPoint3 kNormal = GetContactNormal(kHit);
+            float fDot = kNormal.x * kDirection.GetX() + kNormal.y * kDirection.GetY() + kNormal.z * kDirection.GetZ();
+            if (kHit.m_kVelocity.z < 0.0f || kHit.m_ucCollisionType == COLLISION_TYPE_TERRAIN) {
+                // Unpacking again lets VC6 share the calculation and keep X on the x87 stack.
+                ContactVector kUnit(GetContactNormal(kHit));
+                kUnit.Normalize();
+                if (kPrevious.Magnitude() != 0.0f && kPrevious.Dot(kUnit) < 0.05 && fDot < 0.01f) {
+                    bBlocked = true;
+                    SetSlopeSliding(false);
+                    break;
+                }
+                kPrevious = kUnit;
+                if (kHit.m_ucCollisionType == COLLISION_TYPE_TERRAIN) continue;
+            }
+            if (fDot < 0.01f) {
+                bBlocked = true;
+                NiPoint3 kUnpacked;
+                kHit.m_kNormal.Unpack(kUnpacked);
+                NiPoint3 kCopy;
+                CopyPoint(&kCopy, &kUnpacked);
+                kBlockingNormal = kCopy;
+                break;
+            }
+        }
+    }
+    if (bBlocked && m_cActorType != ACTOR_TYPE_PLAYER && !m_kCollision1D4.m_bValid) {
+        m_kCollision1D4.m_bValid = true;
+        m_kCollision1D4.m_kNormal.Pack(kBlockingNormal);
+        m_sBlockingCollisions++;
+    }
+    return bBlocked;
+}
 
 // Moves the actor, remembers where it got to, or takes it back when it is stuck
 // there, and works out whether it now falls, slides or swims.

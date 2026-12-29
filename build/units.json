@@ -1099,6 +1099,10 @@
           "name": "?SetInterior@Cell@@QAEX_N@Z"
         },
         {
+          "address": "0x004e2320",
+          "name": "?BehavesAsExterior@Cell@@QAE_NXZ"
+        },
+        {
           "address": "0x004e2590",
           "name": "?GetDisplayName@Cell@@QAEPBDXZ"
         },
@@ -2949,6 +2953,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x005568f0",
+          "name": "?ApplyPhysicalHit@MobileActor@@QAEXPAV1@0MMPAVMobileProjectile@@_N@Z"
+        },
+        {
           "address": "0x00557cf0",
           "name": "?ApplyHealthDamage@MobileActor@@QAE_NM_N00@Z"
         }
@@ -4444,6 +4452,10 @@
         {
           "address": "0x00481250",
           "name": "?GetRandomSound@Region@@QAEPAVSound@@XZ"
+        },
+        {
+          "address": "0x004812a0",
+          "name": "?RandomizeWeather@Region@@QAEXXZ"
         },
         {
           "address": "0x00481310",
@@ -119807,6 +119819,16 @@
       ]
     },
     {
+      "source": "src/game/collision_door_side.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00551df0",
+          "name": "?IsInFrontOfDoor@CollisionResolver@@QAE_NPAVReference@@UVector3@@PAVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/collision_prop_velocity.cpp",
       "module": "game",
       "functions": [
@@ -119932,6 +119954,10 @@
       "source": "src/game/mobile_object_water_collision.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00560150",
+          "name": "?CollideWithTerrain@MobileObject@@QAEXM@Z"
+        },
         {
           "address": "0x00560be0",
           "name": "?CollideWithWater@MobileObject@@QAEXM@Z"
@@ -120241,6 +120267,10 @@
           "name": "?IsPureSwimmer@MobileActor@@QAE_NXZ"
         },
         {
+          "address": "0x00522c00",
+          "name": "?IsStillBlocked@MobileActor@@QAE_NXZ"
+        },
+        {
           "address": "0x00525230",
           "name": "?ResolveCollisions@MobileActor@@UAEXXZ"
         }
@@ -120315,6 +120345,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00552290",
+          "name": "?ClampWalking@CollisionResolver@@QAEXPAVMobileActor@@_N@Z"
+        },
+        {
           "address": "0x00552a40",
           "name": "?ClampFalling@CollisionResolver@@QAEXPAVMobileActor@@_N@Z"
         },
@@ -120351,6 +120385,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x005511d0",
+          "name": "?ActorGround@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
+        },
+        {
           "address": "0x00551710",
           "name": "?ResolveMovingFalling@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
         }
@@ -120360,6 +120398,14 @@
       "source": "src/game/collision_resolver_land.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x0054ec30",
+          "name": "?TerrainGround@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
+        },
+        {
+          "address": "0x0054f140",
+          "name": "?TerrainFalling@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
+        },
         {
           "address": "0x0054f560",
           "name": "?TerrainSwimming@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
@@ -120397,6 +120443,10 @@
         {
           "address": "0x0054ffe0",
           "name": "?ObjectFalling@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@_N@Z"
+        },
+        {
+          "address": "0x005504c0",
+          "name": "?Object2000@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@_N@Z"
         },
         {
           "address": "0x005509a0",
@@ -120554,6 +120604,10 @@
       "source": "src/game/menu_dialog_topics.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x005be6c0",
+          "name": "?UI_UpdateTopicsList@@YAXXZ"
+        },
         {
           "address": "0x005bed90",
           "name": "?UI_AddDialogueTopic@@YAXPAVElement@@FPBDPAVDialogue@@P6A_N0HHH0@Z@Z"
@@ -122631,6 +122685,20 @@
         {
           "address": "0x00539ce0",
           "name": "?CopyFrom@ActiveMagicEffect@@QAEXABU1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/combat_session_equipment.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005375a0",
+          "name": "?SelectWeapon@CombatSession@@QAEMXZ"
+        },
+        {
+          "address": "0x005379e0",
+          "name": "?SelectShield@CombatSession@@QAEXPBUEquipmentStack@@@Z"
         }
       ]
     },

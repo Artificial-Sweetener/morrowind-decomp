@@ -21,7 +21,11 @@
 
 extern int g_aiWeaponSkills[6];   // 0x007a8bf4: the skills that go with weapons. Working name.
 
-static inline float Abs(float f) { return f > 0.0f ? f : -f; }
+// VC6 reloads the condition from its stack slot after testing the sign.
+static inline bool IsNearZero(const float& f) {
+    const volatile float& fCondition = f;
+    return f > 0.0f ? fCondition < 0.001f : -fCondition < 0.001f;
+}
 
 // Gives a selected stack the item in the best condition. False when all of
 // them are worn out.
@@ -37,17 +41,13 @@ static inline bool TakeBestItem(ItemStack* pStack, EquipmentStack*& rpSelected) 
                 rpSelected->m_pItemData = pItemData;
             }
         }
-        if (Abs(fBestCondition) < 0.001f) return false;
+        if (IsNearZero(fBestCondition)) return false;
     }
     return true;
 }
 
 static inline bool HasFlag(unsigned int uiFlags, int iBit) { return (uiFlags >> iBit) & 1; }
 
-// NOT MATCHING YET (0x005375a0): 996 of 1,020 bytes. The original keeps the best
-// condition of the item loop in memory and reloads the best stack on every
-// pass; ours keeps both in registers. The frame is also 4 bytes too big. Tried: the
-// loop as a function and in place, early returns, other declaration orders.
 float CombatSession::SelectWeapon() {   // 0x005375a0
     IteratedList* pStacks = m_pActor->GetItemStacks();
     if (!pStacks || !pStacks->m_uiCount) return 0.0f;
@@ -71,26 +71,34 @@ float CombatSession::SelectWeapon() {   // 0x005375a0
             if (g_aiWeaponTypeSkills[pStats->m_cWeaponType] != g_aiWeaponSkills[i]) continue;
             float fMult;
             if (pStats->m_cWeaponType >= 9) {
-                fMult = 0.0f;
                 if (FindAmmoFor(pStats)) {
                     NiPoint3 kPosition;
                     kPosition = m_pActor->m_pReference->m_kPosition;
                     if (!m_pActor->GetMovementSwimming()) {
                         if (IsUnderWaterLevel(&kPosition)) {
-                            float fShoulders = (m_pActor->m_fHeight + kPosition.z) * 0.7f;
+                            float fHeight = m_pActor->m_fHeight;
+                            float fShoulders = (fHeight + kPosition.z) * 0.7f;
                             if (!(GetCurrentWaterLevel() > fShoulders)) fMult = fRangeMult;
+                            else fMult = 0.0f;
                         } else {
                             fMult = fRangeMult;
                         }
+                    } else {
+                        fMult = 0.0f;
                     }
+                } else {
+                    fMult = 0.0f;
                 }
             } else {
                 m_iAmmoDamage = 0;
                 fMult = fMeleeMult;
             }
-            float fChop = (float)(unsigned int)(pStats->m_ucChopMax + m_iAmmoDamage) * fSkill * fMult;
-            float fSlash = (float)pStats->m_ucSlashMax * fSkill * fMult;
-            float fThrust = (float)pStats->m_ucThrustMax * fSkill * fMult;
+            float fChop = (float)(unsigned int)(pStats->m_ucChopMax + m_iAmmoDamage) * fSkill;
+            fChop *= fMult;
+            float fSlash = (float)pStats->m_ucSlashMax * fSkill;
+            fSlash *= fMult;
+            float fThrust = (float)pStats->m_ucThrustMax * fSkill;
+            fThrust *= fMult;
             if (pStats->m_cWeaponType == 11
                 && !m_pActor->m_pReference->GetAttachedAnimationData()->HasAnimGroupLayer(ANIM_GROUP_THROW_WEAPON)) continue;
             if (fChop != 0.0f && fChop >= fBest) {
@@ -109,25 +117,24 @@ float CombatSession::SelectWeapon() {   // 0x005375a0
         pStacks->m_pCursor = pCursor;
     }
     if (pBest) {
-    delete m_pSelectedWeapon;
-    m_pSelectedWeapon = 0;
-    m_pSelectedWeapon = new EquipmentStack;
-    m_pSelectedWeapon->m_pObject = pBest->m_pObject;
-    m_pSelectedWeapon->m_pItemData = 0;
-    if (!TakeBestItem(pBest, m_pSelectedWeapon)) {
-        delete m_pSelectedWeapon;
-        m_pSelectedWeapon = 0;
-        return 0.0f;
-    }
-    fResult = m_pActor->CalculateArmorRating(0) * fArmorMult + fBest;
+        if (m_pSelectedWeapon) {
+            delete m_pSelectedWeapon;
+            m_pSelectedWeapon = 0;
+        }
+        m_pSelectedWeapon = new EquipmentStack;
+        m_pSelectedWeapon->m_pObject = pBest->m_pObject;
+        m_pSelectedWeapon->m_pItemData = 0;
+        if (!TakeBestItem(pBest, m_pSelectedWeapon)) {
+            delete m_pSelectedWeapon;
+            m_pSelectedWeapon = 0;
+            return 0.0f;
+        }
+        fResult = m_pActor->CalculateArmorRating(0) * fArmorMult;
+        fResult += fBest;
     }
     return fResult;
 }
 
-// NOT MATCHING YET (0x005379e0): 584 of 617 bytes. The original keeps the best
-// condition of the item loop in memory and reloads the best stack on every
-// pass; ours keeps both in registers. Tried: the
-// loop as a function and in place, early returns, other declaration orders.
 void CombatSession::SelectShield(const EquipmentStack* pWeapon) {   // 0x005379e0
     if (m_iSelectedAction == COMBAT_ACTION_MARKSMAN || (m_iSelectedAction > COMBAT_ACTION_HAND_TO_HAND && m_iSelectedAction <= COMBAT_ACTION_CAST_ON_TARGET)) return;
     if (!pWeapon) return;
@@ -147,7 +154,8 @@ void CombatSession::SelectShield(const EquipmentStack* pWeapon) {   // 0x005379e
             Armor* pArmor = (Armor*)pStack->m_pObject;
             float fRating;
             if (m_pActor->m_cActorType == ACTOR_TYPE_NPC) {
-                fRating = pArmor->CalculateArmorRatingForNPC(((NPCInstance*)((MobileNPC*)m_pActor)->m_pNPCInstance)->m_pNPC);
+                NPC* pNPC = ((NPCInstance*)((MobileNPC*)m_pActor)->m_pNPCInstance)->m_pNPC;
+                fRating = pArmor->CalculateArmorRatingForNPC(pNPC);
             } else {
                 fRating = (float)pArmor->m_uiArmorRating;
             }
@@ -159,8 +167,10 @@ void CombatSession::SelectShield(const EquipmentStack* pWeapon) {   // 0x005379e
     }
     pStacks->m_pCursor = pCursor;
     if (!pBest) return;
-    delete m_pSelectedShield;
-    m_pSelectedShield = 0;
+    if (m_pSelectedShield) {
+        delete m_pSelectedShield;
+        m_pSelectedShield = 0;
+    }
     m_pSelectedShield = new EquipmentStack;
     m_pSelectedShield->m_pObject = pBest->m_pObject;
     m_pSelectedShield->m_pItemData = 0;
