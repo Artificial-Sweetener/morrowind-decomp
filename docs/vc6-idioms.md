@@ -3062,3 +3062,10 @@ everywhere, so look at the structure with registers and slots masked first.
   memory (`LoadActiveFiles`, `LoadGameInGame`).
 - **A float copied with `fld`/`fstp` instead of an integer register** has a float local or an
   inline setter in between (`fHoursRemaining` in `WriteRecords`, `SetEntry` for a matrix).
+
+## Lessons from turning towards a point (`TurnToward`, 0x0053ed30)
+
+- **`fabsf(f)` and `(float)fabs(f)` are not the same to VC6.** Both give `fld; fsub; fabs`, but in
+  a sum of two they let the scheduler move other instructions differently: with `(float)fabs` the
+  next statement's `mov al,[n]; test al,al` came between the load and the subtraction. Here only
+  the last of the two had to be `fabsf`, and the axes had to be added x first.

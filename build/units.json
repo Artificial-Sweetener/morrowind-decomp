@@ -124113,6 +124113,16 @@
       ]
     },
     {
+      "source": "src/game/actor_animation_approach.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053ed30",
+          "name": "?TurnToward@ActorAnimationController@@QAE_NPAVNiPoint3@@0_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/animation_attack_release.cpp",
       "module": "game",
       "functions": [
