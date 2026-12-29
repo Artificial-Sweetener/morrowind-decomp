@@ -1521,6 +1521,16 @@
       ]
     },
     {
+      "source": "src/game/dialogue_info_filter.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b0190",
+          "name": "?Filter@DialogueInfo@@QAE_NPAVObject@@PAVReference@@_NPAVDialogue@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/door.cpp",
       "module": "game",
       "functions": [
