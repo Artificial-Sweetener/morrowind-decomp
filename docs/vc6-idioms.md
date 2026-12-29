@@ -2088,6 +2088,13 @@ it; its contents do not matter. A helper that is only ever inlined does not
 count (`LoadScreenManager::Render`; `MobileActor::StartPathTo` matches this way
 too).
 
+## `xor eax, eax` after `new` can mean a repeated tail
+
+When the null path of `new` goes through `eax` in ours and straight past the
+store in the original, look at what follows the branch. If both branches end in
+the same steps, write them in both: VC6 merges the copies, but the store then
+matches (`Actor::CreateInstance`, 0x00496ff0).
+
 ## Exception states show the order of switch cases
 
 VC6 may place the cases of a small `switch` in reverse order, but it numbers the

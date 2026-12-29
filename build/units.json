@@ -117703,6 +117703,16 @@
       ]
     },
     {
+      "source": "src/game/actor_instance.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00496ff0",
+          "name": "?CreateInstance@Actor@@QAEPAV1@PAVReference@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/actor_lifecycle.cpp",
       "module": "game",
       "functions": [
