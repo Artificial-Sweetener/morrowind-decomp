@@ -127932,6 +127932,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_player_save.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00566770",
+          "name": "?SavePlayerData@MobilePlayer@@QAEXPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_player_weapon.cpp",
       "functions": [
         {
