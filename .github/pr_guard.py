@@ -2,8 +2,8 @@
 """PR guard: warn when a pull request touches shared state (include/ headers,
 build/units.json, build/symbols.json), cross-check open claim issues for
 conflicts, and warn when addresses newly added to build/units.json do not
-have their build_and_match.py `OK` line pasted in the PR body. Posts one
-comment per PR and keeps it updated."""
+have their build_and_match.py `OK` line pasted in the PR body. Reports in
+the job summary for forks and updates one comment on same-repository PRs."""
 import json
 import os
 import re
@@ -100,6 +100,16 @@ def main() -> None:
     lines.append("\n*(automated by .github/pr_guard.py)*")
 
     body = "\n".join(lines)
+
+    # Fork pull_request jobs get a read-only token. Keep the report visible
+    # without granting write access to code from the pull request.
+    if event_path := os.environ.get("GITHUB_EVENT_PATH"):
+        pull = json.loads(Path(event_path).read_text(encoding="utf-8"))["pull_request"]
+        if pull["head"]["repo"]["id"] != pull["base"]["repo"]["id"]:
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+                summary.write(body + "\n")
+            print("Fork pull request: guard report written to job summary.")
+            return
 
     # update or create the guard comment
     token = os.environ["GITHUB_TOKEN"]
