@@ -124461,6 +124461,16 @@
       ]
     },
     {
+      "source": "src/game/process_manager_ai_hour.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0056fcd0",
+          "name": "?UpdateAIOneHour@ProcessManager@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/process_manager_clear.cpp",
       "module": "game",
       "functions": [
