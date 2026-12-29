@@ -120351,6 +120351,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0054f140",
+          "name": "?TerrainFalling@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
+        },
+        {
           "address": "0x0054f560",
           "name": "?TerrainSwimming@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
         }
@@ -120387,6 +120391,10 @@
         {
           "address": "0x0054ffe0",
           "name": "?ObjectFalling@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@_N@Z"
+        },
+        {
+          "address": "0x005504c0",
+          "name": "?Object2000@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@_N@Z"
         },
         {
           "address": "0x005509a0",

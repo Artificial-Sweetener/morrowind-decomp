@@ -23,8 +23,6 @@ static inline void ScalePoint(NiPoint3& kPoint, float f) {
 static inline bool IsDoor(BaseObject* pBase) { return pBase && pBase->m_kObjectType.Get() == OBJECT_TYPE_DOOR; }
 
 // One that flies. With bStore set the collision is only kept, and only for the player.
-// NOT MATCHING YET (0x005504c0): right size, 2 bytes: the last two jumps go to the
-// second of two equal ends of the function, in the original to the first.
 bool CollisionResolver::Object2000(MobileObject* pMobile, Collision* pCollision, bool bStore) {   // 0x005504c0
     if (pCollision->m_pColliderRef && bStore) {
         MobileActor* pActor = (MobileActor*)pMobile;
@@ -69,10 +67,10 @@ bool CollisionResolver::Object2000(MobileObject* pMobile, Collision* pCollision,
             CopyPoint(&kVelocity, &((kTaken + kLeft + kPush) / pMobile->m_fCollisionDeltaTime));
         }
         pNode->SetVelocity(kVelocity);
-        if (bTooSteep && !pMobile->GetActorBit(MOBILE_BIT_OBJECT_COLLISION_KEPT)) ((MobileActor*)pMobile)->m_kCollision1D4 = *pCollision;
     } else {
         bTooSteep = false;
     }
+    if (bTooSteep && !pMobile->GetActorBit(MOBILE_BIT_OBJECT_COLLISION_KEPT)) ((MobileActor*)pMobile)->m_kCollision1D4 = *pCollision;
     return bTooSteep;
 }
 
