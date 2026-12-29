@@ -30,6 +30,7 @@
 #include <game/world_controller.h>
 #include <ni/NiCollisionGroup.h>
 #include <ni/NiNode.h>
+#include <ni/NiTMapRemove.h>
 
 KeyframeDefinition::~KeyframeDefinition() {   // 0x004edcd0
     delete[] (char*)m_pcName;

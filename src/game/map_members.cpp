@@ -2,7 +2,7 @@
 // address of each member makes the compiler emit its own copy, and the tool
 // that matches them lists the ones that are in the executable.
 #include <new>
-#include <ni/NiTMap.h>
+#include <ni/NiTMapRemove.h>
 struct MagicEffectInstance { int m_aiData[14]; };
 class BaseObject;
 #define PROBE(K,V,N) \

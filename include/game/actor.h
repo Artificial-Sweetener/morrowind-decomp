@@ -216,6 +216,7 @@ public:
     ItemData* AddItemByReference(MobileActor* pMobile, Reference* pReference, int* piCount);   // 0x00497bc0
     // Lights the best carried light, if the actor has no light effect. Working name.
     void UpdateInternalLight(MobileActor* pMobile);  // 0x0049b670
+    void UpdateInternalLightFlicker(MobileActor* pMobile);   // 0x0049b720: working name
     ItemStack* FindBestAmmo(Weapon* pWeapon);        // 0x0049b570
     void UpdateContentFlags();                       // 0x0049b600
     Apparatus* FindBestApparatus(int iType);         // 0x0049b770

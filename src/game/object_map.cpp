@@ -1,6 +1,7 @@
 // ObjectMapContainer: the id lookups of every object and dialogue, kept in
 // a NetImmerse string map.
 #include <game/data_handler.h>
+#include <ni/NiTMapRemove.h>
 
 ObjectMapContainer::~ObjectMapContainer() {
     Clear();

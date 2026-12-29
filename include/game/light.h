@@ -8,10 +8,12 @@
 class Cell;
 class MobileActor;
 class NiLight;
+struct LightAttachmentData;
 
 class Light : public SceneObject {
 public:
     void SetupInternalLight(MobileActor* pMobile);   // 0x004d3580 (MWSE name)
+    void UpdateFlickerPulse(LightAttachmentData* pData, int iInternal);   // 0x004d33a0
     // Lights the cell with this record's radius and flags. Working name.
     void AttachToCell(NiLight* pLight, Cell* pCell, int iUnknown);   // 0x004d2bf0
     virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004d2120

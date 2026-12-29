@@ -3880,6 +3880,9 @@
     "??0SplashController@@QAE@XZ": "0x0054b390",
     "?TurnToward@ActorAnimationController@@QAE_NPAVNiPoint3@@0_N@Z": "0x0053ed30",
     "?ChooseWanderTarget@AIPackageWander@@QAEXXZ": "0x00533d00",
-    "?g_aiCounterEffects@@3PAY04HA": "0x00787950"
+    "?g_aiCounterEffects@@3PAY04HA": "0x00787950",
+    "?UpdateFlickerPulse@Light@@QAEXPAULightAttachmentData@@H@Z": "0x004d33a0",
+    "?UpdateInternalLightFlicker@Inventory@@QAEXPAVMobileActor@@@Z": "0x0049b720",
+    "?RemoveAt@?$NiTMapBase@PAVBaseObject@@N@@QAE_NPAVBaseObject@@@Z": "0x0052e200"
   }
 }

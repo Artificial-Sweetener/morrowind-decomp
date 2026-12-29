@@ -715,6 +715,7 @@ public:
     virtual void Physics8(float fDeltaTime);                   // 0x08 (override): 0x00523700
     virtual void GatherCollisions(float fDeltaTime);           // 0x14 (override): 0x00522ae0
     virtual void ResolveCollisions();                          // 0x18 (override): 0x00525230
+    virtual void Simulate();                                   // 0x20 (override): 0x00524070
     virtual void HandleMovementCollision(bool bForce);         // 0x28 (override): 0x005259f0
     virtual void EnterLeaveSimulation(bool bEnter);            // 0x70 (override): 0x00524960
     virtual void SetFacing(float fFacing);                     // 0x44 (override): 0x00524c50
@@ -804,7 +805,6 @@ public:
     void CreateAnimationController();                          // 0x005216b0: working name
     bool FoundUsableFloor();                                   // 0x0052d420
     void ActivateAbilities();                                  // 0x0052c9b0
-    void BurnOutLight();                                       // 0x00525100
     Actor* GetActorBaseInline();   // GetActorBase as inlined by some callers: game/mobile_actor_base.h
     void StartCombat(MobileActor* pTarget);                   // 0x00530470 (MWSE: startCombat)
     // Turns towards a point by at most fMaxStep degrees. Working name.
@@ -848,7 +848,7 @@ public:
     virtual unsigned char GetReadiedWeaponAnimationGroup();    // 0xEC
     virtual void OnWeaponEquip();                              // 0xF0
     virtual void OnReleaseProjectile();                        // 0xF4
-    virtual void OnNewProjectile();                            // 0xF8
+    virtual void BurnOutLight();                               // 0xF8: 0x00525100
     virtual void ResolveArrowBone();                           // 0xFC
     virtual void SetArrowBone(int iUnknown);                   // 0x100
     // Looks for ground under each corner of the actor and gives the highest, its
