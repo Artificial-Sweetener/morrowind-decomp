@@ -124307,6 +124307,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_npc_werewolf.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0054dd10",
+          "name": "?ChangeWerewolf@MobileNPC@@UAEX_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_npc_disposition.cpp",
       "module": "game",
       "functions": [

@@ -1141,6 +1141,7 @@ public:
     MobileNPC(Reference* pReference);                          // 0x0054c930
     Actor* GetNPCInstance() { return m_pNPCInstance; }         // 0x0050f950 out of line
     virtual ~MobileNPC();                                      // 0x0054ca50
+    virtual void ChangeWerewolf(bool b);                       // 0xB0 (override): 0x0054dd10
     virtual void Save(TES3File* pFile);                        // 0x04 (override): 0x0054cb40
     // The weapon's range, or the fists' from the hand-to-hand skill.
     virtual int GetWeaponAttackMin();                          // 0xBC (override): 0x0054d160
