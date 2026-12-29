@@ -119085,6 +119085,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00468190",
+          "name": "??1VFXManager@@QAE@XZ"
+        },
+        {
           "address": "0x00468d00",
           "name": "?Remove@VFXManager@@QAEXPAUVisualEffect@@@Z"
         },
@@ -119099,6 +119103,10 @@
         {
           "address": "0x004691e0",
           "name": "?RemoveForSerialForReference@VFXManager@@QAEXIPAVReference@@@Z"
+        },
+        {
+          "address": "0x00469390",
+          "name": "?ResetOnNewScene@VFXManager@@QAEXXZ"
         }
       ]
     },

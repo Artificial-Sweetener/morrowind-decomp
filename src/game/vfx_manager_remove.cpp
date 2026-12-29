@@ -1,7 +1,7 @@
 // VFXManager: taking effects out of the world. An effect with a node of its own
 // is detached; one that is a texture on its target is taken off the target's
-// model. The functions repeat that step because the original does: moved
-// to an inline function, VC6 makes it a real call.
+// model. The Remove functions repeat that step because the original does:
+// moved to an inline function, VC6 makes it a real call.
 #include <game/node_cast.h>
 #include <game/node_properties.h>
 #include <game/node_transform.h>
@@ -26,26 +26,32 @@ static inline bool IsAboutZero(float f) {
     return -f < 0.001f;
 }
 
-// NOT MATCHING YET (0x00468190): 475 of 475 bytes, 193 different. The original
-// calls list::erase for clearing the list and list::begin in the list's own
-// destructor, both inlined here, so it had less inline budget left. Tried
-// clear(), helpers for the detach, texture and delete steps, and getters.
+static inline NiNode* NodeCast(NiAVObject* pObject) {
+    if (pObject) return (NiNode*)(((KindOfObject*)pObject)->IsKindOf(&NiNode::m_RTTI) ? pObject : 0);
+    return 0;
+}
+
+static inline void TakeOffTexture(VisualEffect* pEffect) {
+    NiNode* pNode = pEffect->GetTarget()->m_spSceneNode;
+    if (pNode) g_pWorldController->RemoveEffectTexture(NodeCast(pNode));
+}
+
+// What VC6 inlines here depends on the size and number of the inline calls. The
+// getters, clear() and it++ (not ++it) make it call list::erase, list::begin and
+// IsKindOf like the original.
 VFXManager::~VFXManager() {   // 0x00468190
-    for (EffectList::iterator it = m_kEffects.begin(); it != m_kEffects.end(); ++it) {
+    for (EffectList::iterator it = m_kEffects.begin(); it != m_kEffects.end(); it++) {
         if ((*it)->m_spNode) {
-            NODE_TRANSFORM((*it)->m_spNode)->m_pParent->DetachChild((*it)->m_spNode);
+            NODE_TRANSFORM((*it)->m_spNode)->GetParent()->DetachChild((*it)->m_spNode);
             NiPointer<NiNode> spNode = (NiNode*)(*it)->m_spNode;
             if (spNode) NODE_PROPERTIES(spNode)->m_kProperties.RemoveAll();
         } else {
-            NiNode* pNode = (*it)->m_pTarget->m_spSceneNode;
-            if (pNode) {
-                g_pWorldController->RemoveEffectTexture(((KindOfObject*)pNode)->IsKindOf(&NiNode::m_RTTI) ? pNode : 0);
-            }
+            TakeOffTexture(*it);
         }
         delete *it;
     }
-    m_kEffects.erase(m_kEffects.begin(), m_kEffects.end());
-    NODE_TRANSFORM(GetRoot().m_pObject)->m_pParent->UpdateEffects();
+    m_kEffects.clear();
+    NODE_TRANSFORM((NiNode*)GetRoot())->GetParent()->UpdateEffects();
 }
 
 void VFXManager::Remove(VisualEffect* pRemove) {   // 0x00468d00
@@ -132,10 +138,6 @@ void VFXManager::RemoveForSerialForReference(unsigned int uiSourceSerial, Refere
     g_bVfxListChanged = true;
 }
 
-// NOT MATCHING YET (0x00469390): 469 bytes against 466. Only the texture branch
-// differs: the original reads the target through the effect it still has in
-// ECX, ours reads the effect from the list again. With pEffect there instead,
-// other registers change.
 void VFXManager::ResetOnNewScene() {   // 0x00469390
     for (EffectList::iterator it = m_kEffects.begin(); it != m_kEffects.end(); ++it) {
         VisualEffect* pEffect = *it;
@@ -146,7 +148,7 @@ void VFXManager::ResetOnNewScene() {   // 0x00469390
                 if (spNode) NODE_PROPERTIES(spNode)->m_kProperties.RemoveAll();
                 NODE_TRANSFORM((*itRemove)->m_spNode)->m_pParent->DetachChild((*itRemove)->m_spNode);
             } else {
-                NiNode* pNode = (*itRemove)->GetTarget()->m_spSceneNode;
+                NiNode* pNode = pEffect->GetTarget()->m_spSceneNode;
                 if (pNode) g_pWorldController->RemoveEffectTexture(CastToNode(pNode));
             }
             DeleteEffect(*itRemove);
