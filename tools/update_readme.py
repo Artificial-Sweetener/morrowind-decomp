@@ -11,6 +11,7 @@ same PR instead of leaving a later "refresh README" commit.
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -24,12 +25,28 @@ START = "<!-- status-table:start -->"
 END = "<!-- status-table:end -->"
 
 
+def readable_name(symbol: str) -> str:
+    """``?Execute@Script@@QAEX...`` -> ``Script::Execute``.
+
+    Covers plain functions, methods, constructors and destructors; any other
+    decorated name (operators, templates) is returned as it is.
+    """
+    m = re.match(r"\?(\?[01])?((?:[A-Za-z_]\w*@)+)@", symbol)
+    if not m:
+        return symbol
+    scopes = m.group(2).rstrip("@").split("@")[::-1]
+    if m.group(1):
+        scopes.append(("~" if m.group(1) == "?1" else "") + scopes[-1])
+    return "::".join(scopes)
+
+
 def stats() -> dict:
     index = load_index()
     units = load_units()
     matched = {f.address for u in units for f in u.functions}
     source_of = {f.address: u.source for u in units for f in u.functions}
     module_of = {f.address: u.module for u in units for f in u.functions}
+    name_of = {f.address: f.name for u in units for f in u.functions}
     by_kind = defaultdict(lambda: {"functions": 0, "bytes": 0})
     by_module = defaultdict(lambda: {"functions": 0, "bytes": 0})
     for a in matched:
@@ -39,7 +56,10 @@ def stats() -> dict:
         kind = source_kind(a, source_of.get(a, ""))
         by_kind[kind]["functions"] += 1
         by_kind[kind]["bytes"] += b
+    hand_written = [a for a in matched if source_kind(a, source_of[a]) == "hand-written"]
+    largest = max(hand_written, key=lambda a: (index.get(a, 0), -a), default=None)
     return {
+        "largest_hand_written": (readable_name(name_of[largest]), index.get(largest, 0)) if largest else None,
         "total_functions": len(index),
         "total_bytes": sum(index.values()),
         "matched_functions": len(matched),
@@ -74,6 +94,8 @@ def render() -> str:
     third_bytes = sum(v["bytes"] for v in third.values())
     d3dx = kind["d3dx-support"]
     other = kind["other"]
+    largest = s["largest_hand_written"]
+    up_to = f", up to the {largest[1]:,}-byte `{largest[0]}`" if largest else ""
     lines = [
         START,
         "| | |",
@@ -82,7 +104,7 @@ def render() -> str:
         _row("Functions found", f"{s['total_functions']:,} (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE)"),
         _row("Code in scope", f"{total_bytes:,} bytes"),
         _row("Source files found", f"{s['tu_files']:,} original `src/tu/` blocks; {s['units']:,} units in the recipe"),
-        _row("Game code hand-written", f"**{hand['functions']:,} functions, {hand['bytes']:,} bytes ({_share(hand['bytes'], total_bytes)})** — hand-decompiled game C++ in `src/game/` only, up to the 5,492-byte `UI_GetPaletteColour`; third-party libraries and NetImmerse are separate rows"),
+        _row("Game code hand-written", f"**{hand['functions']:,} functions, {hand['bytes']:,} bytes ({_share(hand['bytes'], total_bytes)})** — hand-decompiled game C++ in `src/game/` only{up_to}; third-party libraries and NetImmerse are separate rows"),
         _row("Generated C++ wrappers", f"**{generated['functions']:,} functions, {generated['bytes']:,} bytes ({_share(generated['bytes'], total_bytes)})** — template-generated getters/setters/constructors from the repository generators"),
         _row("Asm-matched thunks/routines", f"**{asm['functions']:,} functions, {asm['bytes']:,} bytes ({_share(asm['bytes'], total_bytes)})** — exact naked-asm bodies for tiny wrappers and library/CRT thunks; byte-correct, but not high-level decompilation"),
         _row("Vendor MMX routines", f"**{vendor['functions']:,} functions, {vendor['bytes']:,} bytes ({_share(vendor['bytes'], total_bytes)})** — Intel MMX code (Microsoft D3DX build), sourced via nanoFramework (MIT); not hand-written and not counted in the library row below"),

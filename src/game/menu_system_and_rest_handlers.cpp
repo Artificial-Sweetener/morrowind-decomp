@@ -68,7 +68,7 @@ struct MenuModes {
     void LeaveMenuMode(UI_ID id);               // 0x00596680
 };
 
-bool UI_OptionsNewButton() {                    // 0x005fdcd0
+bool UI_OptionsReturnButton() {                 // 0x005fdcd0
     if ((g_pWorldController && g_pWorldController->GetMobilePlayer()
             && g_pWorldController->GetMobilePlayer()->IsDyingOrDeadAnim())
         || g_pWorldController->m_pGvarCharGenState->m_fValue == 0.0f) {
