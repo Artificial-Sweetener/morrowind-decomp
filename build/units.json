@@ -120771,6 +120771,16 @@
       ]
     },
     {
+      "source": "src/game/magic_source_touch_hit.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00517b40",
+          "name": "?TouchHit@MagicSourceInstance@@QAE_NPAUCollision@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/magic_source_magnitude.cpp",
       "module": "game",
       "functions": [
