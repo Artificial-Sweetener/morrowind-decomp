@@ -331,6 +331,22 @@ class PrGuardTests(unittest.TestCase):
 class StatusTableTests(unittest.TestCase):
     """The README status table must not double-count third-party code."""
 
+    def test_readable_name(self):
+        from update_readme import readable_name
+        for symbol, name in {
+            "?Execute@Script@@QAEXPAVReference@@@Z": "Script::Execute",
+            "?UI_OpenMapMenu@@YAXXZ": "UI_OpenMapMenu",
+            "??0MeshHolder@@QAE@PBD@Z": "MeshHolder::MeshHolder",
+            "??1Stream@TES3@@UAE@XZ": "TES3::Stream::~Stream",
+            "??_GKeyframeSequence@@QAEPAXI@Z": "??_GKeyframeSequence@@QAEPAXI@Z",
+        }.items():
+            self.assertEqual(readable_name(symbol), name)
+
+    def test_largest_hand_written_is_from_the_recipe(self):
+        import update_readme
+        name, size = update_readme.stats()["largest_hand_written"]
+        self.assertIn(f"up to the {size:,}-byte `{name}`;", update_readme.render())
+
     CATEGORIES = (
         "Game code hand-written",
         "Generated C++ wrappers",
