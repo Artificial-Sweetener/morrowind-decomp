@@ -25,18 +25,13 @@ static inline NiKeyframeController* FindController(KeyframeSequence* pSequence, 
 
 // Replaces the one sequence with everything in it by three, unless that was
 // done before for another actor, and copies them to the layer.
-//
-// NOT MATCHING YET (0x0046bb50): 509 of 509 bytes, 3 different: the original
-// has base and index the other way around in the three reads of a bone's name
-// ([ecx+edx] for [edx+ecx]). Tried: local pointers, helpers, other index types,
-// pointer arithmetic, a struct for each part's bones and counters declared outside
-// the loops.
-bool AnimationData::SplitSequence(KeyframeSequence** apSequences, int iLayer) {
+bool AnimationData::SplitSequence(KeyframeSequence** apSequences, int iLayer) {   // 0x0046bb50
     bool bSplit = true;
     if (!apSequences[1] && apSequences[0]) {
         KeyframeSequence* pWhole = apSequences[0];
         int iPartsWithBones = 0;
-        for (int iPart = 0; iPart < ANIM_PART_COUNT; iPart++) {
+        // The count first: it decides the operand order of the bone name reads below.
+        for (int iPart = 0; ANIM_PART_COUNT > iPart; iPart++) {
             KeyframeSequence* pPart = new KeyframeSequence(g_aapcSequenceNames[iLayer][iPart], 1, 1);
             apSequences[iPart] = pPart;
             for (int iBone = 0; strlen(g_aapcPartBones[iPart][iBone]); iBone++) {

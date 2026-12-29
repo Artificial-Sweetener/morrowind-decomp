@@ -2525,6 +2525,10 @@
           "name": "?ClearSpellEffect@MagicInstanceController@@QAEXPAVReference@@HI_N@Z"
         },
         {
+          "address": "0x00455880",
+          "name": "?RemoveSpellsByEffect@MagicInstanceController@@QAEXPAVReference@@HI@Z"
+        },
+        {
           "address": "0x00456290",
           "name": "?find@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@QAE?AViterator@12@ABI@Z"
         }
@@ -121145,6 +121149,16 @@
         {
           "address": "0x005028a0",
           "name": "?Execute@Script@@QAEXPAVReference@@PAVScriptVariables@@PAVDialogueInfo@@0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/animation_data_split.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0046bb50",
+          "name": "?SplitSequence@AnimationData@@QAE_NPAPAVKeyframeSequence@@H@Z"
         }
       ]
     },
