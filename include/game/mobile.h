@@ -321,6 +321,7 @@ enum MobileActorFlag {
     MOBILE_FLAG_ACTIVE_IN_SIMULATION = 0x4,
     MOBILE_FLAG_AFFECTED_BY_GRAVITY = 0x10,
     MOBILE_FLAG_COLLISION_ACTIVE = 0x20,
+    MOBILE_FLAG_LIT = 0x80,   // working name: UpdateLighting has lit the reference; cleared when a light on it changes
     MOBILE_FLAG_USES_UNION_BV = 0x100,
     MOBILE_FLAG_WEREWOLF = 0x400,
     MOBILE_FLAG_UNDERWATER = 0x800,
@@ -530,6 +531,12 @@ MW_ASSERT_SIZE(ActionData, 0x70);
 
 // One magic effect on an actor (MWSE ActiveMagicEffect).
 struct ActiveMagicEffect {
+    ActiveMagicEffect() {}
+    ActiveMagicEffect(unsigned int uiSerial) {
+        m_bIsIllegalSummon = false;
+        m_uiMagicInstanceSerial = uiSerial;
+    }
+
     void Reset() {
         m_uiMagicInstanceSerial = 0;
         m_ucMagicInstanceEffectIndex = 0;

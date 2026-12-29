@@ -1,13 +1,14 @@
 // TES3::MobileProjectile: creation and destruction.
 #include <game/actor.h>
 #include <game/mobile.h>
+#include <game/object_type.h>
 #include <game/reference.h>
 #include <ni/NiPoint3.h>
 
 MobileProjectile::MobileProjectile(Reference* pReference, MobileActor* pFiringActor)
     : MobileObject(pReference) {
     pReference->SetMobile(this);
-    m_kObjectType.m_iType = 'JRPM';
+    m_kObjectType.m_iType = OBJECT_TYPE_MOBILE_PROJECTILE;
     JumpingFalling(false);
     m_uiActorFlags = m_uiActorFlags & ~8 | 0x30;
     m_fDamage = 0.0f;

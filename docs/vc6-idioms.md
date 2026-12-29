@@ -2723,8 +2723,9 @@ destructors too, where a `delete` comes before the members are let go.
   later version than Visual C++ 6's own: its trees take the library lock only when
   they are made or destroyed. Without the lock lines `_Tree::find`, `lower_bound`,
   `_Lbound` and the iterators' `_Inc` all come out exact, and `find` is a call in its
-  callers as in the original (0x00456290, 0x00456a10, 0x004571e0). `insert`, `erase`,
+  callers as in the original (0x00456290, 0x00456a10, 0x004571e0). `erase`,
   the constructor and the destructor differ in more than the lock in that version.
+  `insert` comes out exact from the plain `<map>` (0x00455b80, 0x00456300, 0x00456ad0).
 - **A walk that starts after the entry found** is `while (++it != map.end())`: the end
   is read before the step. `for (++it; it != map.end(); ++it)` reads it after.
 - **`fld [value]` and then `fdivr [constant]`** is a division by a named local:
@@ -2930,3 +2931,26 @@ everywhere, so look at the structure with registers and slots masked first.
   BodyPart::CreateNode changes with the number of declarations in
   magic_effect.h: four anonymous unions there cost it 4 bytes. Only the full
   build shows this.
+
+## Lessons from the magic instance controller (round 234)
+
+- **`map.insert(std::make_pair(key, value))` reads both values before it stores
+  either;** `map.insert(value_type(key, value))` stores each as it is read
+  (`MagicInstanceController::AddInstance`, 0x004546c0).
+- **One more inline call can push a later one out of line.** `list.insert(list.end(), x)`
+  leaves room for the node to be built in place where `push_back(x)`, one level deeper,
+  ends in calls. Moving a block out of an inline helper into the function does the same.
+- **In a function with an unwind frame the last inlined call that has an object in
+  memory does not share its stack slot with the ones before it.** A frame that is too
+  big by exactly that object means a later object was built by a constructor too:
+  `ActiveMagicEffect(uiSerial)` brought `ActivateSpell` (0x00454a60) from 0x60 to 0x50.
+- **`&pArray[i]` written twice,** once for the pointer that is kept and once for the first
+  call, keeps the loop on the element's own address. Written once, the compiler steps
+  a pointer to the first field used.
+- **A small helper for one of two loops that are alike** explains why `begin()` is called in
+  one and built in in the other (`RetireMagicBySerial`, 0x00455070).
+- **`fild qword` of a masked value** is an unsigned one: `(iRed & 0xFFu) * fScale`. With
+  `& 0xFF`, or through `unsigned char`, it is a `fild dword` (`SpellEffectLight`,
+  0x00460ed0).
+- **`and eax,0xffff` at the end of a function** whose last store was a `short` is a return
+  value: `m_usChargeCost = ...; return m_usChargeCost;` in a function that returns `int`.

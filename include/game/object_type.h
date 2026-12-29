@@ -26,6 +26,7 @@ enum ObjectType {
     OBJECT_TYPE_LIGHT = 0x4847494C,                     // LIGH
     OBJECT_TYPE_LOCKPICK = 0x4B434F4C,                  // LOCK
     OBJECT_TYPE_MAGIC_EFFECT = 0x4645474D,              // MGEF
+    OBJECT_TYPE_MOBILE_PROJECTILE = 0x4A52504D,         // MPRJ
     OBJECT_TYPE_MISC_ITEM = 0x4353494D,                 // MISC
     OBJECT_TYPE_NPC = 0x5F43504E,                       // NPC_
     OBJECT_TYPE_NPC_CLONE = 0x4343504E,                 // NPCC
