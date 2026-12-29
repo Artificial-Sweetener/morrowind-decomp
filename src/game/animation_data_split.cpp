@@ -59,21 +59,6 @@ bool AnimationData::SplitSequence(KeyframeSequence** apSequences, int iLayer) { 
     return bSplit;
 }
 
-struct TextKey {
-    float m_fTime;
-    char* m_pcText;
-};
-
-// NiTextKeyExtraData.
-struct TextKeyData {
-    virtual ~TextKeyData();
-    virtual const NiRTTI* GetRTTI() const;
-
-    char m_pad04[0x14 - 4];
-    unsigned int m_uiKeyCount;                     // +0x14
-    TextKey* m_pKeys;                              // +0x18
-};
-
 // Cast a node to this for its first extra data.
 struct ExtraDataObject {
     TextKeyData* GetFirstExtraData();              // 0x004eee40 (folded)
