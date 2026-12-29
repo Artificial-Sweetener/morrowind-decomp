@@ -1,8 +1,13 @@
-// TES3::MobileProjectile: creation and destruction.
+// TES3::MobileProjectile and MobileSpellProjectile: creation and destruction.
 #include <game/actor.h>
+#include <game/data_handler.h>
+#include <game/magic_instance.h>
 #include <game/mobile.h>
+#include <game/node_transform.h>
 #include <game/object_type.h>
 #include <game/reference.h>
+#include <game/world_controller.h>
+#include <ni/NiNode.h>
 #include <ni/NiPoint3.h>
 
 MobileProjectile::MobileProjectile(Reference* pReference, MobileActor* pFiringActor)
@@ -30,4 +35,14 @@ MobileProjectile::~MobileProjectile() {
     m_pReference->SetMobile(0);
     delete m_pReference;
     m_pReference = 0;
+}
+
+MobileSpellProjectile::~MobileSpellProjectile() {   // 0x005740a0
+    if (g_pWorldController->m_pMagicInstanceController) {
+        MagicSourceInstance* pInstance =
+            g_pWorldController->m_pMagicInstanceController->GetInstanceFromSerial(m_uiSpellInstanceSerial);
+        if (pInstance) pInstance->ReleaseProjectile();
+    }
+    NiNode* pRoot = g_pDataHandler->m_pWorldObjectRoot;
+    NODE_TRANSFORM(pRoot)->GetParent()->UpdateEffects();
 }

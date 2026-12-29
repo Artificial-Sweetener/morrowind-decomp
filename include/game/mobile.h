@@ -1390,6 +1390,14 @@ MW_ASSERT_SIZE(ProjectileSaveData, 0xB8);
 // A spell's projectile; it hands its hits to the cast's MagicSourceInstance.
 class MobileSpellProjectile : public MobileProjectile {
 public:
+    MobileSpellProjectile(Reference* pReference, MobileActor* pFiringActor, unsigned int uiSerial)
+        : MobileProjectile(pReference, pFiringActor) {
+        m_kObjectType.m_iType = 'PSPM';   // MPSP
+        m_fRotationSpeed = 0.0f;
+        m_uiActorFlags &= ~0x10;
+        m_uiSpellInstanceSerial = uiSerial;
+    }
+    virtual ~MobileSpellProjectile();                          // 0x00 (override): 0x005740a0
     virtual void UpdateVisuals();                              // 0x1C (override): 0x00574ba0
     virtual void OnActorCollision(int iCollision);             // 0x80 (override): 0x00574c20
     virtual void InitPhysics(float fSwing, float fDamage);     // 0x9C (override): 0x00574180
