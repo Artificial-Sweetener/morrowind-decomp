@@ -25,7 +25,7 @@ static inline int GetBorderEdge(int iX, int iY) {
 }
 
 void DataHandler::WaitForBackgroundThread(int iMode, int iUnused) {
-    m_acUnknownB50C[1] = 1;
+    m_bUnknownB50D = 1;
     bool bShowLoading = false;
     int iCount = 0;
     int x, y;
@@ -87,5 +87,5 @@ void DataHandler::WaitForBackgroundThread(int iMode, int iUnused) {
         g_pGame->RenderNextFrame(0);
         UI_DestroyLoadingMenu();
     }
-    m_acUnknownB50C[1] = 0;
+    m_bUnknownB50D = 0;
 }

@@ -66,7 +66,7 @@ bool DataHandler::ReleaseOldestExteriorCell(bool bOnlyWhenFull) {
 Release:
     if (m_apBackgroundLoadExteriorCellData[x * 5 + y]) g_ucGridEdgesLoading &= ~GetGridEdge(x, y);
 Shift:
-    m_acUnknownB50C[0] = 1;
+    m_bUpdateGridString = true;
     for (i = iFound; i < g_uiExteriorCellBufferSize - 1; i++) m_ppExteriorCellBuffer[i] = m_ppExteriorCellBuffer[i + 1];
     m_ppExteriorCellBuffer[g_uiExteriorCellBufferSize - 1] = 0;
     return true;
