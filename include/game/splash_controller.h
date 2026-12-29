@@ -8,6 +8,7 @@
 
 class MobileActor;
 class NiNode;
+class SourceTexture;
 
 // A splash being shown. Working names here and below.
 struct Splash {
@@ -32,7 +33,7 @@ public:
     int m_iTextureCount;                   // +0x04
     NiNode* m_apModels[5];                 // +0x08
     float m_afDurations[5];                // +0x1C
-    NiPointer<NiAVObject> m_aspUnknown30[8];   // +0x30: released with the textures
+    NiPointer<SourceTexture> m_aspSourceTextures[8];   // +0x30: what the properties below show
     NiPointer<NiProperty> m_aspTextures[8];    // +0x50: texturing properties
     IteratedList* m_pSplashes;   // +0x70
 };

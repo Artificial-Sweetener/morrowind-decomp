@@ -3872,7 +3872,7 @@
     "??4PackedNormal@@QAEAAU0@ABU0@@Z": "0x00553b60",
     "?NearlyEqual@@YA_NMM@Z": "0x005547e0",
     "?WalkTo@MobileActor@@QAE_NPAVNiPoint3@@@Z": "0x00547e30",
-    "??0SplashController@@QAE@XZ": "0x0054b390",
+    "?LoadSourceTexture@SourceTextureLoader@@QAEPAVTexture@@PBD@Z": "0x0048db60",
     "?TurnToward@ActorAnimationController@@QAE_NPAVNiPoint3@@0_N@Z": "0x0053ed30",
     "?ChooseWanderTarget@AIPackageWander@@QAEXXZ": "0x00533d00",
     "?g_aiCounterEffects@@3PAY04HA": "0x00787950"

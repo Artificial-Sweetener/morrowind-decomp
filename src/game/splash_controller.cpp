@@ -6,6 +6,7 @@
 #include <game/node_transform.h>
 #include <game/projectile_manager.h>
 #include <game/splash_controller.h>
+#include <game/texture.h>
 #include <game/util.h>
 #include <game/world_controller.h>
 #include <ni/NiNode.h>
@@ -26,7 +27,7 @@ SplashController::~SplashController() {   // 0x0054b750
     for (i = 0; i < m_iModelCount; i++) g_pDataHandler->GetNonDynamicData()->GetMeshData()->ReleaseMesh(m_apModels[i]);
     for (i = 0; i < m_iTextureCount; i++) {
         m_aspTextures[m_iTextureCount] = 0;
-        m_aspUnknown30[m_iTextureCount] = 0;
+        m_aspSourceTextures[m_iTextureCount] = 0;
     }
     m_iModelCount = 0;
     m_iTextureCount = 0;

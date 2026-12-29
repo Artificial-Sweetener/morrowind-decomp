@@ -118849,6 +118849,16 @@
       ]
     },
     {
+      "source": "src/game/splash_controller_create.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0054b390",
+          "name": "??0SplashController@@QAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/actor_animation_model.cpp",
       "module": "game",
       "functions": [
