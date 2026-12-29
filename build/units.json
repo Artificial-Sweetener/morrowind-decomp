@@ -122923,6 +122923,16 @@
       ]
     },
     {
+      "source": "src/game/inventory_stack_tiles.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00633400",
+          "name": "?AddStackTiles@InventoryData@@QAEHPAUItemStack@@HPAVInventory@@HPAVInventoryTile@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/inventory_tile.cpp",
       "module": "game",
       "functions": [

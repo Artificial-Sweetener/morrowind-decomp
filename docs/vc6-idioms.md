@@ -1748,6 +1748,12 @@ that follows; setting `kind = 1` before the test does not, and duplicates it
 every branch sets and one `return bDone;` at the end. Returning in the branches
 lets VC6 drop the variable (`TurnToFacing`, `IsInDarkness`).
 
+The same goes for a count. When the original keeps the count in `ebp` and the loop
+index on the stack, and ours does the reverse, look for a branch that returns its own
+result. Written `iAdded += f() != 0;` in an `else` with one `return iAdded;` below, it
+still returns directly in the code, because VC6 knows the count is 0 there, but the
+extra use gives the count the register (`InventoryData::AddStackTiles`, 0x00633400).
+
 ## A sum computed before the test it follows
 
 When a long float sum is mixed with the comparison of the `if` around it, the
