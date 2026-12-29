@@ -2174,15 +2174,6 @@ public:
     void Init();
 };
 void F00461340::Init() { ((I00461340*)0x007c81a8)->Ctor(); }// 0x0049a670
-class I0049a670 {
-public:
-    void Ctor();
-};  // resolved via symbols.json
-class F0049a670 {
-public:
-    void Init();
-};
-void F0049a670::Init() { ((I0049a670*)0x007ca098)->Ctor(); }// 0x004b93e0
 class I004b93e0 {
 public:
     void Ctor();

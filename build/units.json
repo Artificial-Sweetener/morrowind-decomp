@@ -2147,6 +2147,20 @@
       ]
     },
     {
+      "source": "src/game/inventory_run_item_scripts.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049a4c0",
+          "name": "?RunItemScripts@Inventory@@QAEXPAVReference@@@Z"
+        },
+        {
+          "address": "0x0049a670",
+          "name": "_$E5"
+        }
+      ]
+    },
+    {
       "source": "src/game/inventory_data.cpp",
       "module": "game",
       "functions": [
@@ -103666,10 +103680,6 @@
         {
           "address": "0x004979f0",
           "name": "?Clear@F004979f0@@QAEXXZ"
-        },
-        {
-          "address": "0x0049a670",
-          "name": "?Init@F0049a670@@QAEXXZ"
         },
         {
           "address": "0x0049c0b0",
