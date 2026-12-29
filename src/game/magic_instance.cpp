@@ -131,24 +131,23 @@ void MagicInstanceController::ClearSpellEffect(Reference* pReference, int iCastT
     }
 }
 
-// NOT MATCHING YET (0x00455880): 510 bytes with Service Pack 5, 4 differ: the original reloads
-// the list of effects after the jump back to the loop, ours before it.
+// Ends every effect of the kind on the reference, each with the given chance in percent.
 void MagicInstanceController::RemoveSpellsByEffect(Reference* pReference, int iEffectID, unsigned int uiChance) {   // 0x00455880
+    MagicEffectMap::Item* pItem = 0;
     MobileActor* pMobile = (MobileActor*)pReference->GetAttachedMobileObject();
     ActiveMagicEffectList* pEffects = &pMobile->m_kActiveMagicEffects;
     for (ActiveMagicEffectNode* pNode = pEffects->m_pHead->m_pNext; pNode != pEffects->m_pHead; pNode = pNode->m_pNext) {
         unsigned int uiEffect = pNode->m_kData.m_ucMagicInstanceEffectIndex;
         if (pNode->m_kData.m_sMagicEffectID == iEffectID && (unsigned int)(rand() % 100) <= uiChance) {
             MagicSourceInstance* pSource = GetInstanceFromSerial(pNode->m_kData.m_uiMagicInstanceSerial);
-            MagicEffectMap* pMap = &pSource->m_aEffects[uiEffect];
-            MagicEffectMap::Item* pItem = GetFirstItem(pMap);
+            pItem = GetFirstItem(&pSource->m_aEffects[uiEffect]);
             while (pItem) {
                 const char* pcTargetID;
                 MagicEffectInstance kInstance;
-                GetNextItem(pMap, pItem, pcTargetID, kInstance);
+                GetNextItem(&pSource->m_aEffects[uiEffect], pItem, pcTargetID, kInstance);
                 if (kInstance.m_pTarget == pReference) {
                     kInstance.m_iState = MAGIC_EFFECT_STATE_ENDING;
-                    pMap->SetAt(pcTargetID, kInstance);
+                    pSource->m_aEffects[uiEffect].SetAt(pcTargetID, kInstance);
                 }
             }
         }

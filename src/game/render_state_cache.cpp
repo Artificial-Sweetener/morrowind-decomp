@@ -23,6 +23,11 @@ struct D3DDeviceVtbl {
 struct D3DDevice { D3DDeviceVtbl* m_pVtbl; };
 
 struct CachedState {
+    void Set(unsigned long uiValue, bool bSave) {
+        if (bSave) m_uiPrevious = m_uiCurrent;
+        m_uiCurrent = uiValue;
+    }
+
     unsigned long m_uiCurrent;
     unsigned long m_uiPrevious;
 };
@@ -46,35 +51,23 @@ public:
     void* m_apTextures[8];                      // +0x1208
 };
 
-// NOT MATCHING YET (0x0065ed60): the new value and the cached one are loaded in the
-// opposite order. Tried a local copy, a reference, a pointer, both operand
-// orders and an early return.
 void RenderStateCache::SetRenderState(int eState, unsigned long uiValue, bool bSave) {
-    if (uiValue != m_akRenderStates[eState].m_uiCurrent) {
-        if (bSave) m_akRenderStates[eState].m_uiPrevious = m_akRenderStates[eState].m_uiCurrent;
-        m_akRenderStates[eState].m_uiCurrent = uiValue;
+    if (m_akRenderStates[eState].m_uiCurrent != uiValue) {
+        m_akRenderStates[eState].Set(uiValue, bSave);
         m_pDevice->m_pVtbl->SetRenderState(m_pDevice, eState, uiValue);
     }
 }
 
-// NOT MATCHING YET (0x0065eda0): the new value and the cached one are loaded in the
-// opposite order. Tried a local copy, a reference, a pointer, both operand
-// orders and an early return.
 void RenderStateCache::SetPixelShader(unsigned long uiShader, bool bSave) {
-    if (uiShader != m_kPixelShader.m_uiCurrent) {
-        if (bSave) m_kPixelShader.m_uiPrevious = m_kPixelShader.m_uiCurrent;
-        m_kPixelShader.m_uiCurrent = uiShader;
+    if (m_kPixelShader.m_uiCurrent != uiShader) {
+        m_kPixelShader.Set(uiShader, bSave);
         m_pDevice->m_pVtbl->SetPixelShader(m_pDevice, uiShader);
     }
 }
 
-// NOT MATCHING YET (0x0065ede0): the new value and the cached one are loaded in the
-// opposite order. Tried a local copy, a reference, a pointer, both operand
-// orders and an early return.
 void RenderStateCache::SetTextureStageState(int iStage, int eType, unsigned long uiValue, bool bSave) {
-    if (uiValue != m_akStageStates[iStage][eType].m_uiCurrent) {
-        if (bSave) m_akStageStates[iStage][eType].m_uiPrevious = m_akStageStates[iStage][eType].m_uiCurrent;
-        m_akStageStates[iStage][eType].m_uiCurrent = uiValue;
+    if (m_akStageStates[iStage][eType].m_uiCurrent != uiValue) {
+        m_akStageStates[iStage][eType].Set(uiValue, bSave);
         m_pDevice->m_pVtbl->SetTextureStageState(m_pDevice, iStage, eType, uiValue);
     }
 }

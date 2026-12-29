@@ -20,7 +20,7 @@ extern UI_ID g_idMenuRestWait_hour_text;            // 0x007d5a64
 extern UI_ID g_idMenuRestWait_hours;                // 0x007d5a5c
 extern UI_ID g_idMenuMagic_DeleteIndex;             // 0x007d433e
 extern UI_ID g_idMenuMagic_Spell;                   // 0x007d431c
-extern int g_iUnknown7D5BB8;                        // 0x007d5bb8
+extern int g_iRestEnabled;                          // 0x007d5bb8: working name
 
 Element* __cdecl CreateSkillsMenu(UI_ID id);        // 0x00595400
 void __cdecl UI_BuildRestMenu(Element* pMenu);          // 0x0060fc40
@@ -86,16 +86,10 @@ bool __cdecl UI_DeleteSpellClick(Element* pSource) {   // 0x005e6020
     return true;
 }
 
-// NOT MATCHING YET (0x00610170): 273 bytes against 276; the original pops the
-// menu creation's argument on its own and ours merges it into the next call's.
-// All 11 functions that create a menu and then call UI_RestoreSavedLayout pop it
-// early; the three that only call UI_RestoreSavedLayout have nothing to pop. No
-// effect: loops, switch, goto and try around the creation, a second local, a
-// conditional expression, inline helpers around either call, and other forms of
-// the test on UI_RestoreSavedLayout's result.
+// Resting is allowed once character generation is over (its state is -1 then).
 void __cdecl UI_OpenRestMenu(int iMode) {   // 0x00610170
-    if (g_pWorldController->m_pGvarCharGenState->m_fValue == 0.0f) g_iUnknown7D5BB8 = 1;
-    if (g_iUnknown7D5BB8) {
+    if (g_pWorldController->m_pGvarCharGenState->m_fValue == -1.0f) g_iRestEnabled = 1;
+    if (g_iRestEnabled) {
         Element* pMenu = UI_FindMenu(g_idMenuRestWait);
         if (!pMenu) {
             pMenu = CreateSkillsMenu(g_idMenuRestWait);
