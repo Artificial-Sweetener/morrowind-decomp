@@ -2953,6 +2953,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x005568f0",
+          "name": "?ApplyPhysicalHit@MobileActor@@QAEXPAV1@0MMPAVMobileProjectile@@_N@Z"
+        },
+        {
           "address": "0x00557cf0",
           "name": "?ApplyHealthDamage@MobileActor@@QAE_NM_N00@Z"
         }

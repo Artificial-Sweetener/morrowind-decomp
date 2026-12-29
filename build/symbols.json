@@ -59,7 +59,6 @@
     "?Execute@Script@@QAEXPAVReference@@PAVScriptVariables@@PAVDialogueInfo@@0@Z": "0x005028a0",
     "?SetVelocity@NiAVObject@@QAEXABVNiPoint3@@@Z": "0x0050e040",
     "?LoadBuffer@Sound@@QAEX_N@Z": "0x005107e0",
-    "?ApplyPhysicalHit@MobileActor@@QAEXPAV1@0MMPAVMobileProjectile@@_N@Z": "0x005568f0",
     "?GetMobilePlayer@MobManager@@QAEPAVMobilePlayer@@XZ": "0x00563cc0",
     "??1Element@@QAE@XZ": "0x00577fb0",
     "?UI_GetIDName@@YAPBDF@Z": "0x0057b220",
