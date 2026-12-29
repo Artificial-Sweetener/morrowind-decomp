@@ -120313,6 +120313,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00552290",
+          "name": "?ClampWalking@CollisionResolver@@QAEXPAVMobileActor@@_N@Z"
+        },
+        {
           "address": "0x00552a40",
           "name": "?ClampFalling@CollisionResolver@@QAEXPAVMobileActor@@_N@Z"
         },
@@ -120349,6 +120353,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x005511d0",
+          "name": "?ActorGround@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
+        },
+        {
           "address": "0x00551710",
           "name": "?ResolveMovingFalling@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
         }
@@ -120358,6 +120366,10 @@
       "source": "src/game/collision_resolver_land.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x0054ec30",
+          "name": "?TerrainGround@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
+        },
         {
           "address": "0x0054f140",
           "name": "?TerrainFalling@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z"
