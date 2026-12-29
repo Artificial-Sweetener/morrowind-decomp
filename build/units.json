@@ -120573,6 +120573,16 @@
       ]
     },
     {
+      "source": "src/game/magic_source_spell_hit.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00516d90",
+          "name": "?SpellHit@MagicSourceInstance@@QAE_NPAVReference@@H@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/magic_source_projectile_hit.cpp",
       "module": "game",
       "functions": [
