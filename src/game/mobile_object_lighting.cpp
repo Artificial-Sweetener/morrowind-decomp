@@ -34,6 +34,6 @@ void MobileObject::UpdateLighting() {
             g_pDataHandler->UpdateLightingForReference(m_pReference);
         }
         kLastPosition = m_pReference->m_kPosition;
-        m_uiActorFlags |= 0x80;
+        m_uiActorFlags |= MOBILE_FLAG_LIT;
     }
 }

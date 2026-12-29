@@ -120,9 +120,9 @@ void TriggerCommandEvent(MagicSourceInstance* pSource, float fDeltaTime, MagicEf
 // Set while Recall is being applied, so that it cannot start again from inside.
 extern bool g_bRecallRunning;             // 0x007c8320: working name
 
-// Adds fDelta to a statistic, to its base too for an ability. 0x00519850:
-// working name.
-void ModStatisticByEffect(Statistic* pStat, float fDelta, bool bModBase, bool bUnknown, bool bClamp);
+// Adds fDelta to a statistic, or to its base too for an ability; whether that
+// changed anything. 0x00519850: working name.
+bool ModStatisticByEffect(Statistic* pStat, float fDelta, bool bModBase, bool bCapHigh, bool bCapLow);
 // Moves the caster's target to the nearest reference of the marker.
 // 0x00463740: working name.
 // Shows a spell's visual effect at a position (MWSE name).

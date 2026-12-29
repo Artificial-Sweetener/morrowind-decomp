@@ -1561,6 +1561,10 @@
         {
           "address": "0x004aa700",
           "name": "?CalculateCost@Effect@@SAMPBU1@@Z"
+        },
+        {
+          "address": "0x004ab3f0",
+          "name": "?CalculateEffectCost@Enchantment@@QAEHXZ"
         }
       ]
     },
@@ -121359,6 +121363,62 @@
         {
           "address": "0x004cead0",
           "name": "?LoadWorldMapHeights@Landscape@@QAE_NPAE@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/magic_instance_add.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004546c0",
+          "name": "?AddInstance@MagicInstanceController@@QAEXPAVMagicSourceInstance@@@Z"
+        },
+        {
+          "address": "0x00454a60",
+          "name": "?ActivateSpell@MagicInstanceController@@QAEIPAVReference@@PAUEquipmentStack@@PAUMagicSourceCombo@@@Z"
+        },
+        {
+          "address": "0x00455b80",
+          "name": "?insert@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@_N@2@ABU?$pair@$$CBIPAVMagicSourceInstance@@@2@@Z"
+        },
+        {
+          "address": "0x00456300",
+          "name": "?insert@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@QAE?AU?$pair@Viterator@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@_N@2@ABU?$pair@QAVItemData@@I@2@@Z"
+        },
+        {
+          "address": "0x00456ad0",
+          "name": "?insert@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$multimap@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@QAE?AU?$pair@Viterator@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$multimap@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@_N@2@ABU?$pair@QAVReference@@I@2@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/magic_instance_retire.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00455070",
+          "name": "?RetireMagicBySerial@MagicInstanceController@@QAEXI@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/spell_effect_statistic.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00519850",
+          "name": "?ModStatisticByEffect@@YA_NPAVStatistic@@M_N11@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/spell_effect_light.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00460ed0",
+          "name": "?SpellEffectLight@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         }
       ]
     },

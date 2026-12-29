@@ -49,12 +49,13 @@ void MagicInstanceController::RetireMagicCastedByActor(Reference* pActor) {   //
 // The serial of the first cast at work on a reference.
 static inline unsigned int GetFirstSerialOn(MagicInstanceController* pController, Reference* pReference) {
     MobileActor* pMobile = (MobileActor*)pReference->GetAttachedMobileObject();
-    return pMobile ? pController->GetSerialForTarget(pMobile, 0) : 0;
+    if (pMobile) return pController->GetSerialForTarget(pMobile, 0);
+    return 0;
 }
 
-// NOT MATCHING YET (0x00454f90): 202 of 211 bytes with Service Pack 5: the original keeps a
-// separate "no actor" branch for each lookup, and compares the second one with the iterator in
-// memory.
+// NOT MATCHING YET (0x00454f90): 206 of 211 bytes. In the second lookup the original calls the
+// map's lower_bound, where ours has it inlined and calls _Lbound. Tried: other forms of the two
+// helpers, one helper for both steps, and the loop as a for.
 void MagicInstanceController::RetireMagicOnReference(Reference* pReference) {   // 0x00454f90
     MagicSourceInstance* pSource = GetInstanceFromSerial(GetFirstSerialOn(this, pReference));
     while (pSource) {

@@ -26,6 +26,6 @@ void Inventory::UpdateInternalLight(MobileActor* pMobile) {
     if (pMobile) {
         LightData* pLightData = pMobile->m_pLightMagicEffectData;
         if (pLightData && pLightData->m_spLight) pLightData->m_spLight->Update(0.0f, true, true);
-        pMobile->m_uiActorFlags &= ~0x80;
+        pMobile->m_uiActorFlags &= ~MOBILE_FLAG_LIT;
     }
 }

@@ -70,7 +70,7 @@ void MobileActor::UpdateCarriedLight() {   // 0x00524e40
             }
             pStacks->m_pCursor = pSavedCursor;
         }
-        m_uiActorFlags = (m_uiActorFlags & ~0x80) | 0x80000;
+        m_uiActorFlags = (m_uiActorFlags & ~MOBILE_FLAG_LIT) | 0x80000;
     } else if (m_pTorchSlot && m_pTorchSlot->m_pObject) {
         GetActorBaseInline()->UnequipItem(m_pTorchSlot->m_pObject, true, this, true, m_pTorchSlot->m_pItemData);
         m_uiActorFlags &= ~0x80000;
