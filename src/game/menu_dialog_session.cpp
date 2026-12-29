@@ -55,14 +55,21 @@ void UI_OpenDialogueMenu(MobileActor* pActor) {
     }
 }
 
-// NOT MATCHING YET (0x005c0410): 763 bytes against 803. The original calls
-// vector::_Destroy in the erase and _Tidy in the string constructor, which are
-// inline here; more inline helpers move both, but never together.
+static inline void ResetAnswer() {
+    Element* pAnswered = UI_FindMenu(g_idMenuDialog);
+    if (pAnswered) UI_SetIntegerOf(pAnswered, g_idMenuDialog_answer, -1);
+}
+
+static inline void* GetPointer(Element* pElement, UI_ID id) {
+    PropertyKey kKey;
+    kKey.m_id = id;
+    return pElement->GetProperty(kKey, 8, 0, 0).m_pPointer;
+}
+
+// 0x005c0410
 bool UI_DialogueAnswerClick(Element* pElement, int iEvent, int iData0, int iData1, Element* pSource) {
     Element* pMenu = UI_FindMenu(g_idMenuDialog);
-    PropertyKey kActor;
-    kActor.m_id = g_idPartHyperText_actor;
-    MobileActor* pActor = (MobileActor*)pMenu->GetProperty(kActor, 8, 0, 0).m_pPointer;
+    MobileActor* pActor = (MobileActor*)GetPointer(pMenu, g_idPartHyperText_actor);
     Element* pScroll = pMenu->FindChild(g_idMenuDialog_scroll_pane);
     Element* pPane = pScroll->FindChild(g_idPartScrollPane_pane);
     bool bWaiting = pMenu->m_iUpdateReqTimestamp != 0;
@@ -71,11 +78,14 @@ bool UI_DialogueAnswerClick(Element* pElement, int iEvent, int iData0, int iData
     int iAnswer = pElement->GetProperty(kAnswer, 1, 0, 0).m_iInteger;
     UI_SetIntegerOf(pMenu, g_idMenuDialog_answer, iAnswer);
     Element* pLast = 0;
-    std::vector<Element*>::iterator it = pPane->m_vChildren.begin();
+    // Naming begin() separately keeps the iterator in edi across erase.
+    const std::vector<Element*>::iterator itFirst = pPane->m_vChildren.begin();
+    std::vector<Element*>::iterator it = itFirst;
     while (it != pPane->m_vChildren.end()) {
         Element* pChild = *it;
-        if (pChild->m_id == g_idMenuDialog_answer_block) {
-            pPane->m_vChildren.erase(it);
+        UI_ID id = pChild->m_id;
+        if (id == g_idMenuDialog_answer_block) {
+            it = pPane->m_vChildren.erase(it);
             delete pChild;
         } else {
             pLast = pChild;
@@ -88,9 +98,7 @@ bool UI_DialogueAnswerClick(Element* pElement, int iEvent, int iData0, int iData
     } else {
         Element* pBar = pScroll->FindChild(g_idPartScrollPane_vert_scrollbar);
         UI_ScrollSetCurrent(pBar, 0x3FFFFFFF);   // to the end
-        PropertyKey kTopic;
-        kTopic.m_id = g_idPartHyperText_dialog;
-        Dialogue* pTopic = (Dialogue*)pMenu->GetProperty(kTopic, 8, 0, 0).m_pPointer;
+        Dialogue* pTopic = (Dialogue*)GetPointer(pMenu, g_idPartHyperText_dialog);
         if (pTopic) {
             Reference* pSpeaker = pActor->m_pReference;
             DialogueInfo* pInfo = pTopic->GetFilteredInfo(pSpeaker->m_pBaseObject, pSpeaker, true);
@@ -99,8 +107,7 @@ bool UI_DialogueAnswerClick(Element* pElement, int iEvent, int iData0, int iData
                 if (strText.size() > 0) {
                     UI_CreateResponseText(pMenu, strText.c_str(), RESPONSE_TEXT, 0);
                     pInfo->RunScript(pSpeaker);
-                    Element* pAnswered = UI_FindMenu(g_idMenuDialog);
-                    if (pAnswered) UI_SetIntegerOf(pAnswered, g_idMenuDialog_answer, -1);
+                    ResetAnswer();
                     UI_UpdateTopicsList();
                 }
             }
@@ -110,52 +117,66 @@ bool UI_DialogueAnswerClick(Element* pElement, int iEvent, int iData0, int iData
     return true;
 }
 
+static inline void LeaveDialogue() { UI_RequestMenuModeOff(g_idMenuDialog); }
+
+static inline bool CanSayGoodbye(Element* pMenu) {
+    UI_ID idMenu = pMenu->m_id;
+    if (idMenu == g_idMenuDialog) {
+        if (pMenu->FindChild(g_idMenuDialog_answer_block) && !g_bGoodbyeChoice) return false;
+        UI_FindMenu(g_idMenuPersuasion);
+    }
+    return true;
+}
+
+// The message is passed a std::string for a %d, as in the original.
+static inline void LogDisposition(int iStart, int iPermanent, const std::string& strText) {
+    char* pcMessage = g_kThreadSafeStringBuffer.Get();
+    sprintf(pcMessage, "goodbye %d %d %d", iStart, iPermanent, strText);
+    DebugTrace(pcMessage);
+}
+
 // CloseDialogueMenu, inline.
 static inline void CloseMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuDialog);
     if (pMenu) {
         UI_SaveMenuPosition(pMenu, 0);
-        UI_RequestMenuModeOff(g_idMenuDialog);
+        LeaveDialogue();
         DebugTrace();
         DebugTrace(pMenu, UI_GetIDName(g_idMenuDialog));
         delete pMenu;
     }
 }
 
-// The message is passed a std::string for a %d, as in the original.
-// NOT MATCHING YET (0x005bf7c0): the right size, but the original calls the
-// string's _Tidy, _Grow, _Eos and append, which are partly inline here.
+static inline int GetStartingDisposition(Element* pMenu) {
+    PropertyKey kStart;
+    kStart.m_id = g_idMenuDialog_start_disposition;
+    int iStart = pMenu->GetProperty(kStart, 1, 0, 0).m_iInteger;
+    return iStart;
+}
+
+// 0x005bf7c0
 bool UI_DialogueByeClick(Element* pElement, int iEvent, int iData0, int iData1, Element* pSource) {
     Element* pMenu = UI_FindMenu(g_idMenuDialog);
     if (pMenu) {
-        if (pMenu->m_id == g_idMenuDialog) {
-            if (pMenu->FindChild(g_idMenuDialog_answer_block) && !g_bGoodbyeChoice) return true;
-            UI_FindMenu(g_idMenuPersuasion);
-        }
-        PropertyKey kActor;
-        kActor.m_id = g_idPartHyperText_actor;
-        MobileNPC* pActor = (MobileNPC*)pMenu->GetProperty(kActor, 8, 0, 0).m_pPointer;
+        if (!CanSayGoodbye(pMenu)) return true;
+        MobileNPC* pActor = (MobileNPC*)GetPointer(pMenu, g_idPartHyperText_actor);
         if (pActor && pActor->m_cActorType == ACTOR_TYPE_NPC) {
             // Only the lasting part of what the player did to the disposition stays.
             PropertyKey kPermanent = *(PropertyKey*)&g_idMenuDialog_perm_disposition;
             int iPermanent = pMenu->GetProperty(kPermanent, 1, 0, 0).m_iInteger;
-            PropertyKey kStart;
-            kStart.m_id = g_idMenuDialog_start_disposition;
-            int iStart = pMenu->GetProperty(kStart, 1, 0, 0).m_iInteger;
+            int iStart = GetStartingDisposition(pMenu);
             pActor->SetInstanceDisposition(iStart);
             pActor->ModInstanceDisposition(iPermanent);
             std::string strText((const char*)g_pWorldController->GetGameSettingValue(GMST_sDialogMenu1));
             strText += (char)pActor->GetDisposition();
-            char* pcMessage = g_kThreadSafeStringBuffer.Get();
-            sprintf(pcMessage, "goodbye %d %d %d", iStart, iPermanent, strText);
-            DebugTrace(pcMessage);
+            LogDisposition(iStart, iPermanent, strText);
             if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_SHOW_DIALOGUE_STATS) {
                 UI_PrintConsoleLine(strText.c_str(), false);
             }
         }
         UI_SetIntegerOf(pMenu, g_idMenuDialog_perm_disposition, 0);
         CloseMenu();
-        UI_RequestMenuModeOff(g_idMenuDialog);
+        LeaveDialogue();
     }
     return true;
 }
