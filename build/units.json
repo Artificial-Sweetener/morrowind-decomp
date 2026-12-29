@@ -7622,6 +7622,30 @@
       ]
     },
     {
+      "source": "src/game/menu_effect_help.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c6650",
+          "name": "?UI_EnchantEffectHelp@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x00622e70",
+          "name": "?UI_SpellmakingEffectHelp@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_spellmaking_chance.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006224e0",
+          "name": "?UI_UpdateSpellmakingChance@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_shadow_slider.cpp",
       "module": "game",
       "functions": [

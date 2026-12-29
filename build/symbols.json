@@ -3879,6 +3879,8 @@
     "??0SplashController@@QAE@XZ": "0x0054b390",
     "?TurnToward@ActorAnimationController@@QAE_NPAVNiPoint3@@0_N@Z": "0x0053ed30",
     "?ChooseWanderTarget@AIPackageWander@@QAEXXZ": "0x00533d00",
+    "?g_aiMagicSchoolNameSettings@@3PAHA": "0x00794788",
+    "?g_aiSpellmakingSchoolSkills@@3PAHA": "0x007bac2c",
     "?g_aiCounterEffects@@3PAY04HA": "0x00787950"
   }
 }
