@@ -10,7 +10,7 @@ The game's C++ source is rebuilt one function at a time, and a function counts o
 
 ## Status
 
-Early days, but moving fast. The compiler and flags are confirmed, the tooling is tested, and the executable has been mapped into source files:
+The groundwork is done: the compilers and flags are confirmed, the executable is mapped into functions and source files, zlib and libpng are finished, and the largest function in the executable matches. Rebuilding the rest of the game code is the main work now:
 
 <!-- status-table:start -->
 | | |
@@ -19,7 +19,7 @@ Early days, but moving fast. The compiler and flags are confirmed, the tooling i
 | Functions found | 31,111 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
 | Code in scope | 3,210,241 bytes |
 | Source files found | 1,173 original `src/tu/` blocks; 2,052 units in the recipe |
-| Game code hand-written | **3,128 functions, 766,597 bytes (23.88%)** — hand-decompiled game C++ in `src/game/` only, up to the 5,492-byte `UI_GetPaletteColour`; third-party libraries and NetImmerse are separate rows |
+| Game code hand-written | **3,132 functions, 769,207 bytes (23.96%)** — hand-decompiled game C++ in `src/game/` only, up to the 34,930-byte `Script::executeScriptOpCode`; third-party libraries and NetImmerse are separate rows |
 | Generated C++ wrappers | **1,142 functions, 19,757 bytes (0.62%)** — template-generated getters/setters/constructors from the repository generators |
 | Asm-matched thunks/routines | **2,065 functions, 18,399 bytes (0.57%)** — exact naked-asm bodies for tiny wrappers and library/CRT thunks; byte-correct, but not high-level decompilation |
 | Vendor MMX routines | **3 functions, 3,158 bytes (0.10%)** — Intel MMX code (Microsoft D3DX build), sourced via nanoFramework (MIT); not hand-written and not counted in the library row below |
@@ -30,7 +30,7 @@ Early days, but moving fast. The compiler and flags are confirmed, the tooling i
 | D3DX8 support code (generated/asm) | **124 functions, 2,699 bytes (0.08%)** — generated/asm helpers inside the statically linked D3DX8 region; not game code, not public-source code |
 | Static initialisers | **17,232 functions, 379,148 bytes (11.81%)** — the original compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate in `src/tu/` |
 | NetImmerse hand-written | **82 functions, 696 bytes (0.02%)** — engine code under `src/ni/`; not counted as game code |
-| Matched in total | **24,024 functions, 1,244,714 bytes (38.8%)** in 2,052 source files |
+| Matched in total | **24,028 functions, 1,247,324 bytes (38.9%)** in 2,052 source files |
 <!-- status-table:end -->
 
 The total is intentionally broken out: “hand-written” means reconstructed **game** C++ logic; third-party libraries, D3DX8 support code (generated/asm), NetImmerse, generated wrappers and asm-matched bodies are kept in separate rows so they do not inflate the game-code number. Classification is by address first: anything in the statically linked D3DX8 region is third-party whatever file it lives in. The top-level category rows add up exactly to “Matched in total”; the `↳` zlib, libjpeg and libpng rows are detail lines inside the third-party row, not extra bytes.
@@ -112,10 +112,11 @@ docs/                       toolchain and target notes
 
 ## Roadmap
 
-1. **Toolchain.** Get VC6 compiling under Wine and pin the service pack and default flags by matching the first class at `0x00401000`-`0x0040105a` (see CONTRIBUTING.md).
-2. **Map the binary.** Refine function boundaries with Ghidra, then name classes from NetImmerse's own RTTI strings (130 `Ni*` class names are in the exe) and from existing community research.
-3. **Libraries.** zlib 1.1.3 and libjpeg 6a (IJG) are linked in, and their exact source is public, so they are quick wins. NetImmerse 4.0 is a large, separate block.
-4. **Game code.** Everything else, organised under the original source tree (`D:\Projects\TES3\Morrowind\...`, per paths left in the binary).
+1. **Toolchain: done.** Visual C++ 6.0 Service Pack 5 with `/O2 /Ob2 /G6 /GX /MD` rebuilds the game code under Wine, VC7.0 the linked libjpeg and libpng, and VC7.1 zlib (see [docs/toolchain.md](docs/toolchain.md)).
+2. **Map the binary: mostly done.** The function starts are in `build/function_index.json`, checked with Ghidra and against the 725 game functions MWSE names; a few entries still need correcting. Classes, fields and functions get their names as the code around them is matched.
+3. **Public libraries: nearly done.** All linked zlib 1.1.3 and libpng 1.0.5 functions match. libjpeg 6a lacks a few routines, among them two Intel IDCT bodies (see [docs/libjpeg.md](docs/libjpeg.md)).
+4. **Game code: in progress.** This is the main work. The script engine's three big functions match, including `Script::executeScriptOpCode`, the largest function in the executable. The status table above has the current numbers.
+5. **NetImmerse 4.0 and D3DX8: barely started.** Both are large blocks without public source. The 130 `Ni*` class names in the executable are a starting point for NetImmerse.
 
 ## Related projects
 

@@ -248,11 +248,7 @@ extern EmptyNode g_kCopyParent;   // 0x007ce2d0
 static inline unsigned int GetRefCount(NiNode* pNode) { return pNode->m_uiRefCount; }
 static inline void SetLocalScale(NiNode* pNode, float fScale) { NODE_TRANSFORM(pNode)->m_fLocalScale = (float)fabs(fScale); }
 
-// NOT MATCHING YET (0x004ef8d0): 933 bytes against 937, and one register: the
-// original reads pcName from the stack again (into ebx) for "CLONE %s", where this
-// keeps it in ebp. Tried: 9 ways to chain the two branches, every order of the
-// cases, direct jumps to the cloning, and other locals and helpers.
-NiNode* PhysicalObject::CloneModelForReference(Reference* pReference, bool bOwnGeometry) {
+NiNode* PhysicalObject::CloneModelForReference(Reference* pReference, bool bOwnGeometry) {   // 0x004ef8d0
     char* pcName = g_kThreadSafeStringBuffer.Get();
     if (this == g_pDoorMarker || this == g_pTravelMarker) pReference = 0;
     bool bInstance = IsActorInstance();
@@ -299,6 +295,8 @@ NiNode* PhysicalObject::CloneModelForReference(Reference* pReference, bool bOwnG
             }
         }
         if (!pNode) {
+            // Both branches reload the saved buffer pointer after GetObjectID().
+            char* const volatile& rpcBuffer = pcName;
             if (bOwnGeometry) {
                 NiPointer<NiNode> spCopy = g_pDataHandler->CopyNode(m_spSceneNode);
                 if (spCopy && IsNode(spCopy)) {
@@ -309,12 +307,16 @@ NiNode* PhysicalObject::CloneModelForReference(Reference* pReference, bool bOwnG
                     pParent->AttachChild(spCopy, true);
                     pNode = pParent;
                 }
-                sprintf(pcName, "COPY %s", GetObjectID());
-                NODE_PROPERTIES(pNode)->SetName(pcName);
+                const char* pcID = GetObjectID();
+                char* pcNewName = rpcBuffer;
+                sprintf(pcNewName, "COPY %s", pcID);
+                NODE_PROPERTIES(pNode)->SetName(pcNewName);
             } else {
                 pNode = g_pDataHandler->CloneNode(m_spSceneNode);
-                sprintf(pcName, "CLONE %s", GetObjectID());
-                NODE_PROPERTIES(pNode)->SetName(pcName);
+                const char* pcID = GetObjectID();
+                char* pcNewName = rpcBuffer;
+                sprintf(pcNewName, "CLONE %s", pcID);
+                NODE_PROPERTIES(pNode)->SetName(pcNewName);
             }
         }
         if (pNode) {
@@ -323,7 +325,7 @@ NiNode* PhysicalObject::CloneModelForReference(Reference* pReference, bool bOwnG
             NODE_TRANSFORM(pNode)->SetLocalRotation(g_kIdentityMatrix);
             NODE_TRANSFORM(pNode)->SetLocalPosition(NiPoint3::ZERO);
         }
-        if (FindEffect(&((NodeEffects*)pNode)->m_kEffects, g_pWorldController->m_spEnchantedItemEffect)) ClearGlowColor(pNode);
+        if (FindEffect(&((NodeEffects*)pNode)->m_kEffects, g_pWorldController->m_spEnchantedItemEffect.m_pObject)) ClearGlowColor(pNode);
         g_pWorldController->RemoveEffectTexture(pNode);
         if (GetEnchantment()) g_pWorldController->AddEnchantmentGlow(pNode, GetEnchantment());
         return pNode;
