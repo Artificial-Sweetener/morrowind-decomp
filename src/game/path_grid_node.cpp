@@ -17,11 +17,6 @@ PathGridNode::~PathGridNode() {   // 0x004f30c0
     Hide();
 }
 
-NiPoint3* PathGridNode::GetPosition(NiPoint3* pResult) const {   // 0x004f3120
-    pResult->NiPoint3::NiPoint3((float)m_iX, (float)m_iY, (float)m_iZ);
-    return pResult;
-}
-
 void PathGridNode::Hide() {   // 0x004f31a0
     if (m_pSceneNode) {
         for (unsigned int i = 0; i < NODE_CHILDREN(m_pSceneNode)->GetSize(); i++) ((DetachingNode*)m_pSceneNode)->DetachChildAt(i);
