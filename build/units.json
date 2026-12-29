@@ -1265,6 +1265,16 @@
       ]
     },
     {
+      "source": "src/game/container_reset_reference.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00495690",
+          "name": "?ResetReferenceToContainer@@YAXPAVActor@@PAVReference@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/container.cpp",
       "module": "game",
       "functions": [

@@ -2088,6 +2088,14 @@ it; its contents do not matter. A helper that is only ever inlined does not
 count (`LoadScreenManager::Render`; `MobileActor::StartPathTo` matches this way
 too).
 
+## An inline helper for a condition can swap the branches
+
+`if (!a || b != p) X else Y` puts Y first here, whichever way round it is
+written. With the condition in an inline helper, `if (!IsInstanceOf(a, p)) X else
+Y`, X comes first and no `bool` is left over. If the original also calls
+`DecRefCount` for the last smart pointer and inlines it before that, more small
+helpers use up the inlining budget (`ResetReferenceToContainer`, 0x00495690).
+
 ## Exception states show the order of switch cases
 
 VC6 may place the cases of a small `switch` in reverse order, but it numbers the
