@@ -4582,6 +4582,16 @@
       ]
     },
     {
+      "source": "src/game/script_variable_reference.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004fc900",
+          "name": "?ParseVariableReference@ScriptCompiler@@QAEDPAHH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_parser.cpp",
       "module": "game",
       "functions": [
