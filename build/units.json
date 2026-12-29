@@ -2983,6 +2983,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_offhand.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052d5b0",
+          "name": "?UpdateOffhand@MobileActor@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_actor_drowning.cpp",
       "module": "game",
       "functions": [
@@ -4744,6 +4754,10 @@
         {
           "address": "0x004aa280",
           "name": "?SaveRecordSpecific@Spell@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004aa360",
+          "name": "?LoadObjectSpecific@Spell@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x004aa680",
@@ -120559,6 +120573,16 @@
       ]
     },
     {
+      "source": "src/game/magic_source_spell_hit.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00516d90",
+          "name": "?SpellHit@MagicSourceInstance@@QAE_NPAVReference@@H@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/magic_source_projectile_hit.cpp",
       "module": "game",
       "functions": [
@@ -122939,6 +122963,10 @@
         {
           "address": "0x00521670",
           "name": "?SetAnimationController@MobileActor@@QAEXPAVActorAnimationController@@@Z"
+        },
+        {
+          "address": "0x0052c770",
+          "name": "?WearItem@MobileActor@@QAEXPAVBaseObject@@PAVItemData@@_N2@Z"
         },
         {
           "address": "0x0052d070",

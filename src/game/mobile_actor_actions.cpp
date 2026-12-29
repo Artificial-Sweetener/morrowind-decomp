@@ -7,6 +7,7 @@
 #include <game/armor.h>
 #include <game/reference.h>
 #include <game/ui.h>
+#include <game/object_type.h>
 
 void MobileActor::SetAnimationController(ActorAnimationController* pController) {
     if (m_pActorAnimationController) {
@@ -45,64 +46,56 @@ static inline Actor* GetActorOf(Reference* pReference) {
     return (Actor*)pObject;
 }
 
-// NOT MATCHING YET (0x0052c770): 432 bytes against 510. The original keeps
-// the beast-race helmet loop (its flag starts true, so it exits at once, and
-// the body is empty) and so keeps pItem live in edi and the armor slot in
-// ebx; VC6 drops our loop as dead. The original also gives the clothing and
-// armor cases a shared UpdateBipedParts tail and duplicates the weapon call
-// per null test. Tried: pointer and index loops with break, continue and
-// while forms.
 void MobileActor::WearItem(BaseObject* pItem, ItemData* pItemData, bool bAddItem, bool bUpdateGUI) {
     if (!GetActorOf(m_pReference)->m_kInventory.Contains(pItem)) {
         if (!bAddItem) return;
         GetActorOf(m_pReference)->m_kInventory.AddItem(this, pItem, 1, false, 0);
     }
     if (m_cActorType == ACTOR_TYPE_PLAYER) {
-        if (!(GetFlagBit31(this))) {
+        if (!GetFlagBit31(this)) {
             UI_EquipInventoryItemToPlayer(pItem, pItemData);
-            UpdateOffhand();
-            return;
+        } else {
+            ActorOf(this)->EquipItem(pItem, pItemData, 0, this);
         }
-        (!m_pReference ? 0 : (Actor*)m_pReference->m_pBaseObject)->EquipItem(pItem, pItemData, 0, this);
-        UpdateOffhand();
-        return;
-    }
-    Actor* pActor = !m_pReference ? 0 : (Actor*)m_pReference->m_pBaseObject;
-    pActor->EquipItem(pItem, pItemData, 0, this);
-    switch (pItem->m_kObjectType.Get()) {
-    case 'TOLC': {
-        signed char cSlot = ((Clothing*)pItem)->m_cSlot;
-        if (cSlot >= 8 && cSlot <= 9) break;
-        if (GetFlagBit31(this)) break;
-        m_pReference->UpdateBipedParts();
-        break;
-    }
-    case 'PAEW':
-        SetReadiedWeapon(GetActorOf(m_pReference)->GetEquippedWeapon());
-        break;
-    case 'OMRA': {
-        int iSlot = ((Armor*)pItem)->m_iSlot;
-        EquipmentStack* pStack = GetActorOf(m_pReference)->GetEquippedArmorBySlot(iSlot);
-        if (iSlot == 0) {
-            bool bDone = true;
-            bool bCoversHead = false;
-            if ((GetActorOf(m_pReference)->GetRace()->m_uiFlags >> 1) & 1) {
-                WearablePart* pPart = ((Armor*)pItem)->m_akParts;
-                for (int i = 0; i < 7; i++, pPart++) {
-                    if (bDone) break;
-                    if (pPart->m_cPart == 0) bCoversHead = true;
+    } else {
+        ActorOf(this)->EquipItem(pItem, pItemData, 0, this);
+        switch (pItem->m_kObjectType.Get()) {
+        case OBJECT_TYPE_CLOTHING: {
+            signed char cSlot = ((Clothing*)pItem)->m_cSlot;
+            if (cSlot >= 8 && cSlot <= 9) break;
+            if (!GetFlagBit31(this)) m_pReference->UpdateBipedParts();
+            break;
+        }
+        case OBJECT_TYPE_WEAPON:
+            SetReadiedWeapon(ActorOf(this)->GetEquippedWeapon());
+            break;
+        case OBJECT_TYPE_ARMOR: {
+            int iSlot = ((Armor*)pItem)->m_iSlot;
+            EquipmentStack* pStack = ActorOf(this)->GetEquippedArmorBySlot(iSlot);
+            switch (iSlot) {
+            case ARMOR_SLOT_HELMET: {
+                // The original starts with the update enabled, so even a beast race
+                // exits the loop before checking the first part.
+                bool bUpdate = true;
+                bool bBeast = (ActorOf(this)->GetRace()->m_uiFlags >> 1) & 1;
+                if (bBeast) {
+                    for (int i = 0; i < 7 && !bUpdate; i++) {
+                        if (((Armor*)pItem)->m_akParts[i].m_cPart == 0) bUpdate = false;
+                    }
                 }
+                if (bUpdate && !GetFlagBit31(this)) m_pReference->UpdateBipedParts();
+                break;
+            }
+            case ARMOR_SLOT_SHIELD:
+                m_pReadiedShield = pStack;
+                break;
+            default:
+                if (!GetFlagBit31(this)) m_pReference->UpdateBipedParts();
+                break;
             }
             break;
         }
-        if (iSlot == 8) {
-            m_pReadiedShield = pStack;
-            break;
         }
-        if (GetFlagBit31(this)) break;
-        m_pReference->UpdateBipedParts();
-        break;
-    }
     }
     UpdateOffhand();
 }
