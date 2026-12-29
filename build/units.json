@@ -120751,6 +120751,20 @@
       ]
     },
     {
+      "source": "src/game/menu_dialog_session.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005bf7c0",
+          "name": "?UI_DialogueByeClick@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x005c0410",
+          "name": "?UI_DialogueAnswerClick@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_dialog_services.cpp",
       "module": "game",
       "functions": [
