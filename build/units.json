@@ -123551,6 +123551,20 @@
       ]
     },
     {
+      "source": "src/game/combat_session_actions.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005373b0",
+          "name": "?ChooseAttackDirection@CombatSession@@QAEHXZ"
+        },
+        {
+          "address": "0x00539410",
+          "name": "?RecheckAction@CombatSession@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_items.cpp",
       "module": "game",
       "functions": [

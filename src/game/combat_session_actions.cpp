@@ -5,17 +5,15 @@
 #include <game/util.h>
 #include <game/weapon.h>
 
-// NOT MATCHING YET (0x005373b0): 284 bytes against 282; the order of the array
-// zeroing and the roll's register differ. Tried: several array initialisers.
-int CombatSession::ChooseAttackDirection() {
+int CombatSession::ChooseAttackDirection() {   // 0x005373b0
     int iRoll = TES3_Rand(0) % 100;
     EquipmentStack* pStack = m_pActor->m_pReadiedWeapon;
     if (!pStack) {
         if (iRoll < 33) return 1;
         return iRoll < 66 ? 2 : 3;
     }
-    int aiDirection[3] = {0};
     int aiDamage[3] = {0};
+    int aiDirection[3] = {0};
     aiDirection[0] = 1;
     aiDirection[1] = 3;
     aiDirection[2] = 2;
@@ -27,12 +25,12 @@ int CombatSession::ChooseAttackDirection() {
     for (int i = 0; i < 3; ++i) {
         for (int j = i + 1; j < 3; ++j) {
             if (aiDamage[i] > aiDamage[j]) {
-                int iDamage = aiDamage[i];
-                aiDamage[i] = aiDamage[j];
-                aiDamage[j] = iDamage;
-                int iDirection = aiDirection[i];
-                aiDirection[i] = aiDirection[j];
-                aiDirection[j] = iDirection;
+                int iDamage = aiDamage[j];
+                aiDamage[j] = aiDamage[i];
+                aiDamage[i] = iDamage;
+                int iDirection = aiDirection[j];
+                aiDirection[j] = aiDirection[i];
+                aiDirection[i] = iDirection;
             }
         }
     }
@@ -41,10 +39,7 @@ int CombatSession::ChooseAttackDirection() {
     return aiDirection[2];
 }
 
-// NOT MATCHING YET (0x00539410): right size; esi and edi are swapped (this and
-// pWeapon) all through. Getters for the fields, the order of the cases, other
-// forms of the loop and swapped lines and operands do not change that.
-void CombatSession::RecheckAction() {
+void CombatSession::RecheckAction() {   // 0x00539410
     if (!m_iSelectedAction) return;
     EquipmentStack* pWeapon = m_pActor->m_pReadiedWeapon;
     switch (m_iSelectedAction) {
@@ -64,7 +59,7 @@ void CombatSession::RecheckAction() {
         MobileActor* pTarget = m_pActor->m_kActionData.m_pTarget;
         if (pTarget && pTarget->IsUnderwater(64.0f)) m_iSelectedAction = COMBAT_ACTION_UNDECIDED;
     }
-    case 6:
+    case COMBAT_ACTION_SUMMON:
         if (m_pActor->m_kActiveMagicEffects.m_uiCount) {
             ActiveMagicEffect kEffect;
             kEffect.Reset();
@@ -77,12 +72,15 @@ void CombatSession::RecheckAction() {
                 }
             }
         }
-    case 4:
-    case 8:
-        if (m_pActor->m_kMagicka.GetCurrent() == 0.0f || !m_pBestSpell) m_iSelectedAction = COMBAT_ACTION_UNDECIDED;
+    case COMBAT_ACTION_CAST_ON_TOUCH:
+    case COMBAT_ACTION_CAST_ON_SELF:
+        // Two tests with an assignment each: joined with ||, this and pWeapon
+        // swap registers through the whole function.
+        if (m_pActor->m_kMagicka.GetCurrent() == 0.0f) m_iSelectedAction = COMBAT_ACTION_UNDECIDED;
+        else if (!m_pBestSpell) m_iSelectedAction = COMBAT_ACTION_UNDECIDED;
         break;
-    case 9:
-    case 10:
+    case COMBAT_ACTION_USE_POTION:
+    case COMBAT_ACTION_USE_ENCHANTED_ITEM:
         m_iSelectedAction = COMBAT_ACTION_UNDECIDED;
         break;
     }
