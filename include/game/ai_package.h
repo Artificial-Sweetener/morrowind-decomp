@@ -158,6 +158,7 @@ public:
     AIPackageFollow();                                          // 0x00535420
     virtual ~AIPackageFollow();                                 // 0x00535540
     virtual void Update();                                      // 0x04: 0x00536030
+    virtual bool WalkToTarget();                                // 0x08: 0x00535b30
     void ChooseDestination();                                   // 0x00535a20: working name
     void SetTargetFromObjectIfActive(PhysicalObject* pObject); // 0x005356e0: working name
     void SetStayPoint(const NiPoint3* pPoint);                  // 0x00535790: working name

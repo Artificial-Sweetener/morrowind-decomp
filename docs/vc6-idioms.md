@@ -3029,3 +3029,11 @@ everywhere, so look at the structure with registers and slots masked first.
 - **`tes3_file.h`, `debug.h` and `game_setting_ids.h` are as sensitive as `data_handler.h`**: two
   or three new names in them changed `BodyPart::CreateNode` and `SpellEffectOpen`. Names that one
   file needs are declared in that file.
+- **The same member's address loaded twice** (`lea eax,[esi+24h]` for one call, `lea edi,[esi+24h]`
+  for later ones, with a register free in between) means the first use does not come before the
+  later ones on every path. `if (m_bMoving && Turn(&m_kTarget)) { ... } if (m_bMoving) { ... }`
+  gives that. With the second `if` inside the first, VC6 keeps one address for all of them, and
+  the jumps look the same either way (`AIPackageFollow::WalkToTarget`).
+- **`mov bl,1; test bl,bl`** is an inline helper with a result variable of its own, assigned to
+  the caller's flag. Set directly in the caller, the flag's test is jumped over
+  (`AIPackageFollow::WalkToTarget`).
