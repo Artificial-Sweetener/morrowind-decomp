@@ -71,10 +71,6 @@ struct OldSpellData {
 };
 
 // Reads the current layouts and two older ones.
-// NOT MATCHING YET (0x004aa360): the original keeps the effect index in edi and
-// zero in ebx, so the 268-byte branch spills the index (788 bytes vs 768).
-// Tried: field-by-field and pointer forms of the conversion loop, reusing the
-// index as its counter, declaration order, index type, and five loop shapes.
 bool Spell::LoadObjectSpecific(TES3File* pFile) {
     if (pFile->GetFirstSubrecord() != 'LEPS') return false;
     m_uiObjectFlags = pFile->m_kCurrentFormHeader.m_uiFlags;
@@ -95,15 +91,23 @@ bool Spell::LoadObjectSpecific(TES3File* pFile) {
                 if (pFile->m_kCurrentChunkHeader.m_uiSize == 32) {
                     OldEffect kOld;
                     pFile->ReadChunkData(&kOld, 32);
-                    m_akEffects[iEffect].Set(kOld);
-                    iEffect++;
+                    m_akEffects[iEffect].m_sEffectID = kOld.m_iEffectID;
+                    m_akEffects[iEffect].m_cSkillID = kOld.m_iSkillID;
+                    m_akEffects[iEffect].m_cAttributeID = kOld.m_iAttributeID;
+                    m_akEffects[iEffect].m_cRangeType = kOld.m_iRangeType;
+                    m_akEffects[iEffect].m_iRadius = kOld.m_iRadius;
+                    m_akEffects[iEffect].m_iDuration = kOld.m_iDuration;
+                    // A reference for the magnitude pair keeps both stores on the same base.
+                    Effect& kEffect = m_akEffects[iEffect];
+                    kEffect.m_iMagnitudeMin = kOld.m_iMagnitudeMin;
+                    kEffect.m_iMagnitudeMax = kOld.m_iMagnitudeMax;
                 } else if (pFile->m_kCurrentChunkHeader.m_uiSize == sizeof(Effect)) {
                     pFile->ReadChunkData(&m_akEffects[iEffect], pFile->m_kCurrentChunkHeader.m_uiSize);
-                    iEffect++;
                 } else {
                     ReportWarning("Unrecognized data format ENAM_ID in spellmaking '%s'.", GetObjectID());
-                    iEffect++;
                 }
+                // Even an unrecognized ENAM consumes a slot.
+                iEffect++;
             }
             break;
         case 'TDPS':
@@ -112,7 +116,19 @@ bool Spell::LoadObjectSpecific(TES3File* pFile) {
                 pFile->ReadChunkData(&kData, 268);
                 m_cCastType = kData.m_iCastType;
                 m_usMagickaCost = kData.m_iCost;
-                for (int i = 0; i < 8; i++) m_akEffects[i].Set(kData.m_akEffects[i]);
+                // Index from the end so VC6 walks the source in eax and the destination
+                // in ecx. Both arrays are still copied from slot 0 through slot 7.
+                Effect* pEnd = m_akEffects + 8;
+                for (int i = 0; i < 8; i++) {
+                    pEnd[i - 8].m_sEffectID = kData.m_akEffects[i].m_iEffectID;
+                    pEnd[i - 8].m_cSkillID = kData.m_akEffects[i].m_iSkillID;
+                    pEnd[i - 8].m_cAttributeID = kData.m_akEffects[i].m_iAttributeID;
+                    pEnd[i - 8].m_cRangeType = kData.m_akEffects[i].m_iRangeType;
+                    pEnd[i - 8].m_iRadius = kData.m_akEffects[i].m_iRadius;
+                    pEnd[i - 8].m_iDuration = kData.m_akEffects[i].m_iDuration;
+                    pEnd[i - 8].m_iMagnitudeMin = kData.m_akEffects[i].m_iMagnitudeMin;
+                    pEnd[i - 8].m_iMagnitudeMax = kData.m_akEffects[i].m_iMagnitudeMax;
+                }
                 m_usSpellFlags = kData.m_iFlags;
             } else if (pFile->m_kCurrentChunkHeader.m_uiSize == 12) {
                 int aiData[3];

@@ -4746,6 +4746,10 @@
           "name": "?SaveRecordSpecific@Spell@@UAE_NPAVTES3File@@@Z"
         },
         {
+          "address": "0x004aa360",
+          "name": "?LoadObjectSpecific@Spell@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004aa680",
           "name": "?CalculateAutoCost@Spell@@QAEXH@Z"
         },
