@@ -18,9 +18,9 @@ bool Landscape::GetHeightAtPosition(const NiPoint3* pPoint, float* pfHeight) {  
     return GetHeightAt(&kPoint, pfHeight);
 }
 
-void Landscape::BlendTextureAtPosition(const NiPoint3* pPoint, int iUnknown) {   // 0x004cd420
+void Landscape::BlendTextureAtPosition(const NiPoint3* pPoint, Landscape** ppNeighbours) {   // 0x004cd420
     LandPoint kPoint;
-    if (FindPoint(&kPoint, pPoint, false)) BlendTextureAt(&kPoint, iUnknown);
+    if (FindPoint(&kPoint, pPoint, false)) BlendTextureAt(&kPoint, ppNeighbours);
 }
 
 LandTexture* Landscape::GetTextureAt(const LandPoint* pPoint) {   // 0x004ccfb0

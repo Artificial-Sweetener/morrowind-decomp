@@ -100,14 +100,36 @@ struct LandPoint {
 };
 MW_ASSERT_SIZE(LandPoint, 0x50);
 
+// Bits of Landscape::m_uiDataFlags. The first three are saved.
+enum LandDataFlag {
+    LAND_HAS_HEIGHTS = 1,              // and normals, and the heights for the world map
+    LAND_HAS_COLORS = 2,
+    LAND_HAS_TEXTURES = 4,
+    LAND_HAS_SHAPES = 8,               // made for the scene
+    LAND_SAVED_FLAGS = 0xFFFFFC07
+};
+
+// The land of an exterior cell. Working names, except where MWSE is noted.
 class Landscape : public BaseObject {
 public:
     Landscape();                                              // 0x004c9ff0
+    virtual ~Landscape();                                     // 0x004ca1a0
+    // The cell's position and the textures; LoadSquares reads the rest.
+    virtual bool LoadObjectSpecific(TES3File* pFile);         // 0x004cac10
+    virtual bool SaveRecordSpecific(TES3File* pFile);         // 0x004cb5e0
+    // Reads the squares from the record into arrays of a whole cell; false if
+    // the file cannot be read.
+    bool LoadSquares(Short3** ppVertices, SignedByte3** ppNormals, PackedColor** ppColors);   // 0x004caf40
+    bool HasData();                                           // 0x004cbba0: whether the record held any land
+    bool HasShapes() { return (m_uiDataFlags >> 3) & 1; }     // 0x004cbbc0 out of line
     void ShowBorders(unsigned char ucShow);        // 0x004ce0e0: working name; shows or hides the borders
     // Takes the eight neighbouring landscapes: 0 x-1/y+1, 1 y+1, 2 x+1/y+1,
     // 3 x-1, 4 x+1, 5 x-1/y-1, 6 y-1, 7 x+1/y-1 (0 where there is none).
     // Working name.
     void SetNeighbours(Landscape** ppNeighbours);   // 0x004cbf10
+    // Gives every shape its texture and blending again, within this cell only.
+    // Working name.
+    void RefreshTextures(int iUnused);              // 0x004cc490
     // The land's height at a point of this cell; false outside it. Working name.
     bool GetHeightAtPosition(const NiPoint3* pPoint, float* pfHeight);   // 0x004cd060
     // The land's normal at a point of this cell. Working name.
@@ -121,10 +143,10 @@ public:
     bool GetHeightAt(const LandPoint* pPoint, float* pfHeight);   // 0x004cd0a0: working name
     // The texture there; null for none, or one that is deleted. Working name.
     LandTexture* GetTextureAt(const LandPoint* pPoint);           // 0x004ccfb0
-    // Sets up the texture coordinates and the blending with the textures of the
-    // neighbours. Working names.
-    void BlendTextureAtPosition(const NiPoint3* pPoint, int iUnknown);   // 0x004cd420
-    void BlendTextureAt(const LandPoint* pPoint, int iUnknown);          // 0x004cd460
+    // Blends the texture of a shape with those next to it. ppNeighbours is as for
+    // SetNeighbours, or null to look them up. Working names.
+    void BlendTextureAtPosition(const NiPoint3* pPoint, Landscape** ppNeighbours);   // 0x004cd420
+    void BlendTextureAt(const LandPoint* pPoint, Landscape** ppNeighbours);        // 0x004cd460
     // A vertex of one of the 4x4 squares, 17x17 each. Working name.
     void GetVertex(int iSquare, int iVertex, NiPoint3* pVertex);   // 0x004ca9e0
     void GetVertexNormal(int iSquare, int iVertex, NiPoint3* pNormal);   // 0x004caaf0: working name
