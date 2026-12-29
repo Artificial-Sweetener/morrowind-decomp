@@ -1,15 +1,12 @@
 // Reading a script's record: its header, code, names and saved variables.
 #include <stdlib.h>
+#include <string.h>
 #include <game/debug.h>
 #include <game/script.h>
 #include <game/tes3_file.h>
 #include <game/world_controller.h>
 
-// NOT MATCHING YET (0x004ff700): 665 bytes against 679. The original keeps
-// calloc's import in ebx and bReset on the stack; ours holds a zero in ebx.
-// Tried: for/while/do-while loops, memset, a constructor and assignments for the
-// counts (memset drops the zero register but bReset then takes ebx), the order
-// of the declarations, and separate bodies for the paired tags.
+// 0x004ff700
 bool Script::LoadObjectSpecific(TES3File* pFile) {
     bool bReset = true;
     if (pFile->GetFirstSubrecord() != 'TPCS') return false;
@@ -23,18 +20,21 @@ bool Script::LoadObjectSpecific(TES3File* pFile) {
             break;
         case 'RVCA':
         case 'RVCS':
-            m_pcVarNames = (char*)calloc(1, pFile->m_kCurrentChunkHeader.m_uiSize);
+            m_pcVarNames = (char*)calloc(1, pFile->GetChunkSize());
             pFile->ReadChunkData(m_pcVarNames, 0);
             break;
         case 'TDCA':
         case 'TDCS':
-            m_pucMachineCode = (unsigned char*)calloc(1, pFile->m_kCurrentChunkHeader.m_uiSize);
+            m_pucMachineCode = (unsigned char*)calloc(1, pFile->GetChunkSize());
             pFile->ReadChunkData(m_pucMachineCode, 0);
             break;
         case 'SCLS': {
-            unsigned int auiCounts[3] = { 0, 0, 0 };
             bReset = false;
-            unsigned int uiSize = pFile->m_kCurrentChunkHeader.m_uiSize;
+            unsigned int auiCounts[3];
+            memset(auiCounts, 0, sizeof(auiCounts));
+            unsigned int uiSize = pFile->GetChunkSize();
+            // A separate validity flag keeps the three-count path first in VC6.
+            bool bValidCounts = true;
             if (uiSize == sizeof(auiCounts)) {
                 pFile->ReadChunkData(auiCounts, 0);
             } else if (uiSize == sizeof(unsigned int) * 4) {
@@ -45,8 +45,9 @@ bool Script::LoadObjectSpecific(TES3File* pFile) {
                 auiCounts[2] = auiOld[2];
             } else {
                 ReportWarning("Invalid local count data found in script '%s'.", m_kHeader.m_szName);
-                break;
+                bValidCounts = false;
             }
+            if (!bValidCounts) break;
             if (auiCounts[0] != m_kHeader.m_uiShortCount || auiCounts[1] != m_kHeader.m_uiLongCount
                 || auiCounts[2] != m_kHeader.m_uiFloatCount) {
                 if (auiCounts[0] > m_kHeader.m_uiShortCount || auiCounts[1] > m_kHeader.m_uiLongCount
