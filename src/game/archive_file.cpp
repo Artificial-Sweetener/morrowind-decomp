@@ -4,7 +4,7 @@
 #include <stdio.h>
 
 int TES3ArchiveFile::Read(void* pBuffer, unsigned int uiSize) {   // 0x00494250
-    m_pLock->Enter(m_pArchive->m_acName);
+    m_pLock->Enter(m_pArchive->m_acPath);
     if (m_pArchive->GetPosition() != m_iStart + m_iPosition) m_pArchive->Seek(m_iStart + m_iPosition, SEEK_SET);
     int iRead = m_pArchive->Read(pBuffer, uiSize);
     m_iPosition += iRead;

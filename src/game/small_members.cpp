@@ -212,19 +212,6 @@ void OwningList::DeleteAll() {
     }
 }
 
-struct OwnedObject { ~OwnedObject(); };         // 0x004934a0
-
-extern OwnedObject* g_pOwnedObject;             // 0x007c9f74
-extern void (*g_pfnOwnedObjectHandler)();       // 0x007c29e4
-void DefaultOwnedObjectHandler();               // 0x00693f80
-
-void DeleteOwnedObject() {                      // 0x0047a7e0
-    if (g_pOwnedObject) {
-        delete g_pOwnedObject;
-    }
-    g_pfnOwnedObjectHandler = DefaultOwnedObjectHandler;
-}
-
 struct Attachable;
 struct Target;
 void __cdecl FinishAttach(Target* pTarget);     // 0x0047c180
