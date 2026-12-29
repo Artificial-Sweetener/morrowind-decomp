@@ -3187,3 +3187,10 @@ everywhere, so look at the structure with registers and slots masked first.
   `data_handler.h` do.
 - **Take the names of settings from the table in the game**, not from what a number seems to mean:
   0x2D4 to 0x2D6 are `sXStrafe`, `sStrafe` and `sTurn`.
+- **An unsigned byte used as an array index** can need two separate conversions.
+  `AnimationData::UpdateGroupSound` compares the initial group as a byte, then
+  converts it to an unsigned index. Later iterations fetch the next group directly.
+  That leaves the key index in EBX at the end of the loop and avoids an extra stack slot.
+- **A getter for the data manager** can change the argument order of a series of
+  calls. Using `GetNonDynamicData()` throughout the creature sound selection shares
+  the load of the base object and the call to `GetCreatureSound`.

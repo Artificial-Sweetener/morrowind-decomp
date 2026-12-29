@@ -128061,6 +128061,16 @@
           "name": "?OnDeath@MobileActor@@UAEXXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/animation_data_sound.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0046f4e0",
+          "name": "?UpdateGroupSound@AnimationData@@QAEXPAVReference@@_NH@Z"
+        }
+      ]
     }
   ]
 }
