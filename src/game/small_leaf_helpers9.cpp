@@ -82,18 +82,6 @@ void TripleOut::Get(int* piA, int* piB, int* piC) {
     *piC = m_iC;
 }
 
-struct ChainNode {
-    char m_pad00[0x20];
-    ChainNode* m_pNext;                         // +0x20
-    void Append(ChainNode* pNode);              // 0x004928c0
-};
-
-void ChainNode::Append(ChainNode* pNode) {
-    ChainNode* pLast = this;
-    while (pLast->m_pNext) pLast = pLast->m_pNext;
-    pLast->m_pNext = pNode;
-}
-
 struct IntTable88 {
     int m_aiData[1];                            // +0x00
     int GetEntry(int iIndex);                   // 0x004068e0
