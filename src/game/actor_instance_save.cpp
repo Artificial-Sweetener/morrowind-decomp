@@ -10,8 +10,7 @@
 #include <game/tes3_file.h>
 #include <game/world_controller.h>
 
-// Sorts the stacks of an inventory by name. Working name.
-void SortItemStacks(IteratedList* pStacks);   // 0x005dfc40
+void UI_SortItemStacksByName(IteratedList* pStacks);   // 0x005dfc40
 
 // The NPDT subrecord of an NPC instance.
 struct NPCInstanceData {
@@ -72,7 +71,7 @@ bool NPCInstance::SaveRecordSpecific(TES3File* pFile) {
         }
         if (bValid) SaveAIPackage((AIPackageConfig*)m_pAIData, pFile);
     }
-    if (g_pWorldController->GetMobilePlayer()->GetNPCInstance() == this) SortItemStacks(&m_kInventory.m_kItemStacks);
+    if (g_pWorldController->GetMobilePlayer()->GetNPCInstance() == this) UI_SortItemStacksByName(&m_kInventory.m_kItemStacks);
     m_kInventory.Save(pFile, 1);
     SaveWornList(pFile);
     pFile->EndRecord();
