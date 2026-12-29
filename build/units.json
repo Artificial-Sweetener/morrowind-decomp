@@ -124113,6 +124113,16 @@
       ]
     },
     {
+      "source": "src/game/animation_select_group.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053f2d0",
+          "name": "?SelectActorAnimation@ActorAnimationController@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/animation_attack_release.cpp",
       "module": "game",
       "functions": [

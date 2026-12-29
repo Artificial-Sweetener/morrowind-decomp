@@ -3062,3 +3062,12 @@ everywhere, so look at the structure with registers and slots masked first.
   memory (`LoadActiveFiles`, `LoadGameInGame`).
 - **A float copied with `fld`/`fstp` instead of an integer register** has a float local or an
   inline setter in between (`fHoursRemaining` in `WriteRecords`, `SetEntry` for a matrix).
+
+## Lessons from the choice of an actor's group (`SelectActorAnimation`, 0x0053f2d0)
+
+- **`xor ebx,ebx; mov bl,[n]; add bl,43h; push ebx`, with bl stored after the call**, is a sum passed
+  to an `unsigned char` parameter and written out again for the assignment:
+  `if (Has(iWeapon + 0x43)) m_ucGroup = iWeapon + 0x43;`. An `unsigned char` local for the sum
+  goes through a stack slot of its own, and an `int` local is masked with `and`.
+- **`mov [n],eax` for a value of which only the low byte is read** (`mov bl,[n]`) is an `int`
+  local. An `unsigned char` one is stored as a byte, `mov [n+3],al`.
