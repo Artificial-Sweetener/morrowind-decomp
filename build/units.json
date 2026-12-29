@@ -121207,6 +121207,102 @@
       ]
     },
     {
+      "source": "src/game/landscape_default_squares.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004cbc50",
+          "name": "?CreateDefaultSquares@@YAXPAPAUShort3@@PAPAUSignedByte3@@PAPAUPackedColor@@@Z"
+        },
+        {
+          "address": "0x004cbdf0",
+          "name": "?ResetSquares@@YAXPAPAUShort3@@PAPAUSignedByte3@@PAPAUPackedColor@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/landscape_find_point.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004cc750",
+          "name": "?FindPoint@Landscape@@QAE_NPAULandPoint@@PBVNiPoint3@@_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/landscape_height_at.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004cd0a0",
+          "name": "?GetHeightAt@Landscape@@QAE_NPBULandPoint@@PAM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/landscape_pack.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ce6d0",
+          "name": "?PackByteVector@@YA?AUSignedByte3@@UVector3@@@Z"
+        },
+        {
+          "address": "0x004ce760",
+          "name": "?PackShortVector@@YA?AUShort3@@UVector3@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/landscape_scene_node.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004cb4d0",
+          "name": "?ReleaseSceneNode@Landscape@@QAE_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/landscape_vertex.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ca9e0",
+          "name": "?GetVertex@Landscape@@QAEXHHPAVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x004caaf0",
+          "name": "?GetVertexNormal@Landscape@@QAEXHHPAVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/landscape_world_map.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ce800",
+          "name": "?DrawOnWorldMap@Landscape@@QAEXPBCPAEI@Z"
+        },
+        {
+          "address": "0x004cebe0",
+          "name": "?DrawWorldMap@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/landscape_world_map_load.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004cead0",
+          "name": "?LoadWorldMapHeights@Landscape@@QAE_NPAE@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/combat_session_weigh.cpp",
       "module": "game",
       "functions": [

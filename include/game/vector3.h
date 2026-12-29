@@ -65,6 +65,9 @@ struct Short3 {
     short z;
 };
 
+// Working names. The short components are rounded, the byte ones scaled by 127.
+Short3 PackShortVector(Vector3 kVector);                        // 0x004ce760
+SignedByte3 PackByteVector(Vector3 kVector);                    // 0x004ce6d0
 // Unpacks components scaled by 1/127 (working name).
 void UnpackByteVector(Vector3* pResult, SignedByte3 kPacked);    // 0x004ce680
 

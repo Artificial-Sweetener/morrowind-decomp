@@ -8,19 +8,19 @@
 
 NiTriShape* Landscape::GetShapeAtPosition(const NiPoint3* pPoint) {   // 0x004cd000
     LandPoint kPoint;
-    if (!FindPoint(&kPoint, pPoint, 0)) return 0;
+    if (!FindPoint(&kPoint, pPoint, false)) return 0;
     return (NiTriShape*)NODE_CHILDREN(m_apSquareNodes[kPoint.m_iSquare])->GetAt(kPoint.m_iShape);
 }
 
 bool Landscape::GetHeightAtPosition(const NiPoint3* pPoint, float* pfHeight) {   // 0x004cd060
     LandPoint kPoint;
-    if (!FindPoint(&kPoint, pPoint, 0)) return false;
+    if (!FindPoint(&kPoint, pPoint, false)) return false;
     return GetHeightAt(&kPoint, pfHeight);
 }
 
 void Landscape::BlendTextureAtPosition(const NiPoint3* pPoint, int iUnknown) {   // 0x004cd420
     LandPoint kPoint;
-    if (FindPoint(&kPoint, pPoint, 0)) BlendTextureAt(&kPoint, iUnknown);
+    if (FindPoint(&kPoint, pPoint, false)) BlendTextureAt(&kPoint, iUnknown);
 }
 
 LandTexture* Landscape::GetTextureAt(const LandPoint* pPoint) {   // 0x004ccfb0
