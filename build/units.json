@@ -119003,6 +119003,14 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00499170",
+          "name": "?RemoveItemData@Inventory@@QAEXPAVMobileActor@@PAVBaseObject@@PAVItemData@@@Z"
+        },
+        {
+          "address": "0x00499370",
+          "name": "?RemoveItem@Inventory@@QAEPAVItemData@@PAVMobileActor@@PAVBaseObject@@I@Z"
+        },
+        {
           "address": "0x00499550",
           "name": "?RemoveItemCount@Inventory@@QAEHPAVMobileActor@@PAVBaseObject@@PAVItemData@@H_N@Z"
         }
