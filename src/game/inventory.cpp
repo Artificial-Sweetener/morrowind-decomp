@@ -3,9 +3,12 @@
 #include <string.h>
 #include <game/actor.h>
 #include <game/apparatus.h>
+#include <game/faction.h>
 #include <game/item_data.h>
 #include <game/misc_item.h>
 #include <game/reference.h>
+#include <game/script.h>
+#include <game/string_buffer.h>
 #include <game/tes3_file.h>
 #include <game/weapon.h>
 
@@ -138,6 +141,67 @@ bool IsSoulGem(BaseObject* pObject) {
         }
     }
     return false;
+}
+
+// Fixed-size chunk of an item in a container or on an actor (NPCO).
+struct SavedItem {
+    int m_iCount;                      // +0x00
+    char m_szID[32];                   // +0x04
+};
+MW_ASSERT_SIZE(SavedItem, 0x24);
+
+// Deleted objects are left out. A record's own items have no item data to save.
+void Inventory::Save(TES3File* pFile, bool bSaveItemData) {
+    for (IteratedList::Node* p = m_kItemStacks.GetFirst(); p; p = m_kItemStacks.GetNext()) {
+        ItemStack* pStack = (ItemStack*)p->m_pData;
+        bool bDeleted = (pStack->m_pObject->m_uiObjectFlags >> 5) & 1;
+        if (bDeleted) continue;
+        SavedItem kItem;
+        kItem.m_iCount = pStack->m_iCount;
+        memset(kItem.m_szID, 0, sizeof(kItem.m_szID));
+        strcpy(kItem.m_szID, pStack->m_pObject->GetObjectID());
+        pFile->WriteChunkData('OCPN', &kItem, sizeof(kItem));
+        if (!pStack->m_pVariables || !bSaveItemData) continue;
+        unsigned int uiCount = pStack->m_pVariables->m_uiSize;
+        for (unsigned int i = 0; i < uiCount; i++) {
+            ItemData* pItemData = pStack->m_pVariables->m_pData[i];
+            if (!pItemData) continue;
+            pFile->WriteChunkData('XDIX', &i, 4);
+            if (pItemData->m_pOwner) {
+                if (((BaseObject*)pItemData->m_pOwner)->m_kObjectType.Get() == '_CPN') {
+                    pFile->WriteChunkData('CPNX', ((BaseObject*)pItemData->m_pOwner)->GetObjectID(),
+                        strlen(((BaseObject*)pItemData->m_pOwner)->GetObjectID()) + 1);
+                    if (pItemData->m_pRequirement) {
+                        pFile->WriteChunkData('BLGX', ((BaseObject*)pItemData->m_pRequirement)->GetObjectID(),
+                            strlen(((BaseObject*)pItemData->m_pRequirement)->GetObjectID()) + 1);
+                    }
+                } else {
+                    pFile->WriteChunkData('CAFX', ((Faction*)pItemData->m_pOwner)->m_acObjectID,
+                        strlen(((Faction*)pItemData->m_pOwner)->m_acObjectID) + 1);
+                    pFile->WriteChunkData('KNRX', &pItemData->m_pRequirement, 4);
+                }
+            }
+            if (pItemData->m_pScript) {
+                pFile->WriteChunkData('IRCS', ((Script*)pItemData->m_pScript)->GetObjectID(),
+                    strlen(((Script*)pItemData->m_pScript)->GetObjectID()) + 1);
+                if (pItemData->m_pVariables) {
+                    pItemData->m_pVariables->Save(pFile, &((Script*)pItemData->m_pScript)->m_kHeader);
+                }
+            }
+            if (pItemData->m_iSoul != (int)0xBF800000) {   // -1.0f: neither charge nor soul
+                if (pStack->m_pObject->m_kObjectType.Get() == 'CSIM' && IsSoulGem(pStack->m_pObject)) {
+                    if (pItemData->m_iSoul) {
+                        char* pcBuffer = g_kThreadSafeStringBuffer.Get();
+                        strcpy(pcBuffer, ((BaseObject*)pItemData->m_iSoul)->GetObjectID());
+                        pFile->WriteChunkData('LOSX', pcBuffer, strlen(pcBuffer) + 1);
+                    }
+                } else if (pStack->m_pObject->GetEnchantment() && pItemData->m_fCharge >= 0.0) {
+                    pFile->WriteChunkData('GHCX', &pItemData->m_fCharge, 4);
+                }
+            }
+            pFile->WriteChunkData('TLHX', &pItemData->m_iCondition, 4);
+        }
+    }
 }
 
 int Inventory::CountSoulGems() {

@@ -221,7 +221,7 @@ public:
     Apparatus* FindBestApparatus(int iType);         // 0x0049b770
     float CalculateContainedWeight();                // 0x0049a080
     void CopyFrom(const Inventory* pFrom);           // 0x0049a000: working name
-    bool Save(TES3File* pFile, int iUnused);         // 0x004998e0: working name
+    void Save(TES3File* pFile, bool bSaveItemData);  // 0x004998e0: working name
     ItemStack* FindItemStack(BaseObject* pObject);   // 0x0049a6c0
     // Replaces every leveled item stack with items picked from the list.
     void ResolveLeveledLists(MobileActor* pMobile);   // 0x0049a190

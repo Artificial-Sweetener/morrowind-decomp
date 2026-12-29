@@ -2101,6 +2101,10 @@
           "name": "?GetItemData@Inventory@@QAEPAVItemData@@PAVBaseObject@@H@Z"
         },
         {
+          "address": "0x004998e0",
+          "name": "?Save@Inventory@@QAEXPAVTES3File@@_N@Z"
+        },
+        {
           "address": "0x0049a000",
           "name": "?CopyFrom@Inventory@@QAEXPBV1@@Z"
         },
