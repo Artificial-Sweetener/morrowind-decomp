@@ -7,6 +7,7 @@ enum ObjectType {
     OBJECT_TYPE_ACTIVATOR = 0x49544341,                 // ACTI
     OBJECT_TYPE_ALCHEMY = 0x48434C41,                   // ALCH
     OBJECT_TYPE_AMMO = 0x4F4D4D41,                      // AMMO
+    OBJECT_TYPE_ANIMATION_GROUP = 0x47494E41,           // ANIG
     OBJECT_TYPE_APPARATUS = 0x41505041,                 // APPA
     OBJECT_TYPE_ARMOR = 0x4F4D5241,                     // ARMO
     OBJECT_TYPE_BODY_PART = 0x59444F42,                 // BODY

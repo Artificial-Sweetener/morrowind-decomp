@@ -3109,3 +3109,14 @@ everywhere, so look at the structure with registers and slots masked first.
   `c ? (a + 0x20) << s : a << s`.
 - **A name getter that can return null** (`m_pcNames ? m_pcNames + offset : 0`) leaves a second null
   test after inlining (`TES3Archive::GetFileName`).
+- **A destructor with no exception frame although it calls `delete`**: include `<new>`, which
+  declares `operator delete` as `throw()` (`~AnimationGroup`).
+- **Copy a minimum into a variable and correct it** (`kept = old; if (kept > count) kept = count;`):
+  `?:` inside the `memcpy` argument drops the second register (`SetSoundGenCount`).
+- **`mov ecx, len; add ecx, p` before a `strcpy`** comes from `?:` with the whole pointer in both
+  branches (`b ? p + strlen("A") : p + strlen("B")`), not from `p + strlen(b ? "A" : "B")`
+  (`CreateAnimationGroups`).
+- **A helper with a `return f(x, i);` in its loop and a `return f(0, i);` after it** pushes the
+  arguments twice and shares the call; one `f(Find(), i)` joins before the pushes.
+- **The place of a variable on the stack depends on how often it is used**, counted more in loops,
+  not on where it is declared. When only the offsets differ, look for a use too many or too few.

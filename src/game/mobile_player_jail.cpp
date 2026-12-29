@@ -30,7 +30,12 @@ void UI_PassHour(bool bUpdateWeather);            // 0x006350b0
 void UI_DestroyLoadingMenu();                     // 0x005deea0
 extern UI_ID g_idMenuTimePass;                    // 0x007d7448
 
-// Not in game_setting_ids.h: one more name there changes BodyPart::CreateNode.
+// Not in game_setting_ids.h: more names there change BodyPart::CreateNode and
+// SpellEffectOpen.
+static const int GMST_sNotifyMessage40 = 0x225;
+static const int GMST_sNotifyMessage42 = 0x227;
+static const int GMST_sNotifyMessage43 = 0x228;
+static const int GMST_sNotifyMessage44 = 0x229;
 static const int GMST_sInPrisonTitle = 0x243;
 
 // Reference::GetPlacement, which is not inlined here.

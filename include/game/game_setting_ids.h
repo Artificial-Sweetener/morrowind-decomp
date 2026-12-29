@@ -51,10 +51,6 @@ enum GameSettingID {
     GMST_sNotifyMessage25 = 0x216,
     GMST_sNotifyMessage32 = 0x21D,              // "Only soul gems with a soul can be put in the soulgem slot."
     GMST_sNotifyMessage39 = 0x224,
-    GMST_sNotifyMessage40 = 0x225,
-    GMST_sNotifyMessage42 = 0x227,
-    GMST_sNotifyMessage43 = 0x228,
-    GMST_sNotifyMessage44 = 0x229,
     GMST_sNotifyMessage54 = 0x233,
     GMST_sNotifyMessage60 = 0x239,
     GMST_sNotifyMessage61 = 0x23A,
