@@ -273,7 +273,8 @@ void AudioController::SetListenerOrientation(const NiMatrix3& kRotation) {
     if (m_bUnknown001) {
         NiMatrix3 kRot;
         kRot.MakeXRotation(-NI_HALF_PI);
-        NiMatrix3 kM = kRotation * kRot;
+        NiMatrix3 kM;
+        kM = kRotation * kRot;
         m_kListenerFront.x = -kM.GetEntry(1, 0);
         m_bListenerDirty = true;
         m_kListenerFront.y = kM.GetEntry(1, 1);

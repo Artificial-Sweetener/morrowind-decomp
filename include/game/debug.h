@@ -5,6 +5,10 @@
 #define GAME_DEBUG_H
 
 void DebugTrace(...);   // 0x006e9a00
+class Element;
+// A menu that is about to be deleted, and its name. Not a "..." function: the
+// callers clean up the stack once for all their calls.
+void DebugTrace(Element* pMenu, const char* pcName);   // 0x006e9a00
 
 void ReportError(const char* pcFormat, ...);   // reports an error
 
