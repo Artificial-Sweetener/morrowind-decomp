@@ -124113,6 +124113,16 @@
       ]
     },
     {
+      "source": "src/game/animation_swing_states.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005415f0",
+          "name": "?SwingAnimationStateMachine@ActorAnimationController@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/animation_attack_release.cpp",
       "module": "game",
       "functions": [

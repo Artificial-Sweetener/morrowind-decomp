@@ -736,6 +736,7 @@ public:
     // (-1 for no friend), and all of them, except where it is 3. Working names.
     int GetFriendsState224();                                  // 0x00556de0
     void SetFriendsState224(int iState);                       // 0x00556e50
+    void CombatWeaponStrike();                                 // 0x00556f40 (MWSE combatWeaponStrike)
     // Working names. Back to the last good position.
     void StepBack();                                           // 0x005231e0
     void SetGroundCorners(unsigned char ucCorners);            // 0x00526490: ACTOR_CORNER_*
