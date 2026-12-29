@@ -3029,3 +3029,21 @@ everywhere, so look at the structure with registers and slots masked first.
 - **`tes3_file.h`, `debug.h` and `game_setting_ids.h` are as sensitive as `data_handler.h`**: two
   or three new names in them changed `BodyPart::CreateNode` and `SpellEffectOpen`. Names that one
   file needs are declared in that file.
+
+## Lessons from the dialogue conditions
+
+- **A load whose value is never used can be a switch whose cases all do the same.**
+  `switch (p->GetType()) { case 7: ... case 12: delete p; break; default: delete p; }`
+  leaves only `mov eax,[esi]` before one `push esi; call`: the comparisons go when the
+  cases are merged, the load of the type stays. An empty switch, or an `if`/`else` with
+  the same two deletes, does not give it (`DialogueInfo::RemoveCondition`, 0x004aeb60).
+- **Such a switch also keeps the function a call.** It costs inlining budget although it
+  leaves almost no code. When the original calls a small function that yours inlines
+  everywhere, match that function first: its real source is probably bigger.
+- **One call among inlined uses of the same function comes from the nested share.** If the
+  original inlines a lookup everywhere except at one site, and even inlines it again after
+  that, the lookup is called from a helper there and is bigger than its share. Accessors in
+  the lookup (`p->GetNext()`, `p->GetType()`) make it big enough. Which cases use the
+  helper and which spell it out decides the site: `RemoveAllConditionData` (0x004aea20)
+  spells out its last case and calls the lookup in the one before; with a helper in the last
+  case too, `MemberVarsToConditionInfo` (0x004aed30) calls it there.

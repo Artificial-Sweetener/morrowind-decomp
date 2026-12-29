@@ -3579,8 +3579,6 @@
     "_?s_kVisitedCells@?1??FindMarkerFromInterior@NonDynamicData@@QAEPAVReference@@PAVCell@@PAVStatic@@@Z@4VIteratedList@@A": "0x007ca868",
     "_?s_kVisitedCells@?1??FindExteriorExit@NonDynamicData@@QAEPAVCell@@PAV3@PAVNiPoint3@@@Z@4VIteratedList@@A": "0x007ca900",
     "_?$S4@?1??FindExteriorExit@NonDynamicData@@QAEPAVCell@@PAV3@PAVNiPoint3@@@Z@4EA": "0x007ca91c",
-    "?RemoveAllConditionData@DialogueInfo@@QAEXXZ": "0x004aea20",
-    "?MemberVarsToConditionInfo@DialogueInfo@@QAEXXZ": "0x004aed30",
     "?g_aucTopicSortChars@@3PAEA": "0x007933f8",
     "?FindPartRootOrComponent@Element@@QAEPAV1@F@Z": "0x00582b80",
     "?g_aucFontCharMap@@3PAEA": "0x00775a3c",

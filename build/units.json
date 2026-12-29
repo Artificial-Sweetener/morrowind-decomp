@@ -1451,6 +1451,18 @@
           "name": "?FindCondition@DialogueInfo@@QAEPAUDialogueCondition@@H@Z"
         },
         {
+          "address": "0x004aea20",
+          "name": "?RemoveAllConditionData@DialogueInfo@@QAEXXZ"
+        },
+        {
+          "address": "0x004aeb60",
+          "name": "?RemoveCondition@DialogueInfo@@QAEXPAUDialogueCondition@@@Z"
+        },
+        {
+          "address": "0x004aed30",
+          "name": "?MemberVarsToConditionInfo@DialogueInfo@@QAEXXZ"
+        },
+        {
           "address": "0x004aef60",
           "name": "?SetActorCondition@DialogueInfo@@QAEPAUDialogueCondition@@PAVActor@@@Z"
         },
