@@ -120115,6 +120115,10 @@
           "name": "?UpdateBoundingBox@PhysicalObject@@QAEXXZ"
         },
         {
+          "address": "0x004ef8d0",
+          "name": "?CloneModelForReference@PhysicalObject@@UAEPAVNiNode@@PAVReference@@_N@Z"
+        },
+        {
           "address": "0x004efd70",
           "name": "?ReloadBaseModel@PhysicalObject@@UAE_NPBD@Z"
         },
