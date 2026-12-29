@@ -2388,7 +2388,6 @@
     "?Actor1000@CollisionResolver@@QAEXPAVMobileObject@@PAUCollision@@@Z": "0x005516f0",
     "?Actor2000@CollisionResolver@@QAEXPAVMobileObject@@PAUCollision@@@Z": "0x005516f0",
     "?ClearUnknown1B8@MobileActor@@QAEXXZ": "0x0052fbb0",
-    "?RemovePackage@AIPlanner@@QAEXH@Z": "0x00564bd0",
     "?GetFacingTo@ActorAnimationController@@QAEMPAVNiPoint3@@@Z": "0x0053efa0",
     "?g_uiExteriorCellBufferSize@@3IA": "0x007c9b48",
     "?g_uiInteriorCellBufferSize@@3IA": "0x007c9b10",
