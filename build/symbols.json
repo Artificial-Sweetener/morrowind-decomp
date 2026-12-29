@@ -3392,7 +3392,6 @@
     "?SetFlee@MobileActor@@QAEXH@Z": "0x0050f7f0",
     "?SetHello@MobileActor@@QAEXH@Z": "0x0050f800",
     "?SetPlayerJoined@Faction@@QAEXXZ": "0x0050fb20",
-    "?WearItem@MobileActor@@QAEXPAVBaseObject@@PAVItemData@@_N2@Z": "0x0052c770",
     "?GetAIPlanners@ProcessManager@@QAEPAVIteratedList@@XZ": "0x0050f910",
     "?GetCollidingReference@MobileActor@@QAEPAVReference@@XZ": "0x0050f6c0",
     "?GetData@Node@IteratedList@@QAEPAXXZ": "0x004396a0",
