@@ -7490,6 +7490,16 @@
       ]
     },
     {
+      "source": "src/game/menu_inventory_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005cadd0",
+          "name": "?MenuInventory_OnUpdate@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_barter_close.cpp",
       "module": "game",
       "functions": [

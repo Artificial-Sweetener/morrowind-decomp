@@ -90,6 +90,7 @@ public:
     void SetText(const char* pcText);               // 0x0058ad30
     void SetEventHandler(int iEvent, void* pfnHandler);   // 0x005b03e0: working name; SetProperty with the callback type
     void SetIcon(const char* pcPath);               // 0x0058ae20
+    const char* GetIcon();                          // 0x00580fc0: working name
     void SetVisibleUnlessTrue(bool bVisible);       // 0x0057f270
     void RestoreVisibility();                       // 0x0057f290: back to the last update's
     void SetVisible(bool bVisible);                 // 0x0057f2a0
