@@ -3708,7 +3708,6 @@
     "?KeepFacing@MobileActor@@QAE_NPAVNiPoint3@@M@Z": "0x005268f0",
     "?SwitchWeather@WeatherController@@QAEXHM@Z": "0x00441c40",
     "?LoadProjectiles@ProjectileManager@@QAEXPAVTES3File@@@Z": "0x005755e0",
-    "?LoadPlayerData@MobilePlayer@@QAEXPAVTES3File@@@Z": "0x00567040",
     "??0NPC@@QAE@XZ": "0x004d5980",
     "?Merge@DialogueInfo@@QAEXPAV1@_N@Z": "0x004aff10",
     "?CopyFrom@Faction@@QAEXPAV1@@Z": "0x004ad110",
