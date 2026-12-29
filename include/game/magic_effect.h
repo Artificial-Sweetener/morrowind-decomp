@@ -8,6 +8,7 @@ class MagicEffect : public BaseObject {
 public:
     MagicEffect();
     virtual ~MagicEffect();
+    void* GetCastEffect();              // 0x004a9ec0: folded getter
     void* GetBoltEffect();              // 0x004a9ed0: folded getter
     void* GetAreaEffect();              // 0x004a9ef0: folded getter
     void ClearData();   // 0x004a8d20 (MWSE: clearData)

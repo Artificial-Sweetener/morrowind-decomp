@@ -17,10 +17,9 @@ class MobileActor;
 // One effect's instances, by the object id of their target (MWSE).
 typedef NiTMapBase<const char*, MagicEffectInstance> MagicEffectMap;
 
-// Two words of a magic instance; the second is its state (MWSE
-// MagicSourceInstance.state). Working name.
+// How far a cast is (MWSE MagicSourceInstance.state).
 struct MagicInstanceStateBlock {
-    int m_iUnknown00;                       // +0x00
+    float m_fTimeCastBegin;                 // +0x00: the game time the cast began, 0 before (MWSE timestampCastBegin)
     int m_iState;                           // +0x04
 };
 
@@ -37,6 +36,12 @@ public:
     void Retire();                               // 0x005127e0 (MWSE retire)
     void ReleaseProjectile();                    // 0x00516d00: working name; it is about to be deleted
     void Process(float fDeltaTime);              // 0x00514380 (MWSE process)
+    // A touch spell reaching what it was aimed at, and whoever stands in its area.
+    // True when the player was hit. Working name.
+    bool TouchHit(Collision* pCollision);        // 0x00517b40
+    // The glow on the caster's hands, one per effect. Working names.
+    void ShowHandVFX(int iEffectIndex);          // 0x00512c10
+    void RemoveHandVFX();                        // 0x00512fe0
     // The magnitude of effect iIndex's first instance; 0 for an effect
     // without one. MWSE name.
     int GetMagnitudeForIndex(int iIndex);        // 0x00518380

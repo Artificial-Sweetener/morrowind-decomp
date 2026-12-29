@@ -5,7 +5,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <list>
-#include <ni/NiTMap.h>
 #include <game/action_data_loader.h>
 #include <game/actor.h>
 #include <game/actor_animation_controller.h>
@@ -24,6 +23,7 @@
 #include <game/mobile.h>
 #include <game/npc.h>
 #include <game/object.h>
+#include <game/power_map.h>
 #include <game/reference.h>
 #include <game/saved_actor_data.h>
 #include <game/script.h>
@@ -34,7 +34,6 @@
 #include <game/world_controller.h>
 
 typedef std::list<NiPoint3> PointList;
-typedef NiTMapBase<BaseObject*, double> PowerMap;   // a power and the game time it was last used
 
 // Set while a cell keeps the references it loads in its temporary list.
 extern bool g_bLoadIntoTemporaryRefs;                                    // 0x007ce054: working name
@@ -634,7 +633,7 @@ bool __cdecl Cell::LoadReference(Reference* pReference, TES3File* pFile, bool bM
             SavedPower kPower;
             pFile->ReadChunkData(&kPower, sizeof(kPower));
             Spell* pSpell = (Spell*)g_pDataHandler->GetNonDynamicData()->ResolveObject(kPower.m_szPower);
-            if (pSpell) ((PowerMap*)pMobile->m_aPowers)->SetAt(pSpell, kPower.m_dTimeUsed);
+            if (pSpell) GetPowers(pMobile)->SetAt(pSpell, kPower.m_dTimeUsed);
             break;
         }
         case 'FSSC': {   // faction last stolen from

@@ -120665,6 +120665,16 @@
       ]
     },
     {
+      "source": "src/game/magic_source_process.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00514380",
+          "name": "?Process@MagicSourceInstance@@QAEXM@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/magic_source_projectile_hit.cpp",
       "module": "game",
       "functions": [
@@ -126174,7 +126184,7 @@
       "functions": [
         {
           "address": "0x005e5f60",
-          "name": "?UI_FadeMagicEntry@@YAXHHM@Z"
+          "name": "?UI_FadeMagicEntry@@YAXPAVMagicEffect@@PAVMagicSourceInstance@@M@Z"
         }
       ]
     },
