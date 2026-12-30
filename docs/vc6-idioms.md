@@ -3409,3 +3409,11 @@ kept `edx` (`ShareFriends`, 0x005648e0).
   helper and which spell it out decides the site: `RemoveAllConditionData` (0x004aea20)
   spells out its last case and calls the lookup in the one before; with a helper in the last
   case too, `MemberVarsToConditionInfo` (0x004aed30) calls it there.
+- **The same member's address loaded twice** (`lea eax,[esi+24h]` for one call, `lea edi,[esi+24h]`
+  for later ones, with a register free in between) means the first use does not come before the
+  later ones on every path. `if (m_bMoving && Turn(&m_kTarget)) { ... } if (m_bMoving) { ... }`
+  gives that. With the second `if` inside the first, VC6 keeps one address for all of them, and
+  the jumps look the same either way (`AIPackageFollow::WalkToTarget`).
+- **`mov bl,1; test bl,bl`** is an inline helper with a result variable of its own, assigned to
+  the caller's flag. Set directly in the caller, the flag's test is jumped over
+  (`AIPackageFollow::WalkToTarget`).

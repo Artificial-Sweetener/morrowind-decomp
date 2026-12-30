@@ -128307,6 +128307,16 @@
           "name": "?OnDeath@MobileActor@@UAEXXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/ai_package_follow_walk.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00535b30",
+          "name": "?WalkToTarget@AIPackageFollow@@UAE_NXZ"
+        }
+      ]
     }
   ]
 }
