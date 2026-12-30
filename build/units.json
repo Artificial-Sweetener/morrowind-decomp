@@ -129631,6 +129631,16 @@
       ]
     },
     {
+      "source": "src/game/menu_enchant_item_click.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c5490",
+          "name": "?UI_EnchantItemClick@@YA_NHHHHPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/reference_set_leveled_base_reference.cpp",
       "module": "game",
       "functions": [
