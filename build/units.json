@@ -126605,6 +126605,16 @@
       ]
     },
     {
+      "source": "src/game/path_search_find.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00545100",
+          "name": "?FindPath@AIPath@@QAE_NHHHHHH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/path_search.cpp",
       "module": "game",
       "functions": [
