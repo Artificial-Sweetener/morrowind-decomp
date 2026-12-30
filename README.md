@@ -19,7 +19,7 @@ The groundwork is done: the compilers and flags are confirmed, the executable is
 | Functions found | 31,107 (`build/function_index.json`: heuristic scan merged with Ghidra 12.2, cross-checked against MWSE) |
 | Code in scope | 3,210,241 bytes |
 | Source files found | 1,173 original `src/tu/` blocks; 2,282 units in the recipe |
-| Game code hand-written | **3,557 functions, 1,145,161 bytes (35.67%)** — hand-decompiled game C++ in `src/game/` only, up to the 34,930-byte `Script::executeScriptOpCode`; third-party libraries and NetImmerse are separate rows |
+| Game code hand-written | **3,558 functions, 1,145,826 bytes (35.69%)** — hand-decompiled game C++ in `src/game/` only, up to the 34,930-byte `Script::executeScriptOpCode`; third-party libraries and NetImmerse are separate rows |
 | Generated C++ wrappers | **1,136 functions, 19,714 bytes (0.61%)** — template-generated getters/setters/constructors from the repository generators |
 | Asm-matched thunks/routines | **2,065 functions, 18,399 bytes (0.57%)** — exact naked-asm bodies for tiny wrappers and library/CRT thunks; byte-correct, but not high-level decompilation |
 | Vendor MMX routines | **3 functions, 3,158 bytes (0.10%)** — Intel MMX code (Microsoft D3DX build), sourced via nanoFramework (MIT); not hand-written and not counted in the library row below |
@@ -30,7 +30,7 @@ The groundwork is done: the compilers and flags are confirmed, the executable is
 | D3DX8 support code (generated/asm) | **124 functions, 2,699 bytes (0.08%)** — generated/asm helpers inside the statically linked D3DX8 region; not game code, not public-source code |
 | Static initialisers | **17,232 functions, 379,148 bytes (11.81%)** — the original compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate in `src/tu/` |
 | NetImmerse hand-written | **82 functions, 696 bytes (0.02%)** — engine code under `src/ni/`; not counted as game code |
-| Matched in total | **24,447 functions, 1,623,235 bytes (50.6%)** in 2,282 source files |
+| Matched in total | **24,448 functions, 1,623,900 bytes (50.6%)** in 2,282 source files |
 <!-- status-table:end -->
 
 The total is intentionally broken out: “hand-written” means reconstructed **game** C++ logic; third-party libraries, D3DX8 support code (generated/asm), NetImmerse, generated wrappers and asm-matched bodies are kept in separate rows so they do not inflate the game-code number. Classification is by address first: anything in the statically linked D3DX8 region is third-party whatever file it lives in. The top-level category rows add up exactly to “Matched in total”; the `↳` zlib, libjpeg and libpng rows are detail lines inside the third-party row, not extra bytes.
