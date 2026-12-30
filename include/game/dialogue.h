@@ -153,6 +153,12 @@ struct DialogueCondition {
         *(DialogueConditional*)m_pValue = *pConditional;
     }
 
+    // Working names. DialogueInfo::FindCondition needs them to be inlined in
+    // the same places as in the original.
+    int GetType() { return m_iType; }
+    DialogueCondition* GetNext() { return m_pNext; }
+    void* GetValue() { return m_pValue; }
+
     int m_iType;                       // +0x00: DIALOGUE_CONDITION_*
     DialogueCondition* m_pNext;        // +0x04
     void* m_pValue;                    // +0x08
@@ -200,6 +206,9 @@ public:
     // name is from the original's warning.
     void MemberVarsToConditionInfo();                          // 0x004aed30
     void AppendCondition(DialogueCondition* pCondition);       // inlined only
+    void RemoveConditionByType(int iType);                     // inlined only
+    // Also frees its copy of the conditional.
+    void RemoveConditional(int iType);                         // inlined only
     DialogueCondition* SetActorCondition(Actor* pActor);                      // 0x004aef60
     DialogueCondition* SetRaceCondition(Race* pRace);                        // 0x004aefd0
     DialogueCondition* SetClassCondition(Class* pClass);                      // 0x004af040
