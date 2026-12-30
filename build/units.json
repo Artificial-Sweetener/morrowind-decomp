@@ -125923,6 +125923,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_player_record.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005662f0",
+          "name": "??1MobilePlayer@@UAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_player_first_person.cpp",
       "module": "game",
       "functions": [
