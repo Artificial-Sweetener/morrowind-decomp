@@ -2957,6 +2957,24 @@ the store stays before the `cmp`. With `if (IsNPC(this))` the `cmp` moves above 
   loop }`) is two assignments in the source; one before the `if` is not split
   (`GetSerialForTarget`, 0x004555b0).
 
+## Four copies of one helper, inlined to different depths
+
+`MobileActor::CombatWeaponStrike` (0x00556f40) has two pairs of loops over an actor's
+friends. The first of each pair inlines `IsActive`, the second calls it.
+
+- That is not two helpers. It comes from the number of inline sites after the loops,
+  and the pattern changes with every one or two: 23 sites, 26 and 27 gave three
+  different patterns. Try every count, and compare the order of the calls. Their number
+  alone does not tell a right pattern from a wrong one.
+- The sites were ordinary accessors in the second half of the function: `GetReference()`
+  and `GetBaseObject()` for names and sounds, the audio controller, the test for combat
+  statistics.
+- With the right pattern, the target still lost its register to the saved list cursors.
+  `ActorTypeOf(pTarget)` for `pTarget->m_cActorType` kept it in `ebp` through the whole
+  function. An inlined accessor's parameter counts as more uses of the argument.
+- `return Contains(p) ? true : false;` leaves `setne` and a test after inlining.
+  `if (Contains(p)) return true; return false;` jumps straight to each result.
+
 ## What Service Pack 5 changes
 
 The project builds with Service Pack 5 (see `toolchain.md`). Notes written before
