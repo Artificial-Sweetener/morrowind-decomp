@@ -2762,7 +2762,6 @@
     "?UI_BuildStatMenu@@YAXPAVElement@@@Z": "0x006241c0",
     "?UI_LayoutStatMenu@@YAXXZ": "0x00628de0",
     "?UI_LayoutMultiMenu@@YAXH@Z": "0x005f43a0",
-    "?UI_UndockMenu@@YA_NPAVElement@@HHH0@Z": "0x005f5df0",
     "?UI_MapNoticeTimer@@YAXXZ": "0x005f56d0",
     "?UI_QuantityMenuOk@@YAXPAVElement@@HHH0@Z": "0x006037c0",
     "?UI_RaceSexSelectRace@@YAXPAVElement@@HHH0@Z": "0x0060bb60",
