@@ -2,14 +2,14 @@
 #include <game/periodic_timers.h>
 #include <game/world_controller.h>
 
-// NOT MATCHING YET (0x0053a200): the original calls insert (0x0053a580) for the
-// third push_back; ours inlines it. The rest is the same.
-// One more inline call in the constructor gives the original code, for example a
-// setter for the first timer only; no natural form found. Tried setters for all
-// three, helpers for the assignments or the pushes, insert and clear.
+// Passing the AI timer by value leaves the third list insertion out of line.
+static inline void SetThreeSecondTimer(PeriodicTimers* pTimers, PeriodicTimer kTimer) {
+    pTimers->m_kThreeSeconds = kTimer;
+}
+
 PeriodicTimers::PeriodicTimers() {
     m_kFiveSeconds = PeriodicTimer(5.0f);
-    m_kThreeSeconds = PeriodicTimer(3.0f);
+    SetThreeSecondTimer(this, PeriodicTimer(3.0f));
     m_kOneSecond = PeriodicTimer(1.0f);
     m_kTimers.push_back(m_kFiveSeconds);
     m_kTimers.push_back(m_kThreeSeconds);
@@ -23,20 +23,18 @@ PeriodicTimers::~PeriodicTimers() {
     m_kTimers.clear();
 }
 
-// NOT MATCHING YET (0x0053a460): the original keeps a separate "return false"
-// after the found block (92 bytes against 90). Tried: several loop shapes, the
-// frame time in a local, and a second `return false` inside the found block.
-// (Maintenance round) also tried an inline tick helper and an else branch.
-// Retried with a goto out of the search to a found block (90 bytes at best), and
-// with the search as a function and the timer advanced inside the loop.
-// Endless loops with either test first give 90 or 103 bytes.
 bool PeriodicTimers::Advance(const PeriodicTimer& kTimer) {
     PeriodicTimer* pTimer = 0;
     if (m_kTimers.size()) {
-        for (std::list<PeriodicTimer>::iterator it = m_kTimers.begin(); it != m_kTimers.end(); ++it) {
-            if ((*it).m_fInterval == kTimer.m_fInterval) {
-                pTimer = &*it;
-                break;
+        std::list<PeriodicTimer>::iterator it = m_kTimers.begin();
+        if (it != m_kTimers.end()) {
+            while (true) {
+                if (it->m_fInterval == kTimer.m_fInterval) {
+                    pTimer = &*it;
+                    break;
+                }
+                ++it;
+                if (it == m_kTimers.end()) break;
             }
         }
     }
