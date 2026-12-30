@@ -7852,6 +7852,16 @@
       ]
     },
     {
+      "source": "src/game/menu_inventory_drag.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005cb530",
+          "name": "?UI_InventoryOnUpdateDrag@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_inventory_select_tile.cpp",
       "module": "game",
       "functions": [
