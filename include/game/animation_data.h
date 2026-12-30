@@ -83,6 +83,7 @@ public:
     void UpdateGroupSound(Reference* pReference, bool bPlaySounds, int iBodyPart);   // 0x0046f4e0: working name
     // Turns the head of pReference, whose animation this is, to pTarget (MWSE).
     void HeadTracking(Reference* pReference, Reference* pTarget);   // 0x0046f910
+    void SetSpineAngle(float fAngle);        // 0x0046fd70: folded setter
     bool HasAnimGroupLayer(unsigned char ucGroup);   // 0x00470a50: working name
 
     // Adds how far the root bone moved from *pPosition, unless
