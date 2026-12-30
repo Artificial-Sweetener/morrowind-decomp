@@ -121061,6 +121061,16 @@
       ]
     },
     {
+      "source": "src/game/npc_disposition.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004da330",
+          "name": "?CalculateDisposition@NPC@@QAEH_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/npc_equipment.cpp",
       "module": "game",
       "functions": [
