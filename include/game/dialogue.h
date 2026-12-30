@@ -125,8 +125,21 @@ enum {
     DIALOGUE_CONDITION_CONDITIONAL = 7   // to 12
 };
 
+// The kinds of SCVR condition that name a script's local variable (MWSE's
+// DialogueConditionalType).
+enum {
+    DIALOGUE_CONDITIONAL_LOCAL = 3,
+    DIALOGUE_CONDITIONAL_NOT_LOCAL = 12
+};
+
 // One SCVR condition (MWSE DialogueConditional).
 struct DialogueConditional {
+    // Whether m_pValue is a variable name, which the conditional owns.
+    // Working name.
+    bool HasVariableName() {
+        return m_pValue && (m_ucType == DIALOGUE_CONDITIONAL_LOCAL || m_ucType == DIALOGUE_CONDITIONAL_NOT_LOCAL);
+    }
+
     void* m_pValue;                    // +0x00: an object, a variable name or a function
     unsigned char m_ucType;            // +0x04: 0 for none
     char m_cConstantType;              // +0x05
@@ -167,8 +180,9 @@ struct DialogueCondition {
 class DialogueInfo : public BaseObject {
 public:
     DialogueInfo();                    // 0x004ae7a0
-    // Takes over a newer copy of the response. Working name.
-    void Merge(DialogueInfo* pFrom, bool bArg2);   // 0x004aff10
+    // Takes over a newer copy of the response, with bCopySource also its ids,
+    // file and place in it. Working name.
+    void Merge(DialogueInfo* pFrom, bool bCopySource);   // 0x004aff10
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004af3f0
     bool LoadId();                     // 0x004b1a10
     long GetFileOffset() { return m_lFileOffset; }
@@ -181,6 +195,9 @@ public:
     bool IsQuestRestart() { return (m_uiObjectFlags >> 9) & 1; }
     // The response's id while it is loaded (LoadId to UnloadId), or null.
     const char* GetId() { return m_pLoadLinkNode ? m_pLoadLinkNode->m_pcName : 0; }
+    // The ids of the responses before and after it, while they are loaded.
+    const char* GetPreviousId() { return m_pLoadLinkNode ? m_pLoadLinkNode->m_pcPrevious : 0; }
+    const char* GetNextId() { return m_pLoadLinkNode ? m_pLoadLinkNode->m_pcNext : 0; }
     // Records the first actor to give this response. Working name.
     void SetFirstHeardFrom(Actor* pActor);   // 0x004b2170
     // Credits the speaker and runs the response's result script. MWSE name.

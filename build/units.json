@@ -1503,6 +1503,10 @@
           "name": "?UnloadId@DialogueInfo@@QAEXXZ"
         },
         {
+          "address": "0x004aff10",
+          "name": "?Merge@DialogueInfo@@QAEXPAV1@_N@Z"
+        },
+        {
           "address": "0x004af3f0",
           "name": "?SaveRecordSpecific@DialogueInfo@@UAE_NPAVTES3File@@@Z"
         },
