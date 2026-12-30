@@ -236,13 +236,24 @@ SPELL_EFFECT(SpellEffectLevitate) {
     }
 }
 
+// A submerged actor stops using air physics instead of starting a fall.
+static inline void ParalyzeFlyingActor(MobileActor* pMobile) {
+    if (pMobile->IsActor()) {
+        if (!pMobile->IsUnderwater(64.0f)) {
+            pMobile->GetActionData().m_cAIBehaviorState = AI_BEHAVIOR_CORPSE_FALLING;
+        } else {
+            pMobile->SetConstantVelocity(NiPoint3::ZERO);
+            pMobile->GetActionData().m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
+            pMobile->ClearUseAirPhysicsFlag();
+            return;
+        }
+    } else {
+        pMobile->ClearMovementFlags();
+    }
+    pMobile->JumpingFalling(true);
+}
+
 // Paralyze (effect 45): the actor stops where it is, and drops if it flies.
-// NOT MATCHING YET (0x00461350): the original stores the AI state before it
-// loads the vtable for the call after it, and uses eax for the vtable and the
-// last flag test (one byte shorter). Tried: SetAIBehaviorState, a separate
-// MobileActor or ActionData pointer for the stores, and the flag tests written
-// out or through parameterless accessors, and the target looked up without
-// Target().
 SPELL_EFFECT(SpellEffectParalyze) {
     MobileActor* pMobile = Target(pInstance);
     int* piParalyze = &pMobile->m_aiEffectAttributes[EFFECT_ATTRIBUTE_PARALYZE];
@@ -250,21 +261,9 @@ SPELL_EFFECT(SpellEffectParalyze) {
     if (*piParalyze > 0) {
         if (!pMobile->GetActorBit(9)) pMobile->SetInstantVelocity(NiPoint3::ZERO);
         if (pMobile->GetMovementBit(MOVEMENT_BIT_FLYING)) {
-            if (pMobile->IsActor()) {
-                if (!pMobile->IsUnderwater(64.0f)) {
-                    pMobile->m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_CORPSE_FALLING;
-                    pMobile->JumpingFalling(true);
-                } else {
-                    pMobile->SetConstantVelocity(NiPoint3::ZERO);
-                    pMobile->m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
-                    pMobile->ClearUseAirPhysicsFlag();
-                }
-            } else {
-                pMobile->ClearMovementFlags();
-                pMobile->JumpingFalling(true);
-            }
+            ParalyzeFlyingActor(pMobile);
         } else if (pMobile->GetMovementSwimming()) {
-            if (pMobile->IsActor()) pMobile->m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_CORPSE_FLOATING_UP;
+            if (pMobile->IsActor()) pMobile->GetActionData().m_cAIBehaviorState = AI_BEHAVIOR_CORPSE_FLOATING_UP;
             else pMobile->ClearMovementFlags();
         }
         if (!pMobile->GetMovementBit(MOVEMENT_BIT_FALLING)) {
