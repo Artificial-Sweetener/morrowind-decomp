@@ -300,6 +300,12 @@ passes `kParser.m_iError`. Faithful, not beautiful.
   means both are locals declared ahead of the `if`.
 * Case blocks come out in source order, which is not the file's chunk order.
 * A struct with a constructor cannot be an unnamed local type (C2639).
+* When only scratch registers differ (`eax` for `ecx`), the cause can be a load
+  far above the first difference: VC6 hands scratch registers out in turn. A
+  named local for a loaded value instead of the bare member restarts the turn.
+  `Creature::LoadObjectSpecific` (0x0049c680) needed one for the form's flags
+  before the loop and one for a chunk's size in the `DODT` case. The order of
+  the `case` blocks made no difference there.
 
 ## Find-or-append list setters
 
