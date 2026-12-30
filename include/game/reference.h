@@ -254,7 +254,7 @@ public:
     void AppendAttachment(Attachment* pAttachment); // 0x004e4be0 (also inlined)
     // The data of the first attachment of a type (MWSE AttachmentType).
     AnimationData* GetAttachedAnimationData();      // 0x004e4ce0
-    void UpdateBipedParts();                        // 0x004e8b50 (MWSE updateBipedParts)
+    bool UpdateBipedParts();                        // 0x004e8b50 (MWSE updateBipedParts)
     NiNode* GetSceneNode() { return m_spSceneNode; }   // 0x0050fb90 out of line
     AnimationStateAttachment* GetAttachedAnimationStateAttachment();   // 0x004e4d50: working name
     void* GetAttachedBodyPartManager();             // 0x004e50c0

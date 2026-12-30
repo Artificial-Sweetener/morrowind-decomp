@@ -4436,6 +4436,16 @@
       ]
     },
     {
+      "source": "src/game/reference_update_biped_parts.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004e8b50",
+          "name": "?UpdateBipedParts@Reference@@QAE_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/reference_list.cpp",
       "module": "game",
       "functions": [
