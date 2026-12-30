@@ -125441,6 +125441,14 @@
         {
           "address": "0x00547480",
           "name": "??_GPathSearchNode@@QAEPAXI@Z"
+        },
+        {
+          "address": "0x005467a0",
+          "name": "?pop_front@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAEXXZ"
+        },
+        {
+          "address": "0x00546a20",
+          "name": "?sort@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAEXXZ"
         }
       ]
     },
