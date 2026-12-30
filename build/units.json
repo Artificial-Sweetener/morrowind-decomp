@@ -122859,6 +122859,10 @@
         {
           "address": "0x0046bb50",
           "name": "?SplitSequence@AnimationData@@QAE_NPAPAVKeyframeSequence@@H@Z"
+        },
+        {
+          "address": "0x004704b0",
+          "name": "?SetHeadNode@AnimationData@@QAEXPAVNiNode@@@Z"
         }
       ]
     },
@@ -126601,6 +126605,16 @@
         {
           "address": "0x00544fd0",
           "name": "?ListContainsPoint@@YG_NPAV?$list@UPathGridPoint@@V?$allocator@UPathGridPoint@@@std@@@std@@PBUPathGridPoint@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/path_search_find.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00545100",
+          "name": "?FindPath@AIPath@@QAE_NHHHHHH@Z"
         }
       ]
     },
