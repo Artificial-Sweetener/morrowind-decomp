@@ -7028,10 +7028,6 @@
           "name": "?RemoveByTarget@KeyedListOwnerB@@QAEXH@Z"
         },
         {
-          "address": "0x004f3140",
-          "name": "?Link@LinkOwner@@QAEXPAU1@_N@Z"
-        },
-        {
           "address": "0x00660c40",
           "name": "?Get@TripleOut@@QAEXPAH00@Z"
         }
@@ -129011,6 +129007,20 @@
         {
           "address": "0x00523aa0",
           "name": "?OnDeath@MobileActor@@UAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/path_grid_load.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f3140",
+          "name": "?Link@PathGridNode@@QAEXPAU1@_N@Z"
+        },
+        {
+          "address": "0x004f40e0",
+          "name": "?Load@PathGrid@@QAE_NXZ"
         }
       ]
     },
