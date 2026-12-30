@@ -3940,3 +3940,25 @@ of `NPCInstance` and `CreatureInstance`).
 - **`std::string` copies that call `assign` or `_Eos`** where yours expand them need another
   inline call later in the function. An empty one shows how many; look for the real one, and leave
   the function unmatched if nothing points to it (`SetMenuID`, 0x00589680).
+
+## Lessons from round 245 (UI elements)
+
+- **A value that goes through a helper as a `PropertyValue`** counts differently from an `int`: each
+  read of it (`GetInteger(kValue)`) is an inline call, and calls later in a function decide how much
+  of the earlier ones is expanded. `CreateWidget` (0x00588140) calls `map::insert` only with
+  `SetPropertyValue(pOwner, id, ElementValue(pElement), 8)`.
+- **`return "";` after an `if`/`else` that both return** is never reached and leaves no code, but it
+  is one more inline call, so the string copies before it call `assign` (`GetTextString`, 0x00580c50).
+- **`map::find` called rather than expanded** has the same cause: another inline call follows. In
+  `FindPartRootOrComponent` (0x00582b80) it is the helper that tests the id in the second loop.
+- **The first function in a file that takes a string apart** gets its own copy of the epilogue
+  (`dec al` and a full exit) where later ones jump to the shared one. Put another function with an
+  exception frame before it (`SetTextString`, 0x00580d20).
+- **A callee that ends in `mov eax,[arg]; mov [eax],ecx; mov [eax+4],edx`** returns an 8 byte
+  structure. A caller that ignores it still reserves the space (`UpdateSizes`, 0x00583e60, in
+  `PerformLayout`).
+- **`push ebp` for an id with no `movsx`** means that the callback's parameter is a short.
+- **`bool b = false; ... return b;`** and an early `return false` give different registers in the
+  whole function (`DispatchInputEvent`, 0x00583460).
+- **`mov eax,ds:20h`** is a member read through a pointer known to be null: an original mistake that
+  the source has to repeat (`MoveToParent`, 0x00583300).

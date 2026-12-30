@@ -95,6 +95,13 @@ static inline char PropertyTypeOf(Element* pElement, Property eProperty) {
     return cType;
 }
 
+// While g_bUnknown7B2CB5 is set, the type of a new property gets a mark of its own.
+const unsigned char PROPERTY_TYPE_MARK = 0x80;
+
+static inline bool IsPartWithID(Element* pElement, UI_ID id) {
+    return pElement->GetProperty(UI_PROPERTY_IS_PART, 0x10, 0, 0).m_eProperty == id;
+}
+
 typedef void (__cdecl *ElementHandler)(Element* pElement, UI_ID idEvent, int iValue, unsigned char ucType);
 
 // Properties up to this id have no handler that is told of a new value.
@@ -107,6 +114,34 @@ inline void Element::CallPostSetHandler(UI_ID idEvent, int iValue, unsigned char
         ElementHandler pfnHandler = (ElementHandler)GetProperty(UI_PROPERTY_POST_PROCESS_SET, 0x40, 0, 0).m_pPointer;
         if (pfnHandler) pfnHandler(this, idEvent, iValue, ucType);
     }
+}
+
+// What a property is set to, by the kind of value.
+static inline PropertyValue IntegerValue(int iValue) {
+    PropertyValue kValue;
+    kValue.m_iInteger = iValue;
+    return kValue;
+}
+
+static inline PropertyValue IDValue(UI_ID id) {
+    PropertyValue kValue;
+    kValue.m_eProperty = id;
+    return kValue;
+}
+
+static inline PropertyValue ElementValue(Element* pElement) {
+    PropertyValue kValue;
+    kValue.m_pPointer = pElement;
+    return kValue;
+}
+
+static inline int GetInteger(const PropertyValue& kValue) { return kValue.m_iInteger; }
+
+// SetProperty as the game expands it: the value is a PropertyValue and the type a
+// byte.
+static inline void SetPropertyValue(Element* pElement, Property eProperty, PropertyValue kValue, unsigned char ucType) {
+    if (pElement->CallPreSetHandler(eProperty, GetInteger(kValue), &ucType)) pElement->SetPropertyRaw(eProperty, GetInteger(kValue), ucType);
+    pElement->CallPostSetHandler(eProperty, GetInteger(kValue), ucType);
 }
 
 #endif // GAME_UI_ELEMENT_LAYOUT_H

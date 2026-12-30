@@ -5,7 +5,7 @@
 #include <game/world_controller.h>
 
 // Unnamed id/data globals used by the help-menu teardown (0x007D7B60..0x007D7C74).
-extern int g_iUnknown7D7C74;
+extern Element* g_pHelpShownFor;   // 0x007d7c74: working name; the element the help menu is about
 extern UI_ID g_idUnknown7D7B60;
 extern UI_ID g_idUnknown7D7B6C;
 extern UI_ID g_idUnknown7D7BE8;
@@ -133,7 +133,7 @@ Element* UI_GetScrollPaneFrame(Element* pElement) {
 void UI_ClearAndHideHelpMenu() {
     g_pWorldController->m_pMenuController->m_bFlagClearHelpMenu = false;
     Element* pHelpRoot = g_pUIHelpRoot;
-    g_iUnknown7D7C74 = 0;
+    g_pHelpShownFor = 0;
     Element* pMenu = 0;
     for (Element** pp = pHelpRoot->m_vChildren.begin(); pp != pHelpRoot->m_vChildren.end(); pp++) {
         if ((*pp)->m_id == (UI_ID)0x8105) {

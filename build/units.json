@@ -5214,12 +5214,36 @@
           "name": "?AllocateChild@Element@@SAPAV1@XZ"
         },
         {
+          "address": "0x00580c50",
+          "name": "?GetTextString@Element@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ"
+        },
+        {
+          "address": "0x00580d20",
+          "name": "?SetTextString@Element@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+        },
+        {
+          "address": "0x00580ea0",
+          "name": "?UpdateInheritedText@Element@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+        },
+        {
+          "address": "0x00581060",
+          "name": "?GetFilenameString@Element@@QAE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ"
+        },
+        {
           "address": "0x00581f30",
           "name": "?SetProperty@Element@@QAEXFHH@Z"
         },
         {
           "address": "0x005829c0",
           "name": "?SetPropertyRaw@Element@@QAEXFHE@Z"
+        },
+        {
+          "address": "0x00582b80",
+          "name": "?FindPartRootOrComponent@Element@@QAEPAV1@F@Z"
+        },
+        {
+          "address": "0x0058af10",
+          "name": "?SetFilename@Element@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
         }
       ]
     },
@@ -5260,8 +5284,42 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00583300",
+          "name": "?MoveToParent@Element@@QAEPAPAV1@PAV1@PAPAV1@@Z"
+        },
+        {
           "address": "0x00583340",
           "name": "?SwapPlaces@Element@@QAEXPAV1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_element_events.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00583460",
+          "name": "?DispatchInputEvent@Element@@QAE_NFHHPAV1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_element_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00583b70",
+          "name": "?PerformLayout@Element@@QAEX_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_element_widget.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00588140",
+          "name": "?CreateWidget@Element@@QAEPAV1@FP6AXPAV1@@Z_N@Z"
         }
       ]
     },

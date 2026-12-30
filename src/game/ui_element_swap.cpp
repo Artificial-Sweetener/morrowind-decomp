@@ -29,3 +29,11 @@ void Element::SwapPlaces(Element* pOther) {   // 0x00583340
     pOther->ReattachToParent(pParent);
     ReattachToParent(pOtherParent);
 }
+
+// Moves this element to a place among pParent's children; returns the place.
+// Without a parent it reads from a null pointer, an original mistake.
+std::vector<Element*>::iterator Element::MoveToParent(Element* pParent, std::vector<Element*>::iterator itBefore) {   // 0x00583300
+    if (!pParent) return pParent->m_vChildren.end();
+    if (m_pParent) m_pParent->RemoveChild(this);
+    return pParent->AttachChild(this, itBefore);
+}
