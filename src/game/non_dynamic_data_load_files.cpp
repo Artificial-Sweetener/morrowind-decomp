@@ -47,13 +47,8 @@ int GetGameLanguage();                      // 0x004678f0: working name
 void UI_SetLoadingText(const char* pcText);   // 0x005deef0
 bool __cdecl AddMasterFiles(TES3File* pFile, StlList* pFiles, IteratedList* pDone);   // 0x004bb0b0
 
-// These have methods of Inventory and DataHandler; see data_loader.h for why they
-// are not there. Working names.
-struct LoadedInventory : public Inventory {
-    // Replaces the ids in the stacks by the items, and drops those that do not
-    // exist.
-    void ResolveItems(NonDynamicData* pData, Object* pOwner);   // 0x00499bd0
-};
+// This has methods of DataHandler; see data_loader.h for why they are not there.
+// Working name.
 struct CellPositions : public DataHandler {
     // Forgets where the player and the loaded cells are. Working name.
     void Reset();                           // 0x00484760
@@ -242,13 +237,13 @@ int DataLoader::LoadActiveFiles() {
         switch (iType) {
         case OBJECT_TYPE_CONTAINER:
             bModified = pObject->GetModified();
-            ((LoadedInventory*)&((Actor*)pObject)->m_kInventory)->ResolveItems(this, pObject);
+            ((Actor*)pObject)->m_kInventory.ResolveItems(this, pObject);
             pObject->SetObjectModified(bModified);
             break;
         case OBJECT_TYPE_CREATURE:
         case OBJECT_TYPE_NPC:
             bModified = pObject->GetModified();
-            ((LoadedInventory*)&((Actor*)pObject)->m_kInventory)->ResolveItems(this, pObject);
+            ((Actor*)pObject)->m_kInventory.ResolveItems(this, pObject);
             if (((Actor*)pObject)->m_kEquipment.m_uiCount) {
                 ((Actor*)pObject)->ResolveEquipment(this);
             } else if (pObject->IsActorInstance()) {
