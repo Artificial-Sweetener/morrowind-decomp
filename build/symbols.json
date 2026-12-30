@@ -3535,7 +3535,6 @@
     "?GetFlagAttacked@MobileObject@@QAE_NXZ": "0x0050f660",
     "?GetTarget@ActionData@@QAEPAVMobileActor@@XZ": "0x0050f630",
     "?GetViewSwitchDisabled@MobilePlayer@@QAE_NXZ": "0x0050faa0",
-    "?PayFine@MobilePlayer@@QAEXXZ": "0x0056ae70",
     "?SetViewSwitchDisabled@MobilePlayer@@QAEX_N@Z": "0x0050fab0",
     "?GetFlagForceJump@MobileNPC@@QAE_NXZ": "0x0050f9b0",
     "?GetFlagForceMoveJump@MobileNPC@@QAE_NXZ": "0x0050f9d0",

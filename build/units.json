@@ -119401,6 +119401,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0056ae70",
+          "name": "?PayFine@MobilePlayer@@QAEXXZ"
+        },
+        {
           "address": "0x0056b3a0",
           "name": "?PayFineThief@MobilePlayer@@QAEXXZ"
         }
