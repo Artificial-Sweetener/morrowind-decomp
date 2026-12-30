@@ -12,10 +12,15 @@ static inline AIPackage* FindActivePackage(AIPlanner* pPlanner) {
     return 0;
 }
 
-// NOT MATCHING YET (0x005648e0): 2 bytes differ: the first look for the active
-// package loads it into ecx, ours into edx. Tried the look as a member, with a
-// bool result, in one variable for both looks, the loop body in helpers, and
-// the switch as ifs.
+// The slot is read twice, to test it and to return it. The second read is folded
+// away, but it makes the package share the index's register.
+static inline AIPackage* FindFilledActivePackage(AIPlanner* pPlanner) {
+    if (pPlanner->m_iNextOpenPackageIndex && pPlanner->m_iCurrentPackageIndex != -1 && pPlanner->m_apPackages[pPlanner->m_iCurrentPackageIndex]) {
+        return pPlanner->m_apPackages[pPlanner->m_iCurrentPackageIndex];
+    }
+    return 0;
+}
+
 // The former friends forget each other first. Then whoever escorts or follows
 // someone makes friends with it again, and so do all of that one's friends.
 void ShareFriends(MobileActor* pActor) {   // 0x005648e0
@@ -32,7 +37,7 @@ void ShareFriends(MobileActor* pActor) {   // 0x005648e0
     }
     for (p = pCopy->GetFirst(); p; p = pCopy->GetNext()) {
         MobileActor* pFriend = (MobileActor*)p->m_pData;
-        if (!pFriend->m_pAIPlanner || !FindActivePackage(pFriend->m_pAIPlanner)) continue;
+        if (!pFriend->m_pAIPlanner || !FindFilledActivePackage(pFriend->m_pAIPlanner)) continue;
         AIPackage* pPackage = FindActivePackage(pFriend->m_pAIPlanner);
         MobileActor* pTarget;
         switch (pPackage->m_iPackageType) {

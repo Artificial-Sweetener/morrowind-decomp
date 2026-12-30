@@ -123707,6 +123707,16 @@
       ]
     },
     {
+      "source": "src/game/ai_planner_friends.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005648e0",
+          "name": "?ShareFriends@@YAXPAVMobileActor@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ai_planner_remove.cpp",
       "module": "game",
       "functions": [
