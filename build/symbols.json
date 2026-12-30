@@ -1981,7 +1981,6 @@
     "?UI_SelectMagicItem@@YAXPAVBaseObject@@PAVItemData@@@Z": "0x005e4300",
     "?UI_SizeHelpMenu@@YAXH@Z": "0x0063fcb0",
     "?g_aiSchoolNameSettings@@3PAHA": "0x00794788",
-    "?UI_ShowMagicTooltip@@YA_NPAVElement@@HHH0@Z": "0x005e45c0",
     "_UI_CreatePartButton": "0x00639420",
     "_UI_CreatePartDragMenu": "0x0063b5e0",
     "_UI_CreatePartFillbar": "0x0063e640",
@@ -2770,7 +2769,6 @@
     "?LoadMenuPosition@@YAXPAVElement@@H@Z": "0x005972c0",
     "?UI_BuildInputMenu@@YAXPAVElement@@@Z": "0x005c7bf0",
     "?FUN_0061f490@@YAXPAVElement@@@Z": "0x0061f490",
-    "?UI_BuildMagicMenuLayout@@YAXPAVElement@@@Z": "0x005e0aa0",
     "?UI_SetUpQuickMenu@@YAXPAVElement@@@Z": "0x00606600",
     "?g_iQuickSlotPending@@3HA": "0x007b9ce8",
     "?AttemptPotionBrew@@YAXXZ": "0x0059c030",
@@ -3920,9 +3918,7 @@
     "?SetSpineAngle@AnimationData@@QAEXM@Z": "0x0046fd70",
     "?UI_HighlightMagicEntry@@YAXPAVElement@@HF@Z": "0x005e1ab0",
     "?Jump@ActorAnimationController@@QAEXXZ": "0x00541ca0",
-    "?UI_ToggleMenuFromTitleButton@@YA_NPAVElement@@@Z": "0x005f62e0",
-    "?SaveWornList@Actor@@QAEXPAVTES3File@@@Z": "0x00494fa0",
     "__except_handler3": "0x00727860",
-    "?UI_ShowMagicEffectHelp@@YA_NPAVElement@@HHH0@Z": "0x005e4fc0"
+    "?UI_ToggleMenuFromTitleButton@@YA_NPAVElement@@@Z": "0x005f62e0"
   }
 }
