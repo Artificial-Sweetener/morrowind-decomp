@@ -3819,3 +3819,19 @@ Also there:
   takes the two points kept z on the stack too.
 - **`sar eax,0Dh; shl eax,0Dh`** is an inline `(int)f >> 13` multiplied by 8192. Shifted back
   with `<< 13` it becomes one `and`.
+## Lessons from the blood splash
+
+`SplashController::SpawnBloodSplash` (0x0054b8b0) is mostly vector arithmetic in small helpers.
+
+- **`fst [f]; fmulp` or `fstp [f]; fmul [f]`** for the first of three products with one factor: the
+  order of the helper's parameters decides it. `Scale(GetWidth(p), kPoint)` gives the first form
+  and `Scale(kPoint, GetWidth(p))` the second. The order of the factors inside the helper changes
+  nothing.
+- **Two constant factors in a row that are not combined.** With
+  `return (float)(p->m_usHeightRescaled * 0.03125f);` a later `* 0.2f` stays a multiplication of its
+  own. Without the cast VC6 multiplies by one combined constant.
+- **A length computed from copies on the x87 stack** (`fld st(2); fmul st(3)`) had
+  `double fZ = kPoint.z; double fY = kPoint.y;` in the helper that normalises. With `fY` declared
+  first, y was not reloaded from memory as in the original.
+- **An argument that is pushed after a call for another argument**: that call's result was a local.
+  VC6 would otherwise push the last argument before the call.

@@ -119587,6 +119587,16 @@
       ]
     },
     {
+      "source": "src/game/splash_controller_blood.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0054b8b0",
+          "name": "?SpawnBloodSplash@SplashController@@QAEXPAVMobileActor@@0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_actor_surface.cpp",
       "module": "game",
       "functions": [
@@ -119640,7 +119650,7 @@
         },
         {
           "address": "0x0054bac0",
-          "name": "?Spawn@SplashController@@QAEXPBVNiPoint3@@HH@Z"
+          "name": "?Spawn@SplashController@@QAEXPBVNiPoint3@@HM@Z"
         }
       ]
     },
