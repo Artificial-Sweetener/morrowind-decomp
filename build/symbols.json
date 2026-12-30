@@ -2654,7 +2654,6 @@
     "?FUN_005217e0@MobileActor@@QAE_NXZ": "0x005217e0",
     "??1SkillStatistic@@QAE@XZ": "0x00439850",
     "??0SkillStatistic@@QAE@XZ": "0x0054ca40",
-    "?MovementPhysics@ActorAnimationController@@QAEXXZ": "0x0053e270",
     "?SelectMovementAnimationAndUpdate@ActorAnimationController@@QAEXMH@Z": "0x00540a90",
     "?Multiply@NiMatrix3@@QBEPAV1@PAV1@ABV1@@Z": "0x006e80a0",
     "?GetExteriorCellByGrid@DataHandler@@QAEPAVCell@@HH@Z": "0x00485820",
@@ -3369,6 +3368,7 @@
     "?g_apDefaultFootSounds@@3PAPAVSound@@A": "0x007c86d8",
     "?g_apFootSounds@@3PAPAVSound@@A": "0x007c86e0",
     "?g_pDefaultRoarSound@@3PAVSound@@A": "0x007c873c",
+    "?g_pWolfRunSound@@3PAVSound@@A": "0x007cff38",
     "??1?$list@UWorldPoint@@V?$allocator@UWorldPoint@@@std@@@std@@QAE@XZ": "0x0046a0f0",
     "??0NodeVelocities@@QAE@XZ": "0x0046a160",
     "?insert@?$list@PAUVisualEffect@@V?$allocator@PAUVisualEffect@@@std@@@std@@QAE?AViterator@12@V312@ABQAUVisualEffect@@@Z": "0x0046a1a0",
@@ -3926,6 +3926,7 @@
     "?UI_UpdateSpellmakingChance@@YAXHHH@Z": "0x006224e0",
     "?SetSpineAngle@AnimationData@@QAEXM@Z": "0x0046fd70",
     "?UI_HighlightMagicEntry@@YAXPAVElement@@HF@Z": "0x005e1ab0",
+    "?Jump@ActorAnimationController@@QAEXXZ": "0x00541ca0",
     "?UI_ShowMagicEffectHelp@@YA_NPAVElement@@HHH0@Z": "0x005e4fc0"
   }
 }
