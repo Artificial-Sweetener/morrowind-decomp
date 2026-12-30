@@ -713,6 +713,8 @@ public:
     virtual void SetPosition(float* pPosition);                // 0x40 (override): 0x00524c40
     virtual void SetActorFlag40(bool bSet);                    // 0x78 (override): 0x00525200
     virtual void Physics8(float fDeltaTime);                   // 0x08 (override): 0x00523700
+    virtual void PhysicsC();                                   // 0x0C (override): 0x00523da0
+    virtual void SetupCollision();                             // 0x3C (override): 0x0052b9d0
     virtual void GatherCollisions(float fDeltaTime);           // 0x14 (override): 0x00522ae0
     virtual void ResolveCollisions();                          // 0x18 (override): 0x00525230
     virtual void Simulate();                                   // 0x20 (override): 0x00524070

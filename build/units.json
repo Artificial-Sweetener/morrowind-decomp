@@ -5494,6 +5494,36 @@
       ]
     },
     {
+      "source": "src/game/mobile_actor_barter_offer.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052ad30",
+          "name": "?AcceptsBarterOffer@UI_Merchant@@QAE_NHH_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_physics.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00523da0",
+          "name": "?PhysicsC@MobileActor@@UAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_setup_collision.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0052b9d0",
+          "name": "?SetupCollision@MobileActor@@UAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_opcode.cpp",
       "module": "game",
       "functions": [
@@ -125917,6 +125947,10 @@
         {
           "address": "0x00543a40",
           "name": "?GetPlayerRotation@PlayerAnimationController@@QAEPAVNiMatrix3@@PAV2@@Z"
+        },
+        {
+          "address": "0x00543aa0",
+          "name": "?GetMovementDelta@PlayerAnimationController@@UAEXPAVNiPoint3@@@Z"
         }
       ]
     },
@@ -126657,6 +126691,10 @@
         {
           "address": "0x00545830",
           "name": "?BuildPoints@AIPath@@QAEXPAVPathSearchNode@@@Z"
+        },
+        {
+          "address": "0x00545c40",
+          "name": "?FindClosestNode@AIPath@@QAE_NPBVPathSearchNode@@PAV2@@Z"
         },
         {
           "address": "0x005460d0",

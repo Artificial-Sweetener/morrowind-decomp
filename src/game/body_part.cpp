@@ -9,6 +9,7 @@
 #include <game/string_buffer.h>
 #include <game/texture_effect.h>
 #include <game/body_part_manager.h>
+#include <game/reference.h>
 #include <game/util.h>
 #include <stdio.h>
 #include <game/debug.h>

@@ -30,13 +30,20 @@ MW_ASSERT_SIZE(NiBoxBV, 0x40);
 
 // Several volumes together: a NiTArray of them after the vtable.
 struct NiUnionBV : public NiBoundingVolume {
+    NiUnionBV();                                 // 0x006a1610
+    void AddVolume(NiBoundingVolume* pVolume);   // 0x006a1700: unless it is in already; working name
+
     void* m_pArrayVTable;        // +0x04
     NiBoundingVolume** m_ppVolumes;   // +0x08
     unsigned int m_uiMaxSize;    // +0x0C
     unsigned int m_uiSize;       // +0x10
+    unsigned int m_uiCount;      // +0x14: without the empty places
+    unsigned int m_uiGrowBy;     // +0x18
+    int m_iUnknown1C;            // +0x1C
 
     NiBoundingVolume* GetAt(unsigned int ui) const { return ui < m_uiSize ? m_ppVolumes[ui] : 0; }
 };
+MW_ASSERT_SIZE(NiUnionBV, 0x20);
 
 // What a collision callback is told. Working names.
 struct NodeCollideRecord {
