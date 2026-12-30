@@ -121961,6 +121961,16 @@
       ]
     },
     {
+      "source": "src/game/magic_attribute_effect.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00519110",
+          "name": "?AttributeSpellEffect@@YA_NPAVMagicSourceInstance@@_NPAXABVtype_info@@PAUMagicEffectInstance@@MH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/spell_effect_slow_fall.cpp",
       "module": "game",
       "functions": [
