@@ -190,17 +190,22 @@ void MobManager::RemoveProps() {
     m_kCriticalSectionProps.Leave();
 }
 
-// NOT MATCHING YET (0x00563c10): the original calls the last
-// ResetCollisionGroup instead of jumping to it (2 bytes). Tried: a reference or
-// pointer to the process manager, GetMobilePlayer and an inline helper, and an
-// explicit return after the call. No compiler flag changes it.
+// The explicit null path lets VC6 share the two lookups and keep the reset
+// call before the register restores.
+static inline MobilePlayer* GetPlayerIfPresent(const ProcessManager& kProcess) {
+    if (!kProcess.m_pMobilePlayer) return 0;
+    return kProcess.m_pMobilePlayer;
+}
+
 void MobManager::RemoveAllMobs() {
     m_kCriticalSectionMobs.Enter("MobManager::RemoveAllMobs(pMovingCollisions)");
     if (m_pMobCollisionGroup) m_pMobCollisionGroup->RemoveAll();
     m_kCriticalSectionMobs.Leave();
     RemoveProps();
     m_pProcessManager->RemoveAllPlanners();
-    if (m_pProcessManager->m_pMobilePlayer) m_pProcessManager->m_pMobilePlayer->ResetCollisionGroup();
+    if (GetPlayerIfPresent(*m_pProcessManager)) {
+        GetPlayerIfPresent(*m_pProcessManager)->ResetCollisionGroup();
+    }
 }
 
 void ProcessManager::SinglecastMessage(CrimeEvent kEvent) {

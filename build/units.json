@@ -2981,6 +2981,10 @@
           "name": "?RemoveProps@MobManager@@QAEXXZ"
         },
         {
+          "address": "0x00563c10",
+          "name": "?RemoveAllMobs@MobManager@@QAEXXZ"
+        },
+        {
           "address": "0x0056f1d0",
           "name": "?ResetConstantVelocities@ProcessManager@@QAEXXZ"
         },
@@ -129469,6 +129473,10 @@
     {
       "source": "src/game/mob_manager_process.cpp",
       "functions": [
+        {
+          "address": "0x00563390",
+          "name": "??1MobManager@@QAE@XZ"
+        },
         {
           "address": "0x00563870",
           "name": "?ProcessMobs@MobManager@@QAEXM@Z"

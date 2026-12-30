@@ -9,12 +9,10 @@
 #include <ni/NiCollisionGroup.h>
 #include <ni/NiNode.h>
 
-// Members of NiCollisionGroup its own header does not declare yet. Working
-// names, after the NiAVObject functions they call on every collider.
 // MobManager::RemoveProps, which the original inlines into both functions.
 static inline void RemoveAllProps(MobManager* pManager) {
     pManager->m_kCriticalSectionProps.Enter("MobManager::RemoveProps");
-    while (pManager->m_kListMovingProps.m_uiCount) {
+    while (pManager->m_kListMovingProps.GetCount()) {
         IteratedList::Node* pNode = pManager->m_kListMovingProps.GetFirst();
         Reference* pReference = (Reference*)pNode->m_pData;
         NiNode* pCollider = pReference->m_spSceneCollisionRoot;
@@ -49,11 +47,6 @@ void MobManager::ProcessMobs(float fDeltaTime) {
     RemoveAllProps(this);
 }
 
-// NOT MATCHING YET (0x00563390): 42 bytes, all from one register. In the
-// inlined RemoveProps the original keeps the address of m_kCriticalSectionMobs
-// in ebx and works out the list's each time; ours does it the other way round.
-// Tried: a reference to the lock or the list, helpers for the collider and the
-// list, null checks before the deletes, and the loop written out here.
 MobManager::~MobManager() {
     delete m_pProcessManager;
     m_pProcessManager = 0;
