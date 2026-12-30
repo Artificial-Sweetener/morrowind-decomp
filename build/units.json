@@ -128061,6 +128061,16 @@
           "name": "?OnDeath@MobileActor@@UAEXXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_multi_title_button.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f62e0",
+          "name": "?UI_ToggleMenuFromTitleButton@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
     }
   ]
 }
