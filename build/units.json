@@ -128991,6 +128991,16 @@
       ]
     },
     {
+      "source": "src/game/player_camera_position.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00542e60",
+          "name": "?UpdateCameraPosition@PlayerAnimationController@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/path_grid_display.cpp",
       "module": "game",
       "functions": [

@@ -3719,3 +3719,12 @@ Also there:
   much earlier in the function. In `UpdateCameraMode` all four iterators shared one stack slot.
   Moving the third-person hand lookup into the inline helper that calls the effect loop kept
   `bAttacking` in `bl` and restored both the frame size and the projectile call registers.
+- **A point local shared by two branches** can depend on the source order even when
+  VC6 emits the same branches. In `UpdateCameraPosition`, putting the orbit branch first
+  lets its offset share the first-person body position's stack slot. Copying the offset
+  into a local in the inline addition helper lets the two earlier camera references
+  share a slot as well. With either change alone the frame was too large.
+- **Clamp a float with two ternaries** to keep the two comparisons on the x87 stack.
+  For the orbit calculations in `UpdateCameraPosition`, cast the whole product of
+  the sine or cosine and the distance to float. Casting just the trig result spilled
+  the distance and changed the order of the multiplies.
