@@ -104186,10 +104186,6 @@
           "name": "?ScalarDelete@F0049d4d0@@QAEPAV1@E@Z"
         },
         {
-          "address": "0x0049e83a",
-          "name": "?Get@F0049e83a@@QAEHXZ"
-        },
-        {
           "address": "0x0049f8c0",
           "name": "?Get@F0049f8c0@@QAEHXZ"
         },
@@ -104524,10 +104520,6 @@
         {
           "address": "0x004d82e0",
           "name": "?ScalarDelete@F004d82e0@@QAEPAV1@E@Z"
-        },
-        {
-          "address": "0x004d97dc",
-          "name": "?Get@F004d97dc@@QAEHXZ"
         },
         {
           "address": "0x004da590",
@@ -118585,6 +118577,20 @@
       ]
     },
     {
+      "source": "src/game/actor_instance_save.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049e700",
+          "name": "?SaveRecordSpecific@CreatureInstance@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004d9670",
+          "name": "?SaveRecordSpecific@NPCInstance@@UAE_NPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/actor_clone_id.cpp",
       "module": "game",
       "functions": [
@@ -121136,6 +121142,10 @@
       "source": "src/game/mobile_object_light_color.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x005621f0",
+          "name": "?CreateSceneLight@MobileObject@@UAEXXZ"
+        },
         {
           "address": "0x0051a8a0",
           "name": "?GetLightEffectDiffuseCol@MobileObject@@QAE?AVLightColor@@XZ"
@@ -124664,6 +124674,10 @@
       "source": "src/game/mobile_player_light.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x0056b920",
+          "name": "?CreateSceneLight@MobilePlayer@@UAEXXZ"
+        },
         {
           "address": "0x0056ba20",
           "name": "?RemoveSceneLight@MobilePlayer@@QAEXXZ"
@@ -129251,6 +129265,76 @@
         {
           "address": "0x00523aa0",
           "name": "?OnDeath@MobileActor@@UAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_effect_help.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e4fc0",
+          "name": "?UI_ShowMagicEffectHelp@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_simulate.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00524070",
+          "name": "?Simulate@MobileActor@@UAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/cell_change_with_followers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0045c9b0",
+          "name": "?CellChangeWithFollowers@@YAXUVector3@@0PAVCell@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_multi_title_button.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f62e0",
+          "name": "?UI_ToggleMenuFromTitleButton@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_layout.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e0aa0",
+          "name": "?UI_BuildMagicMenuLayout@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_tooltip.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e45c0",
+          "name": "?UI_ShowMagicTooltip@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_package_travel.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00534330",
+          "name": "?IsRunning@AIPackageTravel@@UAE_NXZ"
         }
       ]
     },

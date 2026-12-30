@@ -178,6 +178,12 @@ share of the first one only. In `UI_ReportStolenBarterItem` (0x005a67d0) the
 original calls `_Eos` in a string assignment but inlines a later `push_back`:
 getters after the assignment and before the `push_back` gave that, while two
 more sites behind the `push_back` pushed its `insert` out of line as well.
+Whether a helper is used before or after a nested site matters, so sweep the
+two parts separately. `new AIPath` in `AIPackageTravel::IsRunning` (0x00534330)
+builds four lists: the original calls `_Buynode` for the first three and
+inlines it for the last. A helper for the repeated "stop and finish" block gave
+that only when the two blocks before the `new` used it and the two after it
+were written out. Used everywhere, or nowhere, it matched in no variant.
 
 The declared cost of a getter in a shared header matters as much as its use.
 `NiNode::GetAt` (0x0041ca30) is inlined in small functions and called in large
@@ -3902,3 +3908,11 @@ Also there:
   first, y was not reloaded from memory as in the original.
 - **An argument that is pushed after a call for another argument**: that call's result was a local.
   VC6 would otherwise push the last argument before the call.
+## A function with a __try block
+
+`mov eax,1; ret` in the middle of a function, followed by `mov esp,[ebp-18h]`, is
+the filter and the handler of a `__try`/`__except`. They belong to the function
+around them. The frame of such a function keeps a slot for every local, used or not,
+and one for what each inlined getter returns, so its size tells how many getters the
+source called: too small, and a field read should go through one (`SaveRecordSpecific`
+of `NPCInstance` and `CreatureInstance`).

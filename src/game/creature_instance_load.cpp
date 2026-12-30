@@ -5,6 +5,7 @@
 #include <game/creature.h>
 #include <game/data_handler.h>
 #include <game/debug.h>
+#include <game/object_type.h>
 #include <game/saved_item_data.h>
 #include <game/saved_records.h>
 #include <game/script.h>
@@ -45,7 +46,7 @@ bool CreatureInstance::LoadObjectSpecific(TES3File* pFile) {   // 0x0049d6e0
         case 'EMAN':   // the base creature
             pFile->ReadChunkData(pcBuffer, 32);
             m_pCreature = (Creature*)g_pDataHandler->GetNonDynamicData()->ResolveObject(pcBuffer);
-            if (!m_pCreature || m_pCreature->m_kObjectType.Get() != 'AERC') {
+            if (!m_pCreature || m_pCreature->m_kObjectType.Get() != OBJECT_TYPE_CREATURE) {
                 ReportWarning("Unable to find base object '%s' for cloning.\r\n", pcBuffer);
                 return false;
             }

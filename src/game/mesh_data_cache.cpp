@@ -4,6 +4,7 @@
 #include <game/debug.h>
 #include <game/keyframe_sequence.h>
 #include <game/mesh_data.h>
+#include <ni/NiTMapRemove.h>
 
 // NOT MATCHING YET (0x004edd20): the constructor of the map's base class,
 // NiTMapBase, belongs in ni/NiTMap.h. In GameMapBase it leaves one more unwinding

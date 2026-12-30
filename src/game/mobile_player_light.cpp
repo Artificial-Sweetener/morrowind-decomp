@@ -1,11 +1,26 @@
 // TES3::MobilePlayer: the light its magic effects give off.
+#include <float.h>
 #include <game/mobile.h>
 #include <game/reference.h>
 #include <ni/NiNode.h>
 #include <ni/NiPointLight.h>
 
-// NOT WRITTEN (0x0056b920, CreateSceneLight): it builds a NiPointLight, whose
-// inline constructor would have to be declared in include/ni/.
+// The same for the player; it goes into the first free place among the children.
+void MobilePlayer::CreateSceneLight() {   // 0x0056b920
+    if (!m_pLightMagicEffectData) {
+        m_pLightMagicEffectData = new LightData;
+        m_pLightMagicEffectData->m_spLight = new NiPointLight;
+        m_pLightMagicEffectData->m_uiRadius = 0;
+        m_pLightMagicEffectData->m_fDimmer = 1.0f;
+        if (m_pLightMagicEffectData) {
+            NiNode* pNode = m_pReference->m_spSceneNode;
+            if (pNode) pNode->AttachChild(m_pLightMagicEffectData->m_spLight, true);
+        }
+        m_afPositionAtLastLightUpdate[0] = FLT_MAX;
+        m_afPositionAtLastLightUpdate[1] = FLT_MAX;
+        m_afPositionAtLastLightUpdate[2] = FLT_MAX;
+    }
+}
 
 void MobilePlayer::RemoveSceneLight() {
     if (m_pLightMagicEffectData && m_pReference) {

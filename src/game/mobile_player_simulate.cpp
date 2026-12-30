@@ -18,6 +18,7 @@
 #include <game/string_map.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
+#include <ni/NiTMapRemove.h>
 
 extern bool g_bClearCastReady;              // 0x007d16de: working name
 extern float g_fSneakUseTime;               // 0x007d16e0

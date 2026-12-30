@@ -6,6 +6,7 @@
 #include <game/texture.h>
 #include <game/texture_file_map.h>
 #include <ni/NiClasses.h>
+#include <ni/NiTMapRemove.h>
 
 static inline NiRefObject* AsSourceTexture(NiRefObject* pObject) {
     return ((KindOfObject*)pObject)->IsKindOf(&NiSourceTexture::m_RTTI) ? pObject : 0;

@@ -49,7 +49,7 @@ int UI_GetMainMenuIndex(UI_ID idMenu) {
     return idMenu == g_idMenuMap ? 3 : -1;
 }
 
-void UI_ShowMagicTooltip(Element* pOwner, int iEvent, int iData0, int iData1, Element* pChild);
+bool UI_ShowMagicTooltip(Element* pOwner, int iEvent, int iData0, int iData1, Element* pChild);
 
 bool UI_MultiMagicIconEvent(Element* pOwner, int iEvent, int iData0, int iData1) {
     UI_ShowMagicTooltip(pOwner, iEvent, iData0, iData1, pOwner->FindChild(g_idMenuMulti_magic_icon));
