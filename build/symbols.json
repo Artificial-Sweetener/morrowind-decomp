@@ -3600,7 +3600,7 @@
     "?g_apcAttachNodeNames@@3QBQBDB": "0x007894a0",
     "?SetWeaponReady@MobilePlayer@@QAEXXZ": "0x0056a100",
     "?ReloadModel@BaseObject@@QAE_NXZ": "0x004efd50",
-    "?TrapSoul@Inventory@@QAE_NPAVMobileActor@@@Z": "0x0049ac30",
+    "?UI_UpdateSoulGemTile@@YAXPAVBaseObject@@PAVItemData@@@Z": "0x005d23b0",
     "?UpdateAllLights@DataHandler@@QAEXXZ": "0x00485c50",
     "??0RenderedTexturePointer@@QAE@ABU0@@Z": "0x0049bc80",
     "?CreateMagicProjectile@@YAXPAVMagicSourceInstance@@HHH@Z": "0x005165b0",

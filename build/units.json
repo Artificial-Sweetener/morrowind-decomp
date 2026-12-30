@@ -2255,6 +2255,10 @@
           "name": "?IsSoulGem@@YA_NPAVBaseObject@@@Z"
         },
         {
+          "address": "0x0049ac30",
+          "name": "?TrapSoul@Inventory@@QAE_NPAVMobileActor@@@Z"
+        },
+        {
           "address": "0x0049b570",
           "name": "?FindBestAmmo@Inventory@@QAEPAUItemStack@@PAVWeapon@@@Z"
         },
