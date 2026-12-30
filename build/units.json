@@ -119307,6 +119307,10 @@
           "name": "?SpellEffectNightEye@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         },
         {
+          "address": "0x00461350",
+          "name": "?SpellEffectParalyze@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
           "address": "0x00461490",
           "name": "?SpellEffectSilence@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         },
