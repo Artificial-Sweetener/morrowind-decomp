@@ -125325,6 +125325,10 @@
         {
           "address": "0x0052c010",
           "name": "?PickUpItem@MobileActor@@QAEXPAVReference@@PAH@Z"
+        },
+        {
+          "address": "0x00522040",
+          "name": "?ProcessCrimes@MobileActor@@QAEXXZ"
         }
       ]
     },

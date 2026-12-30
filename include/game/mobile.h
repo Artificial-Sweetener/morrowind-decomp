@@ -1000,6 +1000,7 @@ public:
     void UpdateBehavior();                                     // 0x00521ce0
     void PerformBehavior();                                    // 0x0052eaa0: by m_cAIBehaviorState
     void ProcessCrimes();                                      // 0x00522040 (MWSE)
+    void ReactToCrime(CrimeEvent kCrime);                      // 0x00530fb0: working name; a crime of type 3
     // A dead or paralysed actor sinks; a dead one is then dropped from the
     // simulation. Working name.
     void UpdateCorpseFalling();                              // 0x0052e9c0

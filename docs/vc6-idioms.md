@@ -1669,6 +1669,20 @@ and compare the slot of each variable with the original's. In
 - The locals of an inlined function go with the compiler's own temporaries. An
   object in their slot was made in a small helper, not in the function.
 
+### Equal objects in a different stack order
+
+`MobileActor::ProcessCrimes` (0x00522040) builds a `CrimeEvent` in each of six
+`case` blocks. A first version had the right size, but five of the six were in
+the wrong slots. The object used most often is nearest to `esp`, and inlining
+changes how often each is used: in the original only the last two blocks inline
+`_Eos`, and only the last one inlines the list's `insert`. With that right, the
+order was right too.
+
+So compare the calls block by block before trying to move the variables. Blocks
+that repeat the same statements inline more towards the end, as fewer inline
+sites are left to share the budget. Where the original switches from call to
+inline code tells how many sites come after it.
+
 ## How a function leaves a loop
 
 These give the same instructions nearly everywhere, but not the same registers
