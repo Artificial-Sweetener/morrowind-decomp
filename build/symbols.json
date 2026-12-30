@@ -2824,7 +2824,6 @@
     "?UpdateStatsScrollPane@@YAXPAVElement@@HHH0@Z": "0x00649870",
     "?UI_BuildEnchantmentMenu@@YAXPAVElement@@@Z": "0x005c18d0",
     "?UI_EnchantmentMenuUpdate@@YAXXZ": "0x005c2a30",
-    "?UI_EnchantingServiceTookItem@@YA_NXZ": "0x005c6ca0",
     "?UI_EnchantingFailed@@YAXPAVBaseObject@@PAVItemData@@@Z": "0x005c6390",
     "?UI_UpdateEnchantmentMenu@@YAXHHHHH@Z": "0x005c5bc0",
     "?UI_UpdateEnchantmentMenu@@YAXPAVElement@@FHH0@Z": "0x005c5bc0",
@@ -3921,6 +3920,8 @@
     "?g_fPi@@3MB": "0x0074b2b0",
     "?g_aiItemCastTypeSettings@@3PAHA": "0x007947b8",
     "?UI_CancelEnchantment@@YA_NH@Z": "0x005c32f0",
+    "?UI_CancelEnchantment@@YA_NPAVElement@@HHH0@Z": "0x005c32f0",
+    "?UI_ReportStolenEnchantingItem@@YAXPAVPhysicalObject@@H@Z": "0x005c7020",
     "?g_szSoulGemImage@@3PADA": "0x007b6c14",
     "?g_szZeroText@@3PADA": "0x0078637c",
     "?UI_SetTextWithCursor@@YAXPAVElement@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "0x0064ac70"
