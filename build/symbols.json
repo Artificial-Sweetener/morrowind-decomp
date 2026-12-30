@@ -2369,7 +2369,7 @@
     "?g_iDAT_007de780@@3HA": "0x007de780",
     "??_R0H@8": "0x007886f0",
     "??_R0?AVStatistic@@@8": "0x00788760",
-    "?SpellEffectEvent@@YA_NPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H_N2PAXABVtype_info@@H3@Z": "0x00518460",
+    "?AttributeSpellEffect@@YA_NPAVMagicSourceInstance@@_NPAXABVtype_info@@PAUMagicEffectInstance@@MH@Z": "0x00519110",
     "?g_iCureCommonDiseaseValue@@3HA": "0x007c8304",
     "?g_iCureBlightDiseaseValue@@3HA": "0x007c8308",
     "?g_iDispelValue@@3HA": "0x007c830c",

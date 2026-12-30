@@ -3694,3 +3694,24 @@ Also there:
 - **A normalized vector in another slot than the difference it comes from** is a second variable,
   filled part by part in both branches. Normalizing the difference in place reuses its slot.
 - **`x * x` before `y * y`, both read from memory**, came from `y * y + x * x + z * z`.
+## Lessons from SpellEffectEvent
+
+- **The form of each player test decides the registers of the whole function.** The same test can
+  go through a helper on the `Reference*`, a helper on the `MobileObject*`, or be written out.
+  Each inlined parameter counts as a local, and past a limit VC6 swaps saved registers everywhere
+  and adds a stack slot. When only registers differ, change these forms one test at a time, also
+  in tests far from the first difference.
+- **`p->m_pTarget->GetAttachedMobileObject() == g_pWorldController->GetMobilePlayer()` written out
+  asks for the player first.** Through an inline helper that takes the reference or the mobile
+  object, the target is asked first.
+- **`iMin + (int)(rand() * range * C)` in one expression turns into a `sub` with the constant
+  negated.** With the float in its own variable (`float f = ...; return (int)f + iMin;`) it is
+  `ftol` and `add`.
+- **`goto done` to one `return bChanged;`** loads the variable at each exit; an early
+  `return bChanged;` where it is still false becomes `xor al,al`.
+- **Two more names in the enum of `game/game_setting_ids.h` change `SpellEffectOpen` and
+  `BodyPart::CreateNode`.** Run the full build after adding a setting id there; the two this
+  function needs are constants in its own file.
+- **Two loads that swap after a header elsewhere gained a name** depend on how many names come
+  before the function. Drop includes the file does not need before changing any code: without
+  `game/actor.h`, which other headers bring in anyway, the function is exact again.
