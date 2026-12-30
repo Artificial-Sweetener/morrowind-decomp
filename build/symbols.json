@@ -3232,7 +3232,6 @@
     "?UI_ChooseClassSelect@@YAXPAVElement@@HHH0@Z": "0x005aef40",
     "?g_bUnknown7BA890@@3_NA": "0x007ba890",
     "?RequestRelayout@Element@@QAEXXZ": "0x00583060",
-    "?TES3_UI_UpdateSpellmakingMenu@@YAXXZ": "0x00622020",
     "?TES3_UI_UpdateEnchantingMenu@@YAXXZ": "0x005c3840",
     "?UI_DialogResize@@YAXXZ": "0x005bfdf0",
     "?UI_DialogReflow@@YAXXZ": "0x005bfcc0",
@@ -3254,6 +3253,7 @@
     "?GetBuyPrice@UI_Merchant@@QAEHHH@Z": "0x0052aa50",
     "?AcceptsBarterOffer@UI_Merchant@@QAE_NHH_N@Z": "0x0052ad30",
     "?Play@UI_SoundPlayer@@QAEXPAVBaseObject@@HH@Z": "0x00411050",
+    "?UI_GetTextWithoutCursor@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVElement@@@Z": "0x0064aac0",
     "?UI_RemoveSpellFromList@@YAXPAVSpell@@@Z": "0x005e3d10",
     "?UI_DialogKeyHandler@@YA_NPAVElement@@HHH0@Z": "0x00727b50",
     "?UI_SetupServiceSpells@@YAXPAVMobileActor@@@Z": "0x00616360",
@@ -3911,6 +3911,7 @@
     "?TES3_FilterInventoryTile@@YA_NPAVInventoryTile@@PAVBaseObject@@PAVItemData@@@Z": "0x005cc720",
     "?g_idMagicMenu_NumberIcons@@3FA": "0x007d42d4",
     "?g_idMagicMenu_Icons@@3FA": "0x007d433c",
+    "?UI_UpdateSpellmakingChance@@YAXHHH@Z": "0x006224e0",
     "?UI_ShowMagicEffectHelp@@YA_NPAVElement@@HHH0@Z": "0x005e4fc0"
   }
 }

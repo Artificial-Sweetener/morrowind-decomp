@@ -8052,6 +8052,26 @@
       ]
     },
     {
+      "source": "src/game/menu_spellmaking_buy.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00622740",
+          "name": "?UI_BuyMadeSpell@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_spellmaking_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00622020",
+          "name": "?TES3_UI_UpdateSpellmakingMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_effect_help.cpp",
       "module": "game",
       "functions": [

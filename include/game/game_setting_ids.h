@@ -45,11 +45,14 @@ enum GameSettingID {
     GMST_sAttributesMenu1 = 0x1F0,
     GMST_sNotifyMessage1 = 0x1FB,
     GMST_sNotifyMessage2 = 0x1FC,
+    GMST_sNotifyMessage10 = 0x206,              // "You have to type a name."
+    GMST_sNotifyMessage12 = 0x208,              // "You don't have enough money to buy this spell."
     GMST_sNotifyMessage13 = 0x209,              // "Beast races can not wear full helmets."
     GMST_sNotifyMessage14 = 0x20A,              // "Beast races can not wear boots."
     GMST_sNotifyMessage15 = 0x20B,              // "Beast races can not wear shoes."
     GMST_sNotifyMessage24 = 0x215,
     GMST_sNotifyMessage25 = 0x216,
+    GMST_sNotifyMessage30 = 0x21B,              // "You have to add at least one effect to a spell."
     GMST_sNotifyMessage32 = 0x21D,              // "Only soul gems with a soul can be put in the soulgem slot."
     GMST_sNotifyMessage39 = 0x224,
     GMST_sNotifyMessage54 = 0x233,
@@ -79,6 +82,7 @@ enum GameSettingID {
     GMST_sAttributeListTitle = 0x27F,
     GMST_sConsoleTitle = 0x280,
     GMST_sControlsMenu3 = 0x288,
+    GMST_sEnchantmentMenu8 = 0x295,             // "You can't buy a spell that has a zero point cost."
     GMST_sEnchantmentHelp1 = 0x29A,
     GMST_sEnchantmentHelp2 = 0x29B,
     GMST_sEnchantmentHelp3 = 0x29C,
