@@ -3916,3 +3916,27 @@ around them. The frame of such a function keeps a slot for every local, used or 
 and one for what each inlined getter returns, so its size tells how many getters the
 source called: too small, and a field read should go through one (`SaveRecordSpecific`
 of `NPCInstance` and `CreatureInstance`).
+## Lessons from round 244 (UI elements)
+
+- **`test eax,eax; setne cl; test cl,cl` in a condition** is a comparison with a temporary smart
+  pointer (`a[i] != ChildPointer(0)`): its destructor runs between the comparison and the branch
+  (NiTArray's Compact, 0x0058c3d0).
+- **`x >= 0 ? x : LIMIT` and `x < 0 ? LIMIT : x`** are not the same: the order decides whether VC6
+  copies what follows into both branches (`Element::SetWidth`, 0x00581130).
+- **A test that has just been made is made again.** `do { if (!pNode) pNode = p->x; if (pNode)
+  return pNode; p = p->m_pParent; } while (p);` keeps the second one, a plain `while` does not
+  (GetNodeOrAbove in ui_element_nodes.h).
+- **`mov edx,[ecx+88h]` once, then `mov ecx,eax; test ecx,ecx`**: the null test belongs to the
+  helper (`if (!pElement) return 0;`) and the caller passes `m_pParent`. With the test on
+  `pElement->m_pParent` in the helper, VC6 tests the first load (`UpdateScreenPosition`, 0x00587050).
+- **`mov BYTE PTR [n],10h` for an argument the called copy takes as an int**: the expanded copy is
+  a helper of its own with an `unsigned char` parameter (`AllocateChild`, 0x0057b390).
+- **`mov cx,ax; dec ax; mov [g],ax; mov [n],cx`** is `UI_ID id = g--;` followed by a use of `id`.
+  Storing `g--` straight into the union writes the value before the decrement.
+- **A member expanded in one file and called in another** can have its `inline` definition in the
+  file that expands it (`UpdateNodes`, 0x00586a00). The registered copy stays where it is.
+- **`push size; call operator new`** gives the true size of a class. `Element` is 0x184 bytes; the
+  missing 16 were a second string.
+- **`std::string` copies that call `assign` or `_Eos`** where yours expand them need another
+  inline call later in the function. An empty one shows how many; look for the real one, and leave
+  the function unmatched if nothing points to it (`SetMenuID`, 0x00589680).

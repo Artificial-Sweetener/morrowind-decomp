@@ -14,10 +14,6 @@ extern UI_ID g_idMenuLevelUp_IconList;              // 0x007d3fb6
 extern UI_ID g_idMenuLevelUp_ListNumber;            // 0x007d3ff4
 extern int g_iLevelUpPicked;                        // 0x007d4000
 
-class UI_LevelUpIcon {
-public:
-    void ReturnTo(Element* pList);                  // 0x00583340: working name
-};
 class UI_Statistic {
 public:
     float GetRatio();                               // 0x00401030
@@ -47,7 +43,7 @@ bool __cdecl UI_LevelUpUndoPick(Element* pElement, int iEvent, int iData0, int i
             pSource->SetProperty((Property)(unsigned short)g_idMenuLevelUp_FirstAttributes, UI_NullValue(), 1);
             pSource->SetProperty((Property)(unsigned short)g_idMenuLevelUp_SecondAttributes, UI_NullValue(), 1);
             pSource->SetProperty((Property)(unsigned short)g_idMenuLevelUp_IconList, UI_NullValue(), 1);
-            ((UI_LevelUpIcon*)pSource)->ReturnTo(pList);
+            pSource->SwapPlaces(pList);
             PropertyValue kTen;
             kTen.m_iInteger = 0xA;
             pSource->SetProperty(UI_PROPERTY_BORDER, kTen, 1);
