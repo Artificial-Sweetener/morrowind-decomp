@@ -129955,6 +129955,16 @@
           "name": "?UI_LayoutMultiMenu@@YAXH@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_enchanting_service.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c6ca0",
+          "name": "?UI_EnchantingServiceTookItem@@YA_NXZ"
+        }
+      ]
     }
   ]
 }
