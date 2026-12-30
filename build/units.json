@@ -120999,6 +120999,16 @@
       ]
     },
     {
+      "source": "src/game/npc_equipment.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d9a20",
+          "name": "?ReevaluateEquipment@NPCInstance@@UAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/npc_model.cpp",
       "module": "game",
       "functions": [
