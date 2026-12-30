@@ -2816,7 +2816,6 @@
     "?g_idUnknown7D81CC@@3FA": "0x007d81cc",
     "?UpdateStatsScrollPane@@YAXPAVElement@@HHH0@Z": "0x00649870",
     "?UI_BuildEnchantmentMenu@@YAXPAVElement@@@Z": "0x005c18d0",
-    "?UI_FillEnchantmentMenu@@YAXPAVElement@@@Z": "0x005c19b0",
     "?UI_EnchantmentMenuUpdate@@YAXXZ": "0x005c2a30",
     "?UI_EnchantingServiceTookItem@@YA_NXZ": "0x005c6ca0",
     "?UI_EnchantingFailed@@YAXPAVBaseObject@@PAVItemData@@@Z": "0x005c6390",
@@ -3919,6 +3918,8 @@
     "?UI_HighlightMagicEntry@@YAXPAVElement@@HF@Z": "0x005e1ab0",
     "?Jump@ActorAnimationController@@QAEXXZ": "0x00541ca0",
     "__except_handler3": "0x00727860",
-    "?UI_ToggleMenuFromTitleButton@@YA_NPAVElement@@@Z": "0x005f62e0"
+    "?UI_ToggleMenuFromTitleButton@@YA_NPAVElement@@@Z": "0x005f62e0",
+    "?g_aiItemCastTypeSettings@@3PAHA": "0x007947b8",
+    "?UI_CancelEnchantment@@YA_NH@Z": "0x005c32f0"
   }
 }
