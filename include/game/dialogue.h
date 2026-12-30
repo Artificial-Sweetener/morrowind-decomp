@@ -185,6 +185,7 @@ public:
     // Takes over a newer copy of the response, with bCopySource also its ids,
     // file and place in it. Working name.
     void Merge(DialogueInfo* pFrom, bool bCopySource);   // 0x004aff10
+    virtual bool LoadObjectSpecific(TES3File* pFile);   // 0x04 (override): 0x004af490
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004af3f0
     bool LoadId();                     // 0x004b1a10
     long GetFileOffset() { return m_lFileOffset; }

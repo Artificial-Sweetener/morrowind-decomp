@@ -1463,6 +1463,16 @@
       ]
     },
     {
+      "source": "src/game/dialogue_info_load.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004af490",
+          "name": "?LoadObjectSpecific@DialogueInfo@@UAE_NPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/journal_html.cpp",
       "module": "game",
       "functions": [
