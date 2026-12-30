@@ -4022,6 +4022,26 @@ of `NPCInstance` and `CreatureInstance`).
 - **A getter for a pointer that is read again and again** (`GetParent()`) gives the operators in the same
   expression a smaller share of the budget: they become calls (`MirroredNode::UpdateWorldData`, 0x004762e0).
 
+## Lessons from `InfixToPostfix::Parse` (0x00478620)
+
+- **VC6 joins two equal block endings only when they are more than 20 bytes long** (two blocks that both
+  jump to the same place, `/O2`). It adds up the sizes from the first equal instruction on and stops
+  at 20 or more; the endings are joined when that sum is above 20, so a sum of exactly 20 is refused. Of two
+  blocks where one falls through into the common code, any equal ending is joined.
+- **In the first function of a file those sizes are too small.** A variable on the stack counts 3 bytes there
+  (as if addressed through `ebp`), and 4 in every later function (`esp`). So when the text of two blocks is right
+  but the original shares their ending and ours has it twice, put the function in front of it that the
+  original has there. Here that is the class's constructor, 24 bytes before `Parse`; even an empty function
+  does it. This is also the reason to keep small constructors in the file of their class.
+- **Two loads in the wrong order** (`mov edx,[a] / mov esi,[b]`, nothing else different) can depend on the number of
+  declarations before the function. Here it flips every 32 or so, whatever they declare. Try 0 to 64 extra
+  `extern int`s first; if one band matches, include a header that lands in the middle of it, not at its edge.
+- **An object cleared through a small inline function** (`ClearStack(m_kOperators);`) is stored in another order than
+  the plain member (`m_kOperators.m_iTop = -1;`), here around the pushes at the top of the function.
+- **A second error block that does nothing new can still be there.** VC6 joins equal blocks, but it hands out
+  `eax`, `ecx` and `edx` before that. When the last block has the wrong one of the three, look for an
+  `else` whose error block is the same as an earlier one (`if (pcInfix) { ... } else { out of memory }`).
+
 ## Lessons from round 249 (error messages and formulas)
 
 - **The register of each error block shows where its test stands.** VC6 hands `eax`, `ecx` and `edx` out

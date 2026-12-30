@@ -4808,10 +4808,6 @@
       "module": "game",
       "functions": [
         {
-          "address": "0x00478600",
-          "name": "??0InfixToPostfix@@QAE@XZ"
-        },
-        {
           "address": "0x004fd360",
           "name": "??0ScriptVariables@@QAE@XZ"
         },
@@ -5487,6 +5483,14 @@
       "source": "src/game/infix_to_postfix.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00478600",
+          "name": "??0InfixToPostfix@@QAE@XZ"
+        },
+        {
+          "address": "0x00478620",
+          "name": "?Parse@InfixToPostfix@@QAEPADPBD_N@Z"
+        },
         {
           "address": "0x00478e90",
           "name": "?ReadToken@InfixToPostfix@@QAEXPAPBDPAD_N@Z"

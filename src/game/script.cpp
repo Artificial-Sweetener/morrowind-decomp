@@ -14,10 +14,6 @@
 #include <game/string_buffer.h>
 #include <game/world_controller.h>
 
-InfixToPostfix::InfixToPostfix() {
-    m_iError = 0;
-}
-
 Script::Script() {
     memset(&m_kHeader, 0, sizeof(m_kHeader));
     memset(g_aiScriptIfFlags, 0, sizeof(g_aiScriptIfFlags));
