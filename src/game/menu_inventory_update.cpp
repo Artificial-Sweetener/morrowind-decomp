@@ -100,7 +100,7 @@ bool MenuInventory_OnUpdate(Element* pElement, int iEvent, int iData0, int iData
                     for (; ppPlace != pBucket->m_vChildren.end(); ppPlace++) {
                         if (GetTile(*ppPlace, *(PropertyKey*)&g_idMenuInventory_Thing)->IsSortedBefore(pTile)) break;
                     }
-                    pTileElement->MoveToParent(pBucket, (int)ppPlace);
+                    pTileElement->MoveToParent(pBucket, ppPlace);
                 }
             }
             std::vector<Element*>::reverse_iterator itTile = pBucket->m_vChildren.rbegin();

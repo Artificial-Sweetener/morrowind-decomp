@@ -10,19 +10,6 @@
 #include <game/weather_controller.h>
 #include <game/world_controller.h>
 
-class NonDynamicData;
-
-struct LoadedInventory : public Inventory {
-    // Replaces the ids in the stacks by the items, and drops those that do not
-    // exist.
-    void ResolveItems(NonDynamicData* pData, Object* pOwner);   // 0x00499bd0
-};
-
-struct LoadedActor : public Actor {
-    // Replaces the inventory positions in the equipment by the stacks there.
-    void ResolveEquipment(NonDynamicData* pData);   // 0x00495110
-};
-
 struct ResetWeather : public WeatherController {
     void ReleaseWeathers();                 // 0x004408e0
 };

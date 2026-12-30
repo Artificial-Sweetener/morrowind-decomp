@@ -2295,7 +2295,6 @@
           "name": "?RunItemScripts@Inventory@@QAEXPAVReference@@@Z"
         },
         {
-          "address": "0x0049a670",
           "name": "_$E5"
         }
       ]
@@ -125121,7 +125120,6 @@
           "name": "?RespondToCrime@MobileActor@@QAEXPAV1@H_N@Z"
         },
         {
-          "address": "0x00532df0",
           "name": "?GetValueByName@PlayerBounty@@QAEHPBD@Z"
         },
         {
@@ -129259,7 +129257,6 @@
       "module": "game",
       "functions": [
         {
-          "address": "0x004f3120",
           "name": "?GetPosition@PathGridNode@@QBEPAVNiPoint3@@PAV2@@Z"
         },
         {
@@ -129363,7 +129360,6 @@
       "module": "game",
       "functions": [
         {
-          "address": "0x004f30c0",
           "name": "??1PathGridNode@@QAE@XZ"
         },
         {
@@ -129391,7 +129387,6 @@
       "module": "game",
       "functions": [
         {
-          "address": "0x004f31a0",
           "name": "?Hide@PathGridNode@@QAEXXZ"
         },
         {
@@ -129405,7 +129400,6 @@
       "module": "game",
       "functions": [
         {
-          "address": "0x004f3140",
           "name": "?Link@PathGridNode@@QAEXPAU1@_N@Z"
         },
         {
@@ -129473,15 +129467,12 @@
           "name": "?TraceNodes@AIPath@@QAEPAV?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@PAV23@PAVPathSearchNode@@@Z"
         },
         {
-          "address": "0x00546d60",
           "name": "??4PathGridPoint@@QAEXABU0@@Z"
         },
         {
-          "address": "0x00546d80",
           "name": "??8PathGridPoint@@QBE_NABU0@@Z"
         },
         {
-          "address": "0x00546db0",
           "name": "??4PathSearchNode@@QAEXABV0@@Z"
         }
       ]

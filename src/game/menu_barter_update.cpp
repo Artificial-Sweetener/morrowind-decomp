@@ -52,7 +52,7 @@ bool __cdecl UI_BarterOnUpdate(Element* pElement, int iEvent, int iData0, int iD
                     InventoryTile* pOther = GetTile(*ppPlace, *(PropertyKey*)&g_idMenuBarter_Thing);
                     if (pOther->IsSortedBefore(GetTile(pTile, *(PropertyKey*)&g_idMenuBarter_Thing))) break;
                 }
-                pTile->MoveToParent(pBucket, (int)ppPlace);
+                pTile->MoveToParent(pBucket, ppPlace);
             }
         }
         bool bNewColumn = false;

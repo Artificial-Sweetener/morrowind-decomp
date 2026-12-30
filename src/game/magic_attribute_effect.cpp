@@ -2,11 +2,13 @@
 #include <stdio.h>
 #include <typeinfo.h>
 // With this header first among the game headers, VC6 looks up the target
-// before the player in the health bar comparisons.
+// before the player in the health bar comparisons. That also takes the names of
+// mobile_active.h, which nothing here uses.
 #include <game/world_controller.h>
 #include <game/alchemy.h>
 #include <game/magic_effect.h>
 #include <game/mobile.h>
+#include <game/mobile_active.h>
 #include <game/reference.h>
 #include <game/skill.h>
 #include <game/spell_effects.h>

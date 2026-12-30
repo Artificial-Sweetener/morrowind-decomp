@@ -91,7 +91,7 @@ static inline bool ShowsCombatStats() {
 // blow that a shield stops wears the shield; otherwise a fist tires whoever is
 // on their feet, and anything else hurts.
 void MobileActor::CombatWeaponStrike() {   // 0x00556f40
-    if (IsDyingOrDeadAnim()) return;
+    if (IsDyingOrDead(this)) return;
     if (m_kActionData.m_ucPhysicalAttackType == PHYSICAL_ATTACK_PROJECTILE) {
         OnReleaseProjectile();
         if (!m_pReadiedWeapon) return;

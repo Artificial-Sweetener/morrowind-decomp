@@ -19,9 +19,6 @@ const int GMST_fKnockDownMult = 0x457;
 const int GMST_iKnockDownOddsBase = 0x458;
 const int GMST_iKnockDownOddsMult = 0x459;
 
-const int ANIM_GROUP_HIT_1 = 0x13;
-const int ANIM_GROUP_SWIM_HIT_3 = 0x1A;
-
 bool MobileActor::CountsHitAsHostile(MobileActor* pAttacker) {
     if (m_cActorType == ACTOR_TYPE_PLAYER && pAttacker->m_cActorType != ACTOR_TYPE_PLAYER) {
         if (GetFriendlyActorList()->Contains(pAttacker) && pAttacker->m_cFriendlyFireHitCount < 4) {

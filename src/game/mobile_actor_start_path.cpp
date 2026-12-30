@@ -4,7 +4,7 @@
 #include <game/ai_position.h>
 #include <game/cell.h>
 #include <game/mobile_active.h>
-#include <game/path_search.h>
+#include <game/path_search_node.h>
 #include <game/reference.h>
 #include <game/vector3.h>
 

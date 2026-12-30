@@ -62,11 +62,7 @@ public:
         m_iCost = kOther.m_iCost;
         m_pChildren->assign(kOther.m_pChildren->begin(), kOther.m_pChildren->end());
     }
-    ~PathSearchNode() {                                       // 0x00544870
-        GetChildren()->clear();
-        delete m_pChildren;
-        m_pChildren = 0;
-    }
+    ~PathSearchNode();                                        // 0x00544870: inline in path_search_node.h
     const PathGridPoint& GetPoint() const { return m_kPoint; }
     const PathGridPoint& GetParent() const { return m_kParentPoint; }
     std::list<PathSearchNode>* GetChildren() const { return m_pChildren; }

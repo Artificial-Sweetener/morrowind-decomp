@@ -1,5 +1,4 @@
 // The Open effect.
-#include <typeinfo.h>
 #include <game/actor.h>
 #include <game/audio_controller.h>
 #include <game/crime_event.h>

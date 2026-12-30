@@ -1,5 +1,5 @@
 // The way back through the path search's nodes.
-#include <game/path_search.h>
+#include <game/path_search_node.h>
 
 // The constructor is out of line in path_search_node.cpp; here it is inlined.
 inline PathSearchNode::PathSearchNode() {

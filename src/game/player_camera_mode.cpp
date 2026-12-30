@@ -5,6 +5,7 @@
 #include <game/hand_vfx_queues.h>
 #include <game/input_controller.h>
 #include <game/mobile.h>
+#include <game/mobile_active.h>
 #include <game/node_rotation.h>
 #include <game/reference.h>
 #include <game/shadow_manager.h>
@@ -78,7 +79,7 @@ void PlayerAnimationController::UpdateCameraMode() {   // 0x00542570
                 pPlayer->SetVanityState(0);
                 m_ucSwitchPOVMode = !m_ucSwitchPOVMode;
             } else if (!m_bIs3rdPerson) m_ucSwitchPOVMode = 1;
-        } else if (pPlayer->IsDyingOrDeadAnim()) {
+        } else if (IsDyingOrDead(pPlayer)) {
             if (!m_bIs3rdPerson) m_ucSwitchPOVMode = 1;
         } else if (!pPlayer->m_bControlsDisabled) {
             if (g_pWorldController->m_pInputController->KeybindTest(ACTION_TOGGLE_POV, KEY_DOWN_THIS_FRAME) ||
@@ -124,7 +125,7 @@ void PlayerAnimationController::UpdateCameraMode() {   // 0x00542570
     bool bAttacking = false;
     if (m_ucSwitchPOVMode == 1) {
         if (pPlayer->IsKnockedDown() || pPlayer->IsKnockedOut()) return;
-        if (!pPlayer->IsDyingOrDeadAnim()) {
+        if (!IsDyingOrDead(pPlayer)) {
             for (int i = 0; i < ANIM_PART_COUNT; i++) {
                 if ((unsigned char)pAnimation->m_acCurrentAnimGroup[i] > 0x7F) bAttacking = true;
             }

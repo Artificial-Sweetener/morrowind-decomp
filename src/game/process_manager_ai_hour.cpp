@@ -9,7 +9,7 @@
 #include <game/data_handler.h>
 #include <game/mob_manager.h>
 #include <game/mobile_active.h>
-#include <game/path_search.h>
+#include <game/path_search_node.h>
 #include <game/reference.h>
 #include <game/util.h>
 #include <game/vector3.h>

@@ -46,7 +46,7 @@ bool __cdecl UI_JournalPageBack(int iA, int iB, int iC, int iD);      // 0x005d6
 bool __cdecl UI_JournalPageForward(int iA, int iB, int iC, int iD);   // 0x005d6f60
 bool UI_JournalBookmarkClick();                     // 0x005d6cc0
 bool UI_ToggleJournalAllQuests(int iA, int iB, int iC, int iD, Element* pElement);   // 0x005d7c90
-void UI_ShowJournalQuests(int iA, int iB, int iC, int iD, int iE);    // 0x005d7cd0
+bool UI_ShowJournalQuests(int iA, int iB, int iC, int iD, int iE);    // 0x005d7cd0
 bool UI_JournalBookmarkState(int iFirst, unsigned short usEvent);     // 0x005d7b40
 bool UI_JournalTopicsBookmarkState(int iUnused, short sEvent);        // 0x005d79c0
 bool UI_JournalQuestsBookmarkState(int iUnused, short sEvent);        // 0x005d7a80

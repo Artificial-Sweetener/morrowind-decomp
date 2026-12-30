@@ -26,7 +26,6 @@ enum {
     GMST_fStromWalkMult = 0x3D2,
     GMST_fWereWolfRunMult = 0x4D5
 };
-enum { ANIM_GROUP_HIT_1 = 0x13, ANIM_GROUP_SWIM_HIT_3 = 0x1A };
 
 #define JOYSTICK_AXIS_SCALE 0.02f    // full speed from half way out
 #define UP_SPEED 0.35f               // rising and sinking, of the speed ahead
@@ -234,7 +233,7 @@ void ActorAnimationController::MovementPhysics() {   // 0x0053e270
         && m_pMobileActor->GetReference()->m_kPosition.z + m_pMobileActor->m_usHeightRescaled * HEIGHT_SCALE >= GetCurrentWaterLevel()) {
         bFloats = true;
     }
-    if ((m_fUnknownA0 != 0.0f && (m_pMobileActor->m_usMovementFlags & MOVEMENT_ANY_DIRECTION) && !m_pMobileActor->IsUnderwater(64.0f))
+    if ((m_fHeadwind != 0.0f && (m_pMobileActor->m_usMovementFlags & MOVEMENT_ANY_DIRECTION) && !m_pMobileActor->IsUnderwater(64.0f))
         || bFloats) {
         MovementVector kWind;
         g_pWorldController->m_pWeatherController->GetWindVelocity(*(WindVector*)&kWind);

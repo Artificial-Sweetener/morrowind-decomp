@@ -3,7 +3,7 @@
 #include <game/ai_package.h>
 #include <game/cell.h>
 #include <game/mobile.h>
-#include <game/path_search.h>
+#include <game/path_search_node.h>
 #include <game/reference.h>
 
 // NiBound: a sphere.

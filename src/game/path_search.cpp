@@ -1,6 +1,6 @@
 // The path search: grid points to and from world coordinates, the nodes, and
 // the points of the way that was found.
-#include <game/path_search.h>
+#include <game/path_search_node.h>
 #include <stdlib.h>
 #include <game/cell.h>
 #include <game/iterated_list.h>

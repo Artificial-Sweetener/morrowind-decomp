@@ -22,4 +22,10 @@ static inline bool IsActive(const MobileObject* pMobile) {
     return IsInSimulation(pMobile);
 }
 
+// MobileActor::IsDyingOrDeadAnim for the callers where the original spends less
+// of the inline budget on it: the state is read directly, not through a getter.
+static inline bool IsDyingOrDead(const MobileActor* pActor) {
+    return pActor->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DEAD || pActor->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DYING;
+}
+
 #endif // GAME_MOBILE_ACTIVE_H

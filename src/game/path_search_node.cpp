@@ -1,5 +1,5 @@
 // Copying a path search node, with everything under it.
-#include <game/path_search.h>
+#include <game/path_search_node.h>
 
 PathSearchNode::PathSearchNode() {   // 0x005446f0
     SetDistance(0);

@@ -8,6 +8,7 @@
 #include <game/data_handler.h>
 #include <game/game_setting_ids.h>
 #include <game/mobile.h>
+#include <game/mobile_active.h>
 #include <game/reference.h>
 #include <game/util.h>
 #include <game/weapon.h>
@@ -96,7 +97,7 @@ void ActorAnimationController::ActionDataStateMachine() {   // 0x0053fba0
         m_akNextAnimations[ANIM_PART_LOWER_BODY].m_ucGroup = m_ucAnimGroupMovement;
         m_akNextAnimations[ANIM_PART_LOWER_BODY].m_iStartFlag = ANIM_START_AT_ONCE;
     }
-    if (m_pMobileActor->IsDyingOrDeadAnim()) return;
+    if (IsDyingOrDead(m_pMobileActor)) return;
 
     switch (m_pMobileActor->m_kActionData.m_ucBlockingState) {
     case 2:

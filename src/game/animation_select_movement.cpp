@@ -196,19 +196,19 @@ void ActorAnimationController::SelectMovementAnimationAndUpdate(float fDeltaTime
         // Starts what was chosen for each part, then moves it to the timing asked for.
         int i;
         for (i = 0; i < ANIM_PART_COUNT; i++) {
-            if (m_pAnimationData->GetCurrentGroup(i) != m_akQueued[i].m_ucGroup && m_akQueued[i].m_iStartFlag != ANIM_START_KEEP
-                && m_akQueued[i].m_ucGroup != ANIM_GROUP_NO_GROUP) {
-                m_pAnimationData->PlayAnimationGroupForIndex(m_akQueued[i].m_ucGroup, i, m_akQueued[i].m_iStartFlag, m_akQueued[i].m_iLoopCount);
-                if (m_akQueued[i].m_iStartFlag != ANIM_START_QUEUED) MarkPart(this, i);
-                if (m_akQueued[i].m_iStartFlag == ANIM_START_QUEUED) m_pAnimationData->m_aiLoopCounts[i] = 0;
+            if (m_pAnimationData->GetCurrentGroup(i) != m_akNextAnimations[i].m_ucGroup && m_akNextAnimations[i].m_iStartFlag != ANIM_START_KEEP
+                && m_akNextAnimations[i].m_ucGroup != ANIM_GROUP_NO_GROUP) {
+                m_pAnimationData->PlayAnimationGroupForIndex(m_akNextAnimations[i].m_ucGroup, i, m_akNextAnimations[i].m_iStartFlag, m_akNextAnimations[i].m_iLoopCount);
+                if (m_akNextAnimations[i].m_iStartFlag != ANIM_START_QUEUED) MarkPart(this, i);
+                if (m_akNextAnimations[i].m_iStartFlag == ANIM_START_QUEUED) m_pAnimationData->m_aiLoopCounts[i] = 0;
             }
         }
         for (i = 0; i < ANIM_PART_COUNT; i++) {
-            if (m_akQueued[i].m_fTiming >= 0.0f) {
+            if (m_akNextAnimations[i].m_fTiming >= 0.0f) {
                 if (!HasNoAttack(m_pAnimationData->GetCurrentGroup(i))
-                    || (m_pAnimationData->GetActionTiming(m_pAnimationData->GetCurrentGroup(i), ANIM_ACTION_START) <= m_akQueued[i].m_fTiming
-                        && m_pAnimationData->GetActionTiming(m_pAnimationData->GetCurrentGroup(i), ANIM_ACTION_STOP) >= m_akQueued[i].m_fTiming)) {
-                    SetTiming(m_pAnimationData, i, m_akQueued[i].m_fTiming);
+                    || (m_pAnimationData->GetActionTiming(m_pAnimationData->GetCurrentGroup(i), ANIM_ACTION_START) <= m_akNextAnimations[i].m_fTiming
+                        && m_pAnimationData->GetActionTiming(m_pAnimationData->GetCurrentGroup(i), ANIM_ACTION_STOP) >= m_akNextAnimations[i].m_fTiming)) {
+                    SetTiming(m_pAnimationData, i, m_akNextAnimations[i].m_fTiming);
                     MarkPart(this, i);
                 }
             }

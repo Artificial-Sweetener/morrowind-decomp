@@ -36,9 +36,9 @@ extern bool g_bOptionJoystickXTurns;
 extern bool g_bUnknown7D16DD; // invert vertical look
 extern unsigned char g_ucJoystickLookLeftRight;
 extern unsigned char g_ucJoystickLookUpDown;
-extern void* g_apPendingEffects[4];
-void DeletePendingEffect(void* pEffect);
-void ClearPendingEffects();
+extern int g_aiPendingQuickKeys[4];             // 0x007d5598: ACTION_QUICK_* or 0
+void UI_UseQuickKey(int iAction);               // 0x006085c0
+void UI_UsePendingQuickKeys();                  // 0x00608b30
 void UI_SetMultiFillBar(int iCurrent, int iMax, float fRed, float fGreen, float fBlue);
 
 enum {
@@ -173,11 +173,11 @@ void MobilePlayer::UpdateCrosshairTarget() {
         for (int iAction = ACTION_QUICK_1; iAction <= ACTION_QUICK_10; ++iAction) {
             if (!m_bControlsDisabled && KeyTest(iAction, KEY_DOWN_THIS_FRAME)) {
                 if (g_pWorldController->GetMobilePlayer()->GetFlagWerewolf()) ShowWerewolfRefusal();
-                else if (CanSwitchEquipment(this)) DeletePendingEffect((void*)iAction);
+                else if (CanSwitchEquipment(this)) UI_UseQuickKey(iAction);
                 else {
                     for (int i = 0; i < 4; ++i) {
-                        if (!g_apPendingEffects[i]) {
-                            g_apPendingEffects[i] = (void*)iAction;
+                        if (!g_aiPendingQuickKeys[i]) {
+                            g_aiPendingQuickKeys[i] = iAction;
                             break;
                         }
                     }
@@ -185,7 +185,7 @@ void MobilePlayer::UpdateCrosshairTarget() {
             }
         }
     }
-    if (!g_pWorldController->GetMobilePlayer()->GetFlagWerewolf()) ClearPendingEffects();
+    if (!g_pWorldController->GetMobilePlayer()->GetFlagWerewolf()) UI_UsePendingQuickKeys();
 
     if (!m_bControlsDisabled && KeyTest(ACTION_FORWARD, KEY_IS_DOWN)) {
         if (!IsAttackingOrCasting() && !g_pWorldController->m_bUseBestAttack)
@@ -252,7 +252,7 @@ void MobilePlayer::UpdateCrosshairTarget() {
         break;
     }
 
-    NiMatrix3 kRotation = GetPlayerAnimation(this)->GetRotation();
+    NiMatrix3 kRotation = GetPlayerAnimation(this)->ActorAnimationController::GetRotation();
     NiMatrix3 kPitch(GetPlayerAnimation(this)->m_kUnknown70);
     if (!m_bMouseLookDisabled && !KeyTest(ACTION_TOGGLE_POV, KEY_IS_DOWN)) {
         // Both rotations use the same output matrix for their products.
