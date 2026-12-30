@@ -1,6 +1,7 @@
 // Build the spellmaking window, including its effect lists and price display.
 #include <game/game_setting_ids.h>
 #include <game/ui.h>
+#include <game/ui_parts.h>
 #include <game/world_controller.h>
 
 extern UI_ID g_idMenuSpellmaking_Start;
@@ -15,10 +16,6 @@ extern UI_ID g_idMenuSpellmaking_SpellCost;
 extern UI_ID g_idMenuSpellmaking_Buybutton;
 extern UI_ID g_idMenuSpellmaking_Cancelbutton;
 
-void UI_CreatePartNonDragMenu();
-extern "C" void UI_CreatePartTextInput(void*);
-extern "C" void UI_CreatePartHorizontalScrollPane();
-extern "C" void UI_CreatePartButton();
 bool UI_ShowSpellmakingHelp(Element*, int, int, int, Element*);
 void UI_FillSpellmakingEffects();
 bool UI_BuyMadeSpell();
@@ -56,7 +53,7 @@ static inline void SetHelp(Element* pElement, int iTag) {
 
 void UI_BuildSpellmakingMenu(Element* pMenu) {
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuSpellmaking, (int)UI_CreatePartNonDragMenu, 1);
+    pMenu->CreateWidget(g_idMenuSpellmaking, UI_CreatePartNonDragMenu, true);
     pMenu->SetText(SettingText(GMST_sSpellmakingMenuTitle));
     pMenu->SetProperty(UI_PROPERTY_X_LOC, ValueOf(-200), 1);
     pMenu->SetProperty(UI_PROPERTY_Y_LOC, ValueOf(100), 1);
@@ -89,7 +86,7 @@ void UI_BuildSpellmakingMenu(Element* pMenu) {
     pBorder->SetProperty(UI_PROPERTY_ALIGN_Y, ValueOf(0.5f), 2);
     pBorder->m_iBorderLeft = 5;
     pBorder->SetProperty(UI_PROPERTY_FOCUSABLE, ValueOf(UI_PROPERTY_TRUE), 0x10);
-    Element* pInput = pBorder->CreateWidget(g_idMenuSpellmaking_SpellName, (int)UI_CreatePartTextInput, 0);
+    Element* pInput = pBorder->CreateWidget(g_idMenuSpellmaking_SpellName, UI_CreatePartTextInput, false);
     pInput->SetText("|");
     pInput->m_iPaddingAllSides = 3;
     pInput->SetProperty((Property)(unsigned short)g_idPartTextInput_length_limit, ValueOf(31), 1);
@@ -128,7 +125,7 @@ void UI_BuildSpellmakingMenu(Element* pMenu) {
     Element* pMagicLabel = pAvailable->CreateLabel(UI_PROPERTY_NULL, SettingText(GMST_sMagicEffects), false, false);
     pMagicLabel->SetPaletteColour(UI_PROPERTY_HEADER_COLOR);
     SetHelp(pMagicLabel, 5);
-    Element* pList = pAvailable->CreateWidget(g_idMenuSpellmaking_EffectsScroll, (int)UI_CreatePartHorizontalScrollPane, 0);
+    Element* pList = pAvailable->CreateWidget(g_idMenuSpellmaking_EffectsScroll, UI_CreatePartHorizontalScrollPane, false);
     pList->m_fWidthProportional = 1.0f;
     pList->SetProperty(UI_PROPERTY_HEIGHT, ValueOf(100), 1);
     UI_FillSpellmakingEffects();
@@ -141,7 +138,7 @@ void UI_BuildSpellmakingMenu(Element* pMenu) {
     Element* pEffectsLabel = pSelected->CreateLabel(UI_PROPERTY_NULL, SettingText(GMST_sEffects), false, false);
     SetHelp(pEffectsLabel, 6);
     pEffectsLabel->SetPaletteColour(UI_PROPERTY_HEADER_COLOR);
-    Element* pScroll = pSelected->CreateWidget(g_idMenuSpellmaking_Scroll, (int)UI_CreatePartHorizontalScrollPane, 0);
+    Element* pScroll = pSelected->CreateWidget(g_idMenuSpellmaking_Scroll, UI_CreatePartHorizontalScrollPane, false);
     pScroll->m_fWidthProportional = 1.0f;
     pScroll->m_fHeightProportional = 1.0f;
     Element* pContent = WidgetScrollPane_GetContentPane(pScroll);
@@ -176,13 +173,13 @@ void UI_BuildSpellmakingMenu(Element* pMenu) {
     pButtons->SetAutoHeight(true);
     pButtons->SetProperty(UI_PROPERTY_ALIGN_Y, ValueOf(1.0f), 2);
     pButtons->SetProperty(UI_PROPERTY_ALIGN_X, ValueOf(1.0f), 2);
-    Element* pBuy = pButtons->CreateWidget(g_idMenuSpellmaking_Buybutton, (int)UI_CreatePartButton, 0);
+    Element* pBuy = pButtons->CreateWidget(g_idMenuSpellmaking_Buybutton, UI_CreatePartButton, false);
     pBuy->SetProperty(UI_PROPERTY_NAME, (int)"MenuSpellmaking_Buybutton", 8);
     pBuy->SetProperty(UI_PROPERTY_CLICK, (int)UI_BuyMadeSpell, 0x20);
     pBuy->SetText(SettingText(GMST_sEnchantmentMenu5));
     pBuy->m_iBorderAllSides = 0;
     pBuy->m_iBorderTop = 2;
-    Element* pCancel = pButtons->CreateWidget(g_idMenuSpellmaking_Cancelbutton, (int)UI_CreatePartButton, 0);
+    Element* pCancel = pButtons->CreateWidget(g_idMenuSpellmaking_Cancelbutton, UI_CreatePartButton, false);
     pCancel->SetProperty(UI_PROPERTY_NAME, (int)"MenuSpellmaking_Cancelbutton", 8);
     pCancel->SetProperty(UI_PROPERTY_CLICK, (int)UI_CloseSpellmakingMenu, 0x20);
     pCancel->SetText(SettingText(GMST_sCancel));

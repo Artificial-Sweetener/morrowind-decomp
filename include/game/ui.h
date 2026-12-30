@@ -150,9 +150,9 @@ public:
     Element* FindChildByTag58(UI_ID id);           // 0x00582c10: working name
     Element* FindChildAfter(UI_ID id, Element** ppSkipUntil);   // 0x00582e60: working name
     Element* FindChildAfterTag58(UI_ID id, Element** ppSkipUntil);   // 0x00582cd0: working name
-    Element* CreateWidget(UI_ID id, int iHandler, int iUnknown);   // 0x00588140
-    // The function itself; the one above is how some callers have it.
-    Element* CreateWidget(UI_ID id, void (__cdecl *pfnInitialize)(Element*), bool bReplace);
+    // Adds a child, or takes this element with bReplace, and has pfnInitialize make it a
+    // part (see ui_parts.h).
+    Element* CreateWidget(UI_ID id, void (__cdecl *pfnInitialize)(Element*), bool bReplace);   // 0x00588140
     // One for each kind of content. Working names.
     void UpdateModelContent();                       // 0x0057b880
     void UpdateTextContent(int iUnknown);            // 0x0057c3e0

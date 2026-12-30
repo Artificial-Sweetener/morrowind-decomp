@@ -1,22 +1,15 @@
 // The map's per-frame update: scrolling to the player on the map menu and on
 // the HUD. Function names are working names.
 #include <stdlib.h>
+#include <game/menu_frame_calls.h>
 #include <game/ui.h>
+#include <game/ui_element_dimensions.h>
 #include <game/world_controller.h>
 
 extern UI_ID g_idMenuMap_local_player;              // 0x007d4642
 
 bool __cdecl UI_MapUpdateCells(Element* pMenu);     // 0x005ec250: working name
 bool __cdecl UI_MapUpdatePlayer(Element* pMenu);    // 0x005eb8c0: working name
-
-static inline int UI_Width(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iWidth == (int)UI_PROPERTY_INHERIT) return pElement->m_pParent->GetResolvedWidth();
-    return abs(pElement->m_iWidth);
-}
-static inline int UI_Height(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iHeight == (int)UI_PROPERTY_INHERIT) return pElement->m_pParent->GetResolvedHeight();
-    return abs(pElement->m_iHeight);
-}
 
 static inline void UI_MoveX(Element* p, int i) {
     if (p->m_iPositionX != i) p->m_bFlagPosChanged = true;
@@ -29,7 +22,7 @@ static inline void UI_MoveY(Element* p, int i) {
     p->m_iPositionY = i;
 }
 
-bool __cdecl UI_MapFrameUpdateMenu(Element* pMenu) {   // 0x005eb760
+bool UI_MapFrameUpdate(Element* pMenu, int iEvent, int iData0, int iData1, Element* pSource) {   // 0x005eb760
     if (!pMenu) {
         pMenu = UI_FindMenu(g_idMenuMap);
         if (!pMenu) return false;
@@ -46,8 +39,8 @@ bool __cdecl UI_MapFrameUpdateMenu(Element* pMenu) {   // 0x005eb760
         bChanged |= UI_MapUpdatePlayer(pMenu);
         bChanged |= UI_UpdateMapMarkers(pMenu, 0);
         Element* pPlayer = pMenu->FindChild(g_idMenuMap_local_player);
-        UI_MoveX(pPlayer, UI_Width(pPlayer->m_pParent) / 2);
-        UI_MoveY(pPlayer, -(UI_Height(pPlayer->m_pParent) / 2));
+        UI_MoveX(pPlayer, UI_GetWidth(pPlayer->m_pParent) / 2);
+        UI_MoveY(pPlayer, -(UI_GetHeight(pPlayer->m_pParent) / 2));
         pPlayer->SetFlag57F2(1);
     }
     return bChanged;

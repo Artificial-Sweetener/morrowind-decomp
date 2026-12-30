@@ -11,28 +11,21 @@
 #include <game/inventory_data.h>
 #include <game/iterated_list.h>
 #include <game/menu_dialog.h>
+#include <game/menu_frame_calls.h>
 #include <game/mobile.h>
 #include <game/object_type.h>
 #include <game/reference.h>
 #include <game/ui.h>
+#include <game/ui_element_dimensions.h>
 #include <game/world_controller.h>
 
 #pragma intrinsic(abs, memset)
 
-static inline int WidthOf(Element* p) {
-    if (p->m_pParent && p->m_iWidth == UI_PROPERTY_INHERIT) return p->m_pParent->GetResolvedWidth();
-    return abs(p->m_iWidth);
-}
-static inline int HeightOf(Element* p) {
-    if (p->m_pParent && p->m_iHeight == UI_PROPERTY_INHERIT) return p->m_pParent->GetResolvedHeight();
-    return abs(p->m_iHeight);
-}
-
 #pragma auto_inline(off)
 bool UI_SaveMenuGeometry(Element* pSource, int iFirst, int iSecond, int iThird, Element* pLast) {   // 0x0063d760
     Element* pMenu = pSource->GetTopLevelParent();
-    pMenu->SetProperty(UI_PROPERTY_MOVED_WIDTH, WidthOf(pMenu), 1);
-    pMenu->SetProperty(UI_PROPERTY_MOVED_HEIGHT, HeightOf(pMenu), 1);
+    pMenu->SetProperty(UI_PROPERTY_MOVED_WIDTH, UI_GetWidth(pMenu), 1);
+    pMenu->SetProperty(UI_PROPERTY_MOVED_HEIGHT, UI_GetHeight(pMenu), 1);
     pMenu->SetProperty(UI_PROPERTY_MOVED_X, pMenu->m_iPositionX, 1);
     PropertyValue kY;
     kY.m_iInteger = pMenu->m_iPositionY;
@@ -159,12 +152,11 @@ bool UI_AskBeforeLeaving() {                    // 0x005fe070
 extern UI_ID g_idMenuScroll;                // 0x007d5e38
 extern class Reference* g_pScrollReference;           // 0x007d5ef4: the scroll being read
 extern bool g_bUnknown7D5EF0;                    // 0x007d5ef0
-bool __cdecl CancelDeferredCall(int iA, int iB, int iC, int iD, int iE);   // 0x005d25b0
 void UI_ClearMagicLists();                      // 0x005ad630
 
 bool UI_CloseScroll() {                     // 0x00613a60
     UI_FindMenu(g_idMenuInventory);
-    CancelDeferredCall(0, 0, 0, 0, 0);
+    UI_StopWorldTooltip(0, 0, 0, 0, 0);
     if (g_pScrollReference || g_bUnknown7D5EF0) {
         UI_RequestMenuModeOff(g_idMenuScroll);
     }

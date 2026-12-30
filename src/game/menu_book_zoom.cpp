@@ -7,6 +7,7 @@
 #include <game/data_handler.h>
 #include <game/node_transform.h>
 #include <game/ui.h>
+#include <game/ui_element_dimensions.h>
 #include <game/world_controller.h>
 
 extern UI_ID g_idMenuBook;                                          // 0x007d2a18
@@ -52,16 +53,6 @@ void __cdecl UI_LayOutBookText(int iA, int iB);   // 0x005aca60
 void __cdecl UI_SplitBookPages(int iA);         // 0x005ad340
 void __cdecl ShowBookPage(Element* pMenu, int iPage, int iUnknown);   // 0x005ad6f0
 
-static inline int GetWidthOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iWidth == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetResolvedWidth();
-    return abs(pElement->m_iWidth);
-}
-
-static inline int GetHeightOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iHeight == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetResolvedHeight();
-    return abs(pElement->m_iHeight);
-}
-
 static inline void ScaleMenuToView(int iMenu) {
     // 0x80B4 stands for the book menu itself.
     if ((unsigned short)iMenu == 0x80B4) iMenu = (unsigned short)g_idMenuBook;
@@ -104,8 +95,8 @@ void UI_ShowBookMenu(const char* pcText) {      // 0x005ac2a0
     pMenu->SetProperty(UI_PROPERTY_SCROLL_DOWN, (int)UI_BookNextPage, 0x20);
     Element* pPage = pMenu->Get58(g_idMenuBook_page_1);
     if (pPage) {
-        g_iBookPageWidth = GetWidthOf(pPage);
-        g_iBookPageHeight = GetHeightOf(pPage);
+        g_iBookPageWidth = UI_GetWidth(pPage);
+        g_iBookPageHeight = UI_GetHeight(pPage);
     }
     UI_LayOutBookText((int)pcText, 1);
     UI_SplitBookPages(0);

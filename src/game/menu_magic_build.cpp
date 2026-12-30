@@ -13,6 +13,7 @@
 #include <game/race.h>
 #include <game/skill.h>
 #include <game/string_buffer.h>
+#include <game/ui_parts.h>
 #include <game/util.h>
 #include <game/world_controller.h>
 
@@ -25,7 +26,6 @@ extern UI_ID g_idMenuMagic_item_percents;
 extern UI_ID g_idMenuMagic_Item;
 extern UI_ID g_idMenuMagic_ItemData;
 
-extern "C" void UI_CreatePartTextSelect();
 void UI_SortItemStacksByName(IteratedList*);
 void UI_SetPartSelectState2(Element*, bool);
 void UI_SetPartSelectState4(Element*, bool);
@@ -50,7 +50,7 @@ static inline bool IsEquipped(BaseObject* pObject, ItemData* pData) {
 }
 
 static inline Element* CreateEntry(Element* pColumn) {
-    return pColumn->CreateWidget(UI_PROPERTY_NULL, (int)UI_CreatePartTextSelect, 0);
+    return pColumn->CreateWidget(UI_PROPERTY_NULL, UI_CreatePartTextSelect, false);
 }
 
 static inline void SetHandlers(Element* pEntry) {

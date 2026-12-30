@@ -7,18 +7,19 @@
 #include <game/audio_controller.h>
 #include <game/data_handler.h>
 #include <game/global_variable.h>
+#include <game/menu_frame_calls.h>
 #include <game/mobile.h>
 #include <game/reference.h>
 #include <game/sound.h>
 #include <game/string_buffer.h>
 #include <game/ui.h>
+#include <game/ui_parts.h>
 #include <game/world_controller.h>
 
 extern UI_ID g_idMenuScroll;                    // 0x007d5e38
 extern class Reference* g_pScrollReference;           // 0x007d5ef4: the scroll being read
 extern bool g_bUnknown7D5EF0;                   // 0x007d5ef0
 void __cdecl UI_ClearMagicLists();              // 0x005ad630
-bool CancelDeferredCall(int iA, int iB, int iC, int iD, int iE);   // 0x005d25b0
 
 bool UI_TakeScroll() {                          // 0x00613c90
     if (UI_FindMenu(g_idMenuScroll)) {
@@ -27,7 +28,7 @@ bool UI_TakeScroll() {                          // 0x00613c90
             g_pScrollReference->Activate(pPlayer->m_pReference, 0);
         }
         UI_FindMenu(g_idMenuInventory);
-        CancelDeferredCall(0, 0, 0, 0, 0);
+        UI_StopWorldTooltip(0, 0, 0, 0, 0);
         if (g_pScrollReference || g_bUnknown7D5EF0) {
             UI_RequestMenuModeOff(g_idMenuScroll);
         }
@@ -75,7 +76,6 @@ extern UI_ID g_idMenuSave;                      // 0x007d5c20
 extern UI_ID g_idMenuSave_SaveScroll;           // 0x007d5c0c
 extern UI_ID g_idMenuSave_savegame;             // 0x007d5d94
 extern UI_ID g_idPartScrollPane_pane;           // 0x007d821c
-extern "C" void UI_CreatePartTextSelect();                 // 0x0064c180
 bool UI_PickSaveGame(int, int, int, int, Element*);// 0x00611890
 
 bool UI_AddNewSaveEntry() {                     // 0x00611950
@@ -84,7 +84,7 @@ bool UI_AddNewSaveEntry() {                     // 0x00611950
         if (pMenu) {
             Element* pScroll = pMenu->Get58(g_idMenuSave_SaveScroll);
             Element* pPane = pScroll->Get58(g_idPartScrollPane_pane);
-            Element* pEntry = pPane->CreateWidget(g_idMenuSave_savegame, (int)UI_CreatePartTextSelect, 0);
+            Element* pEntry = pPane->CreateWidget(g_idMenuSave_savegame, UI_CreatePartTextSelect, false);
             pEntry->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sSaveMenu1));
             pMenu->SetProperty((Property)(unsigned short)g_idMenuSave_savegame, (int)pEntry, 8);
             PropertyValue kOne;

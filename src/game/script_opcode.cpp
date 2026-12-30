@@ -771,9 +771,9 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (!g_pScriptReference || !g_pScriptReference->GetAttachedAnimationData()) break;
         if (pMobile) {
             if (!g_ucScriptParamAnimGroup) {
-                pMobile->SetFlagBit28(false);
+                pMobile->SetIdleAnimFlag(false);
             } else {
-                pMobile->SetFlagBit28(true);
+                pMobile->SetIdleAnimFlag(true);
             }
         }
         g_pScriptReference->GetAttachedAnimationData()->PlayAnimationGroupForIndex(g_ucScriptParamAnimGroup, 0, g_iScriptParamAnimStartFlag, -1);
@@ -785,9 +785,9 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (!g_pScriptReference || !g_pScriptReference->GetAttachedAnimationData()) break;
         if (pMobile) {
             if (!g_ucScriptParamAnimGroup) {
-                pMobile->SetFlagBit28(false);
+                pMobile->SetIdleAnimFlag(false);
             } else {
-                pMobile->SetFlagBit28(true);
+                pMobile->SetIdleAnimFlag(true);
             }
         }
         g_pScriptReference->GetAttachedAnimationData()->PlayAnimationGroupForIndex(g_ucScriptParamAnimGroup, 0, g_iScriptParamAnimStartFlag, g_iScriptParamAnimLoopCount);

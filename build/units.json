@@ -127180,11 +127180,11 @@
         },
         {
           "address": "0x005d2560",
-          "name": "?QueueDeferredCall@@YA_NXZ"
+          "name": "?UI_StartWorldTooltip@@YA_NPAVElement@@HHH0@Z"
         },
         {
           "address": "0x005d25b0",
-          "name": "?CancelDeferredCall@@YA_NHHHHH@Z"
+          "name": "?UI_StopWorldTooltip@@YA_NPAVElement@@HHH0@Z"
         }
       ]
     },
@@ -128418,7 +128418,7 @@
       "functions": [
         {
           "address": "0x005eb760",
-          "name": "?UI_MapFrameUpdateMenu@@YA_NPAVElement@@@Z"
+          "name": "?UI_MapFrameUpdate@@YA_NPAVElement@@HHH0@Z"
         }
       ]
     },
@@ -128766,7 +128766,7 @@
       "functions": [
         {
           "address": "0x005e2ca0",
-          "name": "?UI_MagicMenuLimitSize@@YA_NXZ"
+          "name": "?UI_MagicMenuLimitSize@@YA_NPAVElement@@HHH0@Z"
         }
       ]
     },

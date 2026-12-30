@@ -9,6 +9,7 @@
 #include <game/statistic.h>
 #include <game/string_buffer.h>
 #include <game/ui.h>
+#include <game/ui_parts.h>
 #include <game/world_controller.h>
 #include <game/object_type.h>
 
@@ -27,8 +28,6 @@ extern "C" float g_g007d2ed8;                   // 0x007d2ed8
 extern "C" float g_g007d2edc;                   // 0x007d2edc
 extern "C" float g_g007d2ee0;                   // 0x007d2ee0
 
-extern "C" void __cdecl UI_CreatePartDragMenu(Element* pElement);   // 0x0063b5e0
-extern "C" void UI_CreatePartHorizontalScrollPane();                 // 0x00648fd0
 void __cdecl UI_ConsoleEnter();                    // 0x005b29b0
 void __cdecl UI_ConsoleKey();                    // 0x005b25f0
 bool UI_ConsoleTextInputEvent(Element* pSource, int iA, int iB, int iC, int iD);   // 0x005b23e0
@@ -63,7 +62,7 @@ void UI_SetupConsoleLayout(Element* pMenu) {    // 0x005b20e0
     SetIntProperty(pMenu, UI_PROPERTY_SAVABLE_MENU, UI_PROPERTY_TRUE, 0x10);
     Element* pMain = UI_GetDragMenuMain(pMenu);
     SetIntProperty(pMain, UI_PROPERTY_FLOW, UI_PROPERTY_TOP_TO_BOTTOM, 0x10);
-    Element* pPane = pMenu->CreateWidget(g_idMenuConsole_scroll_pane, (int)UI_CreatePartHorizontalScrollPane, 0);
+    Element* pPane = pMenu->CreateWidget(g_idMenuConsole_scroll_pane, UI_CreatePartHorizontalScrollPane, false);
     pPane->m_fWidthProportional = 1.0f;
     pPane->m_fHeightProportional = 1.0f;
     PropertyValue kNo;

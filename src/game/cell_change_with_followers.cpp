@@ -7,6 +7,7 @@
 #include <game/fader.h>
 #include <game/item_data.h>
 #include <game/iterated_list.h>
+#include <game/menu_frame_calls.h>
 #include <game/mob_manager.h>
 #include <game/mobile_active.h>
 #include <game/region.h>
@@ -22,7 +23,6 @@ extern NiPoint3 g_kLastCellChangePosition;
 float GetDistance(const NiPoint3* pFrom, const NiPoint3* pTo);
 
 // The cell change passes the five UI callback arguments with no menu.
-bool UI_MapFrameUpdateMenu(class Element* pMenu, int, int, int, int);
 
 // Declaring these methods on DataHandler changes the code of BodyPart::CreateNode.
 class CellTransition : public DataHandler {
@@ -103,7 +103,7 @@ void CellChangeWithFollowers(Vector3 kPosition, Vector3 kOrientation, Cell* pCel
     pPlayer->GetAnimationController()->SetUnknown70(kRotation);
     pPlayer->UpdateVisuals();
 
-    UI_MapFrameUpdateMenu(0, 0, 0, 0, 0);
+    UI_MapFrameUpdate(0, 0, 0, 0, 0);
     ((MapController*)g_pWorldController->m_pMapController)->RefreshMapMenu();
     if (g_pDataHandler->m_pWaterController) g_pDataHandler->m_pWaterController->MarkDirty();
     g_pWorldController->m_pMobManager->UpdatePlayerCamera();

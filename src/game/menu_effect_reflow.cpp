@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <game/debug.h>
 #include <game/ui.h>
+#include <game/ui_element_dimensions.h>
 
 extern UI_ID g_idMenuEnchantment_EffectsScroll;     // 0x007d35ac
 extern UI_ID g_idMenuEnchantment_scroll;            // 0x007d358e
@@ -24,16 +25,6 @@ static inline PropertyValue ValueOf(int iValue) {
     PropertyValue kValue;
     kValue.m_iInteger = iValue;
     return kValue;
-}
-
-static inline int GetWidthOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iWidth == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetResolvedWidth();
-    return abs(pElement->m_iWidth);
-}
-
-static inline int GetHeightOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iHeight == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetResolvedHeight();
-    return abs(pElement->m_iHeight);
 }
 
 static inline int GetPaddingLeftOf(Element* pElement) {
@@ -63,8 +54,8 @@ bool UI_EnchantmentMenuUpdate(Element* pElement) {   // 0x005c2a30
     int iLastWidth = pMenu->GetProperty(kWidth, 1, 0, 0).m_iInteger;
     PropertyKey kHeight = *(PropertyKey*)&g_idMenuEnchantment_last_menu_height;
     int iLastHeight = pMenu->GetProperty(kHeight, 1, 0, 0).m_iInteger;
-    int iWidth = GetWidthOf(pMenu);
-    int iHeight = GetHeightOf(pMenu);
+    int iWidth = UI_GetWidth(pMenu);
+    int iHeight = UI_GetHeight(pMenu);
     if (iWidth != iLastWidth || iHeight != iLastHeight) {
         pMenu->TimingUpdate();
         pMenu->PerformLayout(1);
@@ -75,15 +66,15 @@ bool UI_EnchantmentMenuUpdate(Element* pElement) {   // 0x005c2a30
         pEffectsPane->SetProperty(UI_PROPERTY_WRAP_TEXT, ValueOf(UI_PROPERTY_TRUE), 0x10);
         pListPane->m_fWidthProportional = -1.0f;
         pListPane->SetAutoWidth(false);
-        pListPane->SetWidth(GetWidthOf(pListFrame) - GetPaddingLeftOf(pListFrame) - GetPaddingRightOf(pListFrame));
-        SetMaxWidthOf(pListPane, GetWidthOf(pListFrame) - GetPaddingLeftOf(pListFrame) - GetPaddingRightOf(pListFrame));
+        pListPane->SetWidth(UI_GetWidth(pListFrame) - GetPaddingLeftOf(pListFrame) - GetPaddingRightOf(pListFrame));
+        SetMaxWidthOf(pListPane, UI_GetWidth(pListFrame) - GetPaddingLeftOf(pListFrame) - GetPaddingRightOf(pListFrame));
         std::vector<Element*>::iterator it = pListPane->m_vChildren.begin();
         std::vector<Element*>::iterator itEnd = pListPane->m_vChildren.end();
         while (it != itEnd) {
             Element* pLayout = (*it++)->FindChild(g_idMenuEnchantment_list_text_layout);
             if (pLayout) {
                 pLayout->SetProperty(UI_PROPERTY_WRAP_TEXT, ValueOf(UI_PROPERTY_TRUE), 0x10);
-                SetMaxWidthOf(pLayout, GetWidthOf(pLayout));
+                SetMaxWidthOf(pLayout, UI_GetWidth(pLayout));
             }
         }
         pEffectsPane->SetContentChangedForType(true, UI_PROPERTY_TEXT);
@@ -116,11 +107,11 @@ bool UI_SpellmakingReflow(Element* pElement) {   // 0x00621520
     int iLastWidth = pMenu->GetProperty(kWidth, 1, 0, 0).m_iInteger;
     PropertyKey kHeight = *(PropertyKey*)&g_idMenuSpellmaking_last_menu_height;
     int iLastHeight = pMenu->GetProperty(kHeight, 1, 0, 0).m_iInteger;
-    int iWidth = GetWidthOf(pMenu);
-    int iHeight = GetHeightOf(pMenu);
+    int iWidth = UI_GetWidth(pMenu);
+    int iHeight = UI_GetHeight(pMenu);
     if (iWidth != iLastWidth || iHeight != iLastHeight) {
-        DebugTrace(" @#$ Panel Width: %i", GetWidthOf(pListFrame));
-        DebugTrace(" @#$ Pane  Width: %i", GetWidthOf(pListPane));
+        DebugTrace(" @#$ Panel Width: %i", UI_GetWidth(pListFrame));
+        DebugTrace(" @#$ Pane  Width: %i", UI_GetWidth(pListPane));
         pMenu->TimingUpdate();
         pMenu->PerformLayout(1);
         pEffectsPane->SetAutoWidth(false);
@@ -130,15 +121,15 @@ bool UI_SpellmakingReflow(Element* pElement) {   // 0x00621520
         pEffectsPane->SetProperty(UI_PROPERTY_WRAP_TEXT, ValueOf(UI_PROPERTY_TRUE), 0x10);
         pListPane->m_fWidthProportional = -1.0f;
         pListPane->SetAutoWidth(false);
-        pListPane->SetWidth(GetWidthOf(pListFrame) - GetPaddingLeftOf(pListFrame) - GetPaddingRightOf(pListFrame));
-        SetMaxWidthOf(pListPane, GetWidthOf(pListFrame) - GetPaddingLeftOf(pListFrame) - GetPaddingRightOf(pListFrame));
+        pListPane->SetWidth(UI_GetWidth(pListFrame) - GetPaddingLeftOf(pListFrame) - GetPaddingRightOf(pListFrame));
+        SetMaxWidthOf(pListPane, UI_GetWidth(pListFrame) - GetPaddingLeftOf(pListFrame) - GetPaddingRightOf(pListFrame));
         std::vector<Element*>::iterator it = pListPane->m_vChildren.begin();
         std::vector<Element*>::iterator itEnd = pListPane->m_vChildren.end();
         while (it != itEnd) {
             Element* pLayout = (*it++)->FindChild(g_idMenuSpellmaking_list_text_layout);
             if (pLayout) {
                 pLayout->SetProperty(UI_PROPERTY_WRAP_TEXT, ValueOf(UI_PROPERTY_TRUE), 0x10);
-                SetMaxWidthOf(pLayout, GetWidthOf(pLayout));
+                SetMaxWidthOf(pLayout, UI_GetWidth(pLayout));
             }
         }
         pEffectsPane->SetContentChangedForType(true, UI_PROPERTY_TEXT);

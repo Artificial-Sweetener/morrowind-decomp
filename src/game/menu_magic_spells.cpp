@@ -5,6 +5,7 @@
 #include <game/magic_menu.h>
 #include <game/mobile.h>
 #include <game/string_buffer.h>
+#include <game/ui_parts.h>
 #include <game/world_controller.h>
 
 extern IteratedList g_kBirthSignColumnD;   // 0x007d4328: spells collected for display
@@ -16,7 +17,6 @@ extern UI_ID g_idMenuMagic_spell_percents;
 extern UI_ID g_idMenuMagic_Spell;
 extern UI_ID g_idMenuMagic_DeleteIndex;    // 0x007d433e: can delete the spell
 
-extern "C" void UI_CreatePartTextSelect();
 void UI_SetPartSelectState4(Element*, bool);
 bool UI_ShowMagicTooltip(Element*, int, int, int, Element*);
 void UI_CollectPlayerSpells();             // 0x005dfd50: working name
@@ -68,18 +68,18 @@ void UI_UpdateSpellsList(Spell*) {
     for (IteratedList::Node* pNode = g_kBirthSignColumnD.GetFirst(); pNode; pNode = g_kBirthSignColumnD.GetNext()) {
         Spell* pSpell = (Spell*)pNode->m_pData;
         if (pSpell->m_cCastType == SPELL_CAST_POWER) {
-            Element* pName = pPowerNames->CreateWidget(UI_PROPERTY_NULL, (int)UI_CreatePartTextSelect, 0);
+            Element* pName = pPowerNames->CreateWidget(UI_PROPERTY_NULL, UI_CreatePartTextSelect, false);
             g_kMagicMenuPowers.AddTail(pName);
             pName->SetText(pSpell->GetName());
             SetSpellProperties(pName, pSpell);
             SelectReadiedSpell(pMenu, pName, pSpell);
 
-            Element* pCost = pPowerCosts->CreateWidget(UI_PROPERTY_NULL, (int)UI_CreatePartTextSelect, 0);
+            Element* pCost = pPowerCosts->CreateWidget(UI_PROPERTY_NULL, UI_CreatePartTextSelect, false);
             SetSpellProperties(pCost, pSpell);
             SelectReadiedSpell(pMenu, pCost, pSpell);
         } else if (pSpell->m_cCastType == SPELL_CAST_SPELL) {
             bool bCanDelete = false;
-            Element* pName = pNames->CreateWidget(UI_PROPERTY_NULL, (int)UI_CreatePartTextSelect, 0);
+            Element* pName = pNames->CreateWidget(UI_PROPERTY_NULL, UI_CreatePartTextSelect, false);
             g_kMagicMenuSpells.AddTail(pName);
             pName->SetText(pSpell->GetName());
             SetSpellProperties(pName, pSpell);
@@ -90,7 +90,7 @@ void UI_UpdateSpellsList(Spell*) {
             SelectReadiedSpell(pMenu, pName, pSpell);
 
             sprintf(pcText, "%i", pSpell->m_usMagickaCost);
-            Element* pCost = pCosts->CreateWidget(UI_PROPERTY_NULL, (int)UI_CreatePartTextSelect, 0);
+            Element* pCost = pCosts->CreateWidget(UI_PROPERTY_NULL, UI_CreatePartTextSelect, false);
             pCost->SetText(pcText);
             SetSpellProperties(pCost, pSpell);
             if (bCanDelete) AllowSpellDeletion(pCost);
@@ -101,7 +101,7 @@ void UI_UpdateSpellsList(Spell*) {
             if (iChance >= 100) iChance = 100;
             if (AlwaysSucceeds(pSpell)) iChance = 100;
             sprintf(pcText, "/%i", iChance);
-            Element* pPercent = pPercents->CreateWidget(UI_PROPERTY_NULL, (int)UI_CreatePartTextSelect, 0);
+            Element* pPercent = pPercents->CreateWidget(UI_PROPERTY_NULL, UI_CreatePartTextSelect, false);
             pPercent->SetText(pcText);
             SetSpellProperties(pPercent, pSpell);
             if (bCanDelete) AllowSpellDeletion(pPercent);

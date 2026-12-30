@@ -8,6 +8,7 @@
 #include <game/fader.h>
 #include <game/input_controller.h>
 #include <game/magic.h>
+#include <game/menu_frame_calls.h>
 #include <game/mobile.h>
 #include <game/mouse_controller.h>
 #include <game/shadow_manager.h>
@@ -16,22 +17,12 @@
 #include <game/util.h>
 #include <game/world_controller.h>
 
-struct DeferredCall {
-    Element* m_pElement;
-    void (*m_pfnHandler)();
-    int m_iUnused;                              // left unset
-};
-struct CallSink {
-    void Push(DeferredCall kCall);              // 0x0058e560
-    void Remove(DeferredCall kCall);            // 0x0058e7d0
-};
 
 extern UI_ID g_idMenuTimePass;                  // 0x007d7448
 extern UI_ID g_idMenuTimePass_scrollbar;        // 0x007d74a4
 extern int g_iUnknown7D7534;                    // 0x007d7534: the hours left
 extern bool g_bMessageKeepMenuMode;             // 0x007d49e8
 extern int g_iUnknown7BC068;                    // 0x007bc068
-void __cdecl UI_UpdateTimePass();                    // 0x00634d40
 
 void UI_EndTimePass() {                         // 0x00634fa0
     Element* pMenu = UI_FindMenu(g_idMenuTimePass);
@@ -40,14 +31,14 @@ void UI_EndTimePass() {                         // 0x00634fa0
         PropertyKey kCurrent;
         kCurrent.m_id = g_idPartFillbar_current;
         g_iUnknown7D7534 = (int)pSlider->GetProperty(kCurrent, 2, 0, 0).m_fFloat;
-        DeferredCall kCall;
+        FrameCall kCall;
         kCall.m_pElement = pMenu;
         kCall.m_pfnHandler = UI_UpdateTimePass;
         if (g_pWorldController->m_bShadows) {
             ((ShadowManager*)g_pWorldController->m_pShadowManager)->Unmark();
             ((ShadowManager*)g_pWorldController->m_pShadowManager)->SetUseRealtimeShadows(true);
         }
-        ((CallSink*)g_pWorldController->m_pMenuController->m_pMenuInputController)->Remove(kCall);
+        g_pWorldController->m_pMenuController->m_pMenuInputController->RemoveFrameCall(kCall);
         delete pMenu;
         g_pWorldController->m_pTransitionFader->FadeIn(0.5f, 0);
         UI_RequestMenuModeOff(g_idMenuTimePass);
@@ -57,13 +48,12 @@ void UI_EndTimePass() {                         // 0x00634fa0
 }
 
 extern UI_ID g_idMenuMap_last_door;             // 0x007d472c
-void __cdecl UI_MapDragStep();   // 0x005eefe0
 
 bool UI_ClearMapDoor(Element* pElement, int iA, int iB, int iC, Element* pSource) {   // 0x005ef550
-    DeferredCall kCall;
+    FrameCall kCall;
     kCall.m_pElement = pSource;
     kCall.m_pfnHandler = UI_MapDragStep;
-    ((CallSink*)g_pWorldController->m_pMenuController->m_pMenuInputController)->Remove(kCall);
+    g_pWorldController->m_pMenuController->m_pMenuInputController->RemoveFrameCall(kCall);
     Element* pMenu = UI_FindMenu(g_idMenuMap);
     PropertyKey kDoor = *(PropertyKey*)&g_idMenuMap_last_door;
     Element* pDoor = (Element*)pMenu->GetProperty(kDoor, 8, 0, 0).m_pPointer;
@@ -101,7 +91,6 @@ void UI_UpdateEnchantmentCost(int iCost) {      // 0x005c6510
 extern UI_ID g_idMenuCtrls_key;                 // 0x007d3378
 extern UI_ID g_idMenuCtrls_action_number;       // 0x007d33e0
 void __cdecl UI_MarkThreeElements();   // 0x005f96b0
-void __cdecl UI_BindControlKey();                    // 0x005bc900
 
 static inline void DimElement(Element* pElement) {
     pElement->m_fAlpha = 0.5f;
@@ -125,10 +114,10 @@ bool UI_BeginRebind(Element* pElement, int iA, int iB, int iC, Element* pSource)
     PropertyValue kNone;
     kNone.m_iInteger = -1;
     pMenu->SetProperty((Property)(unsigned short)g_idMenuCtrls_key, kNone, 1);
-    DeferredCall kCall;
+    FrameCall kCall;
     kCall.m_pElement = pMenu;
     kCall.m_pfnHandler = UI_BindControlKey;
-    ((CallSink*)g_pWorldController->m_pMenuController->m_pMenuInputController)->Push(kCall);
+    g_pWorldController->m_pMenuController->m_pMenuInputController->AddFrameCall(kCall);
     return true;
 }
 

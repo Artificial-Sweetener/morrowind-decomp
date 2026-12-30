@@ -9,6 +9,7 @@
 #include <game/data_handler.h>
 #include <game/magic.h>
 #include <game/magic_effect.h>
+#include <game/menu_frame_calls.h>
 #include <game/mobile.h>
 #include <game/string_buffer.h>
 #include <game/ui.h>
@@ -75,16 +76,6 @@ bool UI_RollEnchantSuccess(float fCost) {       // 0x005c6280
 
 extern UI_ID g_idMenuMulti_map_notify;          // 0x007d4abc
 extern UI_ID g_idMenuMulti_map_timer;           // 0x007d4ae6
-struct DeferredCall {
-    Element* m_pElement;
-    void (*m_pfnHandler)();
-    int m_iUnused;                              // left unset
-};
-struct CallSink {
-    void Push(DeferredCall kCall);              // 0x0058e560
-    void Remove(DeferredCall kCall);            // 0x0058e7d0
-};
-void __cdecl UI_MapNoticeTimer();                    // 0x005f56d0
 
 void UI_ShowMapName(const char* pcName) {       // 0x005f5280
     Element* pMenu = UI_FindMenu(g_idMenuMulti);
@@ -94,11 +85,11 @@ void UI_ShowMapName(const char* pcName) {       // 0x005f5280
         if (pcName && *pcName && strcmp(pcName, pText->GetText())) {
             pText->SetFlag57F2(1);
             pText->SetText(pcName);
-            DeferredCall kCall;
+            FrameCall kCall;
             kCall.m_pElement = pMenu;
             kCall.m_pfnHandler = UI_MapNoticeTimer;
-            ((CallSink*)g_pWorldController->m_pMenuController->m_pMenuInputController)->Remove(kCall);
-            ((CallSink*)g_pWorldController->m_pMenuController->m_pMenuInputController)->Push(kCall);
+            g_pWorldController->m_pMenuController->m_pMenuInputController->RemoveFrameCall(kCall);
+            g_pWorldController->m_pMenuController->m_pMenuInputController->AddFrameCall(kCall);
             PropertyValue kSeconds;
             kSeconds.m_fFloat = 4.0f;
             pMenu->SetProperty((Property)(unsigned short)g_idMenuMulti_map_timer, kSeconds, 2);

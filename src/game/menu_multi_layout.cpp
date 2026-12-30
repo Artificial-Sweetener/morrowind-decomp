@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <game/global_variable.h>
 #include <game/ui.h>
+#include <game/ui_element_dimensions.h>
 #include <game/world_controller.h>
 
 extern UI_ID g_idMenuMulti_last_menu;
@@ -24,18 +25,6 @@ extern int g_iHudCompactX;         // 0x007d4b74
 extern int g_iHudCompactY;         // 0x007d4b78
 
 void UI_SetUpStatBars(Element* pMenu);
-
-static inline int GetWidthOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iWidth == UI_PROPERTY_INHERIT)
-        return pElement->m_pParent->GetResolvedWidth();
-    return abs(pElement->m_iWidth);
-}
-
-static inline int GetHeightOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iHeight == UI_PROPERTY_INHERIT)
-        return pElement->m_pParent->GetResolvedHeight();
-    return abs(pElement->m_iHeight);
-}
 
 static inline int GetLeftPadding(Element* pElement) {
     return pElement->m_iPaddingLeft > 0 ? pElement->m_iPaddingLeft : pElement->m_iPaddingAllSides;
@@ -106,7 +95,7 @@ void UI_LayoutMultiMenu(int iVisible) {   // 0x005f43a0
     pHud->PerformLayout(1);
 
     Element* pIcons = pHud->Get58(g_idMenuMulti_magic_icons_layout);
-    int iWidth = GetWidthOf(pIcons);
+    int iWidth = UI_GetWidth(pIcons);
     int iLeft = GetLeftPadding(pIcons);
     int iRight = GetRightPadding(pIcons);
     int iColumns = (iWidth - iRight - iLeft) / 16;
@@ -115,8 +104,8 @@ void UI_LayoutMultiMenu(int iVisible) {   // 0x005f43a0
     pHud->SetProperty((unsigned short)g_idMenuMulti_max_row_size, kMaxRowSize, 1);
 
     Element* pMain = pHud->Get58(g_idMenuMulti_main);
-    g_iHudWidth = GetWidthOf(pMain);
-    g_iHudHeight = GetHeightOf(pMain);
+    g_iHudWidth = UI_GetWidth(pMain);
+    g_iHudHeight = UI_GetHeight(pMain);
     g_iHudX = pMain->m_iAbsoluteX;
     g_iHudY = pMain->m_iAbsoluteY;
 
@@ -125,8 +114,8 @@ void UI_LayoutMultiMenu(int iVisible) {   // 0x005f43a0
     Element* pBottom = pHud->Get58(g_idMenuMulti_bottom_row);
     pBottom->SetVisible(false);
     pHud->PerformLayout(1);
-    g_iHudCompactWidth = GetWidthOf(pMain);
-    g_iHudCompactHeight = GetHeightOf(pMain);
+    g_iHudCompactWidth = UI_GetWidth(pMain);
+    g_iHudCompactHeight = UI_GetHeight(pMain);
     g_iHudCompactX = pMain->m_iAbsoluteX;
     g_iHudCompactY = pMain->m_iAbsoluteY;
     pBottom = pHud->Get58(g_idMenuMulti_bottom_row);

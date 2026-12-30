@@ -6,6 +6,7 @@
 #include <game/menu_dialog.h>
 #include <game/npc.h>
 #include <game/script.h>
+#include <game/ui_parts.h>
 
 extern UI_ID g_idMenuDialog_a_topic;                // 0x007d3452
 extern UI_ID g_idPartHyperText_link;                // 0x007d7c8c
@@ -148,7 +149,7 @@ void UI_AddDialogueTopic(Element* pPane, UI_ID idTopic, const char* pcName, Dial
         if (strcmp((*it)->GetText(), pcName) == 0) break;
     }
     if (it == itEnd) {
-        pElement = pPane->CreateWidget(idTopic, (int)UI_CreatePartTextSelect, 0);
+        pElement = pPane->CreateWidget(idTopic, UI_CreatePartTextSelect, false);
         pElement->SetText(pcName);
         pElement->m_iBorderAllSides = 0;
         pElement->m_iBorderTop = 3;

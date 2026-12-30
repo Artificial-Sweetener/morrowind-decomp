@@ -59,18 +59,7 @@ bool __cdecl UI_HyperTextSetColour(Element* pElement, UI_ID idProperty, UI_ID id
     return true;
 }
 
-// The element the menu input controller watches for the pointer. The third
-// member is never set here, as in the original.
-struct UI_HoverWatch {
-    Element* m_pElement;
-    void* m_pfnHandler;
-    int m_iUnknown08;
-};
 
-class UI_HoverInput {
-public:
-    void WatchPointer(UI_HoverWatch kWatch);        // 0x0058e7d0: working name
-};
 
 bool __cdecl UI_HyperTextMouseMove(Element* pElement, int iEvent, int iX, int iY, Element* pSource);   // 0x00640fb0
 
@@ -196,10 +185,10 @@ bool __cdecl UI_HyperTextMouseMove(Element* pElement, int iEvent, int iX, int iY
 bool __cdecl UI_HyperTextMouseEnter(Element* pElement, int iEvent, int iX, int iY) {   // 0x00641250
     Element* pText = pElement->FindPartRootOrComponent((UI_ID)UI_PROPERTY_NULL);
     Element* pPlain = pText->Get58(g_idPartHyperText_plain_text);
-    UI_HoverWatch kWatch;
-    kWatch.m_pElement = pText;
-    kWatch.m_pfnHandler = (void*)UI_HyperTextMouseMove;
-    ((UI_HoverInput*)g_pWorldController->m_pMenuController->m_pMenuInputController)->WatchPointer(kWatch);
+    FrameCall kCall;
+    kCall.m_pElement = pText;
+    kCall.m_pfnHandler = UI_HyperTextMouseMove;
+    g_pWorldController->m_pMenuController->m_pMenuInputController->RemoveFrameCall(kCall);
     Element* pLink = pPlain->FindLinkAt(iX, iY);
     bool bResult = true;
     if (!pLink) {

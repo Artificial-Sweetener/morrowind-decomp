@@ -1,5 +1,6 @@
 // Creating or refreshing the map menu. Function names are working names unless
 // MWSE's.
+#include <game/menu_frame_calls.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
 
@@ -8,14 +9,6 @@ extern UI_ID g_idMenuMap_pane;                      // 0x007d4750
 extern UI_ID g_idMenuMap_world_map_created;         // 0x007d4664
 extern UI_ID g_idPartDragMenu_on_resizing;          // 0x007d7992
 
-struct DeferredCall {
-    Element* m_pElement;
-    bool (*m_pfnHandler)();
-    int m_iUnused;                                  // left unset
-};
-struct CallSink {
-    void Push(DeferredCall kCall);                  // 0x0058e560
-};
 
 void __cdecl UI_BuildMapMenu(Element* pMenu);          // 0x005e8de0
 void __cdecl LoadMenuPosition(Element* pMenu, int iArg);   // 0x005972c0
@@ -28,7 +21,6 @@ void UI_MapMouseOver();                             // 0x005eb650
 void UI_HudResized();                               // 0x005f5c90
 void UI_MapResized();                               // 0x005eddb0: working name
 void UI_MapKey();                                   // 0x00727b50: working name
-bool UI_MapFrameUpdate();                           // 0x005eb760: MWSE's TES3_ui_MenuMap_updateLocalPlayer
 
 static inline void SetUpNewMap(Element* pMenu) {
     if (!UI_RestoreSavedLayout(pMenu, g_idMenuMap, g_idMenuMap_panel, (short)g_idMenuMap_pane, UI_PROPERTY_NULL)) {
@@ -72,9 +64,9 @@ void UI_OpenMapMenu() {   // 0x005e95a0
     pMenu->TimingUpdate();
     pMenu->SetVisible(bVisible);
     UI_UpdateMapNotes();
-    DeferredCall kCall;
+    FrameCall kCall;
     kCall.m_pElement = pMenu;
     kCall.m_pfnHandler = UI_MapFrameUpdate;
-    ((CallSink*)g_pWorldController->m_pMenuController->m_pMenuInputController)->Push(kCall);
+    g_pWorldController->m_pMenuController->m_pMenuInputController->AddFrameCall(kCall);
     pMenu->PerformLayout(1);
 }

@@ -5,10 +5,10 @@
 // before the player in the health bar comparisons.
 #include <game/world_controller.h>
 #include <game/alchemy.h>
-// Declares nothing used below, but the health bar comparisons change without it.
-#include <game/npc.h>
 #include <game/magic_effect.h>
 #include <game/mobile.h>
+// Declares nothing used below, but the health bar comparisons change without it.
+#include <game/mobile_active.h>
 #include <game/reference.h>
 #include <game/skill.h>
 #include <game/spell_effects.h>

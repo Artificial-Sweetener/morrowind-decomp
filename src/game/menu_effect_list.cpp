@@ -8,6 +8,7 @@
 #include <game/npc.h>
 #include <game/race.h>
 #include <game/ui.h>
+#include <game/ui_parts.h>
 #include <game/world_controller.h>
 
 class UI_SpellHolder {
@@ -19,7 +20,6 @@ bool __cdecl UI_EnchantEffectClick(Element* pElement, int iA, int iB, int iC, El
 bool __cdecl UI_EnchantEffectHelp(Element* pElement, int iA, int iB, int iC, Element* pSource);       // 0x005c6650: working name
 bool __cdecl UI_SpellmakingEffectClick(Element* pElement, int iA, int iB, int iC, Element* pSource);  // 0x00621990: working name
 bool __cdecl UI_SpellmakingEffectHelp(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00622e70: working name
-bool __cdecl UI_ScrollEntryMouseOver(Element* pElement, int iA, int iB, int iC, Element* pSource);    // 0x0064c180: working name
 
 static inline const char* GetEffectName(int iEffect) {
     return (const char*)g_pWorldController->GetGameSettingValue(g_aiMagicEffectNameSettings[iEffect]);
@@ -65,7 +65,7 @@ void Name() { \
                         } \
                     } \
                     if (bKnown) { \
-                        Element* pRow = pPane->CreateWidget((UI_ID)UI_PROPERTY_NULL, (int)&UI_ScrollEntryMouseOver, 0); \
+                        Element* pRow = pPane->CreateWidget((UI_ID)UI_PROPERTY_NULL, UI_CreatePartTextSelect, false); \
                         pRow->SetText(GetEffectName(pEffect->m_iID)); \
                         pRow->SetProperty((Property)(unsigned short)entry, (int)pEffect, 8); \
                         pRow->SetProperty(UI_PROPERTY_HELP, (int)&Help, 0x20); \

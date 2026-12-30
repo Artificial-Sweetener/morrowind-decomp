@@ -1,6 +1,7 @@
 // Building the dialogue menu and installing its handlers. Function names are
 // working names.
 #include <game/menu_dialog.h>
+#include <game/ui_parts.h>
 
 extern UI_ID g_idMenuDialog_answer_mode;            // 0x007d3518
 extern UI_ID g_idMenuDialog_button_bye;             // 0x007d34c2
@@ -19,10 +20,6 @@ extern UI_ID g_idPartScrollPane_hide_if_unneeded;   // 0x007d81a4
 extern bool g_bUnknown7B2CB4;                       // 0x007b2cb4
 extern bool g_bUnknown7B2CB5;                       // 0x007b2cb5
 
-extern "C" void UI_CreatePartButton();              // 0x00639420
-extern "C" void UI_CreatePartDragMenu(Element* pElement);   // 0x0063b5e0
-extern "C" void UI_CreatePartFillbar(void*);
-extern "C" void UI_CreatePartHorizontalScrollPane();   // 0x00648fd0
 int GetGameLanguage();                              // 0x004678f0: working name
 void UI_DialogResize();                             // 0x005bfdf0
 void UI_DialogReflow();                             // 0x005bfcc0
@@ -74,7 +71,7 @@ static inline void SetFixedWidth(Element* pElement, int iWidth) {
 
 // A service in the list, hidden until UI_UpdateTopicsList finds it is offered.
 #define ADD_SERVICE(pList, id, eNameSetting, pfnClick) { \
-    Element* pService = (pList)->CreateWidget(id, (int)UI_CreatePartTextSelect, 0); \
+    Element* pService = (pList)->CreateWidget(id, UI_CreatePartTextSelect, false); \
     pService->SetText((const char*)g_pWorldController->GetGameSettingValue(eNameSetting)); \
     pService->SetProperty(UI_PROPERTY_CLICK, (int)pfnClick, 0x20); \
     pService->SetVisible(false); \
@@ -90,7 +87,7 @@ void UI_BuildDialogMenu(Element* pMenu) {
     pMenu->Reinitialize();
     pMenu->ReattachToParent(pParent);
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuDialog, (int)UI_CreatePartDragMenu, 1);
+    pMenu->CreateWidget(g_idMenuDialog, UI_CreatePartDragMenu, true);
     UI_SetStandardProperty(pMenu, UI_PROPERTY_WIDTH, 275, 1);
     UI_SetStandardProperty(pMenu, UI_PROPERTY_HEIGHT, 350, 1);
     UI_SetIntegerOf(pMenu, g_idMenuDialog_answer, -1);
@@ -100,7 +97,7 @@ void UI_BuildDialogMenu(Element* pMenu) {
     Element* pBlock = pMain->CreateBlock(UI_PROPERTY_NULL, false);
     pBlock->m_fWidthProportional = 1.0f;
     pBlock->m_fHeightProportional = 1.0f;
-    Element* pScroll = pBlock->CreateWidget(g_idMenuDialog_scroll_pane, (int)UI_CreatePartHorizontalScrollPane, 0);
+    Element* pScroll = pBlock->CreateWidget(g_idMenuDialog_scroll_pane, UI_CreatePartHorizontalScrollPane, false);
     pScroll->m_fWidthProportional = 1.0f;
     pScroll->m_fHeightProportional = 1.0f;
     pScroll->m_iBorderAllSides = 4;
@@ -109,7 +106,7 @@ void UI_BuildDialogMenu(Element* pMenu) {
     pColumn->SetAutoWidth(true);
     pColumn->m_fHeightProportional = 1.0f;
     UI_SetStandardProperty(pColumn, UI_PROPERTY_FLOW, UI_PROPERTY_TOP_TO_BOTTOM, UI_PROPERTY_TYPE_PROPERTY);
-    Element* pBar = pColumn->CreateWidget(g_idMenuDialog_disposition, (int)UI_CreatePartFillbar, 0);
+    Element* pBar = pColumn->CreateWidget(g_idMenuDialog_disposition, UI_CreatePartFillbar, false);
     UI_SetIntegerOf(pBar, g_idPartFillbar_max, 100);
     UI_SetIntegerOf(pBar, g_idPartFillbar_current, 50);
     PropertyValue kRed;
@@ -132,7 +129,7 @@ void UI_BuildDialogMenu(Element* pMenu) {
     } else if (GetGameLanguage() == 1) {
         iWidth = 166;
     }
-    Element* pTopics = pColumn->CreateWidget(g_idMenuDialog_topics_pane, (int)UI_CreatePartHorizontalScrollPane, 0);
+    Element* pTopics = pColumn->CreateWidget(g_idMenuDialog_topics_pane, UI_CreatePartHorizontalScrollPane, false);
     pTopics->m_fWidthProportional = -1.0f;
     pTopics->SetWidth(iWidth);
     SetFixedWidth(pTopics, iWidth);
@@ -152,7 +149,7 @@ void UI_BuildDialogMenu(Element* pMenu) {
     ADD_SERVICE(pTopics, g_idMenuDialog_service_enchanting, GMST_sEnchanting, UI_DialogueEnchantingClick)
     ADD_SERVICE(pTopics, g_idMenuDialog_service_companion, GMST_sCompanionShare, UI_DialogueShareClick)
     ADD_DIVIDER(pTopics, g_idMenuDialog_divider)
-    Element* pBye = pColumn->CreateWidget(g_idMenuDialog_button_bye, (int)UI_CreatePartButton, 0);
+    Element* pBye = pColumn->CreateWidget(g_idMenuDialog_button_bye, UI_CreatePartButton, false);
     pBye->m_fWidthProportional = 1.0f;
     pBye->m_iBorderAllSides = 4;
     pBye->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sGoodbye));

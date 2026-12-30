@@ -2,6 +2,7 @@
 // width. Function names are working names.
 #include <stdlib.h>
 #include <game/ui.h>
+#include <game/ui_element_dimensions.h>
 
 extern UI_ID g_idPartScrollPane_pane;               // 0x007d821c
 extern UI_ID g_idMenuDialog_answer_block;           // 0x007d3430
@@ -13,11 +14,6 @@ extern UI_ID g_idMenuTopic_last_width;              // 0x007d7640
 
 bool __cdecl UI_SaveMenuGeometry(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x0063d760
 void __cdecl UI_HyperTextReflow(Element* pElement, int iA, int iB, int iC, Element* pSource);   // 0x00641730
-
-static inline int GetPaneWidth(Element* pPane) {
-    if (pPane->m_pParent && pPane->m_iWidth == UI_PROPERTY_INHERIT) return pPane->m_pParent->GetResolvedWidth();
-    return abs(pPane->m_iWidth);
-}
 
 bool __cdecl UI_DialogReflow(Element* pSource, int iA, int iB, int iC, Element* pLast) {   // 0x005bfcc0
     Element* pMenu = pSource->GetTopLevelParent();
@@ -55,7 +51,7 @@ bool __cdecl UI_DialogReflow(Element* pSource, int iA, int iB, int iC, Element* 
 
 bool __cdecl UI_DialogResize(Element* pSource, int iA, int iB, int iC, Element* pLast) {   // 0x005bfdf0
     Element* pMenu = pSource->GetTopLevelParent();
-    int iWidth = GetPaneWidth(pMenu->Get58(g_idPartScrollPane_pane));
+    int iWidth = UI_GetWidth(pMenu->Get58(g_idPartScrollPane_pane));
     pMenu->SetProperty((Property)(unsigned short)g_idMenuDialog_last_width, iWidth, 1);
     if (!pMenu->m_iUpdateReqTimestamp) {
         pMenu->TimingUpdate();
@@ -73,7 +69,7 @@ bool __cdecl UI_TopicListReflow(Element* pSource, int iEvent, int iB, int iC, El
     pMenu->SetProperty(UI_PROPERTY_UPDATE_DISABLE, kOff, 0x10);
     Element* pScroll = pMenu->Get58(g_idMenuTopic_scroll_pane);
     Element* pPane = pScroll->Get58(g_idPartScrollPane_pane);
-    int iWidth = GetPaneWidth(pPane);
+    int iWidth = UI_GetWidth(pPane);
     PropertyKey kWidth = *(PropertyKey*)&g_idMenuTopic_last_width;
     if (iWidth != pPane->GetProperty(kWidth, 1, 0, 0).m_iInteger) {
         for (Element** pp = pPane->m_vChildren.begin(); pp != pPane->m_vChildren.end(); pp++)

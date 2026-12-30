@@ -5,6 +5,7 @@
 #include <game/game.h>
 #include <game/string_buffer.h>
 #include <game/ui.h>
+#include <game/ui_parts.h>
 #include <game/world_controller.h>
 
 extern UI_ID g_idMenuServiceRepair_ServiceList;     // 0x007d6054
@@ -20,9 +21,6 @@ extern UI_ID g_idMenuServiceTravel_ServiceList;     // 0x007d63b0
 extern UI_ID g_idMenuServiceTravel_Okbutton;        // 0x007d638e
 extern UI_ID g_idMenuMulti_uses_small_help;         // 0x007d4ae8
 
-void __cdecl UI_CreatePartNonDragMenu();                        // 0x00642550
-extern "C" void UI_CreatePartHorizontalScrollPane();                     // 0x00648fd0
-extern "C" void UI_CreatePartButton();                     // 0x00639420
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
 bool __cdecl UI_CloseSpellsServiceMenu();   // 0x00616630
 bool __cdecl UI_CloseTrainingServiceMenu();   // 0x00618130
@@ -38,7 +36,7 @@ void UI_BuildRepairServiceMenu(Element* pMenu) {   // 0x00614f20
     pMenu->Reinitialize();
     ((OwnedElement*)pMenu)->SetOwner(pParent);
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuServiceRepair, (int)UI_CreatePartNonDragMenu, 1);
+    pMenu->CreateWidget(g_idMenuServiceRepair, UI_CreatePartNonDragMenu, true);
     pMenu->SetAutoWidth(false);
     pMenu->SetAutoHeight(false);
     PropertyValue kWidth;
@@ -57,7 +55,7 @@ void UI_BuildRepairServiceMenu(Element* pMenu) {   // 0x00614f20
     Element* pTitle = pHeader->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(GMST_sServiceRepairTitle), 0, 0);
     pTitle->SetPaletteColour((UI_ID)UI_PROPERTY_HEADER_COLOR);
     pMenu->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(GMST_sRepairServiceTitle), 0, 0);
-    Element* pList = pMenu->CreateWidget(g_idMenuServiceRepair_ServiceList, (int)UI_CreatePartHorizontalScrollPane, 0);
+    Element* pList = pMenu->CreateWidget(g_idMenuServiceRepair_ServiceList, UI_CreatePartHorizontalScrollPane, false);
     pList->m_fWidthProportional = 1.0f;
     pList->m_fHeightProportional = 1.0f;
     Element* pFooter = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
@@ -74,7 +72,7 @@ void UI_BuildRepairServiceMenu(Element* pMenu) {   // 0x00614f20
         g_pWorldController->GetMobilePlayer()->GetGoldHeld());
     pFooter->CreateLabel((UI_ID)UI_PROPERTY_NULL, pcBuffer, 0, 0);
     pMenu->SetMenuAlpha(g_pWorldController->m_fMenuAlpha);
-    Element* pOk = pFooter->CreateWidget(g_idMenuServiceRepair_Okbutton, (int)UI_CreatePartButton, 0);
+    Element* pOk = pFooter->CreateWidget(g_idMenuServiceRepair_Okbutton, UI_CreatePartButton, false);
     pOk->SetProperty(UI_PROPERTY_CLICK, (int)UI_CloseRepairServiceMenu, 0x20);
     pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOK));
 }
@@ -85,7 +83,7 @@ void UI_BuildSpellServiceMenu(Element* pMenu) {   // 0x00616120
     pMenu->Reinitialize();
     ((OwnedElement*)pMenu)->SetOwner(pParent);
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuServiceSpells, (int)UI_CreatePartNonDragMenu, 1);
+    pMenu->CreateWidget(g_idMenuServiceSpells, UI_CreatePartNonDragMenu, true);
     pMenu->SetAutoWidth(false);
     pMenu->SetAutoHeight(false);
     PropertyValue kWidth;
@@ -105,7 +103,7 @@ void UI_BuildSpellServiceMenu(Element* pMenu) {   // 0x00616120
     Element* pTitle = pHeader->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(GMST_sServiceSpellsTitle), 0, 0);
     pTitle->SetPaletteColour((UI_ID)UI_PROPERTY_HEADER_COLOR);
     pMenu->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(GMST_sSpellServiceTitle), 0, 0);
-    Element* pList = pMenu->CreateWidget(g_idMenuServiceSpells_ServiceList, (int)UI_CreatePartHorizontalScrollPane, 0);
+    Element* pList = pMenu->CreateWidget(g_idMenuServiceSpells_ServiceList, UI_CreatePartHorizontalScrollPane, false);
     pList->m_fWidthProportional = 1.0f;
     pList->m_fHeightProportional = 1.0f;
     Element* pFooter = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
@@ -121,7 +119,7 @@ void UI_BuildSpellServiceMenu(Element* pMenu) {   // 0x00616120
     sprintf(pcBuffer, "%s: %d", (const char*)g_pWorldController->GetGameSettingValue(GMST_sGold),
         g_pWorldController->GetMobilePlayer()->GetGoldHeld());
     pFooter->CreateLabel((UI_ID)UI_PROPERTY_NULL, pcBuffer, 0, 0);
-    Element* pOk = pFooter->CreateWidget(g_idMenuServiceSpells_Okbutton, (int)UI_CreatePartButton, 0);
+    Element* pOk = pFooter->CreateWidget(g_idMenuServiceSpells_Okbutton, UI_CreatePartButton, false);
     pOk->SetProperty(UI_PROPERTY_CLICK, (int)UI_CloseSpellsServiceMenu, 0x20);
     pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOK));
 }
@@ -132,7 +130,7 @@ void UI_BuildTrainingServiceMenu(Element* pMenu) {   // 0x006178e0
     pMenu->Reinitialize();
     ((OwnedElement*)pMenu)->SetOwner(pParent);
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuServiceTraining, (int)UI_CreatePartNonDragMenu, 1);
+    pMenu->CreateWidget(g_idMenuServiceTraining, UI_CreatePartNonDragMenu, true);
     pMenu->SetAutoWidth(false);
     pMenu->SetAutoHeight(false);
     PropertyValue kWidth;
@@ -152,7 +150,7 @@ void UI_BuildTrainingServiceMenu(Element* pMenu) {   // 0x006178e0
     Element* pTitle = pHeader->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(GMST_sServiceTrainingTitle), 0, 0);
     pTitle->SetPaletteColour((UI_ID)UI_PROPERTY_HEADER_COLOR);
     pMenu->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(GMST_sTrainingServiceTitle), 0, 0);
-    Element* pList = pMenu->CreateWidget(g_idMenuServiceTraining_ServiceList, (int)UI_CreatePartHorizontalScrollPane, 0);
+    Element* pList = pMenu->CreateWidget(g_idMenuServiceTraining_ServiceList, UI_CreatePartHorizontalScrollPane, false);
     pList->m_fWidthProportional = 1.0f;
     pList->m_fHeightProportional = 1.0f;
     Element* pFooter = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
@@ -168,7 +166,7 @@ void UI_BuildTrainingServiceMenu(Element* pMenu) {   // 0x006178e0
     sprintf(pcBuffer, "%s: %d", (const char*)g_pWorldController->GetGameSettingValue(GMST_sGold),
         g_pWorldController->GetMobilePlayer()->GetGoldHeld());
     pFooter->CreateLabel((UI_ID)UI_PROPERTY_NULL, pcBuffer, 0, 0);
-    Element* pOk = pFooter->CreateWidget(g_idMenuServiceTraining_Okbutton, (int)UI_CreatePartButton, 0);
+    Element* pOk = pFooter->CreateWidget(g_idMenuServiceTraining_Okbutton, UI_CreatePartButton, false);
     pOk->SetProperty(UI_PROPERTY_CLICK, (int)UI_CloseTrainingServiceMenu, 0x20);
     pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOK));
 }
@@ -179,7 +177,7 @@ void UI_BuildTravelServiceMenu(Element* pMenu) {   // 0x00618f00
     pMenu->Reinitialize();
     ((OwnedElement*)pMenu)->SetOwner(pParent);
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuServiceTravel, (int)UI_CreatePartNonDragMenu, 1);
+    pMenu->CreateWidget(g_idMenuServiceTravel, UI_CreatePartNonDragMenu, true);
     pMenu->SetAutoWidth(false);
     pMenu->SetAutoHeight(false);
     PropertyValue kWidth;
@@ -203,7 +201,7 @@ void UI_BuildTravelServiceMenu(Element* pMenu) {   // 0x00618f00
     PropertyValue kTitleAlign;
     kTitleAlign.m_fFloat = 0.5f;
     pTitle->SetProperty(UI_PROPERTY_ALIGN_X, kTitleAlign, 2);
-    Element* pList = pMenu->CreateWidget(g_idMenuServiceTravel_ServiceList, (int)UI_CreatePartHorizontalScrollPane, 0);
+    Element* pList = pMenu->CreateWidget(g_idMenuServiceTravel_ServiceList, UI_CreatePartHorizontalScrollPane, false);
     pList->m_fWidthProportional = 1.0f;
     pList->m_fHeightProportional = 1.0f;
     Element* pFooter = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
@@ -219,7 +217,7 @@ void UI_BuildTravelServiceMenu(Element* pMenu) {   // 0x00618f00
     sprintf(pcBuffer, "%s: %d", (const char*)g_pWorldController->GetGameSettingValue(GMST_sGold),
         g_pWorldController->GetMobilePlayer()->GetGoldHeld());
     pFooter->CreateLabel((UI_ID)UI_PROPERTY_NULL, pcBuffer, 0, 0);
-    Element* pOk = pFooter->CreateWidget(g_idMenuServiceTravel_Okbutton, (int)UI_CreatePartButton, 0);
+    Element* pOk = pFooter->CreateWidget(g_idMenuServiceTravel_Okbutton, UI_CreatePartButton, false);
     pOk->SetAutoWidth(true);
     pOk->SetAutoHeight(true);
     pOk->SetProperty(UI_PROPERTY_NAME, (int)"MenuServiceTravel_Cancelbutton", 8);

@@ -432,7 +432,7 @@ void Reference::UpdateAnimationStateAttachment() {
             Attachment* pActorData = GetAttachment(ATTACHMENT_ACTOR_DATA);
             if (!pActorData || !pActorData->m_pData) return;
         }
-        if (!GetAttachedMobileObject()->GetFlagBit28()) {
+        if (!GetAttachedMobileObject()->GetIdleAnimFlag()) {
             if (!((MobileActor*)GetAttachedMobileObject())->IsActiveInline()) return;
             // The original tests only the low byte of the result.
             if (!(unsigned char)((MobileActor*)GetAttachedMobileObject())->IsAttackingOrCasting()) return;
@@ -1119,10 +1119,6 @@ class UI_MenuState {
 public:
     bool IsInventoryMenuUsable();                    // 0x00596810: MenuController's
 };
-struct ElementStringSink {
-    void SetTextValue(std::string strText);          // 0x00580d20
-};
-
 // Small getters. The original has them as functions too: they count towards
 // the compiler's inlining budget, which decides what else is inlined.
 static inline AudioController* GetAudioController() { return g_pWorldController->m_pAudioController; }
@@ -1522,7 +1518,7 @@ void Reference::Activate(Reference* pActivator, bool bUse) {
                             Element* pCount = pElement->FindChild(g_idMenuInventory_count);
                             sprintf(pcBuffer, "%d", pTile->m_iCount);
                             if (pTile->m_iCount > 1 && pCount) {
-                                ((ElementStringSink*)pCount)->SetTextValue(std::string(pcBuffer));
+                                pCount->SetTextString(std::string(pcBuffer));
                             } else if (pTile->m_iCount > 1) {
                                 Element* pLabel = pElement->CreateLabel(g_idMenuInventory_count, pcBuffer, false, false);
                                 pLabel->m_fAbsolutePositionAlignX = 1.0f;

@@ -3,6 +3,7 @@
 #include <game/game_setting_ids.h>
 #include <game/string_buffer.h>
 #include <game/ui.h>
+#include <game/ui_parts.h>
 #include <game/world_controller.h>
 
 extern UI_ID g_idMenuEnchantment_Start;
@@ -25,10 +26,6 @@ extern UI_ID g_idMenuEnchantment_Cancelbutton;
 extern bool g_bEnchantingService;
 extern int g_aiItemCastTypeSettings[];   // 0x007947b8
 
-void UI_CreatePartNonDragMenu();
-extern "C" void UI_CreatePartTextInput(void*);
-extern "C" void UI_CreatePartHorizontalScrollPane();
-extern "C" void UI_CreatePartButton();
 int GetGameLanguage();
 bool UI_ShowEnchantCastTypeHelp(Element*, int, int, int, Element*);
 bool UI_ClickEnchantItem(int, int, int, int);
@@ -74,7 +71,7 @@ static inline void SetHelp(Element* pElement, int iTag) {
 void UI_FillEnchantmentMenu(Element* pMenu) {
     pMenu->TimingUpdate();
     int iLanguage = GetGameLanguage();
-    pMenu->CreateWidget(g_idMenuEnchantment, (int)UI_CreatePartNonDragMenu, 1);
+    pMenu->CreateWidget(g_idMenuEnchantment, UI_CreatePartNonDragMenu, true);
     pMenu->SetProperty(UI_PROPERTY_X_LOC, ValueOf(-200), 1);
     pMenu->SetProperty(UI_PROPERTY_Y_LOC, ValueOf(100), 1);
     int iWidth = 660;
@@ -134,7 +131,7 @@ void UI_FillEnchantmentMenu(Element* pMenu) {
     pBorder->SetProperty(UI_PROPERTY_BORDER_RIGHT, ValueOf(3), 1);
     pBorder->m_iPaddingAllSides = 4;
     pBorder->SetProperty(UI_PROPERTY_FOCUSABLE, ValueOf(UI_PROPERTY_TRUE), 0x10);
-    Element* pInput = pBorder->CreateWidget(g_idMenuEnchantment_SpellName, (int)UI_CreatePartTextInput, 0);
+    Element* pInput = pBorder->CreateWidget(g_idMenuEnchantment_SpellName, UI_CreatePartTextInput, false);
     pInput->SetText("|");
     pInput->SetProperty(UI_PROPERTY_BORDER_LEFT, ValueOf(5), 1);
     pInput->SetProperty(UI_PROPERTY_BORDER_RIGHT, ValueOf(5), 1);
@@ -234,7 +231,7 @@ void UI_FillEnchantmentMenu(Element* pMenu) {
     Element* pMagicLabel = pAvailable->CreateLabel(UI_PROPERTY_NULL, SettingText(GMST_sMagicEffects), false, false);
     pMagicLabel->SetPaletteColour(UI_PROPERTY_HEADER_COLOR);
     SetHelp(pMagicLabel, 9);
-    Element* pList = pAvailable->CreateWidget(g_idMenuEnchantment_EffectsScroll, (int)UI_CreatePartHorizontalScrollPane, 0);
+    Element* pList = pAvailable->CreateWidget(g_idMenuEnchantment_EffectsScroll, UI_CreatePartHorizontalScrollPane, false);
     pList->m_fWidthProportional = 1.0f;
     pList->SetProperty(UI_PROPERTY_HEIGHT, ValueOf(100), 1);
     UI_FillEnchantingEffects();
@@ -247,7 +244,7 @@ void UI_FillEnchantmentMenu(Element* pMenu) {
     Element* pEffectsLabel = pSelected->CreateLabel(UI_PROPERTY_NULL, SettingText(GMST_sEffects), false, false);
     SetHelp(pEffectsLabel, 10);
     pEffectsLabel->SetPaletteColour(UI_PROPERTY_HEADER_COLOR);
-    Element* pScroll = pSelected->CreateWidget(g_idMenuEnchantment_scroll, (int)UI_CreatePartHorizontalScrollPane, 0);
+    Element* pScroll = pSelected->CreateWidget(g_idMenuEnchantment_scroll, UI_CreatePartHorizontalScrollPane, false);
     pScroll->m_fWidthProportional = 1.0f;
     pScroll->m_fHeightProportional = 1.0f;
     Element* pContent = WidgetScrollPane_GetContentPane(pScroll);
@@ -260,7 +257,7 @@ void UI_FillEnchantmentMenu(Element* pMenu) {
     pFooter->SetAutoHeight(true);
     pFooter->SetProperty(UI_PROPERTY_ALIGN_Y, ValueOf(0.5f), 2);
     pFooter->SetProperty(UI_PROPERTY_ALIGN_X, ValueOf(1.0f), 2);
-    Element* pCast = pFooter->CreateWidget(g_idMenuEnchantment_casttype, (int)UI_CreatePartButton, 0);
+    Element* pCast = pFooter->CreateWidget(g_idMenuEnchantment_casttype, UI_CreatePartButton, false);
     SetHelp(pCast, 7);
     pCast->SetText(SettingText(g_aiItemCastTypeSettings[0]));
     pCast->SetProperty((Property)(unsigned short)g_idMenuEnchantment_Value, ValueOf(0), 1);
@@ -299,7 +296,7 @@ void UI_FillEnchantmentMenu(Element* pMenu) {
     pButtons->SetProperty(UI_PROPERTY_ALIGN_Y, ValueOf(1.0f), 2);
     pButtons->SetProperty(UI_PROPERTY_ALIGN_X, ValueOf(1.0f), 2);
     pButtons->m_iBorderAllSides = 0;
-    Element* pBuy = pButtons->CreateWidget(g_idMenuEnchantment_Buybutton, (int)UI_CreatePartButton, 0);
+    Element* pBuy = pButtons->CreateWidget(g_idMenuEnchantment_Buybutton, UI_CreatePartButton, false);
     pBuy->SetProperty(UI_PROPERTY_NAME, (int)"MenuEnchantment_Buybutton", 8);
     pBuy->SetProperty(UI_PROPERTY_CLICK, (int)TES3_AttemptCreateEnchantedItem, 0x20);
     pBuy->m_iBorderAllSides = 0;
@@ -307,7 +304,7 @@ void UI_FillEnchantmentMenu(Element* pMenu) {
     if (g_bEnchantingService) pBuy->SetText(SettingText(GMST_sEnchantmentMenu5));
     else pBuy->SetText(SettingText(GMST_sCreate));
 
-    Element* pCancel = pButtons->CreateWidget(g_idMenuEnchantment_Cancelbutton, (int)UI_CreatePartButton, 0);
+    Element* pCancel = pButtons->CreateWidget(g_idMenuEnchantment_Cancelbutton, UI_CreatePartButton, false);
     pCancel->SetProperty(UI_PROPERTY_NAME, (int)"MenuEnchantment_Cancelbutton", 8);
     pCancel->SetProperty(UI_PROPERTY_CLICK, (int)UI_CancelEnchantment, 0x20);
     pCancel->m_iBorderAllSides = 0;

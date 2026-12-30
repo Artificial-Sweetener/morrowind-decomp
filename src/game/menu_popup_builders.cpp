@@ -2,6 +2,7 @@
 // Function names are working names.
 #include <game/game.h>
 #include <game/ui.h>
+#include <game/ui_parts.h>
 #include <game/world_controller.h>
 
 struct OwnedElement {
@@ -33,16 +34,10 @@ extern int g_iUnknown7B88C0;                        // 0x007b88c0
 extern bool g_bUnknown7B2CB4;                       // 0x007b2cb4
 extern bool g_bUnknown7B2CB5;                       // 0x007b2cb5
 
-void __cdecl UI_CreatePartNonDragMenu();                        // 0x00642550
-extern "C" void UI_CreatePartHorizontalScrollPane();                     // 0x00648fd0
-extern "C" void UI_CreatePartButton();                     // 0x00639420
-extern "C" void UI_CreatePartFillbar(void* pValue);         // 0x0063e640
-extern "C" void UI_CreatePartParagraphInput(void* pValue);         // 0x00643130
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
 bool __cdecl UI_RepairClearEvent();   // 0x0060efa0
 bool __cdecl UI_RepairSelectItem();   // 0x0060e110
 bool __cdecl UI_SaveMapNote();   // 0x005f0ab0
-void __cdecl UI_CreatePartDragMenu();                        // 0x0063b5e0
 void __cdecl UI_TopicMenuUnfocus();                        // 0x00636210
 bool __cdecl UI_CloseTopicMenuReset();   // 0x00636160
 
@@ -54,7 +49,7 @@ void UI_BuildMessageMenu(Element* pMenu) {   // 0x005f18c0
     pMenu->Reinitialize();
     ((OwnedElement*)pMenu)->SetOwner(pParent);
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuMessage, (int)UI_CreatePartNonDragMenu, 1);
+    pMenu->CreateWidget(g_idMenuMessage, UI_CreatePartNonDragMenu, true);
     pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)UI_IsConsoleEvent, 0x20);
     Element* pFrame = UI_GetNonDragMenuMain(pMenu);
     PropertyValue kCentre;
@@ -100,7 +95,7 @@ void UI_BuildLoadingMenu(Element* pMenu) {   // 0x005deb50
     pMenu->Reinitialize();
     ((OwnedElement*)pMenu)->SetOwner(pParent);
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuLoading, (int)UI_CreatePartNonDragMenu, 1);
+    pMenu->CreateWidget(g_idMenuLoading, UI_CreatePartNonDragMenu, true);
     pMenu->m_fAbsolutePositionAlignX = 0.5f;
     pMenu->m_fAbsolutePositionAlignY = 0.99f;
     Element* pFrame = UI_GetNonDragMenuMain(pMenu);
@@ -114,7 +109,7 @@ void UI_BuildLoadingMenu(Element* pMenu) {   // 0x005deb50
     PropertyValue kOn;
     kOn.m_iInteger = UI_PROPERTY_TRUE;
     pText->SetProperty(UI_PROPERTY_TEXT_INHERIT, kOn, 0x10);
-    Element* pBar = pMenu->CreateWidget(g_idMenuLoading_fill, (int)UI_CreatePartFillbar, 0);
+    Element* pBar = pMenu->CreateWidget(g_idMenuLoading_fill, UI_CreatePartFillbar, false);
     pBar->SetAutoWidth(false);
     pBar->SetAutoHeight(false);
     PropertyValue kWidth;
@@ -149,7 +144,7 @@ void UI_BuildRepairMenu(Element* pMenu) {   // 0x0060d330
     pMenu->Reinitialize();
     ((OwnedElement*)pMenu)->SetOwner(pParent);
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuRepair, (int)UI_CreatePartNonDragMenu, 1);
+    pMenu->CreateWidget(g_idMenuRepair, UI_CreatePartNonDragMenu, true);
     pMenu->SetAutoWidth(false);
     pMenu->SetAutoHeight(false);
     PropertyValue kWidth;
@@ -173,7 +168,7 @@ void UI_BuildRepairMenu(Element* pMenu) {   // 0x0060d330
     Element* pTitle = pHeader->CreateBlock(g_idMenuRepair_title, 0);
     pTitle->m_fWidthProportional = 1.0f;
     pTitle->SetAutoHeight(true);
-    Element* pList = pMenu->CreateWidget(g_idMenuRepair_ServiceList, (int)UI_CreatePartHorizontalScrollPane, 0);
+    Element* pList = pMenu->CreateWidget(g_idMenuRepair_ServiceList, UI_CreatePartHorizontalScrollPane, false);
     PropertyValue kMinWidth;
     kMinWidth.m_iInteger = 0xC8;
     pList->SetProperty(UI_PROPERTY_MIN_WIDTH, kMinWidth, 1);
@@ -192,7 +187,7 @@ void UI_BuildRepairMenu(Element* pMenu) {   // 0x0060d330
     PropertyValue kBottom;
     kBottom.m_fFloat = -1.0f;
     pFooter->SetProperty(UI_PROPERTY_ALIGN_Y, kBottom, 2);
-    Element* pOk = pFooter->CreateWidget(g_idMenuRepair_Okbutton, (int)UI_CreatePartButton, 0);
+    Element* pOk = pFooter->CreateWidget(g_idMenuRepair_Okbutton, UI_CreatePartButton, false);
     pOk->SetAutoHeight(true);
     pOk->SetAutoHeight(true);   // original bug: the width is never set
     pOk->SetProperty(UI_PROPERTY_NAME, (int)"MenuRepair_Cancelbutton", 8);
@@ -202,7 +197,7 @@ void UI_BuildRepairMenu(Element* pMenu) {   // 0x0060d330
 
 void UI_BuildMapNoteEditMenu(Element* pMenu) {   // 0x005f06d0
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuMapNoteEdit, (int)UI_CreatePartNonDragMenu, 1);
+    pMenu->CreateWidget(g_idMenuMapNoteEdit, UI_CreatePartNonDragMenu, true);
     pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)UI_IsConsoleEvent, 0x20);
     pMenu->SetProperty(UI_PROPERTY_SCROLL_UP, (int)UI_ScrollStepEvent, 0x20);
     pMenu->SetProperty(UI_PROPERTY_SCROLL_DOWN, (int)UI_ScrollStepEvent, 0x20);
@@ -218,7 +213,7 @@ void UI_BuildMapNoteEditMenu(Element* pMenu) {   // 0x005f06d0
     pBox->SetAutoWidth(true);
     pBox->SetAutoHeight(true);
     pBox->m_iBorderAllSides = 4;
-    Element* pInput = pBox->CreateWidget(g_idMenuMapNoteEdit_text_input, (int)UI_CreatePartParagraphInput, 0);
+    Element* pInput = pBox->CreateWidget(g_idMenuMapNoteEdit_text_input, UI_CreatePartParagraphInput, false);
     pInput->SetWidth(0x12C);
     pInput->SetHeight(0x96);
     pInput->m_fWidthProportional = -1.0f;
@@ -236,13 +231,13 @@ void UI_BuildMapNoteEditMenu(Element* pMenu) {   // 0x005f06d0
     kRight.m_fFloat = 1.0f;
     pFooter->SetProperty(UI_PROPERTY_ALIGN_X, kRight, 2);
     pFooter->m_iBorderAllSides = 4;
-    Element* pDelete = pFooter->CreateWidget(g_idMenuMapNoteEdit_button_delete, (int)UI_CreatePartButton, 0);
+    Element* pDelete = pFooter->CreateWidget(g_idMenuMapNoteEdit_button_delete, UI_CreatePartButton, false);
     pDelete->SetProperty(UI_PROPERTY_CLICK, (int)UI_AskConfirm5F0C00, 0x20);
     pDelete->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sDelete));
-    Element* pCancel = pFooter->CreateWidget(g_idMenuMapNoteEdit_button_cancel, (int)UI_CreatePartButton, 0);
+    Element* pCancel = pFooter->CreateWidget(g_idMenuMapNoteEdit_button_cancel, UI_CreatePartButton, false);
     pCancel->SetProperty(UI_PROPERTY_CLICK, (int)UI_CloseMapNoteEditMenu, 0x20);
     pCancel->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sCancel));
-    Element* pOk = pFooter->CreateWidget(g_idMenuMapNoteEdit_button_ok, (int)UI_CreatePartButton, 0);
+    Element* pOk = pFooter->CreateWidget(g_idMenuMapNoteEdit_button_ok, UI_CreatePartButton, false);
     pOk->SetProperty(UI_PROPERTY_CLICK, (int)UI_SaveMapNote, 0x20);
     pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOK));
 }
@@ -258,7 +253,7 @@ void UI_BuildTopicMenu(Element* pMenu) {
     pMenu->Reinitialize();
     ((OwnedElement*)pMenu)->SetOwner(pParent);
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuTopic, (int)UI_CreatePartDragMenu, 1);
+    pMenu->CreateWidget(g_idMenuTopic, UI_CreatePartDragMenu, true);
     PropertyValue kX;
     kX.m_iInteger = -140;
     pMenu->SetProperty(UI_PROPERTY_X_LOC, kX, 1);
@@ -288,7 +283,7 @@ void UI_BuildTopicMenu(Element* pMenu) {
     PropertyValue kOn;
     kOn.m_iInteger = UI_PROPERTY_TRUE;
     pMenu->SetProperty(UI_PROPERTY_SAVABLE_MENU, kOn, 0x10);
-    Element* pPane = pMenu->CreateWidget(g_idMenuTopic_scroll_pane, (int)UI_CreatePartHorizontalScrollPane, 0);
+    Element* pPane = pMenu->CreateWidget(g_idMenuTopic_scroll_pane, UI_CreatePartHorizontalScrollPane, false);
     pPane->SetIcon("");
     PropertyValue kBorder;
     kBorder.m_iInteger = 4;
@@ -308,7 +303,7 @@ void UI_BuildTopicMenu(Element* pMenu) {
     PropertyValue kRight;
     kRight.m_fFloat = 1.0f;
     pFooter->SetProperty(UI_PROPERTY_ALIGN_X, kRight, 2);
-    Element* pClose = pFooter->CreateWidget(g_idMenuTopic_button_close, (int)UI_CreatePartButton, 0);
+    Element* pClose = pFooter->CreateWidget(g_idMenuTopic_button_close, UI_CreatePartButton, false);
     PropertyValue kClosePadding;
     kClosePadding.m_iInteger = 4;
     pClose->SetProperty(UI_PROPERTY_BORDER, kClosePadding, 1);

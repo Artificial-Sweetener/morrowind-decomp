@@ -311,7 +311,7 @@ void AnimationData::Update(Reference* pReference, float fDeltaTime, float fTimin
                     m_aiLoopCounts[iPart]--;
                     if (m_aiLoopCounts[iPart] == 0 && pReference) {
                         MobileObject* pMobile = pReference->GetAttachedMobileObject();
-                        if (pMobile && pMobile->IsActor()) pMobile->m_uiActorFlags &= ~(1 << MOBILE_BIT_IDLE_ANIM);
+                        if (pMobile && pMobile->IsActor()) pMobile->m_uiActorFlags &= ~MOBILE_FLAG_IDLE_ANIM;
                     }
                 }
             } else if (m_acCurrentAnimGroup[iPart] != -1 &&

@@ -268,8 +268,8 @@ public:
     Reference* GetReference() { return m_pReference; }         // 0x00467350 out of line
     void SetFlagAttacked(bool bSet);                           // 0x0050f670: MOBILE_FLAG_ATTACKED
     bool GetFlagAttacked() { return (m_uiActorFlags >> 17) & 1; }   // 0x0050f660 out of line
-    void SetFlagBit28(bool bSet);                              // 0x0050f840: flag 0x10000000
-    bool GetFlagBit28() { return (m_uiActorFlags >> 28) & 1; }
+    void SetIdleAnimFlag(bool bSet);                              // 0x0050f840: MOBILE_FLAG_IDLE_ANIM
+    bool GetIdleAnimFlag() { return (m_uiActorFlags >> 28) & 1; }   // MOBILE_BIT_IDLE_ANIM
     bool GetFlagUnderwater() { return (m_uiActorFlags >> 11) & 1; }
     // A bit of m_uiActorFlags. Working name.
     bool GetActorBit(int iBit) { return (m_uiActorFlags >> iBit) & 1; }

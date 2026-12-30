@@ -5,6 +5,7 @@
 #include <game/dialogue.h>
 #include <game/iterated_list.h>
 #include <game/ui.h>
+#include <game/ui_element_dimensions.h>
 #include <game/world_controller.h>
 
 extern UI_ID g_idMenuJournal;                       // 0x007d3dc0
@@ -46,16 +47,6 @@ void UI_CloseTopicMenu();                           // 0x00636120
 
 static inline void SetAlignX(Element* pElement, float fAlign) { pElement->m_fAbsolutePositionAlignX = fAlign; }
 static inline void SetAlignY(Element* pElement, float fAlign) { pElement->m_fAbsolutePositionAlignY = fAlign; }
-
-static inline int UI_Width(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iWidth == (int)UI_PROPERTY_INHERIT) return pElement->m_pParent->GetResolvedWidth();
-    return abs(pElement->m_iWidth);
-}
-
-static inline int UI_Height(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iHeight == (int)UI_PROPERTY_INHERIT) return pElement->m_pParent->GetResolvedHeight();
-    return abs(pElement->m_iHeight);
-}
 
 inline void UI_PlayBookSound(const char* pcSound) {
     g_pDataHandler->AddSoundById(pcSound, 0, 0,
@@ -105,8 +96,8 @@ void UI_ShowJournal() {
     pMenu->PerformLayout(1);
     pMenu->TimingUpdate();
     Element* pPage = pMenu->Get58(g_g007d3d16);
-    g_iBookPageWidth = UI_Width(pPage);
-    g_iBookPageHeight = UI_Height(pPage);
+    g_iBookPageWidth = UI_GetWidth(pPage);
+    g_iBookPageHeight = UI_GetHeight(pPage);
     g_pWorldController->m_pJournalHTML->DoNothing();
     UI_LayOutBookText((int)g_pWorldController->m_pJournalHTML->GetText(), 0);
     UI_SplitBookPages(1);

@@ -31,14 +31,10 @@ void UI_EnchantCastTypeClick(int iA, int iB, int iC, int iD, int iE);
 bool UI_EnchantmentItemEvent(int iA, int iB, int iC, int iD, Element* pElement);
 void UI_SetTextWithCursor(Element* pInput, std::string strText); // 0x0064ac70: working name
 
-struct ElementStringSink {
-    void SetTextValue(std::string strText); // 0x00580d20
-};
-
 // Sharing the allocator by reference gives VC6 the original addressing order
 // for the terminating byte of the soul charge text.
 static inline void SetElementText(Element* pElement, const char* pcText, const std::allocator<char>& kAllocator) {
-    ((ElementStringSink*)pElement)->SetTextValue(std::string(pcText, kAllocator));
+    pElement->SetTextString(std::string(pcText, kAllocator));
 }
 
 static inline PropertyValue ValueOf(int iValue) {
@@ -109,7 +105,7 @@ static inline void ClearItemCharge(Element* pMenu) {
     pMenu->SetProperty((Property)(unsigned short)g_idMenuEnchantment_Item, ValueOf(0), 1);
     Element* pCharge = pMenu->Get58(g_idMenuEnchantment_EnchantmentCharge);
     pCharge->SetProperty((Property)(unsigned short)g_idMenuEnchantment_EnchantmentCharge, ValueOf(0), 1);
-    ((ElementStringSink*)pCharge)->SetTextValue(g_szZeroText);
+    pCharge->SetTextString(g_szZeroText);
 }
 
 static inline void RestoreTile(InventoryTile* pTile) {

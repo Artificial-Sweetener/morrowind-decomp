@@ -25,13 +25,9 @@ void UI_MagicMenu_UpdateEnchantedItemSelection();
 // This caller passes two extra arguments that the highlight routine ignores.
 void UI_HighlightMagicEntry(Element* pSelected, int iProperty, UI_ID id);   // 0x005e1ab0
 
-struct ElementStringSink {
-    void SetTextValue(std::string strText);   // 0x00580d20
-};
-
 // The extra inline call for the title keeps std::string::_Tidy and _Eos out of line.
 static inline void SetElementText(Element* pElement, const char* pcText) {
-    ((ElementStringSink*)pElement)->SetTextValue(pcText);
+    pElement->SetTextString(pcText);
 }
 
 static inline void SetMagicMenuTitle(Element* pElement, const char* pcText) {

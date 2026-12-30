@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <game/inventory_data.h>
 #include <game/ui.h>
+#include <game/ui_element_dimensions.h>
 
 extern UI_ID g_idMenuBarter_bucket;                 // 0x007d26b6
 extern UI_ID g_idMenuBarter_scrollpane;             // 0x007d26e2
@@ -10,11 +11,6 @@ extern UI_ID g_idMenuBarter_Thing;                  // 0x007d284c
 extern bool g_bUnknown7D2880;                       // 0x007d2880: the tiles have to be laid out again
 
 const int TILE_HEIGHT = 44;
-
-static inline int GetHeightOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iHeight == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetResolvedHeight();
-    return abs(pElement->m_iHeight);
-}
 
 static inline InventoryTile* GetTile(Element* pElement, PropertyKey kKey) {
     return (InventoryTile*)pElement->GetProperty(kKey, 8, 0, 0).m_pPointer;
@@ -41,7 +37,7 @@ bool __cdecl UI_BarterOnUpdate(Element* pElement, int iEvent, int iData0, int iD
         }
         iLongest = iLongest > iInColumn ? iLongest : iInColumn;
     }
-    int iRows = (int)floor((double)(GetHeightOf(pFrame) / TILE_HEIGHT));
+    int iRows = (int)floor((double)(UI_GetHeight(pFrame) / TILE_HEIGHT));
     int iColumns = (int)ceil((float)iCount / iRows);
     if (iRows != iLongest || g_bUnknown7D2880) {
         for (std::vector<Element*>::reverse_iterator itColumn = pContent->m_vChildren.rbegin(); itColumn != pContent->m_vChildren.rend(); ++itColumn) {

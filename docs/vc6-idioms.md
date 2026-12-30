@@ -3994,3 +3994,9 @@ of `NPCInstance` and `CreatureInstance`).
 - **A small checked getter expanded 42 times** leaves little room for helpers around it. Here
   four small ones fit; more of them, or one that holds two of the getter's calls, stop VC6 from
   expanding something later in the function. Test helpers one at a time, then together.
+
+## Lessons from round 247 (maintenance)
+
+- **A frame that is too big, with an argument loaded again**: check the last member of a structure
+  passed by value. The notice timers (0x005f55f0, 0x005f56d0) had it set to a made-up value; with the
+  real `FrameCall`, whose last member the callers leave unset, they match.

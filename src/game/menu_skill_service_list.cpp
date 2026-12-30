@@ -1,12 +1,11 @@
 // Building the skill service list. Function names are working names.
 #include <game/game.h>
 #include <game/ui.h>
+#include <game/ui_parts.h>
 #include <game/world_controller.h>
 
 extern UI_ID g_idMenuSkillsList;                // 0x007d6688
 extern UI_ID g_idMenuSkillsList_ServiceList;    // 0x007d6704
-void __cdecl UI_CreatePartNonDragMenu();                    // 0x00642550
-extern "C" void UI_CreatePartVerticalScrollPane();                 // 0x006486a0
 void __cdecl UI_IsConsoleEvent();                    // 0x0058f790
 Element* __cdecl UI_ScrollGetHorLayout(Element*);   // 0x00649d40
 
@@ -20,7 +19,7 @@ void UI_BuildSkillServiceList(Element* pMenu) {   // 0x0061e890
     pMenu->Reinitialize();
     ((OwnedElement*)pMenu)->SetOwner(pParent);
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuSkillsList, (int)UI_CreatePartNonDragMenu, 1);
+    pMenu->CreateWidget(g_idMenuSkillsList, UI_CreatePartNonDragMenu, true);
     pMenu->SetAutoWidth(false);
     pMenu->SetAutoHeight(false);
     PropertyValue kWidth;
@@ -32,7 +31,7 @@ void UI_BuildSkillServiceList(Element* pMenu) {   // 0x0061e890
     pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)UI_IsConsoleEvent, 0x20);
     pMenu->m_fAlpha = 1.0f;
     pMenu->m_bFlagColourChanged = true;
-    Element* pList = pMenu->CreateWidget(g_idMenuSkillsList_ServiceList, (int)UI_CreatePartVerticalScrollPane, 0);
+    Element* pList = pMenu->CreateWidget(g_idMenuSkillsList_ServiceList, UI_CreatePartVerticalScrollPane, false);
     PropertyValue kListWidth;
     kListWidth.m_iInteger = 0xC8;
     pList->SetProperty(UI_PROPERTY_WIDTH, kListWidth, 1);
