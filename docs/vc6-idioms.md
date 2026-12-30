@@ -3963,6 +3963,20 @@ of `NPCInstance` and `CreatureInstance`).
 - **`mov eax,ds:20h`** is a member read through a pointer known to be null: an original mistake that
   the source has to repeat (`MoveToParent`, 0x00583300).
 
+## Lessons from the link under the mouse (`Element::FindLinkAt`, 0x00587e20)
+
+- **An indexed array and a stepped pointer give the same loop but different registers around it.** For
+  `pVertices[j].x` VC6 makes its own pointer (`add esi,0Ch`), so the loop looks like `pVertex++`. The array
+  variable then ends where the loop starts and is given a register on its own. A pointer stepped by hand is one
+  variable from its load to the end of the loop, and here that exchanged `esi` and `edi` in the enclosing loops
+  while the inner loop was already right. When only the outer registers are exchanged, change how the inner loop
+  walks its array.
+- **`int iShapeX = i + (int)floor(f + 0.5f)` with `f` taken by `const float&`** loads the float after the integer's
+  owner. By value it is copied first.
+- **Two reloads after a loop in the wrong order** followed the order of declaration. `Element** pp = 0;` at the top
+  of the function, with the real value assigned later, puts the reload of `pp` after that of `pLink`. The zero is
+  removed, but without it the order is wrong.
+
 ## Lessons from round 246 (menu input)
 
 - **`vector::erase` called where yours is expanded** needs 13 to 16 more inline calls after it. In

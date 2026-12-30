@@ -2820,7 +2820,6 @@
     "?UI_UpdateLevelUpPicture@@YAXXZ": "0x005dbb00",
     "?UI_BuildClassMessageMenu@@YAXPAVElement@@@Z": "0x005b1190",
     "?g_pClassMessageArg@@3PAXA": "0x007d2e80",
-    "?FindLinkAt@Element@@QAEPAV1@HH@Z": "0x00587e20",
     "?g_idUnknown7D36BA@@3FA": "0x007d36ba",
     "?g_idUnknown7D3602@@3FA": "0x007d3602",
     "?g_idUnknown7D36B8@@3FA": "0x007d36b8",
