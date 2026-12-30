@@ -3574,3 +3574,11 @@ kept `edx` (`ShareFriends`, 0x005648e0).
 - **eax and ecx swapped for a reference and a height in a sum**: read the reference through the
   inline `GetReference()` and write the sum inside the condition, with no local for it. With
   the local, or with `m_pReference`, the registers stay swapped. Either order of the sum works.
+## Lessons from the choice of an actor's group (`SelectActorAnimation`, 0x0053f2d0)
+
+- **`xor ebx,ebx; mov bl,[n]; add bl,43h; push ebx`, with bl stored after the call**, is a sum passed
+  to an `unsigned char` parameter and written out again for the assignment:
+  `if (Has(iWeapon + 0x43)) m_ucGroup = iWeapon + 0x43;`. An `unsigned char` local for the sum
+  goes through a stack slot of its own, and an `int` local is masked with `and`.
+- **`mov [n],eax` for a value of which only the low byte is read** (`mov bl,[n]`) is an `int`
+  local. An `unsigned char` one is stored as a byte, `mov [n+3],al`.

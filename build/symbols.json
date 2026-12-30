@@ -2660,7 +2660,6 @@
     "??0SkillStatistic@@QAE@XZ": "0x0054ca40",
     "?SwingAnimationStateMachine@ActorAnimationController@@QAEXXZ": "0x005415f0",
     "?MovementPhysics@ActorAnimationController@@QAEXXZ": "0x0053e270",
-    "?SelectActorAnimation@ActorAnimationController@@QAEXXZ": "0x0053f2d0",
     "?ActionDataStateMachine@ActorAnimationController@@QAEXXZ": "0x0053fba0",
     "?SelectMovementAnimationAndUpdate@ActorAnimationController@@QAEXMH@Z": "0x00540a90",
     "?Multiply@NiMatrix3@@QBEPAV1@PAV1@ABV1@@Z": "0x006e80a0",
