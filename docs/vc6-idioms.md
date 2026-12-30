@@ -3606,3 +3606,9 @@ Also there:
   inline accessor returns it, and after the call when it is a plain member.
 - To copy a struct in part, write one plain statement for each member in the original's order. An
   inline `Follow(other)` helper gave other registers.
+## Lessons from turning towards a point (`TurnToward`, 0x0053ed30)
+
+- **`fabsf(f)` and `(float)fabs(f)` are not the same to VC6.** Both give `fld; fsub; fabs`, but in
+  a sum of two they let the scheduler move other instructions differently: with `(float)fabs` the
+  next statement's `mov al,[n]; test al,al` came between the load and the subtraction. Here only
+  the last of the two had to be `fabsf`, and the axes had to be added x first.

@@ -8,15 +8,12 @@
 // Whether the actor gets there with its next step (64 units at least). Unless
 // bExact is set, a walking actor slows down between 512 and 64 units away, and
 // a creature has arrived when half its length has.
-// NOT MATCHING YET (0x0053ed30): 8 bytes; in the distance the original
-// subtracts the second x before it loads bExact, ours after. Tried either axis
-// first, the differences and their absolute values in locals, and helpers.
 bool ActorAnimationController::TurnToward(NiPoint3* pFrom, NiPoint3* pTo, bool bExact) {
     float fRootSpeed = m_pAnimationData->m_fMovementSpeed;
     float fStep = g_pWorldController->m_fDeltaTime;
     fStep = CalculateMovementSpeed() * fStep * fRootSpeed;
     if (fStep < 64.0f) fStep = 64.0f;
-    float fDistance = (float)fabs(pFrom->y - pTo->y) + (float)fabs(pFrom->x - pTo->x);
+    float fDistance = fabsf(pFrom->x - pTo->x) + fabsf(pFrom->y - pTo->y);
     if (!bExact) {
         if (!m_pMobileActor->GetMovementBit(MOVEMENT_BIT_RUNNING)) {
             if (m_fSpeedMultiplier < 1.0f) m_fSpeedMultiplier = 1.0f;
