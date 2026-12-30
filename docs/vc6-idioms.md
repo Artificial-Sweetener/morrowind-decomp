@@ -173,6 +173,11 @@ To find such a pair, first add empty inline calls as a probe and read off how ma
 sites the match needs, then look for the real calls. The dearer
 `IsDyingOrDeadAnim` also let `StartPathToActor` (0x0052fc50) call `StopFleeing`
 directly, where the cheap one had needed a helper around the call.
+Where an extra site goes matters. A getter between two nested sites lowers the
+share of the first one only. In `UI_ReportStolenBarterItem` (0x005a67d0) the
+original calls `_Eos` in a string assignment but inlines a later `push_back`:
+getters after the assignment and before the `push_back` gave that, while two
+more sites behind the `push_back` pushed its `insert` out of line as well.
 
 The declared cost of a getter in a shared header matters as much as its use.
 `NiNode::GetAt` (0x0041ca30) is inlined in small functions and called in large

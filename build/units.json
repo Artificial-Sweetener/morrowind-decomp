@@ -7848,6 +7848,16 @@
       ]
     },
     {
+      "source": "src/game/menu_barter_crime.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a67d0",
+          "name": "?UI_ReportStolenBarterItem@@YAXPAVPhysicalObject@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_barter_services.cpp",
       "module": "game",
       "functions": [
