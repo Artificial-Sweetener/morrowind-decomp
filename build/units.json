@@ -7852,6 +7852,20 @@
       ]
     },
     {
+      "source": "src/game/menu_inventory_select_tile.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005cbae0",
+          "name": "?UI_SelectInventoryTile@@YAPAVInventoryTile@@PAV1@HPAVElement@@@Z"
+        },
+        {
+          "address": "0x005d0870",
+          "name": "?UI_UnequipInventoryTile@@YAXPAVInventoryTile@@HPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_barter_transfer.cpp",
       "module": "game",
       "functions": [
