@@ -119525,6 +119525,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_actor_persuasion.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00529d10",
+          "name": "?Persuade@MobileActor@@QAE_NHH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_actor_clear.cpp",
       "module": "game",
       "functions": [
