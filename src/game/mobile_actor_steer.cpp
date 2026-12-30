@@ -2,6 +2,7 @@
 #include <math.h>
 #include <game/combat_session.h>
 #include <game/mobile.h>
+#include <game/path_search.h>
 
 float GetHeading(NiPoint3 kDirection);   // 0x00548c50
 
@@ -10,7 +11,7 @@ float GetHeading(NiPoint3 kDirection);   // 0x00548c50
 // Turns to go along a wall with this normal, on the side that is the smaller
 // turn, and holds back attacks for a moment. The turn itself never uses an
 // override of SetFacing. Working name.
-void MobileActor::SteerAlong(NiPoint3 kNormal) {   // 0x00548af0
+void MobileActor::SteerAlong(WorldPoint kNormal) {   // 0x00548af0
     float fFacing = GetFacing();
     float fHeading = GetHeading(kNormal);
     float fOffset = PI - fHeading;

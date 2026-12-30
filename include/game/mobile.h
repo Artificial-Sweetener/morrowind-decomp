@@ -901,7 +901,7 @@ public:
     void ApplyJumpFatigueCost();                               // 0x00527a60
     void UnreadyWeapon();                                      // 0x00528000
     bool IsWeaponAnimNotCreatureAttack();                      // 0x00528050
-    void SteerAlong(NiPoint3 kNormal);                         // 0x00548af0: working name
+    void SteerAlong(struct WorldPoint kNormal);                         // 0x00548af0: working name
     float GetFacingOffsetByDegrees(float fValue);                          // 0x00528f40: working name
     bool GetBasePositionIsUnderwater();                        // 0x00529540
     void SetCurrentMagicFromSourceCombo(MagicSourceCombo kSource);   // 0x0052b220
