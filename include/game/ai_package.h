@@ -113,11 +113,11 @@ public:
 
     NiPoint3 m_kStayPoint;              // +0x3C: FLT_MAX x for none
     char m_pad48[0x4C - 0x48];
-    short m_sUnknown4C;                 // +0x4C
+    short m_sFailedPaths;               // +0x4C: working name
     bool m_bIdling;                     // +0x4E: playing an idle; working name
     bool m_bUnknown4F;                  // +0x4F
     AIPath* m_pPath;                    // +0x50
-    int m_iUnknown54;                   // +0x54
+    PathGrid* m_pPathGrid;              // +0x54
     struct Idle {
         unsigned char m_ucIdle;         // 1 to 8
         int m_iChance;

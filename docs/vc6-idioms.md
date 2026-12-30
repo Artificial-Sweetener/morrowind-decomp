@@ -3424,3 +3424,6 @@ kept `edx` (`ShareFriends`, 0x005648e0).
 - **`mov bl,1; test bl,bl`** is an inline helper with a result variable of its own, assigned to
   the caller's flag. Set directly in the caller, the flag's test is jumped over
   (`AIPackageFollow::WalkToTarget`).
+- **A member loaded before the call it is compared with** (`mov edi,[esi+1Ch]`, the call, then
+  `fild qword`) is a local of its own, `unsigned int uiDistance = m_iDistance;`. Written straight
+  into the comparison it is loaded after the call (`AIPackageWander::ChooseWanderTarget`).

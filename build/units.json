@@ -128313,6 +128313,16 @@
       ]
     },
     {
+      "source": "src/game/ai_package_wander_target.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00533d00",
+          "name": "?ChooseWanderTarget@AIPackageWander@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ai_package_follow_walk.cpp",
       "module": "game",
       "functions": [
