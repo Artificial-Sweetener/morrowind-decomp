@@ -7,11 +7,12 @@
 #include <game/mobile.h>
 #include <game/mobile_actor_inline.h>
 #include <game/reference.h>
+#include <game/unit_vector.h>
 #include <game/water_controller.h>
 #include <game/world_controller.h>
 
-static inline NiPoint3 Unitize(const NiPoint3& kVector) {
-    NiPoint3 kResult;
+static inline UnitVector Unitize(const NiPoint3& kVector) {
+    UnitVector kResult;
     float fLength = (float)sqrt(kVector.y * kVector.y + kVector.x * kVector.x + kVector.z * kVector.z);
     if (fLength > 1e-06f) {
         float fInverse = 1.0f / fLength;
@@ -26,9 +27,10 @@ static inline NiPoint3 Unitize(const NiPoint3& kVector) {
     return kResult;
 }
 
-static inline NiPoint3 Scale(const NiPoint3& kVector, float fFactor) {
+// The getters matter: with the fields themselves VC6 multiplies y the other way round.
+static inline NiPoint3 Scale(const UnitVector& kVector, float fFactor) {
     float fScale = fFactor;
-    return NiPoint3(kVector.x * fScale, kVector.y * fScale, kVector.z * fScale);
+    return NiPoint3(kVector.GetX() * fScale, kVector.GetY() * fScale, kVector.GetZ() * fScale);
 }
 
 static inline NiPoint3 Add(const NiPoint3& kFirst, const NiPoint3& kSecond) {
@@ -39,18 +41,14 @@ static inline NiPoint3 Add(const NiPoint3& kFirst, const NiPoint3& kSecond) {
 // cell, which counts as 2048 at least; indoors, out of the water. The point is
 // first moved half the actor's length further, but away from the origin of the
 // world rather than from the actor.
-// NOT MATCHING YET (0x005289d0): 5 bytes; in Scale the original multiplies y
-// the other way round. Without the local for the factor y is right and x is
-// not. Tried both orders for each axis, the result in a local, references for
-// the factor, and other forms of the sum (about 1500 variants).
-bool MobileActor::CanFlyAt(const NiPoint3* pPoint) {
+bool MobileActor::CanFlyAt(const NiPoint3* pPoint) {   // 0x005289d0
     float fLandHeight = 0.0f;
     NiPoint3 kPoint;
     kPoint = *pPoint;
     bool bResult = false;
     Cell* pInterior = g_pDataHandler->m_pCurrentInteriorCell;
     if (!pInterior) {
-        NiPoint3 kDirection = Unitize(kPoint);
+        UnitVector kDirection = Unitize(kPoint);
         float fHalfDepth = GetModelDepth(this) * 0.5f;
         kPoint = Add(Scale(kDirection, fHalfDepth), kPoint);
         g_pDataHandler->GetLandHeightAtPosition(&kPoint, &fLandHeight);
