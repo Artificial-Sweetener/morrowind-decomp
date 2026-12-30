@@ -716,6 +716,21 @@ If two saved registers are exchanged (say a parameter and a result that starts
 at zero), move the result's declaration down past the early returns, to just
 before the code that first needs it.
 
+The cause can also be a condition a long way from either register. In
+`CombatSession::RecheckAction` (0x00539410) `this` and the weapon were swapped all
+through until `if (a || b) x = 0;` in the last case became `if (a) x = 0; else if (b)
+x = 0;`. VC6 merges the two stores, so the instructions are the same. To find such a
+place, leave out one case or test at a time in a scratch copy and see which ones
+turn the registers round, then vary how the exits are written.
+
+## Which element a swap keeps in the temporary
+
+`t = a[j]; a[j] = a[i]; a[i] = t;` and the same with `i` and `j` exchanged load and
+store in different orders, and in a small function that moves the registers from the
+top on. If the original writes `a[j]` first, the temporary holds `a[j]`
+(`CombatSession::ChooseAttackDirection`, 0x005373b0). Arrays cleared with `= {0}` are
+cleared in the order they are declared.
+
 ## std::list methods come out whole from an explicit instantiation
 
 A run of small functions that unlink nodes, `operator new` a fixed node size and
