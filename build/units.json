@@ -128435,6 +128435,16 @@
       ]
     },
     {
+      "source": "src/game/menu_inventory_icons.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005cc910",
+          "name": "?UI_UpdateInventoryTiles@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_contents_tile_click.cpp",
       "module": "game",
       "functions": [
