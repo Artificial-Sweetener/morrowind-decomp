@@ -125891,6 +125891,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_player_visuals.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005679e0",
+          "name": "?UpdateVisuals@MobilePlayer@@UAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_player_magic_keys.cpp",
       "module": "game",
       "functions": [
