@@ -4264,6 +4264,10 @@
           "name": "?CreateProjectile@ProjectileManager@@QAEPAVMobileProjectile@@PAVObject@@PAVMobileActor@@@Z"
         },
         {
+          "address": "0x005751b0",
+          "name": "?AddSpellProjectile@ProjectileManager@@QAEPAVMobileSpellProjectile@@PAVObject@@PAVMobileActor@@I@Z"
+        },
+        {
           "address": "0x00575310",
           "name": "?DisableProjectile@ProjectileManager@@QAEXPAVMobileProjectile@@@Z"
         },
@@ -4282,6 +4286,14 @@
         {
           "address": "0x005754f0",
           "name": "?SaveProjectiles@ProjectileManager@@QAEXPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x005755e0",
+          "name": "?LoadProjectiles@ProjectileManager@@QAEXPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x00575710",
+          "name": "?InitProjectiles@ProjectileManager@@QAEXPAVNonDynamicData@@@Z"
         }
       ]
     },
@@ -124679,6 +124691,10 @@
         {
           "address": "0x00572600",
           "name": "??1MobileProjectile@@UAE@XZ"
+        },
+        {
+          "address": "0x005740a0",
+          "name": "??1MobileSpellProjectile@@UAE@XZ"
         }
       ]
     },
