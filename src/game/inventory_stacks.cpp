@@ -1,13 +1,23 @@
 // Removing, sorting and creating inventory stacks. Kept apart from inventory.cpp
 // because its functions call these.
-#include <stdlib.h>
 #include <game/actor.h>
 #include <game/armor.h>
 #include <game/clothing.h>
-#include <game/weapon.h>
+#include <game/debug.h>
+#include <game/inventory_gold.h>
 #include <game/item_data.h>
 #include <game/misc_item.h>
+#include <game/mobile.h>
+#include <game/object_type.h>
 #include <game/reference.h>
+#include <game/string_buffer.h>
+#include <game/tes3_file.h>
+#include <game/ui.h>
+#include <game/weapon.h>
+#include <game/world_controller.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 void Inventory::RemoveStack(ItemStack* pStack, bool bDelete) {
     if (!pStack) return;
@@ -167,4 +177,118 @@ signed char Inventory::CompareStacks(ItemStack* pFirst, ItemStack* pSecond) {
         break;
     }
     return cResult;
+}
+
+static inline void AdjustStackCount(ItemStack* pStack, int& iCount, bool bReplace) {
+    if (bReplace) {
+        pStack->m_iCount = iCount;
+    } else {
+        // Restocking stacks keep their counts negative.
+        if (iCount < 0) {
+            if (pStack->m_iCount > 0) pStack->m_iCount = -pStack->m_iCount;
+            iCount = -iCount;
+        }
+        if (pStack->m_iCount >= 0) pStack->m_iCount += iCount;
+        else pStack->m_iCount -= iCount;
+    }
+}
+
+static inline const char* ObjectID(BaseObject& rkObject) {
+    return rkObject.GetObjectID();
+}
+
+static inline void AdjustEncumbrance(MobileActor* pMobile, BaseObject* pObject, int iCount) {
+    if (pMobile) {
+        Statistic* pEncumbrance = &pMobile->m_kEncumbrance;
+        pEncumbrance->ModCurrentWithCaps(pObject->GetWeight() * iCount, false, false, false);
+        if (pMobile == g_pWorldController->GetMobilePlayer()) UI_UpdateEncumbrance();
+    }
+}
+
+static inline void RefreshEnchantedItems(Inventory* pInventory, ItemStack* pStack) {
+    if (pStack->m_pObject->GetEnchantment() && g_pWorldController
+        && g_pWorldController->GetMobilePlayer() && g_pWorldController->GetMobilePlayer()->m_pNPCInstance
+        && pInventory == &g_pWorldController->GetMobilePlayer()->m_pNPCInstance->m_kInventory) {
+        UI_UpdateContainerContents(1);
+    }
+}
+
+static inline void AttachItemData(ItemStack* pStack, ItemData** ppItemData) {
+    pStack->m_pVariables->AddFirstEmpty(*ppItemData);
+}
+
+// A nonempty list leaves the last stack on a miss. The caller checks the object again.
+static inline ItemStack* FindLastOrMatching(IteratedList& rkList, BaseObject* pItem) {
+    ItemStack* pStack;
+    IteratedList::Node* pNode = rkList.GetFirst();
+    if (!pNode) return 0;
+    for (; pNode; pNode = rkList.GetNext()) {
+        pStack = (ItemStack*)pNode->m_pData;
+        if (pStack->m_pObject == pItem) break;
+    }
+    return pStack;
+}
+
+// Return the resulting stack count, or zero for a rejected object type.
+int Inventory::AddItem(MobileActor* pMobile, BaseObject* pObject, int iCount, bool bReplace, ItemData** ppItemData) {
+    AdjustEncumbrance(pMobile, pObject, iCount);
+    switch (pObject->m_kObjectType.Get()) {
+    case OBJECT_TYPE_REFERENCE:
+    case OBJECT_TYPE_CREATURE:
+    case OBJECT_TYPE_LEVELED_CREATURE:
+    case OBJECT_TYPE_ACTIVATOR:
+    case OBJECT_TYPE_SPELL:
+    case OBJECT_TYPE_ENCHANTMENT:
+    case OBJECT_TYPE_CONTAINER:
+    case OBJECT_TYPE_DOOR:
+    case OBJECT_TYPE_STATIC:
+    case OBJECT_TYPE_BODY_PART:
+    case OBJECT_TYPE_NPC:
+        return 0;
+    }
+
+    BaseObject* pItem = pObject;
+    char* pcBuffer = g_kThreadSafeStringBuffer.Get();
+    sprintf(pcBuffer, "%s", pObject->GetObjectID());
+    if (!_strnicmp(pcBuffer, "Gold_", 5)) {
+        BaseObject* pGold = g_pGoldItem;
+        for (int i = 1; i < 5; ++i) {
+            if (!_stricmp(pcBuffer, g_akGoldPiles[i].m_pcID)) {
+                pItem = pGold;
+                goto addItem;
+            }
+        }
+        if (pObject != pGold)
+            ReportWarning("Did you add a new type of gold?\r\nIt needs to be added to the TES3Container.cpp file.\r\n");
+    }
+addItem:
+    m_ucFlags |= 1;
+    ItemStack* pMatch = FindLastOrMatching(m_kItemStacks, pItem);
+    ItemStack* pStack;
+    if (pMatch && pMatch->m_pObject == pItem) {
+        AdjustStackCount(pMatch, iCount, bReplace);
+        pStack = pMatch;
+    } else {
+        char* pcName = g_kThreadSafeStringBuffer.Get();
+        sprintf(pcName, "containerObj %s", ObjectID(*pItem));
+        g_pcAnimGroupListName = pcName;
+        pStack = new ItemStack;
+        pStack->m_iCount = iCount;
+        pStack->m_pObject = pItem;
+        pStack->m_pVariables = 0;
+        if (pMobile == g_pWorldController->GetMobilePlayer() && pItem->m_kObjectType.Get() == OBJECT_TYPE_WEAPON) {
+            if (!g_kPlayerWeapons.Contains(pStack)) g_kPlayerWeapons.AddTail(pStack);
+        }
+        m_kItemStacks.AddTail(pStack);
+    }
+    // Replacing the count here leaves the existing data in place.
+    if (ppItemData && *ppItemData) {
+        if (!pStack->m_pVariables) pStack->m_pVariables = new ItemDataArray;
+        if (pStack->m_pVariables) AttachItemData(pStack, ppItemData);
+    }
+    Sort();
+    if (!GetFlagBit(1) || !GetFlagBit(2)) UpdateContentFlags();
+    RefreshEnchantedItems(this, pStack);
+    if (pMobile) UpdateInternalLight(pMobile);
+    return pStack->m_iCount;
 }

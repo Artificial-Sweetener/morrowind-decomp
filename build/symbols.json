@@ -2354,7 +2354,6 @@
     "?g_apcDialogueTypeNames@@3PAPBDA": "0x00793200",
     "??_7NPCInstance@@6B@": "0x00749f68",
     "?GetReferencePosition@MobileObject@@QAEPAVNiPoint3@@XZ": "0x0055fe60",
-    "?AddItem@Inventory@@QAEXPAVMobileActor@@PAVBaseObject@@H_NPAPAVItemData@@@Z": "0x00498530",
     "?GetBoltEffect@MagicEffect@@QAEPAXXZ": "0x004a9ed0",
     "?GetHitEffect@MagicEffect@@QAEPAXXZ": "0x004a9ee0",
     "?GetAreaEffect@MagicEffect@@QAEPAXXZ": "0x004a9ef0",

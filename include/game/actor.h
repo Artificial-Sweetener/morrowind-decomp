@@ -187,7 +187,7 @@ public:
     void Clear();                                    // 0x00497ad0
     void RemoveStack(ItemStack* pStack, bool bDelete);   // 0x00499040
     void AddStack(ItemStack* pStack);                // 0x00498900
-    void AddItem(MobileActor* pMobile, BaseObject* pObject, int iCount, bool bUnknown, ItemData** ppItemData);   // 0x00498530
+    int AddItem(MobileActor* pMobile, BaseObject* pObject, int iCount, bool bReplace, ItemData** ppItemData);   // 0x00498530
     // The item gets fresh item data holding the condition. Working name.
     void AddItemWithCondition(MobileActor* pMobile, int iCondition, BaseObject* pObject);   // 0x0049aae0
     void RemoveAll();                                // 0x00497b90: working name
