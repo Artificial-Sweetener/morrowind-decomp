@@ -3892,6 +3892,10 @@
           "name": "?GetModelPath@NPC@@UAEPBDXZ"
         },
         {
+          "address": "0x004d5f00",
+          "name": "?SaveRecordSpecific@NPC@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004d7060",
           "name": "?ResolveLinkedObjects@NPC@@QAEXXZ"
         },
