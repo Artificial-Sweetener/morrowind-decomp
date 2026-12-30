@@ -3556,3 +3556,8 @@ kept `edx` (`ShareFriends`, 0x005648e0).
 - **To find out how much is missing**, add one inline function with a few lines of arithmetic whose
   result is not used, and vary its length. When some length matches, replace it with real
   code of that size; it must not stay in the source.
+## Lessons from the breathing check (`MobileActor::CanBreathe`, 0x005299f0)
+
+- **eax and ecx swapped for a reference and a height in a sum**: read the reference through the
+  inline `GetReference()` and write the sum inside the condition, with no local for it. With
+  the local, or with `m_pReference`, the registers stay swapped. Either order of the sum works.

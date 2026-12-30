@@ -3131,6 +3131,10 @@
         {
           "address": "0x005298e0",
           "name": "?UpdateHeldBreath@MobileActor@@QAEXM@Z"
+        },
+        {
+          "address": "0x005299f0",
+          "name": "?CanBreathe@MobileActor@@QAE_NXZ"
         }
       ]
     },
