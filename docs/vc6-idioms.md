@@ -2872,6 +2872,25 @@ destructors too, where a `delete` comes before the members are let go.
 - An `x <= 0` test of an unsigned value compiles to `test`/`ja`, where `x < 1`
   gives `cmp 1`/`jae` and `x == 0` gives `jne`.
 
+## Calls after a site decide whether it is inlined
+
+`MobileActor::HitStunTestAndReportCrime` (0x00557840) inlines the first of three
+identical searches completely, but calls `IsActive` in the other two. It also calls
+`_Eos` in a string assignment and `_Construct` in a `push_back`, and inlines the rest
+of both. What a site may use depends on how many inline sites come after it:
+
+- Small accessors compile to the same instructions as the field, but each one is a
+  site. More of them *after* a call make the compiler stop earlier inside it. More of
+  them before it, in another branch, changed nothing here.
+- Only sites in the function's own body counted. One helper that calls two others was
+  one site at that point, so two helpers in a row did what a nested pair did not.
+- To find the number, put calls of an empty inline function at a few places in a scratch
+  copy and try every count. Then use real accessors at those places and remove the
+  empty ones. Look at which calls remain, not at the byte count.
+
+`if (IsNPC(kCrime.m_pVictim))` straight after `kCrime.m_pVictim = this` tests `this`, but
+the store stays before the `cmp`. With `if (IsNPC(this))` the `cmp` moves above it.
+
 ## Maps in ordinary code
 
 - **Include `game/tree_map.h` in place of `<map>`.** The game's `<xtree>` was a

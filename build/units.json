@@ -124491,6 +124491,10 @@
           "name": "?TakeDamage@MobileActor@@QAEXM_N@Z"
         },
         {
+          "address": "0x00557840",
+          "name": "?HitStunTestAndReportCrime@MobileActor@@QAEXM_N@Z"
+        },
+        {
           "address": "0x00558b40",
           "name": "?PickNewTarget@MobileActor@@QAE_NXZ"
         }
