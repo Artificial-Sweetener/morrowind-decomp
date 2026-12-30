@@ -3913,6 +3913,7 @@
     "?SetSpineAngle@AnimationData@@QAEXM@Z": "0x0046fd70",
     "?UI_HighlightMagicEntry@@YAXPAVElement@@HF@Z": "0x005e1ab0",
     "?Jump@ActorAnimationController@@QAEXXZ": "0x00541ca0",
+    "?UI_ToggleMenuFromTitleButton@@YA_NPAVElement@@@Z": "0x005f62e0",
     "?UI_ShowMagicEffectHelp@@YA_NPAVElement@@HHH0@Z": "0x005e4fc0"
   }
 }
