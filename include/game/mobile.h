@@ -770,6 +770,7 @@ public:
     // Runs down the held breath under water and hurts the actor once it is out.
     // Working name.
     void UpdateHeldBreath(float fDeltaTime);                   // 0x005298e0
+    void SetHoldBreathTime(float fTime);                       // 0x005299e0: folded setter
     bool CanBreathe();                                         // 0x005299f0: working name
     bool Persuade(int iRoll, int iAction);                      // 0x00529d10 (MWSE persuade)
     void DriftWhileSwimming();                                 // 0x00528870: working name
@@ -808,7 +809,6 @@ public:
     void CreateAnimationController();                          // 0x005216b0: working name
     bool FoundUsableFloor();                                   // 0x0052d420
     void ActivateAbilities();                                  // 0x0052c9b0
-    void BurnOutLight();                                       // 0x00525100
     Actor* GetActorBaseInline();   // GetActorBase as inlined by some callers: game/mobile_actor_base.h
     void StartCombat(MobileActor* pTarget);                   // 0x00530470 (MWSE: startCombat)
     // Turns towards a point by at most fMaxStep degrees. Working name.
@@ -852,7 +852,7 @@ public:
     virtual unsigned char GetReadiedWeaponAnimationGroup();    // 0xEC
     virtual void OnWeaponEquip();                              // 0xF0
     virtual void OnReleaseProjectile();                        // 0xF4
-    virtual void OnNewProjectile();                            // 0xF8
+    virtual void BurnOutLight();                               // 0xF8: 0x00525100
     virtual void ResolveArrowBone();                           // 0xFC
     virtual void SetArrowBone(int iUnknown);                   // 0x100
     // Looks for ground under each corner of the actor and gives the highest, its
@@ -1211,6 +1211,7 @@ public:
     void SetWeaponReady();                                     // 0x0056a100
     virtual void UpdateVisuals();                              // 0x1C (override): 0x005679e0
     virtual void SetPosition(float* pPosition);                // 0x40 (override): 0x00568700: the camera moves too
+    virtual void Simulate();                                   // 0x20 (override): 0x00567cb0
     virtual void ChangeWerewolf(bool b);                       // 0xB0 (override): 0x0056c920
     virtual void OnDeath();                                    // 0xB8 (override): 0x0056a120 (MWSE)
     virtual void OnWeaponEquip();                              // 0xF0 (override): 0x0056a280
