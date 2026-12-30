@@ -7844,6 +7844,20 @@
       ]
     },
     {
+      "source": "src/game/barter_pricing.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a46e0",
+          "name": "?CalculateBarterItemValue@@YAHPAUEquipmentStack@@@Z"
+        },
+        {
+          "address": "0x005a66c0",
+          "name": "?BarterOffer@@YA_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_quick_key_clicks.cpp",
       "module": "game",
       "functions": [
