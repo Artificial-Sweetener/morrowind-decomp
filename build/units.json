@@ -129753,6 +129753,16 @@
           "name": "?SetLeveledBaseReference@Reference@@QAEXPAV1@_N@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_multi_layout.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f43a0",
+          "name": "?UI_LayoutMultiMenu@@YAXH@Z"
+        }
+      ]
     }
   ]
 }
