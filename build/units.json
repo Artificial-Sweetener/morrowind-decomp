@@ -129629,6 +129629,16 @@
           "name": "?WalkToTarget@AIPackageFollow@@UAE_NXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/reference_set_leveled_base_reference.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004e7f30",
+          "name": "?SetLeveledBaseReference@Reference@@QAEXPAV1@_N@Z"
+        }
+      ]
     }
   ]
 }

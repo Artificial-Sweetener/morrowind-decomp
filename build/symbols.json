@@ -2488,7 +2488,7 @@
     "?IsOpen@TES3File@@QAE_NXZ": "0x004b4500",
     "?LoadReferences@Cell@@QAE_NPAUCellSourceMod@@@Z": "0x004dd6a0",
     "?ResolveCell004dc610@Cell@@QAEXXZ": "0x004dc610",
-    "?SetLeveledBaseReference@Reference@@QAEXPAV1@_N@Z": "0x004e7f30",
+    "??1MovedReferenceData@@QAE@XZ": "0x004db4d0",
     "??_7Cell@@6B@": "0x0074a0f8",
     "?GetCamera@CameraData@WorldControllerRenderCamera@@QAE?AV?$NiPointer@VNiCamera@@@@XZ": "0x00430f70",
     "?Display@CellSceneNode@@QAEXMPAVNiCamera@@@Z": "0x006ee690",
