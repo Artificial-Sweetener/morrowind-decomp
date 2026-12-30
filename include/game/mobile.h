@@ -481,8 +481,8 @@ struct ActionData {
     void SetAnimStateAttack(unsigned char ucState);        // 0x0050f650
     void SetPositionBeforeCombat(const NiPoint3& kPosition) { m_kLastPositionBeforeCombat = kPosition; }
     void SetFacingBeforeCombat(short sFacing) { m_sRescaledFacingBeforeCombat = sFacing; }
-    void SetAttackSwing(float fSwing) { m_fAttackSwing = fSwing; }
-    void SetSwingTimer(float fTimer) { m_fSwingTimer = fTimer; }
+    void SetAttackSwing(float fSwing);   // inline in mobile_actor_death.cpp
+    void SetSwingTimer(float fTimer);   // inline in mobile_actor_death.cpp
     void SetPhysicalDamage(float fDamage) { m_fPhysicalDamage = fDamage; }
     void SetBlockingState(unsigned char ucState) { m_ucBlockingState = ucState; }
     void SetAnimGroupStunEffect(unsigned char ucGroup) { m_ucAnimGroupStunEffect = ucGroup; }
@@ -848,7 +848,7 @@ public:
     virtual bool GetVampire();                                 // 0xD8
     virtual void SetVampire(bool bVampire);                    // 0xDC
     virtual float ApplyArmorRating(float fDamage, float fSwing, bool bDamageEquipment);   // 0xE0
-    virtual float CalculateArmorRating(int iUnknown);          // 0xE4
+    virtual float CalculateArmorRating(int* piArmorCount);     // 0xE4
     virtual float GetReadiedWeaponCurrentSkill();              // 0xE8
     virtual unsigned char GetReadiedWeaponAnimationGroup();    // 0xEC
     virtual void OnWeaponEquip();                              // 0xF0
@@ -1168,6 +1168,8 @@ public:
     virtual float GetWeaponSwingWeightProduct();               // 0xC8 (override): 0x0054d0d0
     virtual SkillStatistic* GetSkillStatistic(int iSkill);     // 0xD0 (override): 0x0054d110
     virtual float GetSkillValue(int iSkill);                   // 0xD4 (override): 0x0054d130
+    virtual float ApplyArmorRating(float fDamage, float fSwing, bool bDamageEquipment);   // 0xE0 (override): 0x0054d820
+    virtual float CalculateArmorRating(int* piArmorCount);     // 0xE4 (override): 0x0054d3b0
     virtual float GetReadiedWeaponCurrentSkill();              // 0xE8 (override): 0x0054d380
     virtual unsigned char GetReadiedWeaponAnimationGroup();    // 0xEC (override): 0x0054d330
     void InitializeFromInstance();                             // 0x0054ccc0: working name

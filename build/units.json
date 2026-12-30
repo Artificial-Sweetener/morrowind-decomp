@@ -125625,6 +125625,20 @@
       ]
     },
     {
+      "source": "src/game/mobile_npc_armor.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0054d3b0",
+          "name": "?CalculateArmorRating@MobileNPC@@UAEMPAH@Z"
+        },
+        {
+          "address": "0x0054d820",
+          "name": "?ApplyArmorRating@MobileNPC@@UAEMMM_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_npc_werewolf.cpp",
       "module": "game",
       "functions": [
