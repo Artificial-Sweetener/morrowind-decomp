@@ -129263,6 +129263,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_actor_simulate.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00524070",
+          "name": "?Simulate@MobileActor@@UAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/cell_change_with_followers.cpp",
       "module": "game",
       "functions": [

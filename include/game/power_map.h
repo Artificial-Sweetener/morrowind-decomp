@@ -4,9 +4,9 @@
 #define GAME_POWER_MAP_H
 
 #include <game/mobile.h>
-#include <ni/NiTMap.h>
+#include <game/string_map.h>
 
-typedef NiTMapBase<BaseObject*, double> PowerMap;   // a power and the game time it was last used
+typedef GameMapBase<BaseObject*, double> PowerMap;   // a power and the game time it was last used
 
 static inline PowerMap* GetPowers(MobileActor* pActor) { return (PowerMap*)pActor->m_aPowers; }
 

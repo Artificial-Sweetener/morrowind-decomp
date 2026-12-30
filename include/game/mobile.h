@@ -715,6 +715,7 @@ public:
     virtual void Physics8(float fDeltaTime);                   // 0x08 (override): 0x00523700
     virtual void GatherCollisions(float fDeltaTime);           // 0x14 (override): 0x00522ae0
     virtual void ResolveCollisions();                          // 0x18 (override): 0x00525230
+    virtual void Simulate();                                   // 0x20 (override): 0x00524070
     virtual void HandleMovementCollision(bool bForce);         // 0x28 (override): 0x005259f0
     virtual void EnterLeaveSimulation(bool bEnter);            // 0x70 (override): 0x00524960
     virtual void SetFacing(float fFacing);                     // 0x44 (override): 0x00524c50

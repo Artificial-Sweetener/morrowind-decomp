@@ -32,6 +32,7 @@
 #include <game/util.h>
 #include <game/vfx_manager.h>
 #include <game/world_controller.h>
+#include <ni/NiTMapRemove.h>
 
 void UpdateActiveMagicEffectIcons();   // 0x005e2480
 void UI_FadeMagicEntry(MagicEffect* pEffect, MagicSourceInstance* pSource, float fTimeLeft);   // 0x005e5f60
