@@ -3430,7 +3430,6 @@
     "?SetJournalIndex@Dialogue@@QAEXH@Z": "0x0050f8b0",
     "?ContainsCollider@NiCollisionGroup@@QAE_NPAVNiAVObject@@@Z": "0x006fd800",
     "?ResetConstantVelocities@MobManager@@QAEXXZ": "0x00563990",
-    "?RemoveAllMobs@MobManager@@QAEXXZ": "0x00563c10",
     "?GetAttackDisabled@MobilePlayer@@QAE_NXZ": "0x0050fae0",
     "?GetControlsDisabled@MobilePlayer@@QAE_NXZ": "0x0050fa40",
     "?GetDisabled@BaseObject@@QAE_NXZ": "0x0050e3b0",
