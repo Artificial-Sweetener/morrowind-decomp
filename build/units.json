@@ -3954,6 +3954,16 @@
       ]
     },
     {
+      "source": "src/game/npc_instance_load.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d8430",
+          "name": "?LoadObjectSpecific@NPCInstance@@UAE_NPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/object.cpp",
       "module": "game",
       "functions": [

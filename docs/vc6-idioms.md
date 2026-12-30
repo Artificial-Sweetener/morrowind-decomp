@@ -1572,6 +1572,11 @@ and compare the slot of each variable with the original's. In
 
 - Slots are given out by use, the most used variables nearest to `esp`, not by
   the order or the names of the declarations.
+- What counts looks like uses per byte: a large struct needs more uses to sit
+  as low as a small variable. A use that a later merge removes still counts.
+  `NPCInstance::LoadObjectSpecific` (0x004d8430) spills `this` two slots lower
+  once `if (x < 0) x = -n; else x = n;` stores twice; `if (x < 0) n = -n; x = n;`
+  gives the same instructions with one use less.
 - Variables whose scopes do not overlap share a slot, aligned to its end. A
   slot that is too large or too small is a structure of the wrong size.
 - The locals of an inlined function go with the compiler's own temporaries. An

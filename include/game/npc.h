@@ -122,6 +122,7 @@ public:
     NPCStats* GetStats();                                     // 0x0050f940: &m_pNPC->m_sLevel
     NPC* GetBaseNPC();                                        // 0x004daec0: m_pNPC
     virtual ~NPCInstance();                                   // 0x004d83d0
+    virtual bool LoadObjectSpecific(TES3File* pFile);         // 0x04 (override): 0x004d8430
     virtual void ReevaluateEquipment();                       // 0x110 (override): 0x004d9a20
     virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004d9980
     // Working names.
