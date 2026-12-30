@@ -21,6 +21,7 @@ public:
     // Picks the cursor shown; -1 hides it. Working name.
     void SetCursor(int iCursor, int iUnknown);   // 0x00408620
 
+    NiPointer<NiNode> GetCurrentCursor();        // 0x00593640: working name
     void SetDepth(float fDepth);                 // 0x00408760: working name
     void SetPosition(int iX, int iY);            // 0x00408790: working name
     void Move(int iDeltaX, int iDeltaY);         // 0x00408820: working name

@@ -20,7 +20,7 @@ struct CharacterTable {
 };
 extern CharacterTable g_akCharacterTables[3];      // 0x00775148
 
-int __stdcall TranslateScanCode(int iScanCode, int iShift) {   // 0x004069b0
+int InputController::TranslateScanCode(int iScanCode, int iShift) {   // 0x004069b0
     if (iScanCode < 0 || iScanCode > 255) {
         return -1;
     }

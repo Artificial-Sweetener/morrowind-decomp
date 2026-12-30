@@ -3962,3 +3962,19 @@ of `NPCInstance` and `CreatureInstance`).
   whole function (`DispatchInputEvent`, 0x00583460).
 - **`mov eax,ds:20h`** is a member read through a pointer known to be null: an original mistake that
   the source has to repeat (`MoveToParent`, 0x00583300).
+
+## Lessons from round 246 (menu input)
+
+- **`vector::erase` called where yours is expanded** needs 13 to 16 more inline calls after it. In
+  `MenuInputController::Update` (0x0058e190) plain getters (`GetID(p)`, `InMenuMode()`) used for every
+  read supply them; reading the members directly does not. Count what is missing with empty inline
+  calls first, then look for reads that can be getters.
+- **`and eax,0FFFDh` on an `int`** (not `0FFFFFFFDh`) is a mask of 16 bits: `i &= (unsigned short)~2`
+  (`TranslateKey`, 0x0058f570).
+- **`mov ecx,[obj]` before a call to a function that never reads ECX**: it is a member function that
+  does not use `this` (`InputController::TranslateScanCode`, 0x004069b0).
+- **A search loop with the parent spilled to the stack** next to calls of the recursive version is a
+  second function with the same loop: VC6 never expands a function that calls itself
+  (`FindElementUnderCursor` in menu_input_inlines.h).
+- **A class whose first fields are a pick's settings** is one: `MenuInputController` derives from
+  `NiPick`, and its constructor calls `NiPick`'s.

@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 #include <mw/common.h>
+#include <game/ni_pick.h>
 #include <game/ui_id.h>
 #include <game/ui_property.h>
 #include <ni/NiRefObject.h>
@@ -354,8 +355,75 @@ MW_ASSERT_OFFSET(Element, m_pUnknown15C, 0x15C);
 
 class MenuController;
 
-class MenuInputController {
+// Something that happened to an element: one of these at a time waits, or two when the
+// pointer leaves one element and enters another. Working names.
+enum MenuInputEventType {
+    MENU_INPUT_NONE = 0,
+    MENU_INPUT_MOUSE_UP = 1,
+    MENU_INPUT_MOUSE_DOWN = 2,
+    MENU_INPUT_MOUSE_HELD = 5,
+    MENU_INPUT_POINTER_ENTER = 6,
+    MENU_INPUT_POINTER_LEAVE = 7,
+    MENU_INPUT_WHEEL_UP = 14,
+    MENU_INPUT_WHEEL_DOWN = 15,
+    MENU_INPUT_KEY = 16,
+    MENU_INPUT_KEY_ENTER = 17
+};
+
+// What a text input gets for the keys that are not characters. Working names.
+enum TextKey {
+    TEXT_KEY_BACKSPACE = 0x80000000,
+    TEXT_KEY_LEFT = 0x80000001,
+    TEXT_KEY_RIGHT = 0x80000002,
+    TEXT_KEY_UP = 0x80000003,
+    TEXT_KEY_DOWN = 0x80000004,
+    TEXT_KEY_HOME = 0x80000005,
+    TEXT_KEY_END = 0x80000006,
+    TEXT_KEY_DELETE = 0x80000007,
+    TEXT_KEY_ENTER = 0x80000008
+};
+
+// Bits of MenuInputController::m_iModifierKeys.
+enum ModifierKey {
+    MODIFIER_ALT = 1,
+    MODIFIER_CONTROL = 2,
+    MODIFIER_SHIFT = 4
+};
+
+struct MenuInputEvent {
+    int m_iType;                            // +0x00: MenuInputEventType
+    int m_iData0;                           // +0x04: the mouse's x, or the key
+    int m_iData1;                           // +0x08: the mouse's y
+    Element* m_pSource;                     // +0x0C
+};
+
+// A function that is called for an element every frame (with UI_PROPERTY_STILL_IDLE)
+// until it is removed again. Working names.
+struct FrameCall {
+    enum { STATE_NEW = 1, STATE_REMOVED = 4 };
+    Element* m_pElement;                    // +0x00
+    bool (__cdecl *m_pfnHandler)(Element* pSource, int iEvent, int iData0, int iData1, Element* pWidget);   // +0x04: a UIEventCallback
+    // +0x08: new ones wait for the next frame, and those removed while the calls are
+    // made are erased after them. Once called it is the low byte of the element's id.
+    char m_cState;
+};
+
+class MenuInputController : public NiPick {
 public:
+    MenuInputController(MenuController* pController);   // 0x0058e040
+    // Once a frame: the input, the frame calls and the updates of the menus. Working name.
+    void Update(bool bSkipFrameCalls);      // 0x0058e190
+    // Sends the waiting events to their elements. Working name.
+    void ProcessEvents();                   // 0x0058f060
+    // The element under the mouse, by its place on the screen. Working name.
+    Element* FindElementUnderCursor();
+    // What the pointer is on in the world, while it is on no menu. Working name.
+    void UpdateWorldPointer();              // 0x0058f810
+    void AddFrameCall(FrameCall kCall);     // 0x0058e560: working name
+    // Erases the removed calls and lets the new ones take part from now on. Expanded in Update.
+    void SettleFrameCalls();
+    // False if there is no such call. Working name.
+    bool RemoveFrameCall(FrameCall kCall);  // 0x0058e7d0
     Element* FindTopElementAt(Element* pParent, int iX, int iY);   // 0x0058ede0: working name
     // Where a ray first hits the world, and the reference hit. False when it
     // hits nothing to put an object down on. Working name.
@@ -363,7 +431,7 @@ public:
                        NiPoint3* pPoint, Reference** ppReference);   // 0x00590560
     // Sends the events of the mouse's position and buttons to the elements under
     // it; bForce does so even if it has not moved. Working name.
-    void UpdateMouse(int bForce);           // 0x0058e9e0
+    void UpdateMouse(bool bForce);          // 0x0058e9e0
     void DisplayObjectTooltip(void* pFirst, void* pSecond, int iThird);   // 0x00590d90
     void Reset();                           // 0x0058e0f0: working name
     // Forgets pElement wherever it is the source of a mouse event or has the text input. MWSE name.
@@ -374,25 +442,15 @@ public:
     bool KeyboardInput();                   // 0x0058e8a0 (MWSE keyboardInput)
     // The character or control code for a key press. Working name.
     int TranslateKey(int iPressed, unsigned long dwKey);   // 0x0058f570
-    void SetPendingEvent(int iA, int iB, int iC, int iD);   // 0x0058ee60: working name
+    // Replaces both waiting events with this one. Working name.
+    void SetPendingEvent(int iType, int iData0, int iData1, Element* pSource);   // 0x0058ee60
 
-    int m_iUnknown00;                       // +0x00: set to 1 by the reset (working name)
-    int m_iUnknown04;                       // +0x04
-    int m_iUnknown08;                       // +0x08: set to 1 by the reset
-    char m_pad0C[4];
-    bool m_bUnknown10;                      // +0x10: set to 1 by the reset
-    bool m_bUnknown11;                      // +0x11: set to 1 by the reset
-    char m_pad12[0x22];
-    bool m_bUnknown34;                      // +0x34
-    bool m_bUnknown35;                      // +0x35
-    bool m_bUnknown36;                      // +0x36
-    bool m_bUnknown37;                      // +0x37
     MenuController* m_pMenuController;      // +0x38
     Element* m_pPointerMoveEventSource;     // +0x3C
     Element* m_pPointerMovePreviousEventSource;   // +0x40
     Element* m_pButtonPressEventSource;     // +0x44
     Element* m_pButtonPressPreviousEventSource;   // +0x48
-    char m_pad4C[4];
+    Element* m_pMouseDownSource;            // +0x4C: working name
     int m_iLastMouseX;                      // +0x50
     int m_iLastMouseY;                      // +0x54
     bool m_bFlagUpdateOnMouseReleased;      // +0x58
@@ -401,12 +459,12 @@ public:
     char m_pad5B;
     int m_iRepeatKeyCode;                   // +0x5C
     float m_fRepeatKeyTimer;                // +0x60
-    int m_aiEvent[8];                       // +0x64: the pending event, four arguments and four zeroes (working name)
+    MenuInputEvent m_akEvents[2];           // +0x64: those waiting for ProcessEvents
     bool m_bShiftKeyDown;                   // +0x84
     char m_pad85[3];
     Element* m_pTextInputFocus;             // +0x88
-    char m_pad8C[0x10];
-    int m_iUnknown9C;                       // +0x9C
+    std::vector<FrameCall> m_vFrameCalls;   // +0x8C
+    int m_iModifierKeys;                    // +0x9C: the ones held, MODIFIER_*
     bool m_bChargenNameDone;                // +0xA0: MWSE's names for these
     bool m_bUnknownA1;                      // +0xA1
     bool m_bChargenClassDone;               // +0xA2
@@ -415,9 +473,7 @@ public:
     char m_padA5[3];
     int m_iUnknownA8;                       // +0xA8
 };
-MW_ASSERT_OFFSET(MenuInputController, m_bUnknown10, 0x10);
-MW_ASSERT_OFFSET(MenuInputController, m_bUnknown34, 0x34);
-MW_ASSERT_OFFSET(MenuInputController, m_iUnknown9C, 0x9C);
+MW_ASSERT_OFFSET(MenuInputController, m_iModifierKeys, 0x9C);
 MW_ASSERT_OFFSET(MenuInputController, m_pMenuController, 0x38);
 MW_ASSERT_OFFSET(MenuInputController, m_iRepeatKeyCode, 0x5C);
 MW_ASSERT_OFFSET(MenuInputController, m_pTextInputFocus, 0x88);

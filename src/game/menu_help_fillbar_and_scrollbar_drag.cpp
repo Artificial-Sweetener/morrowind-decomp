@@ -33,7 +33,7 @@ void __stdcall UI_UpdateHelpCharge(Object* pItem, ItemData* pData, int iUnused) 
 
 extern UI_ID g_idPartScrollBar_flow;            // 0x007d7ff0
 extern UI_ID g_idPartScrollBar_curr_x;          // 0x007d80f0
-extern bool g_b7D207D;                          // 0x007d207d
+extern bool g_bPointerDragging;                          // 0x007d207d
 
 // NOT MATCHING YET (0x00647230): 275 bytes for 280; the original keeps the element
 // in ebx and multiplies with fld/fimul. Tried: compound assignment, both operand
@@ -53,7 +53,7 @@ bool UI_DragScrollBar(Element* pElement, int iX, int iY) {   // 0x00647230
         pElement->SetProperty((Property)(unsigned short)g_idPartScrollBar_curr_x,
             iX - pElement->GetProperty((int)UI_PROPERTY_ABS_X, 1, 0, 0).m_iInteger, 1);
     }
-    g_b7D207D = true;
+    g_bPointerDragging = true;
     g_pWorldController->m_pSoundMenuClick->Play(0,
         g_pWorldController->m_pAudioController->m_ucVolumeMaster, 1.0f, true);
     return true;

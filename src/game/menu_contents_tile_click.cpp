@@ -40,7 +40,7 @@ bool __cdecl UI_ContentsTileClicked(Element* pElement, int iA, int iB, int iC, E
                 UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sContentsMessage1), 0, true);
                 return true;
             }
-            int iModifiers = g_pWorldController->m_pMenuController->m_pMenuInputController->m_iUnknown9C;
+            int iModifiers = g_pWorldController->m_pMenuController->m_pMenuInputController->m_iModifierKeys;
             if (iModifiers & 4) UI_MoveContentsTile(pTile, pTile->m_iCount, pTileElement, 0);
             else if (iModifiers & 2) UI_MoveContentsTile(pTile, 1, pTileElement, 0);
             else UI_MoveContentsTile(pTile, 0, pTileElement, 0);

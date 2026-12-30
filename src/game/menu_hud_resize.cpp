@@ -17,7 +17,7 @@ bool __cdecl UI_HudResized(Element* pSource) {   // 0x005f5c90
     bool bPending = pMenu->m_iUpdateReqTimestamp != 0;
     pHud->Get58(g_idMenuMulti_main);
     pMenu->TimingUpdate();
-    if (g_pWorldController->m_pMenuController->m_pMenuInputController->m_iUnknown9C & 4) {
+    if (g_pWorldController->m_pMenuController->m_pMenuInputController->m_iModifierKeys & MODIFIER_SHIFT) {
         if ((short)pMenu->GetProperty((int)UI_PROPERTY_MENU_IS_HOME, 0x10, 0, 0).m_eProperty == UI_PROPERTY_TRUE) {
             PropertyValue kFalse;
             kFalse.m_iInteger = UI_PROPERTY_FALSE;

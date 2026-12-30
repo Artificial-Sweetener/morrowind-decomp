@@ -3,11 +3,6 @@
 #include <game/world_controller.h>
 
 void __cdecl UI_ClearHelpMenu();                    // 0x00595e30: working name
-class UI_EventQueue {
-public:
-    void ProcessPendingEvent();                     // 0x0058f060: working name
-};
-
 static inline void UI_SendMenuEvent(Element* pMenu, Property eEvent) {
     typedef void (__cdecl* Handler)(Element*, Property, int, int, Element*);
     Handler pfnHandler = (Handler)pMenu->GetProperty(eEvent, 0x20, 0, 0).m_pPointer;
@@ -40,8 +35,8 @@ void UpdateMenuFocus() {   // 0x005958e0
         if (pFront) {
             MenuInputController* pInput = pController->m_pMenuInputController;
             if (pInput->m_pPointerMoveEventSource) {
-                pInput->SetPendingEvent(7, 0, 0, (int)pInput->m_pPointerMoveEventSource);
-                ((UI_EventQueue*)pInput)->ProcessPendingEvent();
+                pInput->SetPendingEvent(MENU_INPUT_POINTER_LEAVE, 0, 0, pInput->m_pPointerMoveEventSource);
+                pInput->ProcessEvents();
             }
             UI_SendMenuEvent(pFront, UI_PROPERTY_LEAVE_FRONT);
         }

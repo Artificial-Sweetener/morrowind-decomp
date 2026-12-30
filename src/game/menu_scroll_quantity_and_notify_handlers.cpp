@@ -139,7 +139,7 @@ bool UI_DragMenuDoubleClick(Element* pElement, int iProperty, int iA, int iB, in
         pCallback(pMenu, UI_PROPERTY_DOUBLE_CLICK, iA, iB, pMenu);
         return true;
     }
-    if (g_pWorldController->m_pMenuController->m_pMenuInputController->m_iUnknown9C & 4) {
+    if (g_pWorldController->m_pMenuController->m_pMenuInputController->m_iModifierKeys & MODIFIER_SHIFT) {
         if ((unsigned short)pMenu->GetProperty((int)UI_PROPERTY_MENU_IS_HOME, 0x10, 0, 0).m_iInteger == 0x80BD) {
             PropertyValue kNo;
             kNo.m_iInteger = UI_PROPERTY_FALSE;
