@@ -129645,6 +129645,16 @@
       ]
     },
     {
+      "source": "src/game/menu_spellmaking_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00620b30",
+          "name": "?UI_BuildSpellmakingMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_magic_spell_click.cpp",
       "module": "game",
       "functions": [
