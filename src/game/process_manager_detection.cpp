@@ -49,25 +49,30 @@ void ProcessManager::CheckAlarmRadius(MobileActor* pActor, IteratedList* pResult
     }
 }
 
-// NOT MATCHING YET (0x00570a60): 508 bytes against 512. The original keeps the
-// planner list's address in ebx, ours works it out each time. Tried a pointer or
-// reference to the list, helpers for the steps, and other loops.
+// The creature branch moves to the next planner itself: with one GetNext for the
+// whole loop, VC6 does not keep the list's address in ebx.
 bool ProcessManager::DetectPresence(MobileActor* pActor, bool bNotCreatures) {   // 0x00570a60
     if (pActor && pActor->IsActiveInline() && pActor->m_cActorType != ACTOR_TYPE_CREATURE) {
         m_kCriticalSection.Enter("ProcessManager::DetectPresence(Actor*)");
         IteratedList::Node* pCursor = m_kAIPlanners.m_pCursor;
-        for (IteratedList::Node* pNode = m_kAIPlanners.GetFirst(); pNode; pNode = m_kAIPlanners.GetNext()) {
+        IteratedList::Node* pNode = m_kAIPlanners.GetFirst();
+        while (pNode) {
             AIPlanner* pPlanner = (AIPlanner*)pNode->m_pData;
-            if (!pPlanner) continue;
-            MobileActor* pMobile = pPlanner->m_pMobileActor;
-            if (pMobile && pMobile != pActor && pMobile->IsActiveInline() && !pActor->GetFriendlyActorList()->Contains(pMobile)) {
-                if (bNotCreatures && pMobile->m_cActorType == ACTOR_TYPE_CREATURE) continue;
-                if (DetectByActor(pMobile, pActor)) {
-                    m_kAIPlanners.m_pCursor = pCursor;
-                    m_kCriticalSection.Leave();
-                    return true;
+            if (pPlanner) {
+                MobileActor* pMobile = pPlanner->m_pMobileActor;
+                if (pMobile && pMobile != pActor && pMobile->IsActiveInline() && !pActor->GetFriendlyActorList()->Contains(pMobile)) {
+                    if (bNotCreatures && pMobile->m_cActorType == ACTOR_TYPE_CREATURE) {
+                        pNode = m_kAIPlanners.GetNext();
+                        continue;
+                    }
+                    if (DetectByActor(pMobile, pActor)) {
+                        m_kAIPlanners.m_pCursor = pCursor;
+                        m_kCriticalSection.Leave();
+                        return true;
+                    }
                 }
             }
+            pNode = m_kAIPlanners.GetNext();
         }
         m_kAIPlanners.m_pCursor = pCursor;
         m_kCriticalSection.Leave();

@@ -119887,6 +119887,10 @@
           "name": "?DetectByActor@ProcessManager@@QAE_NPAVMobileActor@@0@Z"
         },
         {
+          "address": "0x00570a60",
+          "name": "?DetectPresence@ProcessManager@@QAE_NPAVMobileActor@@_N@Z"
+        },
+        {
           "address": "0x00570c60",
           "name": "?DetectAttack@ProcessManager@@QAE_NPAVMobileActor@@@Z"
         }
