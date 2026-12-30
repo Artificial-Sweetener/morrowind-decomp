@@ -1279,6 +1279,24 @@
       ]
     },
     {
+      "source": "src/game/container_instance_create.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004a41b0",
+          "name": "?InitializeReference@Container@@UAEXPAVReference@@@Z"
+        },
+        {
+          "address": "0x004a42d0",
+          "name": "?AddItem@Container@@UAEXPAVBaseObject@@HH@Z"
+        },
+        {
+          "address": "0x004a4460",
+          "name": "?OnCloseInventory@ContainerInstance@@UAEXPAVReference@@H@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/container_reset_reference.cpp",
       "module": "game",
       "functions": [

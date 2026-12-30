@@ -11,6 +11,8 @@ public:
     virtual ~Container();        // 0x004a3ca0
     virtual bool SaveRecordSpecific(TES3File* pFile);   // 0x08 (override): 0x004a3f60
     virtual void Copy(BaseObject* pFrom, int iUnused);  // 0x24 (override): 0x004a4070
+    virtual void AddItem(BaseObject* pItem, int iCount, int iUnknown);   // 0x150 (override): 0x004a42d0
+    virtual void InitializeReference(Reference* pReference);   // 0x15C (override): 0x004a41b0
 
     char* m_pcName;              // +0x6C
     char* m_pcModel;             // +0x70
@@ -24,9 +26,11 @@ MW_ASSERT_SIZE(Container, 0x7C);
 class ContainerInstance : public Actor {
 public:
     ContainerInstance();                                  // 0x004a4410
+    ContainerInstance(Container* pContainer, Reference* pReference);   // always inlined
     virtual bool LoadObjectSpecific(TES3File* pFile);     // 0x04 (override): 0x004a46e0
     virtual bool SaveRecordSpecific(TES3File* pFile);     // 0x08 (override): 0x004a51a0
     virtual void Copy(BaseObject* pFrom, int iUnused);    // 0x24 (override): 0x004a5250
+    virtual void OnCloseInventory(Reference* pReference, int iUnused);   // 0x160 (override): 0x004a4460
 
     Container* m_pContainer;     // +0x6C: the base record
 };
