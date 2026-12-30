@@ -3231,7 +3231,6 @@
     "?UI_ChooseClassSelect@@YAXPAVElement@@HHH0@Z": "0x005aef40",
     "?g_bUnknown7BA890@@3_NA": "0x007ba890",
     "?RequestRelayout@Element@@QAEXXZ": "0x00583060",
-    "?TES3_UI_UpdateEnchantingMenu@@YAXXZ": "0x005c3840",
     "?UI_DialogResize@@YAXXZ": "0x005bfdf0",
     "?UI_DialogReflow@@YAXXZ": "0x005bfcc0",
     "?UI_DialogDestroy@@YAXXZ": "0x005be610",
