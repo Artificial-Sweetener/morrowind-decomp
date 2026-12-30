@@ -3617,3 +3617,16 @@ Also there:
   a sum of two they let the scheduler move other instructions differently: with `(float)fabs` the
   next statement's `mov al,[n]; test al,al` came between the load and the subtraction. Here only
   the last of the two had to be `fabsf`, and the axes had to be added x first.
+## Lessons from the SplashController constructor
+
+- **An instance of a template pointer type counts against inlining.** With the loaded textures as
+  `NiPointer<Texture>`, the type `TextureMap` uses too, VC6 called `operator=` instead of inlining it
+  in `SplashController::SplashController` (0x0054b390). As `NiPointer<SourceTexture>`, which they
+  are, everything is inlined as in the original. A call to a folded `NiPointer` method that the
+  original does not have can mean that a member has another pointer type.
+- **Independent stores to globals are moved around, so one match does not prove their order.** Four
+  units matched with the statics of `TextureMap::TextureMap` in a wrong order. This constructor
+  keeps another value in a register there and matches with only two of the 24 orders. The other
+  four match with the order that is used now, too.
+- **`Texture* pTexture = m_aspX[n]; Set((T*)m_aspY[n], pTexture);`** loads the texture first. With
+  both read in the argument list, the other pointer is first.
