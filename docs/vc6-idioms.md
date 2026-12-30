@@ -1706,6 +1706,12 @@ are pushed, `m[1][1] = m[0][0] = f();` after (`GetRotationMatrix`). For a near
 miss with one x87 store or load out of place, try parentheses around each
 assigned value and each sum before anything else.
 
+They also decide the order of a product that ends in a call. `(a - n) * f * Get()`
+leaves the call's result on the x87 stack and multiplies by it before `f` (`fsubr;
+fmulp; fmul [f]`). `((a - n) * f) * Get()`, or separate `*=` steps, gives `fsubr;
+fmul [f]; fmulp` (`ProcessManager::RollDetection`, 0x00570600). There the integer
+`n` also needed a local, or VC6 read it only after the call.
+
 ## A division that uses up both operands
 
 When the original divides with `fdivp` and ours with `fdivr` and a later
