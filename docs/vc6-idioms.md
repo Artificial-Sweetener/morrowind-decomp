@@ -3795,3 +3795,15 @@ Also there:
 - **`test dl,1` with no jump after it** is an `if` whose two branches were the same.
 - **The registers of a reference and a height swapped in a sum**: read the reference through
   `GetReference()` and write both water-level tests in one condition.
+## Lessons from the choice of the movement animation (`SelectMovementAnimationAndUpdate`, 0x00540a90)
+
+- **`fld [a]; fstp [b]` for a float that is only copied** is an inline setter with a `float`
+  parameter, `SetMovementSpeed(p, m_fSpeedMultiplier)`. The plain assignment copies through an
+  integer register. Setting a constant, or a local, gives the same code both ways.
+- **A byte stored in a stack slot before a call, then read back whole with `and reg,0FFh`** is an
+  `unsigned char` argument of an inline function, evaluated before the object it is used on:
+  `GetTravelDistance(pReference->GetAttachedAnimationData(), m_ucAnimGroupMovement)`. Indexing the
+  array directly reads the member after the call.
+- **A pointer member loaded after the `push` in every branch of a switch** means that the inline
+  function holding the switch takes the owner. Passing the pointer loads it before.
+- **Two registers swapped where a call goes through an actor's reference**: use `GetReference()`.

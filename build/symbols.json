@@ -2654,7 +2654,6 @@
     "?FUN_005217e0@MobileActor@@QAE_NXZ": "0x005217e0",
     "??1SkillStatistic@@QAE@XZ": "0x00439850",
     "??0SkillStatistic@@QAE@XZ": "0x0054ca40",
-    "?SelectMovementAnimationAndUpdate@ActorAnimationController@@QAEXMH@Z": "0x00540a90",
     "?Multiply@NiMatrix3@@QBEPAV1@PAV1@ABV1@@Z": "0x006e80a0",
     "?GetExteriorCellByGrid@DataHandler@@QAEPAVCell@@HH@Z": "0x00485820",
     "?UpdateConstantVelocity@MobileActor@@QAEXABVNiPoint3@@@Z": "0x0055e7a0",
