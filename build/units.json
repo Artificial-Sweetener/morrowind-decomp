@@ -129221,6 +129221,16 @@
       ]
     },
     {
+      "source": "src/game/menu_contents_move.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005b4d70",
+          "name": "?UI_MoveContentsTile@@YAPAVInventoryTile@@PAV1@HPAVElement@@H@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/reference_tool_use.cpp",
       "module": "game",
       "functions": [
