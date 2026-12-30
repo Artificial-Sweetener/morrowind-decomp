@@ -847,6 +847,12 @@ and declare all of them, even unused ones. A condition on `[esp+0xc]` is on the
 third argument, and a forwarded call pushes arguments last-to-first, so
 `push a5; push a4; push 0x20; push a2; push a1` is `f(a1, a2, 0x20, a4, a5)`.
 
+In a handler that forwards its arguments, the event's type decides the registers.
+Declared and forwarded as `Property` (a `short`), it is passed over for a saved
+register and the owner gets it; as an `int`, the event takes that register and the owner
+stays on the stack. The loads look the same because the whole dword is pushed
+either way (`UI_EnchantSoulGemClick`).
+
 ## A key built after the menu lookup
 
 `FindMenu(id)` followed by a call that also takes the id as a `PropertyKey`

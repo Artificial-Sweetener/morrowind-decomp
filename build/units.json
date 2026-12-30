@@ -127619,6 +127619,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x005c3160",
+          "name": "?UI_EnchantSoulGemClick@@YA_NPAVElement@@FHH0@Z"
+        },
+        {
           "address": "0x00611770",
           "name": "?UI_SaveOverClick@@YA_NHHHHPAVElement@@@Z"
         },

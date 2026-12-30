@@ -19,11 +19,10 @@ struct SelectGame {
 };
 extern SelectGame* g_pSelectGame;                   // 0x007c67dc
 
-void SoulGemFilter();                               // 0x005c6b00: working name
-void SoulGemPicked();                               // 0x005c6c40: working name
+bool UI_InventorySelectToTile(int iA, int iB, int iC, int iD, int iE);   // 0x005c6c40
 void __cdecl TES3_UI_showInventorySelectMenu(void* pInventory, void (*pfnPicked)(), const char* pcTitle);   // 0x005d35b0
-void UI_UpdateEnchantmentMenu(int iA, int iB, int iC, int iD, int iE);   // 0x005c5bc0
-void UI_EnchantCastTypeClick(int iA, int iB, int iC, int iD, int iE);   // 0x005c6050
+void UI_UpdateEnchantmentMenu(Element* pOwner, Property eEvent, int iData0, int iData1, Element* pSource);   // 0x005c5bc0
+void UI_EnchantCastTypeClick(Element* pOwner, Property eEvent, int iData0, int iData1, Element* pSource);   // 0x005c6050
 void __cdecl UI_SetPartSelectState1(Element*, bool);   // 0x0064caa0
 void __cdecl UI_SetPartSelectState4(Element*, bool);   // 0x0064cb20
 void __cdecl TES3_ui_updateTextSelectColorForState(Element* pElement, int iProperty, int iA, int iB, Element* pSource);   // 0x0064cb60
@@ -31,9 +30,7 @@ void __cdecl UI_RefreshTextSelectColour(Element* pElement, int iA, int iB, int i
 void UI_RequestClearHelpMenu();                     // 0x00595e20
 void UI_OpenInputSaveMenu(Element* pEntry);         // 0x005c8c60
 
-// NOT MATCHING YET (0x005c3160): 7 bytes; the original keeps the first argument in
-// ebp, ours the second. Tried a local copy, pointer parameter and early return.
-bool __cdecl UI_EnchantSoulGemClick(int iA, int iB, int iC, int iD, int iE) {   // 0x005c3160
+bool __cdecl UI_EnchantSoulGemClick(Element* pOwner, Property eEvent, int iData0, int iData1, Element* pSource) {   // 0x005c3160
     Element* pMenu = UI_FindMenu(g_idMenuEnchantment);
     if (pMenu) {
         Element* pSlot = pMenu->Get58(g_idMenuEnchantment_SoulGem);
@@ -41,14 +38,15 @@ bool __cdecl UI_EnchantSoulGemClick(int iA, int iB, int iC, int iD, int iE) {   
             PropertyKey kKey;
             kKey.m_id = g_idMenuEnchantment_SoulGem;
             if (pSlot->GetProperty(kKey, 8, 0, 0).m_pPointer) {
-                UI_UpdateEnchantmentMenu(iA, iB, iC, iD, (int)pMenu->Get58(g_idMenuEnchantment_SoulGem));
+                UI_UpdateEnchantmentMenu(pOwner, eEvent, iData0, iData1, pMenu->Get58(g_idMenuEnchantment_SoulGem));
             } else {
-                g_pfnSelectFilter = SoulGemFilter;
+                g_pfnSelectFilter = (void (*)())UI_InventorySelectFilterHasCharge;
                 void* pInventory = g_pSelectGame->GetPlayer()->m_pInventory;
-                TES3_UI_showInventorySelectMenu(pInventory, SoulGemPicked, g_pSelectGame->GetSettingText(0x324));
+                TES3_UI_showInventorySelectMenu(pInventory, (void (*)())UI_InventorySelectToTile,
+                                                g_pSelectGame->GetSettingText(0x324));
             }
         }
-        UI_EnchantCastTypeClick(iA, iB, iC, iD, iE);
+        UI_EnchantCastTypeClick(pOwner, eEvent, iData0, iData1, pSource);
     }
     return true;
 }
