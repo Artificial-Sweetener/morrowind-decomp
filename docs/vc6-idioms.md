@@ -1703,6 +1703,13 @@ the headers declare. Three unrelated additions to three headers moved 7 bytes of
 changing a shared header run the full build, and try moving a declaration that
 only one file needs into that file.
 
+It can also be a threshold. `SpellEffectOpen` (0x0045fb40) reloads two spilled
+locals in one order until `MobileActor` has one more member than before, and in
+the other order from then on. The unit included `<typeinfo.h>`, which it did not
+need; without that line it matches with 0 to 9 more members. When a header
+change breaks a unit that has nothing to do with it, first look for an include
+the unit can do without.
+
 ## A search that returns what it found
 
 `if (list) for (...) if (match) return p; return 0;` as an inline helper leaves
@@ -3135,6 +3142,33 @@ A parked function whose note names one of these is worth another try.
 - **A size mismatch where every byte agrees** can be the function index: a function
   with an early return may be listed as two. Look for an entry that starts right after
   a `ret` and uses registers it never sets.
+
+## A flag that only some cases set, tested after the switch
+
+`ActorAnimationController::SwingAnimationStateMachine` (0x005415f0) seems to jump from
+two cases into the middle of a third, with that case's `else` part behind the whole
+switch. The source is plain:
+
+```cpp
+int iFollow = 0;
+switch (type) {
+case 1: iFollow = 11; break;
+case 2: iFollow = 22; break;
+case 4: ...; break;
+}
+if (iFollow) { ... }
+```
+
+No `test` remains, because every case leaves with a known value and jumps to its side
+of the `if`. The initial 0 is not stored either. `goto` into a case gave a different
+block order.
+
+Also there:
+
+- `fTiming += pWorld->GetDeltaTime()` loads the delta first, `fTiming +=
+  pWorld->m_fDeltaTime` loads `fTiming` first.
+- `IsNearZero` with `if (f > 0.0f) return f < e; return -f < e;` compares each sign
+  separately. `(f > 0.0f ? f : -f) < e` joins the two before one comparison.
 
 ## Lessons from the quest list
 
