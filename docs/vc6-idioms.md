@@ -2546,7 +2546,9 @@ returns `double`: `return sqrt(y * y + z * z + x * x);`, stored in a `float`.
 The same sum in a free function, returning `float`, or on a vector built by its
 constructor each give other code (`Vector3::GetLength`; found by
 `MobileProjectile::UpdateVisuals`, it also solved
-`EnterLeaveSimulationByDistance`).
+`EnterLeaveSimulationByDistance`). It is also the shape of a distance that is only
+compared (`IsBadPosition`, 0x0053ba20): there the `float` it is stored in matters, as
+comparing the `double` directly gives other code.
 
 ## A small colour or point class with its own copy
 
