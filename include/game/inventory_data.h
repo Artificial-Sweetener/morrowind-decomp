@@ -42,12 +42,18 @@ public:
     // GetItem and GetCount copy the field to a local on purpose: see the
     // accessors in menu_inventory.cpp.
     BaseObject* GetItem() { BaseObject* pItem = m_pItem; return pItem; }
+    void SetItem(BaseObject* pItem) { m_pItem = pItem; }
     ItemData* GetItemData() { return m_pItemData; }
     void SetItemData(ItemData* pItemData) { m_pItemData = pItemData; }
     int GetCount() { int iCount = m_iCount; return iCount; }
+    Element* GetElement() { return m_pElement; }
     void SetElement(Element* pElement) { m_pElement = pElement; }
     unsigned int GetFlags() { return m_uiFlags; }
     void SetFlags(unsigned int uiFlags) { m_uiFlags = uiFlags; }
+    int GetTileType() { return m_iTileType; }
+    bool IsBound() { return m_bIsBoundItem; }
+    char GetUnknown14() { return m_cUnknown14; }
+    void SetUnknown14(char cUnknown14) { m_cUnknown14 = cUnknown14; }
 
     // Fill the tile from a stack in an inventory, or from a placed reference.
     // Working names.

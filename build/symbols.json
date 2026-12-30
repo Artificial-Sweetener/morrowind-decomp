@@ -2833,7 +2833,6 @@
     "?IsKindOf@KindOfObject@@QBE_NPBVNiRTTI@@@Z": "0x004113d0",
     "?IsKindOf@ReferenceExtraData@@QBE_NPBVNiRTTI@@@Z": "0x004113d0",
     "?IsKindOf@StringExtraData@@QBE_NPBVNiRTTI@@@Z": "0x004113d0",
-    "?SplitTile@InventoryData@@QAEPAVInventoryTile@@PAPAV2@H@Z": "0x00632ae0",
     "?SetSize@ItemDataArray@@QAEXI@Z": "0x0047c5a0",
     "?SetSize@GrowingMapArray@@QAEXI@Z": "0x0047c5a0",
     "?HasKeyframeFile@@YA_NPBD@Z": "0x0047d640",

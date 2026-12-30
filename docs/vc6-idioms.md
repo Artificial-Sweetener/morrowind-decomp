@@ -676,6 +676,18 @@ AIPackageTravel::~AIPackageTravel() { Finalize(); Release(); }
 If instead an `operator delete` in the cleanup leaves an extra exception state
 store, include `<new>` so it is declared `throw()`.
 
+If a constructor's last call is duplicated for both results of a nested `new`,
+with no state store before it, VC6 has already compiled the callee and knows it
+can not throw: the function belongs in the callee's file. When VC6 then inlines
+the callee instead of calling it, the function has too few inline sites; read
+and write the object's fields through accessors (`InventoryData::SplitTile`).
+
+## A property key with half of it written
+
+`push 0; mov word ptr [k],cx; mov edx,[k]; push 0` before `GetProperty` is an
+`int` whose low half is written through a `UI_ID*`. A `PropertyKey` pushes both
+zeros first.
+
 ## A member read again after every call
 
 An inline helper that takes the owning object, not the member pointer, makes

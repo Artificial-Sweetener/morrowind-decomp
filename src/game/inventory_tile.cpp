@@ -9,16 +9,11 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
+extern UI_ID g_idMenuContents_Actor;   // 0x007d3024
+
 InventoryTile::InventoryTile() {
     m_pUnknown08 = new IteratedList;
-    m_pItem = 0;
-    m_pItemData = 0;
-    m_bIsBoundItem = false;
-    m_iTileType = 0;
-    m_iCount = 0;
-    m_pElement = 0;
-    m_uiFlags = 0;
-    m_cUnknown14 = 1;
+    Reset();
 }
 
 void InventoryTile::Reset() {
@@ -189,4 +184,99 @@ InventoryTile* InventoryData::AddTile(InventoryTile* pTile) {   // 0x00632fc0
         }
     }
     return pTile;
+}
+
+// A property key with only its low half, the id, filled in.
+static inline Inventory* GetMenuInventory(Element* pMenu, const UI_ID& idProperty) {
+    int iProperty;
+    *(UI_ID*)&iProperty = idProperty;
+    return (Inventory*)pMenu->GetProperty(iProperty, 8, 0, 0).m_pPointer;
+}
+
+// The inventory a kind of tile stands for. Without a contents menu a contents
+// tile looks for a barter menu.
+static inline Inventory* GetTileInventory(int iTileType) {
+    switch (iTileType) {
+    case TILE_TYPE_INVENTORY:
+    case TILE_TYPE_UNKNOWN_10:
+        return &g_pWorldController->GetMobilePlayer()->m_pNPCInstance->m_kInventory;
+    case 4: {
+        Element* pMenu = UI_FindMenu(g_idMenuContents);
+        if (pMenu) return GetMenuInventory(pMenu, g_idMenuContents_Container);
+    }
+    case TILE_TYPE_BARTER: {
+        Element* pMenu = UI_FindMenu(g_idMenuBarter);
+        if (pMenu) return GetMenuInventory(pMenu, g_idMenuBarter_Container);
+    }
+    }
+    return 0;
+}
+
+// Moves iCount items, and the sources they come from, to a new tile that is
+// otherwise a copy, and returns it. A tile left empty is removed and *ppTile
+// cleared. For a contents tile the items also leave the container's inventory.
+InventoryTile* InventoryData::SplitTile(InventoryTile** ppTile, int iCount) {   // 0x00632ae0
+    // The accessors matter here: with fewer of them VC6 also inlines Reset.
+    InventoryTile* pNewTile = new InventoryTile;
+    InventoryTile* pTile = *ppTile;
+    pNewTile->SetElement(pTile->GetElement());
+    strcpy(pNewTile->m_szItemID, pTile->m_szItemID);
+    pNewTile->SetItem(pTile->GetItem());
+    pNewTile->SetUnknown14(pTile->GetUnknown14());
+    pNewTile->SetItemData(pTile->GetItemData());
+    pNewTile->SetFlags(pTile->GetFlags());
+    pNewTile->m_iTileType = pTile->GetTileType();
+    pNewTile->m_bIsBoundItem = pTile->IsBound();
+    IteratedList* pSources = pTile->m_pUnknown08;
+    IteratedList::Node* p = pSources->GetFirst();
+    int iLeft = iCount;
+    for (; p && iLeft; p = pSources->GetNext()) {
+        InventoryTileSource* pSource = (InventoryTileSource*)p->m_pData;
+        InventoryTileSource* pMoved;
+        if (iLeft >= pSource->m_iCount) {
+            pMoved = pSource;
+            int iMoved = pSource->m_iCount;
+            pNewTile->m_iCount += iMoved;
+            iLeft -= iMoved;
+            pTile->m_iCount -= pSource->m_iCount;
+            pSources->RemoveNode(p);
+        } else {
+            pMoved = new InventoryTileSource;
+            pMoved->m_pReference = pSource->m_pReference;
+            pMoved->m_pOwnerInventory = pSource->m_pOwnerInventory;
+            pMoved->m_pInventory = pSource->m_pInventory;
+            pMoved->m_iTotal = pSource->m_iTotal;
+            // Quirk: this takes the whole count, not what is left of it.
+            pMoved->m_iCount = iCount;
+            pSource->m_iCount -= iCount;
+            pNewTile->m_iCount += iLeft;
+            pTile->m_iCount -= iLeft;
+            iLeft = 0;
+        }
+        pNewTile->m_pUnknown08->AddTail(pMoved);
+    }
+    if (pTile->m_iTileType != TILE_TYPE_INVENTORY && pTile->m_iTileType != TILE_TYPE_UNKNOWN_10
+        && pTile->m_iTileType != TILE_TYPE_BARTER) {
+        Element* pMenu = UI_FindMenu(g_idMenuContents);
+        if (pMenu) {
+            PropertyKey kContainer;
+            kContainer.m_id = g_idMenuContents_Container;
+            Inventory* pInventory = (Inventory*)pMenu->GetProperty(kContainer, 8, 0, 0).m_pPointer;
+            ItemData* pItemData = pTile->m_pItemData;
+            BaseObject* pItem = pTile->m_pItem;
+            PropertyKey kActor;
+            kActor.m_id = g_idMenuContents_Actor;
+            MobileActor* pMobile = (MobileActor*)pMenu->GetProperty(kActor, 8, 0, 0).m_pPointer;
+            pInventory->RemoveItemCount(pMobile, pItem, pItemData, iCount, true);
+        } else {
+            GetTileInventory(pTile->m_iTileType)
+                ->RemoveItemCount(0, pTile->GetItem(), pTile->GetItemData(), pNewTile->GetCount(), true);
+        }
+    }
+    if (pTile->m_iCount < 1) {
+        RemoveTile(pTile, false);
+        *ppTile = 0;
+    }
+    if (pNewTile->m_iCount > 0) m_vecTiles.push_back(pNewTile);
+    return pNewTile;
 }
