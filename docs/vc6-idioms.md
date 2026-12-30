@@ -2757,6 +2757,14 @@ member again further down (0x004f1670).
   of what looked like one block, right after an `add esp,8`. The condition ended there,
   and the rest of the "block" ran in both cases. Four saved registers against three was
   only the result of that.
+- **A second test of a pointer that was just tested** leaves no code but keeps the
+  object it came from in use a little longer, so the pointer cannot take over that
+  object's register: `if (!p->m_pX) return 0; X* pX = p->m_pX; if (!pX) return 0;`. In
+  an inlined helper it shows only in the callers: `GetModelDepth` (0x0053b440) matches
+  with and without it, `GetDistanceToActorBounds` (0x0053add0) only with it.
+- **Two calls in one helper that fill different stack points** return their points by
+  value. Out of line the two temporaries share a slot and look like one local
+  (`GetModelDepth` again).
 - **The order of two independent lines at the top** can decide the stack slots much
   further down. In `CanSee` the second point is copied before the first one is
   raised; the other order moves the outer loop counter by one slot.
