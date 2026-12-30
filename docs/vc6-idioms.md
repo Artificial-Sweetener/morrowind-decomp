@@ -198,6 +198,19 @@ yours keeps it, look for a search loop written out in the function: moving the
 loop to a helper that returns the found link can let VC6 fold the release
 (`BodyPart::CreateNode`).
 
+`std::list` code shows how much of the budget was left. In
+`ProcessManager::UpdateAIOneHour` (0x0056fcd0) the original expands
+`push_back` and the erase loop of `clear()`, but calls `_Buynode` and the
+destructor's `clear()`. Reading the fields directly expanded all of them.
+About eleven more sites after the list, all one-line accessors, gave the calls
+back, and many different choices of accessors matched.
+
+In the same function a pointer local before a call
+(`NiPoint3* pStart = pPackage->m_pStartPosition;`, then `GetPointOrOrigin(pStart)`)
+moved which scratch register came next everywhere after it. That also decided
+whether two identical `SetPosition` calls were merged into one. When registers
+rotate through a whole function, look for the cause at the first one that differs.
+
 ## Which variable is the base in `p[i]`
 
 When both the pointer and the index are register variables, VC6 makes the
