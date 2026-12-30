@@ -2818,6 +2818,8 @@
     "?UI_BuildEnchantmentMenu@@YAXPAVElement@@@Z": "0x005c18d0",
     "?UI_FillEnchantmentMenu@@YAXPAVElement@@@Z": "0x005c19b0",
     "?UI_EnchantmentMenuUpdate@@YAXXZ": "0x005c2a30",
+    "?UI_EnchantingServiceTookItem@@YA_NXZ": "0x005c6ca0",
+    "?UI_EnchantingFailed@@YAXPAVBaseObject@@PAVItemData@@@Z": "0x005c6390",
     "?UI_UpdateEnchantmentMenu@@YAXHHHHH@Z": "0x005c5bc0",
     "?UI_UpdateEnchantmentMenu@@YAXPAVElement@@FHH0@Z": "0x005c5bc0",
     "?UI_GetMessageBoxButton@@YAHXZ": "0x005f2160",
