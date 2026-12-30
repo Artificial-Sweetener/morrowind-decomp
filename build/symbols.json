@@ -2637,6 +2637,7 @@
     "?g_kDefaultOrientation@@3VNiMatrix3@@A": "0x007de63c",
     "?g_asZeroDirection@@3PAFA": "0x007de70c",
     "?GetFriendlyActorList@MobileActor@@QAEPAVIteratedList@@XZ": "0x00521b50",
+    "?ChangeWerewolf@MobileActor@@UAEX_N@Z": "0x0052d9b0",
     "?IsActiveInline@MobileActor@@QAE_NXZ": "0x0050f5f0",
     "??0MobileActor@@QAE@PAVReference@@@Z": "0x0051f600",
     "??1MobileActor@@UAE@XZ": "0x0051f970",
