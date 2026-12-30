@@ -4614,6 +4614,10 @@
           "name": "?ReloadModelFromBase@Reference@@QAE_NXZ"
         },
         {
+          "address": "0x004e8810",
+          "name": "?ResetVisualNode@Reference@@UAEXPAVNiNode@@@Z"
+        },
+        {
           "address": "0x004e8ab0",
           "name": "?ReleaseClone@Reference@@UAEXPAV1@@Z"
         },

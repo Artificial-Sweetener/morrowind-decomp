@@ -965,10 +965,6 @@ void Reference::ReleaseClone(Reference* pReference) {
     Object::ReleaseClone(pReference);
 }
 
-// NOT MATCHING YET (0x004e8810): the size matches; 3 bytes differ. The two jumps
-// past RemoveSound go to the exit right after it in the original, and to the last
-// exit here. Tried: early returns, else/switch/goto forms, inline helpers, other
-// places in the file.
 // Shows another model where the present one is. With none, what belongs to the
 // model goes too: the animations, what is carried and the lights.
 void Reference::ResetVisualNode(NiNode* pNode) {   // 0x004e8810
@@ -1005,15 +1001,20 @@ void Reference::ResetVisualNode(NiNode* pNode) {   // 0x004e8810
     if (!pNode) {
         m_spSceneCollisionRoot = 0;
         UI_RefreshConsoleForReference(this);
-        if (g_pDataHandler && m_pBaseObject->GetSound()) g_pDataHandler->RemoveSound(m_pBaseObject->GetSound(), this);
-    } else if (pParent) {
+    }
+    if (pNode) {
+        if (!pParent) return;
         NODE_TRANSFORM(pNode)->SetLocalPosition(kPosition);
         NODE_TRANSFORM(pNode)->SetLocalRotation(kRotation);
         pParent->AttachChild(pNode, true);
         pNode->UpdateProperties();
         pNode->UpdateEffects();
         pNode->Update(0.0f, false, true);
+        return;
     }
+    // Only removing a model stops its sound. Keeping this check after the
+    // replacement returns makes VC6 share the first exit with the parent check.
+    if (g_pDataHandler && m_pBaseObject->GetSound()) g_pDataHandler->RemoveSound(m_pBaseObject->GetSound(), this);
 }
 
 void Reference::RemoveTravelDestinationAttachment() {
