@@ -7836,6 +7836,16 @@
       ]
     },
     {
+      "source": "src/game/menu_quick_key_clicks.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00607540",
+          "name": "?UI_QuickKeyChoice@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_quantity_open.cpp",
       "module": "game",
       "functions": [

@@ -2078,6 +2078,11 @@ in a register all through, so it is used at the end: `if (b) {...} else if (...)
 short branch itself; writing it there twice changes the registers
 (`MobileActor::JumpingFalling`).
 
+A pointer spilled into a parameter's slot can also be the parameter itself, assigned
+again: a menu's event handler may write `pMenu = UI_FindMenu(id);` over the element
+it was given. As a separate local the pointer gets a slot of its own and the frame is
+4 bytes larger, even if the parameter is never read (`UI_QuickKeyChoice`).
+
 ## Constants for part of a vector
 
 `mov ecx,[ZERO.x]; mov edx,[ZERO.y]; mov [z],const`, with ZERO.z never read, sets

@@ -1838,6 +1838,7 @@
     "?Ctor@I005c9c60@@QAEXXZ": "0x0047e1e0",
     "_dtor005c9c80": "0x005c9c80",
     "?UI_BuildInventoryMenu@@YAXPAVElement@@@Z": "0x005c9f90",
+    "?UI_LeaveMenuMode@@YAXXZ": "0x00595450",
     "?UI_BuildQuantityMenu@@YAXPAVElement@@@Z": "0x00602d70",
     "?UI_BuildMultiMenu@@YAXPAVElement@@@Z": "0x005f3180",
     "?UI_MultiMenuLeaveMenuMode@@YA_NPAVElement@@@Z": "0x005f6b40",
