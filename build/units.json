@@ -118927,6 +118927,10 @@
         {
           "address": "0x00464c90",
           "name": "?SpellEffectExtraSpell@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00464bb0",
+          "name": "?SpellEffectSunDamage@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         }
       ]
     },
