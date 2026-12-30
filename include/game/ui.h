@@ -216,7 +216,9 @@ public:
     // Stores a property value without the handlers. Working name.
     void SetPropertyRaw(UI_ID id, int iValue, unsigned char ucType);   // 0x005829c0
     void ReaddToParent();                          // 0x00583400: working name; takes itself out of its parent and adds itself back
-    void MoveToParent(Element* pParent, int iUnknown);   // 0x00583300: working name; moves to the top of the parent
+    // Moves to before itBefore among the parent's children, or to the top when
+    // it is null. Returns its new place.
+    std::vector<Element*>::iterator MoveToParent(Element* pParent, std::vector<Element*>::iterator itBefore);   // 0x00583300: working name
 
     char m_cTag;                                    // +0x000: 'X' alive, 'x' destroyed
     char m_pad001[3];
