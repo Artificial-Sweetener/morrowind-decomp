@@ -3734,3 +3734,10 @@ Also there:
 - **A local for the picked node** before calling `GetNodeReference` selects the registers
   for the flag tests and distance store in both pick loops. The two scene-node lookups
   use `GetReference()` to put the virtual receiver directly in ECX.
+- **An unsigned byte used as an array index** can need two separate conversions.
+  `AnimationData::UpdateGroupSound` compares the initial group as a byte, then
+  converts it to an unsigned index. Later iterations fetch the next group directly.
+  That leaves the key index in EBX at the end of the loop and avoids an extra stack slot.
+- **A getter for the data manager** can change the argument order of a series of
+  calls. Using `GetNonDynamicData()` throughout the creature sound selection shares
+  the load of the base object and the call to `GetCreatureSound`.
