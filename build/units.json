@@ -5360,6 +5360,16 @@
       ]
     },
     {
+      "source": "src/game/menu_input_events.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0058f060",
+          "name": "?ProcessEvents@MenuInputController@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_input_translate_key.cpp",
       "module": "game",
       "functions": [

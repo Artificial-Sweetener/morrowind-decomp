@@ -4001,6 +4001,18 @@ of `NPCInstance` and `CreatureInstance`).
   passed by value. The notice timers (0x005f55f0, 0x005f56d0) had it set to a made-up value; with the
   real `FrameCall`, whose last member the callers leave unset, they match.
 
+## Lessons from the waiting menu events (`MenuInputController::ProcessEvents`, 0x0058f060)
+
+- **`else if (a && !b && c)` and `else if (a && !b) { if (c) ... }` are not the same** when a later `else if`
+  tests `a` again. With the `&&`, `a` stays alive while `c` is tested, so `c` can't be loaded into its register.
+  The original loading `c` into the register that held `a` (`mov al,[c]` after `test al,al`) means the nested form.
+  Here that one test changed 133 of 445 instructions, up to a register for the constant 0 at the top.
+- **`xor bl,bl / test eax,eax / je / mov bl,[eax+76h]`**: the flag is false first and then set,
+  `bool b = false; if (p) b = p->m_b; return b;`. `p ? p->m_b : false` clears it in a branch of its own.
+- **To find which test keeps a constant 0 in a register**, change the zeros of the source one at a time
+  (`== 0` to `== 1`, `= false` to `= true`) and count the differences again. The build no longer does the right
+  thing, but the one place that puts everything else right is where the source is wrong.
+
 ## Lessons from round 248 (AnimationData and the mirrored body parts)
 
 - **`fld [field]; fmul st,st(1)` ... `fstp st(0)` where yours multiplies by the member in memory**: the
