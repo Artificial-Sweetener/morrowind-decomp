@@ -119833,6 +119833,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_spell_projectile_launch.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00574230",
+          "name": "?LaunchProjectile@MobileSpellProjectile@@UAEXM@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_player_cameras.cpp",
       "module": "game",
       "functions": [

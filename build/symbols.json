@@ -3915,6 +3915,7 @@
     "?Jump@ActorAnimationController@@QAEXXZ": "0x00541ca0",
     "__except_handler3": "0x00727860",
     "?UI_ToggleMenuFromTitleButton@@YA_NPAVElement@@@Z": "0x005f62e0",
+    "?g_fPi@@3MB": "0x0074b2b0",
     "?g_aiItemCastTypeSettings@@3PAHA": "0x007947b8",
     "?UI_CancelEnchantment@@YA_NH@Z": "0x005c32f0",
     "?g_szSoulGemImage@@3PADA": "0x007b6c14",
