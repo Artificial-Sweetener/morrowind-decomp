@@ -3926,7 +3926,6 @@
     "?g_aiItemCastTypeSettings@@3PAHA": "0x007947b8",
     "?UI_CancelEnchantment@@YA_NH@Z": "0x005c32f0",
     "?UI_CancelEnchantment@@YA_NPAVElement@@HHH0@Z": "0x005c32f0",
-    "?UI_ReportStolenEnchantingItem@@YAXPAVPhysicalObject@@H@Z": "0x005c7020",
     "?g_szSoulGemImage@@3PADA": "0x007b6c14",
     "?g_szZeroText@@3PADA": "0x0078637c",
     "?UI_SetTextWithCursor@@YAXPAVElement@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "0x0064ac70"
