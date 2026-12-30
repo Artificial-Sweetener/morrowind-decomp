@@ -93,6 +93,7 @@ public:
 
     float GetMovementSpeed() { return m_fMovementSpeed; }
     float GetWeaponSpeed() { return m_fWeaponSpeed; }
+    void SetSpineAngle(float fAngle);   // 0x0046fd70: folded setter
     unsigned char GetCurrentGroup(int iBodyPart) { return m_acCurrentAnimGroup[iBodyPart]; }
     float GetLipsyncLevel();                 // 0x0050f560: m_fLipsyncLevel
     // -1 stops lip movement.

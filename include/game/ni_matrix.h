@@ -15,6 +15,7 @@ public:
     void MakeZRotation(float fAngle);           // 0x006e7da0: working name
     void MakeRotation(float fAngle, float fX, float fY, float fZ);   // 0x006e7de0: about an axis; working name
     void FromEulerAnglesXYZ(float fX, float fY, float fZ);   // 0x006e8d60
+    bool ToEulerAnglesXYZ(float& fX, float& fY, float& fZ) const;   // 0x006e8c50
     NiMatrix3 Inverse() const;                  // 0x006e83e0: all zero when there is none
     void Assign(const NiMatrix3& kMat);         // 0x006e93d0: working name
     NiMatrix3 operator*(const NiMatrix3& kMat) const;

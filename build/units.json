@@ -121285,6 +121285,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_player_input.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00568910",
+          "name": "?UpdateCrosshairTarget@MobilePlayer@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_player_position.cpp",
       "module": "game",
       "functions": [

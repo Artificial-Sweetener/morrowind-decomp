@@ -169,6 +169,7 @@
     "?CreateObject@NiZBufferProperty@@SAPAVNiObject@@XZ": "0x006e76c0",
     "??0NiMatrix3@@QAE@ABV0@@Z": "0x006e7cd0",
     "?MakeXRotation@NiMatrix3@@QAEXM@Z": "0x006e7d20",
+    "?ToEulerAnglesXYZ@NiMatrix3@@QBE_NAAM00@Z": "0x006e8c50",
     "?MakeRotation@NiMatrix3@@QAEXMMMM@Z": "0x006e7de0",
     "??DNiMatrix3@@QBE?AV0@ABV0@@Z": "0x006e80a0",
     "?DebugTrace@@YAXZZ": "0x006e9a00",
@@ -2398,7 +2399,8 @@
     "?clear@?$list@UWorldPoint@@V?$allocator@UWorldPoint@@@std@@@std@@QAEXXZ": "0x00546cf0",
     "?GetAnimationController@MobileActor@@QAEPAVActorAnimationController@@XZ": "0x005264b0",
     "?StopMoving@MobileActor@@QAEXXZ": "0x00561a20",
-    "?UpdateCrosshairTarget@MobilePlayer@@QAEXXZ": "0x00568910",
+    "?ReadyNextWeapon@MobilePlayer@@QAEXXZ": "0x0056c090",
+    "?ReadyPreviousWeapon@MobilePlayer@@QAEXXZ": "0x0056c2a0",
     "?UpdateTextKeys@AnimationData@@QAEXH@Z": "0x0046e970",
     "?g_fMaxHeadTrackDistance@@3MA": "0x007c8784",
     "?g_fInteriorHeadTrackMult@@3MA": "0x007c8788",
@@ -2449,6 +2451,7 @@
     "?Assign@NiMatrix3@@QAEXABV1@@Z": "0x006e93d0",
     "??0NiRefObject@@QAE@XZ": "0x006e98a0",
     "?GetAdjustedRotation@Reference@@QAE?AVNiMatrix3@@ABV2@_N@Z": "0x004e86b0",
+    "?UseLockTool@Reference@@QAEXPAVMobileActor@@PAVBaseObject@@PAVItemData@@@Z": "0x004eb160",
     "?g_aiMagicEffectNameSettings@@3PAHA": "0x0079454c",
     "?g_aiEffectRangeNameSettings@@3PAHA": "0x007947c8",
     "?SwapWithPrevious@Element@@QAEXH@Z": "0x00583420",
@@ -3912,6 +3915,7 @@
     "?g_idMagicMenu_NumberIcons@@3FA": "0x007d42d4",
     "?g_idMagicMenu_Icons@@3FA": "0x007d433c",
     "?UI_UpdateSpellmakingChance@@YAXHHH@Z": "0x006224e0",
+    "?SetSpineAngle@AnimationData@@QAEXM@Z": "0x0046fd70",
     "?UI_ShowMagicEffectHelp@@YA_NPAVElement@@HHH0@Z": "0x005e4fc0"
   }
 }
