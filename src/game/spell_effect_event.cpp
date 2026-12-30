@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <game/world_controller.h>
+#include <game/actor.h>
 #include <game/alchemy.h>
 #include <game/audio_controller.h>
 #include <game/data_handler.h>

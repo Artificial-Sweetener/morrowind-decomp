@@ -5324,6 +5324,64 @@
       ]
     },
     {
+      "source": "src/game/menu_input_frame_calls.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0058e560",
+          "name": "?AddFrameCall@MenuInputController@@QAEXUFrameCall@@@Z"
+        },
+        {
+          "address": "0x0058e7d0",
+          "name": "?RemoveFrameCall@MenuInputController@@QAE_NUFrameCall@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_input_invalidate.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0058ee90",
+          "name": "?InvalidateElementReferences@MenuInputController@@QAEXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_input_translate_key.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0058f570",
+          "name": "?TranslateKey@MenuInputController@@QAEHHK@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_input_mouse.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0058e9e0",
+          "name": "?UpdateMouse@MenuInputController@@QAEX_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_input_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0058e040",
+          "name": "??0MenuInputController@@QAE@PAVMenuController@@@Z"
+        },
+        {
+          "address": "0x0058e190",
+          "name": "?Update@MenuInputController@@QAEX_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_opcode.cpp",
       "module": "game",
       "functions": [
@@ -9109,7 +9167,7 @@
       "functions": [
         {
           "address": "0x0058ee60",
-          "name": "?SetPendingEvent@MenuInputController@@QAEXHHHH@Z"
+          "name": "?SetPendingEvent@MenuInputController@@QAEXHHHPAVElement@@@Z"
         }
       ]
     },
@@ -128206,7 +128264,7 @@
       "functions": [
         {
           "address": "0x004069b0",
-          "name": "?TranslateScanCode@@YGHHH@Z"
+          "name": "?TranslateScanCode@InputController@@QAEHHH@Z"
         },
         {
           "address": "0x00407010",

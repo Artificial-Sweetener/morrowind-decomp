@@ -6,7 +6,7 @@
 extern unsigned char g_uc7D00C4;   // 0x007d00c4
 extern int g_i7D00CC;              // 0x007d00cc
 extern int g_i7D5000;              // 0x007d5000
-extern bool g_b7D207D;             // 0x007d207d
+extern bool g_bPointerDragging;             // 0x007d207d
 
 void SetGlobalByte7D00C4(unsigned char ucValue);   // 0x00542270
 void SetGlobalInt7D00CC(int iValue);               // 0x00542280

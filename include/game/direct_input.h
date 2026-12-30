@@ -38,14 +38,23 @@ enum ScanCode {
     DIK_J = 0x24,
     DIK_GRAVE = 0x29,
     DIK_LSHIFT = 0x2A,
+    DIK_RSHIFT = 0x36,
     DIK_LMENU = 0x38,           // left Alt
     DIK_SPACE = 0x39,
     DIK_CAPITAL = 0x3A,         // Caps Lock
     DIK_F1 = 0x3B,
     DIK_F5 = 0x3F,
     DIK_F9 = 0x43,
+    DIK_RCONTROL = 0x9D,
     DIK_SYSRQ = 0xB7,           // Print Screen
-    DIK_RMENU = 0xB8            // right Alt
+    DIK_RMENU = 0xB8,           // right Alt
+    DIK_HOME = 0xC7,
+    DIK_UP = 0xC8,
+    DIK_LEFT = 0xCB,
+    DIK_RIGHT = 0xCD,
+    DIK_END = 0xCF,
+    DIK_DOWN = 0xD0,
+    DIK_DELETE = 0xD3
 };
 
 // SetCooperativeLevel's flags.

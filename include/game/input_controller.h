@@ -145,6 +145,8 @@ public:
     int TestJoystickButton(int iJoystick, int iButton, int iTransition);   // 0x004067f0
     void FlushKeyboardInput();                   // 0x00406920
     int ReadButtonPressed(DWORD* pdwButton);     // 0x00406950: 1 pressed, 2 released, 0 nothing
+    // The character of a key, in the language of the game; -1 for a scan code that is none.
+    int TranslateScanCode(int iScanCode, int iShift);   // 0x004069b0
     int GetMouseMovement(int iAxis);             // 0x00406a50: axes count from 1
     int TestMouseButton(int iButton, int iTransition);   // 0x00406a80
     void SetBackgroundMouse(bool bBackground);   // 0x00406ba0

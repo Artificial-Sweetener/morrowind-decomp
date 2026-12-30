@@ -19,7 +19,7 @@ static inline bool IsAlwaysSucceeds(const Spell* pSpell) {
 }
 
 bool __cdecl UI_MagicMenuSpellClick(Element* pSource, int iEvent, int iData0, int iData1, Element* pWidget) {   // 0x005e1910
-    if (g_pWorldController->m_pMenuController->m_pMenuInputController->m_iUnknown9C & 4) {
+    if (g_pWorldController->m_pMenuController->m_pMenuInputController->m_iModifierKeys & MODIFIER_SHIFT) {
         return UI_DeleteSpellClick(pSource, iEvent, iData0, iData1, pWidget);
     }
     if (pSource) {
