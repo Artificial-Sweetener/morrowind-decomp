@@ -2237,6 +2237,16 @@
       ]
     },
     {
+      "source": "src/game/inventory_scripted_item_data.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049a2b0",
+          "name": "?CreateScriptedItemData@Inventory@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/inventory_add_reference.cpp",
       "module": "game",
       "functions": [
