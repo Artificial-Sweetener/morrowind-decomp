@@ -4,7 +4,11 @@
 #include <stdlib.h>
 #include <game/cell.h>
 #include <game/iterated_list.h>
+#include <game/mobile.h>
 #include <ni/NiPoint3.h>
+
+#define MAX_NODE_DISTANCE 1024.0f   // of the first point of a path from where it starts
+#define SIGHT_HEIGHT 64.0f          // above both points when looking from one to the other
 
 void AIPath::ToGridPoint(float fX, float fY, float fZ, PathGridPoint* pPoint) {
     pPoint->x = (int)fX;
@@ -88,9 +92,9 @@ struct GridNode : public PathGridNode {
 
 // The constructor is out of line in path_search_node.cpp; AddNeighbors inlines it.
 inline PathSearchNode::PathSearchNode() {
-    m_iDistance = 0;
-    m_iSteps = 0;
-    m_iCost = GetSteps() + GetDistance();
+    SetDistance(0);
+    SetSteps(0);
+    SetCost(GetSteps() + GetDistance());
     m_pChildren = new std::list<PathSearchNode>;
     m_kPoint.x = 0;
     m_kPoint.y = 0;
@@ -107,8 +111,44 @@ static inline GridNode** GetLinkedNode(IteratedList::Node* pNode) { return (Grid
 
 static inline void RestoreCursor(IteratedList* pList, IteratedList::Node* pCursor) { pList->m_pCursor = pCursor; }
 
-static inline int GetDistanceAlongAxes(const PathGridPoint& kPoint, int iX, int iY, int iZ) {
-    return abs(kPoint.x - iX) + abs(kPoint.y - iY) + abs(kPoint.z - iZ);
+bool AIPath::FindClosestNode(const PathSearchNode* pPoint, PathSearchNode* pNode) {   // 0x00545c40
+    IteratedList* pNodes = &m_pPathGrid->m_kNodes;
+    if (!pNodes) return false;
+    WorldPoint kFrom = ToWorld(&pPoint->m_kPoint);
+    WorldPoint kPoint;
+    kPoint = NiPoint3::ZERO;
+    std::list<PathSearchNode> kNodes;
+    PathSearchNode kNode;
+    IteratedList::Node* pCursor = pNodes->m_pCursor;
+    for (IteratedList::Node* p = pNodes->GetFirst(); p; p = pNodes->GetNext()) {
+        GridNode* pGridNode = GetNode(p);
+        ToGridPoint(pGridNode->GetPosition(), &pNode->m_kPoint);
+        kPoint = ToWorld(&pNode->m_kPoint);
+        if (kFrom == kPoint) {
+            kNodes.clear();
+            *pNode = *pPoint;
+            pNodes->m_pCursor = pCursor;
+            return true;
+        }
+        pNode->m_iDistance = GetDistance(pPoint->m_kPoint.x, pPoint->m_kPoint.y, pPoint->m_kPoint.z,
+                                         pNode->m_kPoint.x, pNode->m_kPoint.y, pNode->m_kPoint.z);
+        pNode->m_iCost = pNode->m_iDistance;
+        kNodes.push_back(*pNode);
+    }
+    pNodes->m_pCursor = pCursor;
+    kNodes.sort();
+    while (kNodes.size()) {
+        *pNode = kNodes.front();
+        kNodes.pop_front();
+        kPoint = ToWorld(&pNode->m_kPoint);
+        NiPoint3 kDifference;
+        if (kFrom.Subtract(kDifference, kPoint).Length() <= MAX_NODE_DISTANCE && CanSee(&kFrom, SIGHT_HEIGHT, &kPoint, SIGHT_HEIGHT)) {
+            kNodes.clear();
+            return true;
+        }
+    }
+    kNodes.clear();
+    return false;
 }
 
 void AIPath::AddNeighbors(PathSearchNode* pNode) {   // 0x005460d0
@@ -139,9 +179,9 @@ void AIPath::AddNeighbors(PathSearchNode* pNode) {   // 0x005460d0
                 if (pNode->m_kPoint.x != kNode.m_kPoint.x || pNode->m_kPoint.y != kNode.m_kPoint.y ||
                     pNode->m_kPoint.z != kNode.m_kPoint.z) {
                     kNode.m_kParentPoint = pNode->m_kPoint;
-                    kNode.SetSteps(pNode->m_iSteps + 1);
-                    kNode.m_iDistance = GetDistanceAlongAxes(kNode.m_kPoint, m_kGoalNode.m_kPoint.x,
-                                                             m_kGoalNode.m_kPoint.y, m_kGoalNode.m_kPoint.z);
+                    kNode.m_iSteps = pNode->m_iSteps + 1;
+                    kNode.m_iDistance = GetDistance(kNode.m_kPoint.x, kNode.m_kPoint.y, kNode.m_kPoint.z,
+                                                    m_kGoalNode.m_kPoint.x, m_kGoalNode.m_kPoint.y, m_kGoalNode.m_kPoint.z);
                     kNode.m_iCost = kNode.m_iSteps + kNode.m_iDistance;
                     pNode->GetChildren()->push_back(kNode);
                 }

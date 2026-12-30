@@ -5,6 +5,7 @@
 #include <game/actor.h>
 #include <game/alchemy.h>
 #include <game/audio_controller.h>
+#include <game/creature.h>
 #include <game/data_handler.h>
 #include <game/magic_effect.h>
 #include <game/mobile.h>

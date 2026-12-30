@@ -4042,3 +4042,22 @@ of `NPCInstance` and `CreatureInstance`).
   one that shifts an `int` gives `sar` (`ReportError`, 0x00476e20).
 - **One smart pointer whose destructor is called and others written out in the same function**: the called
   one sits in a small helper that returns the plain pointer.
+
+## Lessons from round 250 (path search and MobileActor)
+
+- **`cmp al,bl` (a register that holds 0) after each of several virtual calls**: an inline helper with a
+  named `bool` for every call and an early return after each one. The same tests written with `&&` give
+  `test al,al`. Such a helper also moves the `else` block to the end of the function
+  (`MobileActor::SetupCollision`, 0x0052b9d0).
+- **Two registers swapped in the whole function, or in one line far from the cause**, can come from any
+  place that uses the constant 0. In the same function `IsNode(p) ? p : 0` written in the argument, without
+  the null check of `AsNode()` in front of it, gave `this` and the last loads their registers.
+- **`GetCurrent() * 0.1f` or `f = GetCurrent(); f *= 0.1f;`**: with the second, the next load comes before
+  the `fmul` (`UI_Merchant::AcceptsBarterOffer`, 0x0052ad30).
+- **`fcomp st(1)` with `fstp st(0)` in both exits**: the value is scaled inside each arm of the `if` before.
+  VC6 merges the equal ends of the arms, and the comparison starts a new block (same function).
+- **The order of the terms in an inlined distance** depends on how the helper takes its points. A member
+  function with six `int` coordinates matched where one with two references did not
+  (`AIPath::FindClosestNode`, 0x00545c40).
+- **The same pointer field loaded once per component** (`GetReference()->m_kPosition.x`, then `.y`) is a
+  getter used for each component; the plain member is loaded once (`MobileActor::PhysicsC`, 0x00523da0).

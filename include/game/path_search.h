@@ -3,6 +3,7 @@
 #ifndef GAME_PATH_SEARCH_H
 #define GAME_PATH_SEARCH_H
 
+#include <stdlib.h>
 #include <list>
 #include <mw/common.h>
 #include <ni/NiPoint3.h>
@@ -36,6 +37,7 @@ struct PathGridPoint {
 struct WorldPoint : public NiPoint3 {
     WorldPoint() {}
     WorldPoint(const WorldPoint& kOther) { x = kOther.x; y = kOther.y; z = kOther.z; }
+    bool operator==(const WorldPoint& kOther) const { return x == kOther.x && y == kOther.y && z == kOther.z; }
     WorldPoint& operator=(const NiPoint3& kOther) {
         x = kOther.x;
         y = kOther.y;
@@ -102,7 +104,13 @@ public:
     void SetBounds(Cell* pCell);                                             // 0x00544c70
     // Fills m_kPoints; whether there is a way.
     bool FindPath(int iFromX, int iFromY, int iFromZ, int iToX, int iToY, int iToZ);   // 0x00545100
-    bool FindClosestNode(const PathSearchNode* pPoint, PathSearchNode* pNode);   // 0x00545c40: working name
+    // Puts the point of the grid closest to pPoint that can be seen from there, within
+    // 1024 units, in pNode; whether there is one. Working name.
+    bool FindClosestNode(const PathSearchNode* pPoint, PathSearchNode* pNode);   // 0x00545c40
+    // Along the axes of the grid, not as the crow flies. Working name.
+    int GetDistance(int iFromX, int iFromY, int iFromZ, int iToX, int iToY, int iToZ) {
+        return abs(iFromX - iToX) + abs(iFromY - iToY) + abs(iFromZ - iToZ);
+    }
     void ToGridPoint(float fX, float fY, float fZ, PathGridPoint* pPoint);   // 0x00544e80
     void ToGridPoint(WorldPoint kPoint, PathGridPoint* pPoint);              // 0x00544e80 (the same function)
     WorldPoint ToWorld(const PathGridPoint* pPoint);                         // 0x00544eb0

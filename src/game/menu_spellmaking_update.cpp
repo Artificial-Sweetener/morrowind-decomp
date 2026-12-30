@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <game/magic_effect.h>
+#include <game/merchant.h>
 #include <game/mobile.h>
 #include <game/string_buffer.h>
 #include <game/ui.h>
@@ -20,11 +21,6 @@ extern UI_ID g_idMenuSpellmaking_SpellPointCost;    // 0x007d6944
 extern bool g_bSpellmakingService;                  // 0x007d69fc
 extern int g_aiEffectRangeNameSettings[];           // 0x007947c8
 extern char g_szFormatInt775D8C[];                  // 0x00775d8c: "%d"
-
-class UI_Merchant {
-public:
-    int GetBuyPrice(int iValue, int iUnknown);      // 0x0052aa50: working name
-};
 
 MobileActor* UI_GetServiceActor();                  // 0x005bfea0
 void UI_UpdateSpellmakingChance(int iA, int iB, int iC);   // 0x006224e0

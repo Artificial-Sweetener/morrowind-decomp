@@ -6,6 +6,7 @@
 #include <game/data_handler.h>
 #include <game/item_data.h>
 #include <game/light.h>
+#include <game/merchant.h>
 #include <game/mobile.h>
 #include <game/object.h>
 #include <game/object_type.h>
@@ -16,15 +17,6 @@
 extern int g_iUnknown7D2878;         // 0x007d2878: what the goods are worth, below 0 when the player pays
 extern int g_iBarterPrice;           // 0x007d287c: what the player offers, with the same sign
 MobileActor* UI_GetServiceActor();   // 0x005bfea0
-
-// The merchant's side of a trade; a method of MobileActor. Declared here because
-// another declaration in mobile.h changes the code of SpellEffectOpen.
-class UI_Merchant {
-public:
-    // Whether the merchant takes an offer that is iPercent short of the price:
-    // the roll must not exceed a limit set by both sides' skills. Working name.
-    bool AcceptsBarterOffer(int iRoll, int iPercent, bool bBuying);   // 0x0052ad30
-};
 
 // Whether the merchant takes the offer. An accepted haggle exercises Mercantile.
 bool BarterOffer() {   // 0x005a66c0

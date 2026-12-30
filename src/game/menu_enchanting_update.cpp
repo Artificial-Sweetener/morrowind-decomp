@@ -4,6 +4,7 @@
 #include <game/inventory_data.h>
 #include <game/magic.h>
 #include <game/magic_effect.h>
+#include <game/merchant.h>
 #include <game/mobile.h>
 #include <game/skill.h>
 #include <game/string_buffer.h>
@@ -24,11 +25,6 @@ extern bool g_bEnchantingService;
 extern int g_iUnknown7D35F4; // 0x007d35f4: merchant's price
 extern int g_aiEffectRangeNameSettings[];
 extern char g_szFormatInt775D8C[]; // "%d"
-
-class UI_Merchant {
-public:
-    int GetBuyPrice(int iValue, int iUnknown); // 0x0052aa50: working name
-};
 
 void UI_UpdateEnchantmentCost(int iCost);
 

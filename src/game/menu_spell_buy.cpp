@@ -1,6 +1,7 @@
 // Buying a spell from the spell service list. Function names are working names.
 #include <game/data_handler.h>
 #include <game/magic.h>
+#include <game/merchant.h>
 #include <game/mobile.h>
 #include <game/npc.h>
 #include <game/skill.h>
@@ -10,11 +11,6 @@
 extern UI_ID g_idMenuServiceSpells_Actor;           // 0x007d6194
 extern UI_ID g_idMenuServiceSpells_Spell;           // 0x007d61c0
 extern UI_ID g_idMenuServiceSpells;                 // 0x007d6208
-
-class UI_Merchant {
-public:
-    int GetBuyPrice(int iValue, int iBuying);        // 0x0052aa50: working name
-};
 
 class UI_SoundPlayer {
 public:

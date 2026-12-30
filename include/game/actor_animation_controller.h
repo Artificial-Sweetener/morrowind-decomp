@@ -123,6 +123,7 @@ public:
     // The body's rotation, with the look pitch unless swimming, flying or
     // without collision. Working name.
     NiMatrix3* GetPlayerRotation(NiMatrix3* pResult);   // 0x00543a40
+    virtual void GetMovementDelta(NiPoint3* pResult);   // 0x18 (override): 0x00543aa0
     // Overrides of the controller's virtuals. Working names.
     void ProcessPlayerActions(float fDeltaTime); // 0x005439c0
     void UpdatePlayerSounds();                   // 0x00542e20
