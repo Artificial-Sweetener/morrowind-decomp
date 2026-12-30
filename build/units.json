@@ -128987,6 +128987,16 @@
       ]
     },
     {
+      "source": "src/game/path_grid_display.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f4560",
+          "name": "?Show@PathGrid@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/player_camera_mode.cpp",
       "module": "game",
       "functions": [
