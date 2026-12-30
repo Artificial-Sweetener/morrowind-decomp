@@ -104,6 +104,7 @@ public:
     virtual ~AIPackageWander();                                 // 0x00533340
     AIPackageWander();                                          // 0x00533270
     virtual void Update();                                      // 0x04: 0x005340f0
+    virtual bool WalkToTarget();                                // 0x08: 0x005333b0
     virtual void Finalize();                                    // 0x10: 0x00534080
     void SetIdleChance(unsigned char ucIdle, signed char cChance);   // 0x00533bb0: working name
     // Working names for the next three.

@@ -3495,3 +3495,6 @@ kept `edx` (`ShareFriends`, 0x005648e0).
   call, as in the original.
 - **Reading a point's fields into itself** (`k = NiPoint3(k.x - m.x, ...)`) stores each result
   before the next load. With both operands in points of their own, the loads are grouped.
+- **Scratch registers that are one step off from an argument on** (`mov ecx,[esi+14h]; push ecx`
+  where the original uses eax, and every scratch register after it moved too): read the member
+  into a local first and pass the local (`AIPackageWander::WalkToTarget`).

@@ -119023,6 +119023,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x005333b0",
+          "name": "?WalkToTarget@AIPackageWander@@UAE_NXZ"
+        },
+        {
           "address": "0x00534740",
           "name": "?WalkToTarget@AIPackageTravel@@UAE_NXZ"
         },
