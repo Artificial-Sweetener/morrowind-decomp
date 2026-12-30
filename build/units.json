@@ -126797,6 +126797,14 @@
         {
           "address": "0x005ac520",
           "name": "?UI_ScaleBookMenu@@YAXH@Z"
+        },
+        {
+          "address": "0x005ac2a0",
+          "name": "?UI_ShowBookMenu@@YAXPBD@Z"
+        },
+        {
+          "address": "0x005ac5c0",
+          "name": "?UI_BookMenuButtonState@@YA_NPAVElement@@GHH0@Z"
         }
       ]
     },
