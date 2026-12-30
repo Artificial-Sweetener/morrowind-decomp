@@ -286,7 +286,9 @@ public:
     int m_iClipMaxX;                                // +0x12C
     int m_iClipMinY;                                // +0x130
     int m_iClipMaxY;                                // +0x134
-    char m_pad138[0x14C - 0x138];
+    char m_pad138[0x144 - 0x138];
+    float m_fImageScaleX;                           // +0x144: MWSE imageScaleX
+    float m_fImageScaleY;                           // +0x148
     float m_fRed;                                   // +0x14C: colour, 0-1
     float m_fGreen;                                 // +0x150
     float m_fBlue;                                  // +0x154
