@@ -125047,8 +125047,16 @@
           "name": "??1PeriodicTimer@@QAE@XZ"
         },
         {
+          "address": "0x0053a200",
+          "name": "??0PeriodicTimers@@QAE@XZ"
+        },
+        {
           "address": "0x0053a370",
           "name": "??1PeriodicTimers@@QAE@XZ"
+        },
+        {
+          "address": "0x0053a460",
+          "name": "?Advance@PeriodicTimers@@QAE_NABUPeriodicTimer@@@Z"
         },
         {
           "address": "0x0053a4c0",
