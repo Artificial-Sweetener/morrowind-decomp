@@ -118547,6 +118547,20 @@
       ]
     },
     {
+      "source": "src/game/actor_clone_id.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00494c70",
+          "name": "?CopyFromBaseActor@Actor@@QAEXPAV1@_N@Z"
+        },
+        {
+          "address": "0x00494db0",
+          "name": "?SetCloneID@Actor@@QAEXPAV1@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/actor_instance.cpp",
       "module": "game",
       "functions": [
