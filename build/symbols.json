@@ -2743,6 +2743,7 @@
     "?g_idMenuMagicSelect_spell@@3FA": "0x007d44f8",
     "?UI_ExpireNotifications@@YAXHH@Z": "0x005f9390",
     "?UI_SelectInventoryTile@@YAXPAVInventoryTile@@HPAVElement@@@Z": "0x005cbae0",
+    "?UI_OnCharacterImageClick@@YA_NPAVElement@@HHH0@Z": "0x005cb740",
     "?UI_AlchemyPlaceItem@@YAXHHHPAVElement@@@Z": "0x0059ac20",
     "?FUN_0060bcb0@@YAXXZ": "0x0060bcb0",
     "?FUN_005aaa20@@YAXXZ": "0x005aaa20",
@@ -3870,7 +3871,6 @@
     "?TransformPoints@@YAXABVNiMatrix3@@ABVNiPoint3@@IPBV2@PAV2@@Z": "0x006e8760",
     "?FromEulerAnglesXYZ@NiMatrix3@@QAEXMMM@Z": "0x006e8d60",
     "?g_fPlayerEyeHeight@@3MA": "0x007d1558",
-    "?UI_MagicMenuItemClick@@YA_NPAVElement@@HHH0@Z": "0x005e2060",
     "?UI_MagicMenuSpellClick@@YA_NPAVElement@@HHH0@Z": "0x005e1910",
     "?g_akPlayerPositions@@3PAVNiPoint3@@A": "0x007cf3f0",
     "?g_uiPlayerPositionCount@@3IA": "0x007cf638",
@@ -3923,6 +3923,7 @@
     "?g_idMagicMenu_Icons@@3FA": "0x007d433c",
     "?UI_UpdateSpellmakingChance@@YAXHHH@Z": "0x006224e0",
     "?SetSpineAngle@AnimationData@@QAEXM@Z": "0x0046fd70",
+    "?UI_HighlightMagicEntry@@YAXPAVElement@@HF@Z": "0x005e1ab0",
     "?UI_ShowMagicEffectHelp@@YA_NPAVElement@@HHH0@Z": "0x005e4fc0"
   }
 }

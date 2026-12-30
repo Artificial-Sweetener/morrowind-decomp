@@ -129047,6 +129047,16 @@
       ]
     },
     {
+      "source": "src/game/menu_magic_item_click.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e2060",
+          "name": "?UI_MagicMenuItemClick@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_magic_item_charge.cpp",
       "module": "game",
       "functions": [
