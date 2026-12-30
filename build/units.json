@@ -129859,6 +129859,16 @@
           "name": "?SetLeveledBaseReference@Reference@@QAEXPAV1@_N@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_multi_leave.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f6b40",
+          "name": "?UI_MultiMenuLeaveMenuMode@@YA_NPAVElement@@@Z"
+        }
+      ]
     }
   ]
 }
