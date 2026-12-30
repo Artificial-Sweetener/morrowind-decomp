@@ -46,7 +46,7 @@ static inline bool JamDoor(CollisionResolver* pResolver, Reference* pDoor, Mobil
     } else {
         return true;
     }
-    if (pDoor->GetAttachedAnimationData()) pDoor->GetAttachedAnimationData()->UpdateTextKeys(0);
+    if (pDoor->GetAttachedAnimationData()) pDoor->GetAttachedAnimationData()->UpdatePose(false);
     else pDoor->m_spSceneNode->Update(0.0f, false, true);
     g_pDataHandler->RemoveSound(0, pDoor);
     return true;

@@ -4000,3 +4000,24 @@ of `NPCInstance` and `CreatureInstance`).
 - **A frame that is too big, with an argument loaded again**: check the last member of a structure
   passed by value. The notice timers (0x005f55f0, 0x005f56d0) had it set to a made-up value; with the
   real `FrameCall`, whose last member the callers leave unset, they match.
+
+## Lessons from round 248 (AnimationData and the mirrored body parts)
+
+- **`fld [field]; fmul st,st(1)` ... `fstp st(0)` where yours multiplies by the member in memory**: the
+  field was read through an inline getter, which keeps it on the FPU stack and swaps the operands
+  (`AnimationData::UpdatePose`, 0x0046e970).
+- **The switch variable instead of the constant, inside its own case** (`Copy(iBodyPart)` in
+  `case ANIM_PART_LOWER_BODY:`), keeps a float that was just stored on the FPU stack
+  (`AnimationData::StartCurrentGroup`, 0x00470df0).
+- **Comparing a `signed char` with -1 or its unsigned copy with 0xFF** decides whether the value stays
+  in a register.
+- **A copy loop that takes its addresses from the source** (`lea eax,[src+0Ch]`, `sub dst,src`) walks two
+  pointers: `i++, pFrom++, pNew++`. With `pNew[i]` and `pFrom[i]` VC6 takes them from the target
+  (`AnimationData::MakeInPlace`, 0x0046bd50).
+- **`rep stos` of a table after `[p] = vtable` with no change of the exception state** is a class with its
+  own constructor. A base class with a destructor adds a state for the time after it.
+- **The same steps with a different call pattern in two functions** (`MirroredNode`'s constructor and
+  `CreateClone`) come from helpers nested one level deeper in one of them. Try each place both ways,
+  written out and as a helper, before changing the helper itself.
+- **A getter for a pointer that is read again and again** (`GetParent()`) gives the operators in the same
+  expression a smaller share of the budget: they become calls (`MirroredNode::UpdateWorldData`, 0x004762e0).

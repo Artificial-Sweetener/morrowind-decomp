@@ -46,7 +46,7 @@ void PlayerAnimationController::UpdatePlayerSounds() {
     MobilePlayer* pPlayer = (MobilePlayer*)m_pMobileActor;
     Reference* pReference = m_bIs3rdPerson ? pPlayer->m_pFirstPersonReference : pPlayer->m_pReference;
     AnimationData* pData = pReference->GetAttachedAnimationData();
-    if (pData) pData->UpdateTextKeys(0);
+    if (pData) pData->UpdatePose(false);
 }
 
 void PlayerAnimationController::SetPlayerModelNode(NiNode* pNode) {

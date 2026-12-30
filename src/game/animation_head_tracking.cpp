@@ -107,11 +107,11 @@ void AnimationData::HeadTracking(Reference* pReference, Reference* pTarget) {   
 
     if (fAhead > 0.0f) return;   // behind the actor
     if (fabs(fSide) > 0.7f && fabs(kEyes.z) > 0.9f) return;
-    if (fabs(fSide) <= 0.6f) m_fHeadLookTargetAngleX = -fSide;
-    else if (fSide > 0.0f) m_fHeadLookTargetAngleX = -0.6f;
-    else m_fHeadLookTargetAngleX = 0.6f;
-    if (fabs(kEyes.z) <= 0.8f) m_fHeadLookTargetAngleZ = -kEyes.z;
-    else if (kEyes.z > 0.0f) m_fHeadLookTargetAngleZ = -0.8f;
-    else m_fHeadLookTargetAngleZ = 0.8f;
+    if (fabs(fSide) <= 0.6f) m_kHeadLookTargetAngle.x = -fSide;
+    else if (fSide > 0.0f) m_kHeadLookTargetAngle.x = -0.6f;
+    else m_kHeadLookTargetAngle.x = 0.6f;
+    if (fabs(kEyes.z) <= 0.8f) m_kHeadLookTargetAngle.y = -kEyes.z;
+    else if (kEyes.z > 0.0f) m_kHeadLookTargetAngle.y = -0.8f;
+    else m_kHeadLookTargetAngle.y = 0.8f;
     m_fHeadLookClosestDistance = fDistance;
 }

@@ -30,7 +30,7 @@ void DataHandler::SetupReferenceInCell(Reference* pReference) {
         }
     }
     if (pReference->GetAttachedAnimationData()) {
-        pReference->GetAttachedAnimationData()->UpdateTextKeys(1);
+        pReference->GetAttachedAnimationData()->UpdatePose(true);
     } else {
         pReference->m_spSceneNode->Update(0.0f, false, true);
     }

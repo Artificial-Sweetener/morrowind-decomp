@@ -1,6 +1,7 @@
 // The Update functions of the ash storm, the blight storm and the blizzard.
 #include <math.h>
 #include <game/mobile.h>
+#include <game/ni_point2.h>
 #include <game/node_cast.h>
 #include <game/node_children.h>
 #include <game/quaternion.h>
@@ -10,26 +11,6 @@
 #include <ni/NiClasses.h>
 #include <ni/NiMaterialProperty.h>
 #include <ni/NiNode.h>
-
-// NetImmerse's NiPoint2 (only what the storms need).
-struct NiPoint2 {
-    NiPoint2() {}
-    NiPoint2(const NiPoint2& kPoint);   // 0x006f19c0
-    void Unitize() {
-        float fLength = (float)sqrt(x * x + y * y);
-        if (fLength > 1e-06f) {
-            float fInverse = 1.0f / fLength;
-            x *= fInverse;
-            y *= fInverse;
-        } else {
-            x = 0.0f;
-            y = 0.0f;
-        }
-    }
-    float x;
-    float y;
-};
-extern const NiPoint2 g_kUnitY2;        // 0x007ded94: (0, 1)
 
 // NiObject's first virtual functions; NiObject itself is still a stub.
 struct StormObject : public NiRefObject {
@@ -129,7 +110,7 @@ static inline NiPoint3 GetWindVelocity(const NiPoint2& kDirection, float fSpeed)
 // Turns the storm and the clouds away from the origin, and the wind with them.
 #define BLOW_FROM_ORIGIN(iWeather, spStorm)                                                     \
     NiPoint3 kVelocity = GetWindVelocity(kDirection, fWind);                                    \
-    float fAngle = (float)acos(g_kUnitY2.x * kDirection.x + g_kUnitY2.y * kDirection.y);        \
+    float fAngle = (float)acos(NiPoint2::UNIT_Y.x * kDirection.x + NiPoint2::UNIT_Y.y * kDirection.y);        \
     if (!(kDirection.x < 0.0f)) fAngle *= -1.0f;                                                \
     TURN_NODE((NiNode*)m_pController->spStorm, fAngle)                                          \
     if (m_pController->m_pCurrentWeather->m_iIndex == iWeather) {                               \

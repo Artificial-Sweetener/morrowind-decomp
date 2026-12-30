@@ -106,15 +106,15 @@ public:
     enum Action { ACTION_KEEP = 0, ACTION_INCREMENT = 3 };
     enum DrawMode { DRAW_COUNTER_CLOCKWISE_OR_BOTH, DRAW_COUNTER_CLOCKWISE, DRAW_CLOCKWISE, DRAW_BOTH };
 
-    StencilProperty() {
-        m_bEnabled = false;
+    StencilProperty() {                                    // 0x004768e0 out of line
+        SetEnabled(false);
         m_eTestFunction = TEST_GREATER;
         m_uiReference = 0;
         m_uiMask = 0xFFFFFFFF;
         m_eFailAction = ACTION_KEEP;
         m_eZFailAction = ACTION_KEEP;
         m_ePassAction = ACTION_INCREMENT;
-        m_eDrawMode = DRAW_COUNTER_CLOCKWISE_OR_BOTH;
+        SetDrawMode(DRAW_COUNTER_CLOCKWISE_OR_BOTH);
     }
     void SetEnabled(bool b) { m_bEnabled = b; }
     void SetDrawMode(DrawMode eMode) { m_eDrawMode = eMode; }

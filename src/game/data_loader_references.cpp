@@ -81,7 +81,7 @@ void ReferenceLoader::InitializeReferences(ReferenceList* pList, Cell* pCell, bo
                         g_pWorldController->m_pMobManager->AddMob(pReference);
                         AnimationData* pAnimation = pReference->GetAttachedAnimationData();
                         if (pAnimation) {
-                            pAnimation->UpdateTextKeys(0);
+                            pAnimation->UpdatePose(false);
                             if (pActor->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DEAD) {
                                 // The last frame of the death.
                                 pAnimation->m_fMovementSpeed = 1.0f;

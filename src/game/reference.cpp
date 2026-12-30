@@ -764,7 +764,7 @@ void Reference::UpdateEquippedModel() {
         } else if (pMobile->m_pTorchSlot) {
             ((CreatureInstance*)pBase)->AttachLight(this);
             if (pMobile->GetReference()->GetAttachedLightData()) {
-                pMobile->GetReference()->GetAttachedAnimationData()->UpdateTextKeys(0);
+                pMobile->GetReference()->GetAttachedAnimationData()->UpdatePose(false);
                 g_pDataHandler->SetDynamicLightingForReference(pMobile->GetReference());
             }
         }
@@ -778,7 +778,7 @@ void Reference::UpdateEquippedModel() {
             } else if (pMobile->m_pTorchSlot) {
                 ((BodyPartManager*)pBodyParts->m_pData)->ShowLight(pMobile->m_pTorchSlot->m_pObject);
                 if (pMobile->GetReference()->GetAttachedLightData()) {
-                    pMobile->GetReference()->GetAttachedAnimationData()->UpdateTextKeys(0);
+                    pMobile->GetReference()->GetAttachedAnimationData()->UpdatePose(false);
                     g_pDataHandler->SetDynamicLightingForReference(pMobile->GetReference());
                 }
             }

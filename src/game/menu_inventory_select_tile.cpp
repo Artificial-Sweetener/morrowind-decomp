@@ -175,8 +175,8 @@ void UI_UnequipInventoryTile(InventoryTile* pTile, int iCount, Element* pElement
                 GetFirstPersonReference(PLAYER)->GetSceneNode()->Update(0.0f, false, true);
                 ClearBodyPartsChanged(PLAYER);
             } else {
-                GetReference(PLAYER)->GetAttachedAnimationData()->UpdateTextKeys(0);
-                GetFirstPersonReference(PLAYER)->GetAttachedAnimationData()->UpdateTextKeys(0);
+                GetReference(PLAYER)->GetAttachedAnimationData()->UpdatePose(false);
+                GetFirstPersonReference(PLAYER)->GetAttachedAnimationData()->UpdatePose(false);
             }
             if (pTile->m_iCount > 1) pTile = g_pWorldController->m_pInventoryData->SplitTile(&pRest, iCount);
             if (pRest != pTile && pRest) {

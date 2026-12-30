@@ -1609,14 +1609,14 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         if (pEquipped && pMobile) {
             pMobile->GetReference()->UpdateBipedParts();
             if (pMobile->GetReference()->GetAttachedAnimationData()) {
-                pMobile->GetReference()->GetAttachedAnimationData()->UpdateTextKeys(0);
+                pMobile->GetReference()->GetAttachedAnimationData()->UpdatePose(false);
             }
         }
         if (pActor != g_pWorldController->GetMobilePlayer()->GetNPCInstance()) break;
         if (pEquipped) {
             g_pWorldController->GetMobilePlayer()->GetFirstPersonReference()->UpdateBipedParts();
             if (g_pWorldController->GetMobilePlayer()->GetFirstPersonReference()->GetAttachedAnimationData()) {
-                g_pWorldController->GetMobilePlayer()->GetFirstPersonReference()->GetAttachedAnimationData()->UpdateTextKeys(0);
+                g_pWorldController->GetMobilePlayer()->GetFirstPersonReference()->GetAttachedAnimationData()->UpdatePose(false);
             }
         }
         if (UI_FindMenu(g_idMenuDialog)) {
