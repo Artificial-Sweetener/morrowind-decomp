@@ -143,6 +143,16 @@
       ]
     },
     {
+      "source": "src/game/actor_unequip_item.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00496710",
+          "name": "?UnequipItem@Actor@@QAEPAUEquipmentStack@@PAVBaseObject@@_NPAVMobileActor@@1PAVItemData@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/actor_animation_controller.cpp",
       "module": "game",
       "functions": [
