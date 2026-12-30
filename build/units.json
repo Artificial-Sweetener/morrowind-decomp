@@ -120415,6 +120415,16 @@
       ]
     },
     {
+      "source": "src/game/creature_instance_load.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049d6e0",
+          "name": "?LoadObjectSpecific@CreatureInstance@@UAE_NPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/process_manager_sneak.cpp",
       "module": "game",
       "functions": [
