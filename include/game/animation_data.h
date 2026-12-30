@@ -7,6 +7,7 @@
 #include <mw/common.h>
 #include <game/anim_group.h>
 #include <game/animation_group.h>
+#include <game/ni_point2.h>
 #include <ni/NiPoint3.h>
 #include <ni/NiNode.h>
 
@@ -22,14 +23,20 @@ enum { ANIM_LAYER_SPECIAL, ANIM_LAYER_FEMALE_BASE, ANIM_LAYER_MALE_BASE, ANIM_LA
 
 // How to start a group that is not an attack: after the one that is playing, at
 // once, or at once from the start of its loop. Weapons and spells have other
-// values, two of them for taking one out and putting it away. The last one
-// leaves alone what is playing.
+// values: for taking one out and putting it away, and for each way of attacking
+// or casting. The last one leaves alone what is playing.
 enum {
     ANIM_START_QUEUED = 0,
     ANIM_START_AT_ONCE = 1,
     ANIM_START_AT_ONCE_LOOP = 2,
     ANIM_START_EQUIP = 3,
     ANIM_START_UNEQUIP = 4,
+    ANIM_START_SLASH = 5,
+    ANIM_START_CHOP = 6,
+    ANIM_START_THRUST = 7,
+    ANIM_START_SPELL_SELF = 9,
+    ANIM_START_SPELL_TOUCH = 10,
+    ANIM_START_SPELL_TARGET = 11,
     ANIM_START_KEEP = 8
 };
 
@@ -41,6 +48,27 @@ enum {
     ANIM_ACTION_STOP = 1,
     ANIM_ACTION_LOOP_START = 2,
     ANIM_ACTION_LOOP_STOP = 3
+};
+
+// The actions that a part of an attack starts with.
+enum {
+    ANIM_ACTION_UNEQUIP_START = 3,         // weapons, lockpicks and spells
+    ANIM_ACTION_SHOOT_START = 6,
+    ANIM_ACTION_PICK_PROBE_START = 6,
+    ANIM_ACTION_SPELL_SELF_START = 6,
+    ANIM_ACTION_SPELL_TOUCH_START = 9,
+    ANIM_ACTION_SPELL_TARGET_START = 12,
+    ANIM_ACTION_SLASH_START = 6,
+    ANIM_ACTION_CHOP_START = 17,
+    ANIM_ACTION_THRUST_START = 28
+};
+
+// The actions of drawing a bow, a crossbow or a throwing weapon and letting go.
+enum {
+    ANIM_ACTION_SHOOT_ATTACH = 7,
+    ANIM_ACTION_SHOOT_MIN_ATTACK = 8,
+    ANIM_ACTION_SHOOT_RELEASE = 11,
+    ANIM_ACTION_SHOOT_FOLLOW_START = 12
 };
 
 // The actions that end a part of an attack: the group stops there.
@@ -120,7 +148,9 @@ public:
     // the model at that time, with the left arm fLeftArmOffset seconds ahead.
     // bUpdateAll brings the whole model up to date, not just its controllers.
     void Update(class Reference* pReference, float fDeltaTime, float fTiming, float fLeftArmOffset, bool bUpdateAll);   // 0x0046c860
-    void UpdateTextKeys(int iUnknown);       // 0x0046e970: working name
+    // Brings the model up to date after the frame's Update, with the spine turned to
+    // where a bow aims and the head to whom it looks at. Working name.
+    void UpdatePose(bool bUpdateControllers);   // 0x0046e970
     void UpdateGroupSound(Reference* pReference, bool bPlaySounds, int iBodyPart);   // 0x0046f4e0: working name
     // Turns the head of pReference, whose animation this is, to pTarget (MWSE).
     void HeadTracking(Reference* pReference, Reference* pTarget);   // 0x0046f910
@@ -155,10 +185,9 @@ public:
     NiNode* m_pSpine2Node;                   // +0x018
     float m_fSpineAngle;                     // +0x01C
     NiNode* m_pHeadNode;                     // +0x020
-    float m_fHeadLookTargetAngleX;           // +0x024
-    float m_fHeadLookTargetAngleZ;           // +0x028
-    float m_fHeadLookAngleX;                 // +0x02C
-    float m_fHeadLookAngleZ;                 // +0x030
+    // Around the X and the Z axis, in radians.
+    NiPoint2 m_kHeadLookTargetAngle;         // +0x024
+    NiPoint2 m_kHeadLookAngle;               // +0x02C
     float m_fHeadLookClosestDistance;        // +0x034
     signed char m_acCurrentAnimGroup[3];     // +0x038: by ANIM_PART_*; -1 for none
     int m_aiCurrentActionIndices[3];         // +0x03C

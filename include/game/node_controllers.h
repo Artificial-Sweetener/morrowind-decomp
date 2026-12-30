@@ -90,6 +90,7 @@ struct AnimationKey {
 
     AnimationKey() {}
     ~AnimationKey() {}
+    float GetTime() const { return m_fTime; }
     void SetTime(float fTime) { m_fTime = fTime; }
 
     float m_fTime;                     // +0x00
@@ -147,6 +148,8 @@ public:
 };
 MW_ASSERT_SIZE(AlphaController, 0x3C);
 
+struct PositionKey;
+
 // The movement of a node (NiKeyframeData). It takes over the arrays, as
 // FloatData does.
 class KeyframeData : public NiRefObject {
@@ -159,7 +162,7 @@ public:
     RotationKey* m_pRotationKeys;      // +0x0C
     AnimationKey::KeyType m_eRotationKeyType;   // +0x10
     unsigned int m_uiPositionKeys;     // +0x14
-    AnimationKey* m_pPositionKeys;     // +0x18
+    PositionKey* m_pPositionKeys;      // +0x18: position_keys.h
     AnimationKey::KeyType m_ePositionKeyType;   // +0x1C
     unsigned int m_uiScaleKeys;        // +0x20
     FloatKey* m_pScaleKeys;            // +0x24
@@ -171,6 +174,16 @@ MW_ASSERT_SIZE(KeyframeData, 0x2C);
 class KeyframeController : public NodeController {
 public:
     KeyframeController(KeyframeData* pData);   // 0x0070e010
+    // bNewTimes sets the first and the last time from the keys.
+    void SetPositionKeys(PositionKey* pKeys, unsigned int uiKeys, AnimationKey::KeyType eType, bool bNewTimes);   // 0x0070e0f0
+    void FindKeyTimes();                       // 0x0070e1b0: working name
+    void SetData(KeyframeData* pData) {
+        m_spKeys = pData;
+        m_uiLastRotationIndex = 0;
+        m_uiLastScaleIndex = 0;
+        m_uiLastPositionIndex = 0;
+        if (m_fBeginKeyTime == NI_INFINITY || -NI_INFINITY == m_fEndKeyTime) FindKeyTimes();
+    }
 
     unsigned int m_uiLastRotationIndex;   // +0x34
     unsigned int m_uiLastPositionIndex;   // +0x38

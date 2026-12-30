@@ -19,6 +19,7 @@ public:
     NiMatrix3 Inverse() const;                  // 0x006e83e0: all zero when there is none
     void Assign(const NiMatrix3& kMat);         // 0x006e93d0: working name
     NiMatrix3 operator*(const NiMatrix3& kMat) const;
+    NiMatrix3 operator*(float f) const;                 // 0x006e81b0
     NiPoint3 operator*(const NiPoint3& kPoint) const;   // 0x006e8230
     // operator* with the result passed explicitly, for callers that hand it
     // straight back.

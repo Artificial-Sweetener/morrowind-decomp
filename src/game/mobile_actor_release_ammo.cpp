@@ -40,8 +40,8 @@ void MobileActor::ReleaseNockedProjectile() {   // 0x00528200
                 m_pReference->DetachWeaponNodes(true);
                 UI_SetCurrentMagicIcon(0);
                 UI_SetMultiFillBar(1, 1, 1.0f, 0.5f, 0.5f);
-                g_pWorldController->GetMobilePlayer()->GetReference()->GetAttachedAnimationData()->UpdateTextKeys(0);
-                GetFirstPersonReference(g_pWorldController->GetMobilePlayer())->GetAttachedAnimationData()->UpdateTextKeys(0);
+                g_pWorldController->GetMobilePlayer()->GetReference()->GetAttachedAnimationData()->UpdatePose(false);
+                GetFirstPersonReference(g_pWorldController->GetMobilePlayer())->GetAttachedAnimationData()->UpdatePose(false);
                 UpdateInventoryCharacterImage(0);
                 UI_UpdateInventoryWindowTitle();
             } else {

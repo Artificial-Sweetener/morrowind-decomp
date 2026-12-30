@@ -30,7 +30,7 @@ void MobManager::AddProp(Reference* pReference, int iKeepUnmodified) {   // 0x00
         m_kCriticalSectionMobs.Leave();
         AnimationData* pAnimation = pReference->GetAttachedAnimationData();
         if (!pAnimation) pReference->m_spSceneNode->Update(0.0f, false, true);
-        else pAnimation->UpdateTextKeys(0);
+        else pAnimation->UpdatePose(false);
     } else {
         m_kCriticalSectionProps.Leave();
     }

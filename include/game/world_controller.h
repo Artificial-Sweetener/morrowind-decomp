@@ -114,6 +114,7 @@ public:
     // Lights a model in the colour of the enchantment's first effect. Working name.
     void AddEnchantmentGlow(NiNode* pNode, class Enchantment* pEnchantment);   // 0x00410b00
     float GetDeltaTime() { return m_fDeltaTime; }  // 0x0050f590 out of line
+    float GetLightFlickerSimTicks() { return m_fLightFlickerSimTicksToSimulate; }
     float GetProjectionDistance() { return m_fProjectionDistance; }
     NiNode* GetCursorNode() { return m_pNodeCursor; }
     bool GetMenuMode();                            // 0x0050f900: m_bFlagMenuMode

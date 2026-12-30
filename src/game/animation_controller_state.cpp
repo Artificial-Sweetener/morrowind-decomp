@@ -55,7 +55,7 @@ void ActorAnimationController::StopTurning() {
 }
 
 void ActorAnimationController::UpdateSounds() {   // 0x0053e160
-    m_pAnimationData->UpdateTextKeys(0);
+    m_pAnimationData->UpdatePose(false);
     if (m_pMobileActor->IsActiveInline()) m_pMobileActor->UpdateLighting();
 }
 

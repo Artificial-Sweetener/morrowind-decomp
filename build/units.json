@@ -5396,6 +5396,58 @@
       ]
     },
     {
+      "source": "src/game/animation_data_start_group.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00470df0",
+          "name": "?StartCurrentGroup@AnimationData@@QAEXHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/animation_data_aim.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0046e970",
+          "name": "?UpdatePose@AnimationData@@QAEX_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/animation_data_in_place.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0046bd50",
+          "name": "?MakeInPlace@AnimationData@@QAEXPAVKeyframeSequence@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mirrored_node.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00476010",
+          "name": "??0MirroredNode@@QAE@PAVNiNode@@@Z"
+        },
+        {
+          "address": "0x004762e0",
+          "name": "?UpdateWorldData@MirroredNode@@UAEXXZ"
+        },
+        {
+          "address": "0x00476490",
+          "name": "?CreateClone@MirroredNode@@UAEPAVNiObject@@XZ"
+        },
+        {
+          "address": "0x004766d0",
+          "name": "?AddViewerStrings@MirroredNode@@UAEXPAX@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_opcode.cpp",
       "module": "game",
       "functions": [
@@ -119552,7 +119604,7 @@
         },
         {
           "address": "0x00461340",
-          "name": "_$E36"
+          "name": "_$E38"
         },
         {
           "address": "0x00464c90",
@@ -120936,7 +120988,7 @@
         },
         {
           "address": "0x00528620",
-          "name": "_$E9"
+          "name": "_$E11"
         }
       ]
     },

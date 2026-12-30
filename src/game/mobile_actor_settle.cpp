@@ -21,7 +21,7 @@ void MobileActor::UpdateSettling() {   // 0x005239c0
             AnimationData* pAnimation = m_pReference->GetAttachedAnimationData();
             if (pNode) {
                 NODE_TRANSFORM(pNode)->m_kLocalPosition = *(NiPoint3*)&m_pReference->m_kPosition;
-                pAnimation->UpdateTextKeys(0);
+                pAnimation->UpdatePose(false);
             }
             g_pWorldController->m_pMobManager->RemoveMob(m_pReference);
             m_iSettleFrames = 0;

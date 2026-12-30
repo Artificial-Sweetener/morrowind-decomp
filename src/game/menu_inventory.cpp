@@ -411,7 +411,7 @@ bool UI_EquipInventoryTileToPlayer(InventoryTile* pTile, int iUnknown) {   // 0x
                     ((BodyPartManager*)GetFirstPersonReference(PLAYER)->GetAttachedBodyPartManager())->ShowLight(pItem);
                 }
                 if (GetReference(PLAYER)->GetAttachedLightData()) {
-                    GetReference(PLAYER)->GetAttachedAnimationData()->UpdateTextKeys(0);
+                    GetReference(PLAYER)->GetAttachedAnimationData()->UpdatePose(false);
                     g_pDataHandler->SetDynamicLightingForReference(GetReference(PLAYER));
                 }
                 bUpdateAnimation = true;
@@ -555,8 +555,8 @@ bool UI_EquipInventoryTileToPlayer(InventoryTile* pTile, int iUnknown) {   // 0x
                     PLAYER->UpdateOffhand();
                 }
             } else if (bUpdateAnimation) {
-                GetReference(PLAYER)->GetAttachedAnimationData()->UpdateTextKeys(0);
-                GetFirstPersonReference(PLAYER)->GetAttachedAnimationData()->UpdateTextKeys(0);
+                GetReference(PLAYER)->GetAttachedAnimationData()->UpdatePose(false);
+                GetFirstPersonReference(PLAYER)->GetAttachedAnimationData()->UpdatePose(false);
                 g_bMenuInventoryUpdateRequested = true;
             }
             UI_UpdateArmorRating();
