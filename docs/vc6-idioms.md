@@ -184,6 +184,15 @@ such a change against every user of the header at once. The `BodyPartManager`
 constructor then also needs its real accessors (`SetNode`, `SetRotation`,
 `GetLocalPosition`): each is one more site, and they bring the share down.
 
+A callee refused at one level and accepted at another also shows how the helpers
+are nested. Siblings are each judged against what is left, but a callee's own
+callees only get a share, so a removal and the `delete` after it sit in one helper
+when the original expands the first and calls the second
+(`ProcessManager::RemovePlanner`, inside `FillProcessLists`). A destructor that
+repeats another member's code under the same lock label calls that member: only
+the extra level gives `~ProcessManager` the budget it had. Check every user of
+the helper together, since each one limits its size from another side.
+
 A smart pointer that ends every path as null should lose its final release. If
 yours keeps it, look for a search loop written out in the function: moving the
 loop to a helper that returns the found link can let VC6 fold the release
@@ -2851,6 +2860,14 @@ member again further down (0x004f1670).
 - **A member that is expanded in one file and called in another** is declared in
   the header without a body and defined in the file that expands it, before its
   callers (`ActiveMagicEffect::CopyFrom`, `NodeProperties::DetachProperty`).
+- **A field read again that VC6 could have kept** was reached through another
+  expression. `pPlanner->m_pMobileActor->IsActiveInline()` followed by tests on a
+  local `pMobile` loads the actor's flags twice; through `pMobile` throughout, VC6
+  keeps them in a register, and every register after that changes
+  (`FillProcessLists`).
+- **A result that ends up in `eax` on every path** comes from a `return` in each
+  branch. One `pData` for all branches keeps it in `esi` or `edi`
+  (`PooledList::Remove`, seen where it is inlined).
 - **A function that fills a point for its caller** and takes the integers from last
   to first is `pResult->NiPoint3::NiPoint3((float)x, (float)y, (float)z); return
   pResult;`. Returning a point by value goes through a temporary

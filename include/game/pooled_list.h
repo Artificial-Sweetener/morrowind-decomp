@@ -42,14 +42,24 @@ public:
     void* RemoveTail();                                 // 0x00571bb0
     void NewNode(Node*& pNode);                         // 0x00571bf0
 
+    // Puts the data at the front of the list.
+    void AddHead(void* pData) {
+        Node* pNode;
+        NewNode(pNode);
+        pNode->m_pData = pData;
+        pNode->m_pPrev = 0;
+        pNode->m_pNext = m_pHead;
+        if (m_pHead) m_pHead->m_pPrev = pNode;
+        else m_pTail = pNode;
+        m_pHead = pNode;
+        m_iCount++;
+    }
+
     // Returns the node to the pool.
-    void* FreeNode(Node* pNode) {
-        void* pData = pNode->m_pData;
+    void RecycleNode(Node* pNode) {                     // 0x006bbea0
         pNode->m_pData = 0;
         pNode->m_pNext = m_pFree;
         m_pFree = pNode;
-        m_iCount--;
-        return pData;
     }
 
     int m_iCount;              // +0x00
@@ -76,38 +86,45 @@ inline void PooledList::FreeBlocks() {
 
 inline void* PooledList::RemoveHead() {
     Node* pHead = m_pHead;
-    m_pHead = pHead->m_pNext;
-    if (m_pHead) m_pHead->m_pPrev = 0;
+    m_pHead = m_pHead->m_pNext;
+    if (m_pHead != 0) m_pHead->m_pPrev = 0;
     else m_pTail = 0;
-    return FreeNode(pHead);
+    void* pData = pHead->m_pData;
+    RecycleNode(pHead);
+    m_iCount--;
+    return pData;
 }
 
 inline void* PooledList::RemoveTail() {
     Node* pTail = m_pTail;
-    m_pTail = pTail->m_pPrev;
-    if (m_pTail) m_pTail->m_pNext = 0;
+    m_pTail = m_pTail->m_pPrev;
+    if (m_pTail != 0) m_pTail->m_pNext = 0;
     else m_pHead = 0;
-    return FreeNode(pTail);
+    void* pData = pTail->m_pData;
+    RecycleNode(pTail);
+    m_iCount--;
+    return pData;
 }
 
 inline void* PooledList::Remove(Node*& pNode) {
-    void* pData;
     if (pNode == m_pHead) {
         pNode = pNode->m_pNext;
-        pData = RemoveHead();
+        return RemoveHead();
     } else if (pNode == m_pTail) {
         pNode = 0;
-        pData = RemoveTail();
+        return RemoveTail();
     } else {
         Node* p = pNode;
         Node* pNext = p->m_pNext;
         Node* pPrev = p->m_pPrev;
         pNode = pNext;
-        if (pPrev) pPrev->m_pNext = pNext;
-        if (pNext) pNext->m_pPrev = pPrev;
-        pData = FreeNode(p);
+        if (pPrev != 0) pPrev->m_pNext = pNext;
+        if (pNext != 0) pNext->m_pPrev = pPrev;
+        void* pData = p->m_pData;
+        RecycleNode(p);
+        m_iCount--;
+        return pData;
     }
-    return pData;
 }
 
 inline void* PooledList::GetNextData(Node*& pNode) {

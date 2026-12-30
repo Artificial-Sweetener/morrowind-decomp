@@ -3839,8 +3839,6 @@
     "?GetSunViewAngle@WeatherController@@QAEMXZ": "0x00452f30",
     "??0MagicInstanceController@@QAE@XZ": "0x00453e40",
     "??1MagicInstanceController@@QAE@XZ": "0x00454220",
-    "?FillProcessLists@ProcessManager@@QAEXM@Z": "0x00571190",
-    "?CalculateMovement@ProcessManager@@QAEXM@Z": "0x0056f250",
     "?UpdateCollisionData@CollisionGroup@@QAEXXZ": "0x006fd710",
     "?FindCollisions@CollisionGroup@@QAEXM@Z": "0x006fd740",
     "?DoNothing@ProcessManager@@QAEXXZ": "0x006e9a00",
@@ -3888,6 +3886,10 @@
     "?WalkTo@MobileActor@@QAE_NPAVNiPoint3@@@Z": "0x00547e30",
     "??0SplashController@@QAE@XZ": "0x0054b390",
     "?TurnToward@ActorAnimationController@@QAE_NPAVNiPoint3@@0_N@Z": "0x0053ed30",
+    "?RecycleNode@PooledList@@QAEXPAUNode@1@@Z": "0x006bbea0",
+    "??_GAIPlanner@@QAEPAXI@Z": "0x005714f0",
+    "?Advance@PeriodicTimers@@QAE_NABUPeriodicTimer@@@Z": "0x0053a460",
+    "?g_kPeriodicTimers@@3VPeriodicTimers@@A": "0x007cfb20",
     "?g_aiCounterEffects@@3PAY04HA": "0x00787950"
   }
 }

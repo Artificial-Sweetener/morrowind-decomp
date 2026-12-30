@@ -125135,6 +125135,26 @@
       ]
     },
     {
+      "source": "src/game/process_manager_lists.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00571190",
+          "name": "?FillProcessLists@ProcessManager@@QAEXM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/process_manager_movement.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0056f250",
+          "name": "?CalculateMovement@ProcessManager@@QAEXM@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mob_manager_setup.cpp",
       "module": "game",
       "functions": [
