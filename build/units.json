@@ -128917,6 +128917,16 @@
       ]
     },
     {
+      "source": "src/game/menu_magic_enchantments.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e3070",
+          "name": "?UI_UpdateContainerContents@@YAXH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_magic_effect_icons.cpp",
       "module": "game",
       "functions": [
