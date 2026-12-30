@@ -2044,6 +2044,24 @@ A getter for one argument (`GetActor(this)`) did the rest (`RateAttackSpells`).
 that is read at the top. Read twice (`if (i != -1 && m_apItems[i]) return m_apItems[i];`),
 it is kept like a variable although the second read leaves no code; read once and tested
 by the caller, it is a temporary (`AIPlanner::RemovePackage`, 0x00564bd0).
+## A local that is read once per pass, kept as a variable
+
+VC6 puts a local that is read only once into the expression that reads it. The
+load then takes the next free scratch register, not the one the original has.
+When the original loads such a pointer into the same register before the loop
+and at its end, bind a reference to the local and read it through that:
+
+```cpp
+ItemStack* pStack = (ItemStack*)pNode->m_pData;
+ItemStack*& rpStack = pStack;
+while (pTile->m_pItem != rpStack->m_pObject && !bWrapped) {
+    ...
+    pStack = (ItemStack*)pNode->m_pData;
+}
+```
+
+The pointer stays a variable and gets its register with the others
+(`MobilePlayer::ReadyNextWeapon`).
 
 ## A value reached through a list node's getter
 
