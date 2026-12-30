@@ -1,8 +1,12 @@
 // Asking how many of a stack to take. Function names are working names.
 #include <stdio.h>
 #include <string.h>
+#include <game/string_buffer.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
+
+class BaseObject;
+class ItemData;
 
 extern UI_ID g_idMenuQuantity_func;   // 0x007d524c
 extern UI_ID g_idMenuQuantity_is_new_inv;   // 0x007d5268
@@ -16,24 +20,16 @@ extern UI_ID g_idPartScrollBar_max;   // 0x007d7fe8
 extern UI_ID g_idPartScrollBar_jump_x;   // 0x007d7ff8
 extern UI_ID g_idPartScrollBar_current;   // 0x007d8078
 
-class ScratchBuffers {
-public:
-    char* Get();                                    // 0x004d51b0
-};
-extern ScratchBuffers g_kScratchBuffers;            // 0x007cb478
-
 Element* __cdecl CreateSkillsMenu(UI_ID id);        // 0x00595400
 void __cdecl UI_BuildQuantityMenu(Element* pMenu);  // 0x00602d70: working name
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
-void UI_QuantityMenuDestroy();                      // 0x006037c0: working name
-void UI_QuantityMenuOk();                           // 0x006039b0: working name
-void UI_QuantityMenuCancel();                       // 0x00603950: working name
+bool UI_QuantityMenuOk();                           // 0x006037c0
+bool UI_ConfirmQuantity();                          // 0x006039b0
 void __cdecl UI_RequestClearHelpMenu();             // 0x00595e20
 
-// NOT MATCHING YET (0x00603540): 1 byte short; the original loads the scroll bar maximum id
-// into ecx where ours uses eax. Tried decrement and argument forms, --iMax in the
-// call, a second local for the lowered value and a local for the property id.
-void __cdecl UI_ShowQuantityMenu(const char* pcName, int iUnused, void* pfnDone, int iMax) {   // 0x00603540
+// The item and its data are passed by the inventory select menu but not read.
+void __cdecl UI_ShowQuantityMenu(const char* pcName, BaseObject* pItem, ItemData* pItemData, int iMax,
+                                 void* pfnDone) {   // 0x00603540
     char acName[64];
     strcpy(acName, pcName);
     if (strcmp(acName, "Gold_001") == 0) acName[4] = 0;
@@ -42,9 +38,9 @@ void __cdecl UI_ShowQuantityMenu(const char* pcName, int iUnused, void* pfnDone,
         pMenu = CreateSkillsMenu(g_idMenuQuantity);
         UI_BuildQuantityMenu(pMenu);
         pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)UI_IsConsoleEvent, 0x20);
-        pMenu->SetProperty(UI_PROPERTY_ENTER, (int)UI_QuantityMenuDestroy, 0x20);
+        pMenu->SetProperty(UI_PROPERTY_ENTER, (int)UI_QuantityMenuOk, 0x20);
     }
-    char* pcBuffer = g_kScratchBuffers.Get();
+    char* pcBuffer = g_kThreadSafeStringBuffer.Get();
     Element* pMessage = pMenu->Get58(g_idMenuQuantity_message);
     Element* pAmount = pMenu->Get58(g_idMenuQuantity_amount);
     Element* pScroll = pMenu->Get58(g_idMenuQuantity_scrollbar);
@@ -54,15 +50,18 @@ void __cdecl UI_ShowQuantityMenu(const char* pcName, int iUnused, void* pfnDone,
     kOn.m_iInteger = UI_PROPERTY_TRUE;
     pMenu->SetProperty((Property)(unsigned short)g_idMenuQuantity_is_new_inv, kOn, 0x10);
     if (iMax > 10) pScroll->SetProperty((Property)(unsigned short)g_idPartScrollBar_jump_x, iMax / (iMax / 2), 1);
-    pMessage->SetText(!acName[0] ? (const char*)g_pWorldController->GetGameSettingValue(GMST_sNoName) : acName);
+    if (!acName[0]) pMessage->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sNoName));
+    else pMessage->SetText(acName);
     sprintf(pcBuffer, "%i", iMax);
     pAmount->SetText(pcBuffer);
     iMax--;
     pScroll->SetProperty((Property)(unsigned short)g_idPartScrollBar_max, iMax, 1);
     pScroll->SetProperty((Property)(unsigned short)g_idPartScrollBar_current, iMax, 1);
     pMenu->SetProperty((Property)(unsigned short)g_idMenuQuantity_func, (int)pfnDone, 0x20);
-    pMenu->Get58(g_idMenuQuantity_buttonok)->SetProperty(UI_PROPERTY_CLICK, (int)UI_QuantityMenuOk, 0x20);
-    pMenu->Get58(g_idMenuQuantity_buttoncancel)->SetProperty(UI_PROPERTY_CLICK, (int)UI_QuantityMenuCancel, 0x20);
+    Element* pOk = pMenu->Get58(g_idMenuQuantity_buttonok);
+    pOk->SetProperty(UI_PROPERTY_CLICK, (int)UI_ConfirmQuantity, 0x20);
+    Element* pCancel = pMenu->Get58(g_idMenuQuantity_buttoncancel);
+    pCancel->SetProperty(UI_PROPERTY_CLICK, (int)UI_CancelQuantityMenu, 0x20);
     pMenu->PerformLayout(1);
     pMenu->TimingUpdate();
     pMenu->PerformLayout(1);

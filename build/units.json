@@ -7826,6 +7826,16 @@
       ]
     },
     {
+      "source": "src/game/menu_quantity_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00603540",
+          "name": "?UI_ShowQuantityMenu@@YAXPBDPAVBaseObject@@PAVItemData@@HPAX@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_magic_item_selection.cpp",
       "module": "game",
       "functions": [
