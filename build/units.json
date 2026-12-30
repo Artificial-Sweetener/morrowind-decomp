@@ -128957,6 +128957,16 @@
       ]
     },
     {
+      "source": "src/game/player_camera_mode.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00542570",
+          "name": "?UpdateCameraMode@PlayerAnimationController@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_magic_enchantments.cpp",
       "module": "game",
       "functions": [

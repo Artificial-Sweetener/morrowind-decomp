@@ -3715,3 +3715,7 @@ Also there:
 - **Two loads that swap after a header elsewhere gained a name** depend on how many names come
   before the function. Drop includes the file does not need before changing any code: without
   `game/actor.h`, which other headers bring in anyway, the function is exact again.
+- **A deque iterator assigned from `begin()`** can give the right load order yet spill a flag
+  much earlier in the function. In `UpdateCameraMode` all four iterators shared one stack slot.
+  Moving the third-person hand lookup into the inline helper that calls the effect loop kept
+  `bAttacking` in `bl` and restored both the frame size and the projectile call registers.
