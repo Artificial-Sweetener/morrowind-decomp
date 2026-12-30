@@ -19,8 +19,6 @@
 #include <game/weapon.h>
 #include <game/world_controller.h>
 
-extern int g_aiWeaponSkills[6];   // 0x007a8bf4: the skills that go with weapons. Working name.
-
 // VC6 reloads the condition from its stack slot after testing the sign.
 static inline bool IsNearZero(const float& f) {
     const volatile float& fCondition = f;

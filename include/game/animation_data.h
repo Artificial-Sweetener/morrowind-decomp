@@ -21,8 +21,17 @@ enum { ANIM_PART_LOWER_BODY, ANIM_PART_UPPER_BODY, ANIM_PART_LEFT_ARM, ANIM_PART
 enum { ANIM_LAYER_SPECIAL, ANIM_LAYER_FEMALE_BASE, ANIM_LAYER_MALE_BASE, ANIM_LAYER_COUNT };
 
 // How to start a group that is not an attack: after the one that is playing, at
-// once, or at once from the start of its loop. Attacks have other values.
-enum { ANIM_START_QUEUED = 0, ANIM_START_AT_ONCE = 1, ANIM_START_AT_ONCE_LOOP = 2 };
+// once, or at once from the start of its loop. Weapons and spells have other
+// values, two of them for taking one out and putting it away. The last one
+// leaves alone what is playing.
+enum {
+    ANIM_START_QUEUED = 0,
+    ANIM_START_AT_ONCE = 1,
+    ANIM_START_AT_ONCE_LOOP = 2,
+    ANIM_START_EQUIP = 3,
+    ANIM_START_UNEQUIP = 4,
+    ANIM_START_KEEP = 8
+};
 
 // The actions of a group that is not an attack, by number.
 enum { ANIM_ACTION_LOOP_STOP = 3 };
@@ -71,8 +80,10 @@ public:
     void PoseLowerBody(unsigned char ucGroup, int iBodyPart, int iStartFlag);   // 0x00470d40
     void Update(class Reference* pReference, float fDeltaTime, float fTiming, int iUnknown1, int iUnknown2);   // 0x0046c860
     void UpdateTextKeys(int iUnknown);       // 0x0046e970: working name
+    void UpdateGroupSound(Reference* pReference, bool bPlaySounds, int iBodyPart);   // 0x0046f4e0: working name
     // Turns the head of pReference, whose animation this is, to pTarget (MWSE).
     void HeadTracking(Reference* pReference, Reference* pTarget);   // 0x0046f910
+    void SetSpineAngle(float fAngle);        // 0x0046fd70: folded setter
     bool HasAnimGroupLayer(unsigned char ucGroup);   // 0x00470a50: working name
 
     // Adds how far the root bone moved from *pPosition, unless

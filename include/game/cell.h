@@ -263,8 +263,11 @@ struct MapNote {
 };
 // A point of a path grid (MWSE PathGrid::Node). Working names.
 struct PathGridNode {
+    PathGridNode();
+    void Link(PathGridNode* pOther, bool bReverse);   // 0x004f3140: working name
     ~PathGridNode();                                  // 0x004f30c0
     void Hide();                                      // 0x004f31a0: takes its scene node away
+    void Show(NiNode* pParent, bool bShowConnections); // 0x004f32b0: working name
     void SetNodeName(int iIndex);                     // 0x004f3240: names the scene nodes, for the editor
     // Relative to the cell. Returns pResult. Working name.
     class NiPoint3* GetPosition(class NiPoint3* pResult) const;   // 0x004f3120
@@ -275,14 +278,20 @@ struct PathGridNode {
     int m_iZ;                          // +0x08
     IteratedList* m_pConnections;      // +0x0C: a pointer to a node in each
     class PathGrid* m_pPathGrid;       // +0x10
-    int m_iUnknown14;                  // +0x14
+    unsigned char m_ucConnectionCount; // +0x14: number of indices in the file
+    char m_pad15[3];
     NiNode* m_pSceneNode;              // +0x18: while the grid is shown
 };
+
+MW_ASSERT_OFFSET(PathGridNode, m_ucConnectionCount, 0x14);
+MW_ASSERT_SIZE(PathGridNode, 0x1C);
 
 class PathGrid : public BaseObject {
 public:
     PathGrid();                                       // 0x004f3b50
     virtual ~PathGrid();                              // 0x004f3c10
+    virtual bool SaveRecordSpecific(TES3File* pFile);  // 0x004f3d10
+    virtual bool LoadObjectSpecific(TES3File* pFile);  // 0x004f3f80
     void Show();                                      // 0x004f4560
     void Hide();                                      // 0x004f48d0
     void ReleaseNodes(bool bForce);                   // 0x004f44a0: working name

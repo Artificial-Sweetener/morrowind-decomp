@@ -42,7 +42,7 @@ bool UI_RaceSexSkillsClick(int iA, int iB, int iC, int iD, Element* pElement) {
 }
 
 extern int g_iUnknown7D3E18;        // 0x007d3e18
-void UI_ShowJournalQuests(int iA, int iB, int iC, int iD, int iE);
+bool UI_ShowJournalQuests(int iA, int iB, int iC, int iD, int iE);
 
 bool UI_ToggleJournalAllQuests(int iA, int iB, int iC, int iD, Element* pElement) {
     if (g_bJournalShowsQuests) {

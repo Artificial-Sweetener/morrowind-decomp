@@ -29,7 +29,7 @@ void ActorAnimationController::Reset() {
     m_spVertexColorProperty = 0;
     m_spAlphaProperty = 0;
     m_spMaterialProperty = 0;
-    m_iUnknownA0 = 0;
+    m_fHeadwind = 0.0f;
     m_ucAnimGroupMovement = 0xFF;
     m_ucAnimGroupIdle = 0xFF;
     m_ucAttackAnimGroup = 0xFF;

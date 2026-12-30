@@ -187,7 +187,7 @@ public:
     void Clear();                                    // 0x00497ad0
     void RemoveStack(ItemStack* pStack, bool bDelete);   // 0x00499040
     void AddStack(ItemStack* pStack);                // 0x00498900
-    void AddItem(MobileActor* pMobile, BaseObject* pObject, int iCount, bool bUnknown, ItemData** ppItemData);   // 0x00498530
+    int AddItem(MobileActor* pMobile, BaseObject* pObject, int iCount, bool bReplace, ItemData** ppItemData);   // 0x00498530
     // The item gets fresh item data holding the condition. Working name.
     void AddItemWithCondition(MobileActor* pMobile, int iCondition, BaseObject* pObject);   // 0x0049aae0
     void RemoveAll();                                // 0x00497b90: working name
@@ -216,12 +216,16 @@ public:
     ItemData* AddItemByReference(MobileActor* pMobile, Reference* pReference, int* piCount);   // 0x00497bc0
     // Lights the best carried light, if the actor has no light effect. Working name.
     void UpdateInternalLight(MobileActor* pMobile);  // 0x0049b670
+    void UpdateInternalLightFlicker(MobileActor* pMobile);   // 0x0049b720: working name
     ItemStack* FindBestAmmo(Weapon* pWeapon);        // 0x0049b570
     void UpdateContentFlags();                       // 0x0049b600
     Apparatus* FindBestApparatus(int iType);         // 0x0049b770
     float CalculateContainedWeight();                // 0x0049a080
     void CopyFrom(const Inventory* pFrom);           // 0x0049a000: working name
-    bool Save(TES3File* pFile, int iUnused);         // 0x004998e0: working name
+    void Save(TES3File* pFile, bool bSaveItemData);  // 0x004998e0: working name
+    // After loading: replaces the names in the stacks by the objects, and drops
+    // the items that do not exist. Working name.
+    void ResolveItems(NonDynamicData* pData, Object* pOwner);   // 0x00499bd0
     ItemStack* FindItemStack(BaseObject* pObject);   // 0x0049a6c0
     // Replaces every leveled item stack with items picked from the list.
     void ResolveLeveledLists(MobileActor* pMobile);   // 0x0049a190
@@ -252,7 +256,10 @@ class Actor : public SceneObject {
 public:
     Actor();                                                             // 0x00494b50
     virtual ~Actor();                                                    // 0x00494be0
-    void CopyFromBaseActor(Actor* pBase, int i);                             // takes on the base record's data
+    // Takes on the base record's data.
+    void CopyFromBaseActor(Actor* pBase, bool bKeepInventory);           // 0x00494c70
+    // The base's id with the clone count behind it. Working name.
+    void SetCloneID(Actor* pBase);                                       // 0x00494db0
     // Actor flag bit 3. Working name.
     bool GetCloneShared() { return (m_uiActorFlags >> 3) & 1; }
     virtual Actor* GetBaseActor();                                       // 0x14C: working name
@@ -271,8 +278,8 @@ public:
     // MWSE setAIPackage. The config pointer is passed as an int: with a pointer
     // parameter Script::executeScriptOpCode no longer matches.
     virtual void SetAIPackage(int iConfig, Reference* pReference);   // 0x17C
-    // Working name.
-    void EquipItem(BaseObject* pObject, ItemData* pItemData, EquipmentStack** ppStack, MobileActor* pMobile);   // 0x004958b0
+    // Returns the displaced object, if any.
+    BaseObject* EquipItem(BaseObject* pObject, ItemData* pItemData, EquipmentStack** ppStack, MobileActor* pMobile);   // 0x004958b0
     // Without a mobile the stacks are simply dropped.
     void UnequipAllItems(MobileActor* pMobile);                          // 0x00496680
     // Gives a placed base actor its own instance; null if it shares the base.
@@ -281,7 +288,11 @@ public:
     int AddToInventory(BaseObject* pObject, int iCount, int iUnknown);   // 0x004957f0: working name
     // While loading, an equipment entry holds its item's position in the
     // inventory; drops that position and shifts the later ones. Working name.
+    // After loading: replaces the positions in the equipment by the items and
+    // their data, and drops what cannot be worn. Working name.
+    void ResolveEquipment(NonDynamicData* pData);                        // 0x00495110
     void RemoveEquipmentIndex(int iIndex);                               // 0x00495630
+    void SaveWornList(TES3File* pFile);                                  // 0x00494fa0
     EquipmentStack* UnequipItem(BaseObject* pObject, bool bDeleteStack, MobileActor* pMobile,
                                 bool bUpdateGUI, ItemData* pItemData);   // 0x00496710
     EquipmentStack* GetEquippedItemExact(BaseObject* pObject, ItemData* pItemData);   // 0x00496d90
@@ -293,6 +304,7 @@ public:
     EquipmentStack* GetEquippedWeapon();                                 // 0x00496eb0: also probes and lockpicks
     EquipmentStack* GetEquippedAmmo();                                   // 0x00496f00
     EquipmentStack* GetEquippedLight();                                  // 0x00496f40
+    int GetBloodType();                                                  // 0x00496f80: which blood texture its wounds show; working name
     // Unequips it first, then takes one from the inventory. Working name.
     void RemoveOneItem(BaseObject* pObject);                             // 0x004965d0
 

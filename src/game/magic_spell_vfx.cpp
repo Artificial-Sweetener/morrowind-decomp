@@ -50,6 +50,14 @@ static inline unsigned int GetSerial(MagicSourceInstance* pSource) {
     return pSource->m_uiSerialNumber;
 }
 
+// Replaces a size of about zero with 1, and says so.
+static inline void CheckScale(float& fSize, int iEffectID) {
+    if (IsAboutZero(fSize)) {
+        fSize = 1.0f;
+        ReportWarning("Scale parameters for Magic Effect %s are bad.\n", GetMagicEffectName(iEffectID));
+    }
+}
+
 // Gives the node's model another picture.
 static inline void SetNodeTexture(NiNode* pNode, const char* pcPath) {
     TexturingProperty* pTexturing = (TexturingProperty*)(NiProperty*)pNode->GetProperty(PROPERTY_TEXTURING);
@@ -66,11 +74,6 @@ static inline bool IsPlayer(Reference* pReference) {
     return pReference && pReference->GetAttachedMobileObject() == g_pWorldController->GetMobilePlayer();
 }
 
-// NOT MATCHING YET (0x00515d60): the instructions agree up to +0x333. There the
-// original puts the "no effect" check and its warning straight after the branch for
-// a reference, and the arms that play the effect once after them; ours stay in
-// source order. Tried: goto, repeated checks, inverted conditions, loops with
-// breaks, switch, ternaries, and helpers that return the effect.
 VisualEffect* PlaySpellVFX(MagicSourceInstance* pSource, float fScale, Vector3 kPosition, Reference* pReference,
                            NiAVObject* pObject, Static* pVFX, int iEffectIndex, bool bEndless) {   // 0x00515d60
     int iEffectID = pSource->m_kSourceCombo.GetSourceEffects()[iEffectIndex].m_sEffectID;
@@ -79,9 +82,8 @@ VisualEffect* PlaySpellVFX(MagicSourceInstance* pSource, float fScale, Vector3 k
     VisualEffect* pEffect;
     float fSize;
     if (pReference) {
-        fSize = NODE_TRANSFORM(pReference->m_spSceneNode)->m_fLocalScale;
+        float fReferenceScale = (NODE_TRANSFORM(pReference->m_spSceneNode)->m_fLocalScale);
         float fOffset = 0.0f;
-        float fReferenceScale = fSize;
         float fModelScale;
         if (pReference->m_pBaseObject->m_kObjectType.Get() != OBJECT_TYPE_NPC && !pReference->GetAttachedBodyPartManager()) {
             NiPoint3 kExtents;
@@ -92,15 +94,17 @@ VisualEffect* PlaySpellVFX(MagicSourceInstance* pSource, float fScale, Vector3 k
                 kExtents.y = pBox->m_afExtents[1];
                 kExtents.z = pBox->m_afExtents[2];
             } else {
-                pReference->m_pBaseObject->GetBoundingBoxMax(&kExtents);
+                NiPoint3 kMax;
                 NiPoint3 kMin;
+                pReference->m_pBaseObject->GetBoundingBoxMax(&kMax);
                 pReference->m_pBaseObject->GetBoundingBoxMin(&kMin);
-                kExtents = NiPoint3(kExtents.x - kMin.x, kExtents.y - kMin.y, kExtents.z - kMin.z);
+                kExtents = NiPoint3(kMax.x - kMin.x, kMax.y - kMin.y, kMax.z - kMin.z);
             }
             float fWidth = (kExtents.x > kExtents.y ? kExtents.x : kExtents.y) * VFX_MODEL_WIDTH_SCALE;
             float fHeight = kExtents.z * VFX_MODEL_HEIGHT_SCALE;
-            fSize = fWidth > fHeight ? fWidth : fHeight;
-            fModelScale = fReferenceScale * fSize;
+            float fFit = fWidth > fHeight ? fWidth : fHeight;
+            fModelScale = fReferenceScale;
+            fModelScale *= fFit;
             spClone = pVFX->CloneNewModelWithBodyParts(0);
             NiPoint3 kModelMax;
             NiPoint3 kModelMin;
@@ -118,12 +122,12 @@ VisualEffect* PlaySpellVFX(MagicSourceInstance* pSource, float fScale, Vector3 k
             BaseObject* pBase = pReference->m_pBaseObject;
             fModelScale = pBase->GetRace()->GetHeight(pBase->IsFemale()) * fReferenceScale;
         }
-        if (fScale != 0.0f) fModelScale *= fScale;
-        fSize = fModelScale;
-        if (IsAboutZero(fSize)) {
-            fSize = 1.0f;
-            ReportWarning("Scale parameters for Magic Effect %s are bad.\n", GetMagicEffectName(iEffectID));
-        }
+        // Storing through the alias rounds the size to single precision before it is
+        // checked; otherwise VC6 checks the value that is still on the FPU stack.
+        volatile float& fStoredSize = fSize;
+        if (fScale == 0.0f) fStoredSize = fModelScale;
+        else fStoredSize = fModelScale * fScale;
+        CheckScale(fSize, iEffectID);
         float fLifespan = 0.0f;
         Effect* pEffects = pSource->m_kSourceCombo.GetSourceEffects();
         if (pSource->m_kSourceCombo.m_ucSourceType == MAGIC_SOURCE_ENCHANTMENT && pEffects[iEffectIndex].m_iDuration == 0) fLifespan = 1.0f;
@@ -134,17 +138,10 @@ VisualEffect* PlaySpellVFX(MagicSourceInstance* pSource, float fScale, Vector3 k
             pEffect = g_pWorldController->m_pVFXManager->CreateForReference(GetSerial(pSource), pVFX, pReference, 1, fLifespan,
                                                                           fSize, fOffset);
         }
-        if (spClone) {
-            pVFX->ReleaseClone(0);
-            spClone = 0;
-        }
     } else if (pObject) {
         if (fScale == 0.0f) fSize = 1.0f;
         else fSize = fScale;
-        if (IsAboutZero(fSize)) {
-            fSize = 1.0f;
-            ReportWarning("Scale parameters for Magic Effect %s are bad.\n", GetMagicEffectName(iEffectID));
-        }
+        CheckScale(fSize, iEffectID);
         if (bEndless) {
             pEffect = g_pWorldController->m_pVFXManager->CreateForAVObject(GetSerial(pSource), pVFX, pObject, 0, 0.0f, fSize, 0.0f);
         } else {
@@ -153,15 +150,16 @@ VisualEffect* PlaySpellVFX(MagicSourceInstance* pSource, float fScale, Vector3 k
     } else {
         if (fScale == 0.0f) fSize = 1.0f;
         else fSize = fScale;
-        if (IsAboutZero(fSize)) {
-            fSize = 1.0f;
-            ReportWarning("Scale parameters for Magic Effect %s are bad.\n", GetMagicEffectName(iEffectID));
-        }
+        CheckScale(fSize, iEffectID);
         if (bEndless) {
             pEffect = g_pWorldController->m_pVFXManager->CreateAtPosition(GetSerial(pSource), pVFX, (NiPoint3*)&kPosition, 0, 0.0f, fSize, 0.0f);
         } else {
             pEffect = g_pWorldController->m_pVFXManager->CreateAtPosition(GetSerial(pSource), pVFX, (NiPoint3*)&kPosition, 1, 0.0f, fSize, 0.0f);
         }
+    }
+    if (spClone) {
+        pVFX->ReleaseClone(0);
+        spClone = 0;
     }
     if (!pEffect) {
         ReportWarning("Failed to load visual effect for Magic Effect %s.\n", GetMagicEffectName(iEffectID));
@@ -169,9 +167,9 @@ VisualEffect* PlaySpellVFX(MagicSourceInstance* pSource, float fScale, Vector3 k
     }
 
     NiNode* pNode = pEffect->m_spNode;
-    if (strlen(g_pDataHandler->m_pNonDynamicData->GetMagicEffect(iEffectID)->m_szParticleTexture)) {
+    if (strlen(g_pDataHandler->GetNonDynamicData()->GetMagicEffect(iEffectID)->m_szParticleTexture)) {
         char* pcPath = g_kThreadSafeStringBuffer.GetSecondary();
-        sprintf(pcBuffer, "Textures\\%s", g_pDataHandler->m_pNonDynamicData->GetMagicEffect(iEffectID)->m_szParticleTexture);
+        sprintf(pcBuffer, "Textures\\%s", g_pDataHandler->GetNonDynamicData()->GetMagicEffect(iEffectID)->m_szParticleTexture);
         ResolveAssetPath(pcBuffer, pcPath);
         if (pNode && pcPath) SetNodeTexture(pNode, pcPath);
     }

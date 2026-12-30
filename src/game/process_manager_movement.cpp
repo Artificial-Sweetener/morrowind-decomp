@@ -3,10 +3,6 @@
 #include <game/periodic_timers.h>
 #include <game/process_manager_planners.h>
 
-// NOT MATCHING YET (0x0056f250): 480 bytes against 489. The original keeps the
-// queue's first node in ebx, and so has to put the index on the stack while a
-// planner is deleted; ours keeps the index in a register. Tried the removal from
-// the array in helpers, and the index stepped back before and after.
 // Lets every active actor act, then moves it; corpses move even out of the
 // simulation. A planner nobody uses any more is deleted.
 void ProcessManager::CalculateMovement(float fDeltaTime) {   // 0x0056f250
@@ -24,7 +20,7 @@ void ProcessManager::CalculateMovement(float fDeltaTime) {   // 0x0056f250
             m_iActivePlannerCount--;
             for (int j = i; j < m_iActivePlannerCount; j++) m_apActivePlanners[j] = m_apActivePlanners[j + 1];
             i--;
-            DeletePlanner(pPlanner);
+            RemovePlanner(pPlanner);
         }
     }
     m_kCriticalSection.Leave();

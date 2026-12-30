@@ -104,6 +104,8 @@ public:
     virtual ~AIPackageWander();                                 // 0x00533340
     AIPackageWander();                                          // 0x00533270
     virtual void Update();                                      // 0x04: 0x005340f0
+    virtual bool WalkToTarget();                                // 0x08: 0x005333b0
+    virtual bool IsRunning();                                   // 0x0C: 0x00533750
     virtual void Finalize();                                    // 0x10: 0x00534080
     void SetIdleChance(unsigned char ucIdle, signed char cChance);   // 0x00533bb0: working name
     // Working names for the next three.
@@ -113,11 +115,11 @@ public:
 
     NiPoint3 m_kStayPoint;              // +0x3C: FLT_MAX x for none
     char m_pad48[0x4C - 0x48];
-    short m_sUnknown4C;                 // +0x4C
+    short m_sFailedPaths;               // +0x4C: working name
     bool m_bIdling;                     // +0x4E: playing an idle; working name
     bool m_bUnknown4F;                  // +0x4F
     AIPath* m_pPath;                    // +0x50
-    int m_iUnknown54;                   // +0x54
+    PathGrid* m_pPathGrid;              // +0x54
     struct Idle {
         unsigned char m_ucIdle;         // 1 to 8
         int m_iChance;
@@ -144,6 +146,7 @@ public:
     virtual ~AIPackageEscort();                                 // 0x00534ad0
     virtual void Update();                                      // 0x04: 0x00535330
     virtual bool WalkToTarget();                                // 0x08: 0x00534b40
+    virtual bool IsRunning();                                   // 0x0C: 0x00534da0
     void ChooseDestination();                                   // 0x00535250: working name
     void SetTargetFromObject(PhysicalObject* pObject);         // 0x00534d40: working name
     virtual void Finalize();                                    // 0x10: 0x00535190
@@ -158,6 +161,7 @@ public:
     AIPackageFollow();                                          // 0x00535420
     virtual ~AIPackageFollow();                                 // 0x00535540
     virtual void Update();                                      // 0x04: 0x00536030
+    virtual bool WalkToTarget();                                // 0x08: 0x00535b30
     void ChooseDestination();                                   // 0x00535a20: working name
     void SetTargetFromObjectIfActive(PhysicalObject* pObject); // 0x005356e0: working name
     void SetStayPoint(const NiPoint3* pPoint);                  // 0x00535790: working name

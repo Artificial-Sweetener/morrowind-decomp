@@ -34,11 +34,7 @@ void SaveReference(int iUnknown1, Reference* pReference, TES3File* pFile, int iU
 // Always 0: the plugins that went into a new master file are deleted.
 static int s_iKeepMergedFiles;             // 0x007a6004: working name
 
-// Have a method that the class's header does not have yet.
-class SavedPlayer : public MobilePlayer {
-public:
-    void SavePlayerData(TES3File* pFile);  // 0x00566770: the PCDT record; working name
-};
+// The JOUR writer is declared locally.
 class SavedJournal : public JournalHTML {
 public:
     void Save(TES3File* pFile);            // 0x00414fa0: the JOUR record; working name
@@ -240,7 +236,7 @@ int NonDynamicData::WriteRecords(int iUnused, bool bToMaster) {
     g_pWorldController->m_pMobManager->m_pProjectileManager->SaveProjectiles(m_pSaveGameDuringLoadSave);
     iPercent = CountRecords(10);
     MoveLoadingBar(iPercent);
-    ((SavedPlayer*)g_pWorldController->GetMobilePlayer())->SavePlayerData(m_pSaveGameDuringLoadSave);
+    g_pWorldController->GetMobilePlayer()->SavePlayerData(m_pSaveGameDuringLoadSave);
     pObject = (Object*)m_pObjects->GetHead();
     while (pObject) {
         pObject->SaveStolenFlags(m_pSaveGameDuringLoadSave);

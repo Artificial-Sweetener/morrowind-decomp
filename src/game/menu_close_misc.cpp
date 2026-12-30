@@ -8,7 +8,7 @@ extern UI_ID g_idMenuJournal;                   // 0x007d3dc0
 void UI_CloseSaveMenu();   // 0x00611600
 void UI_ShowOptionsMenu();   // 0x005feb30
 void __cdecl UI_JournalShowBookmarkButtons();   // 0x005d8130
-void UI_ShowJournalTopicLetters();   // 0x005d76e0
+bool UI_ShowJournalTopicLetters();   // 0x005d76e0
 
 bool UI_CloseInputSaveMenu() {
     g_pWorldController->m_pMenuController->m_pMenuInputController->m_pTextInputFocus = 0;

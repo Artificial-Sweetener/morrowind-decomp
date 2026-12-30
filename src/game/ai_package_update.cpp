@@ -1,10 +1,18 @@
 // TES3::AIPackage: what each kind does every frame.
+#include <float.h>
+#include <new>
+#include <game/actor.h>
 #include <game/actor_animation_controller.h>
 #include <game/ai_package.h>
+#include <game/ai_position.h>
+#include <game/cell.h>
+#include <game/data_handler.h>
 #include <game/global_variable.h>
 #include <game/iterated_list.h>
 #include <game/mobile_active.h>
+#include <game/point_argument.h>
 #include <game/reference.h>
+#include <game/vector3.h>
 #include <game/world_controller.h>
 
 bool CanReachActor(MobileActor* pActor, MobileActor* pTarget, float fDistance);   // 0x0053b830
@@ -146,6 +154,96 @@ bool AIPackageFollow::IsRunning() {   // 0x005357f0
     m_kTargetPosition = *m_pTargetActor->GetReferencePosition();
     m_kLastTargetPosition = m_kTargetPosition;
     m_bMoving = true;
+    m_bStarted = true;
+    return true;
+}
+
+// The same as SetStartPosition, for the caller that inlines it.
+static inline void SetStart(AIPackage* pPackage, NiPoint3* pPosition) {
+    if (!pPackage->m_pStartPosition) pPackage->m_pStartPosition = new NiPoint3;
+    if (pPosition->x == NiPoint3::ZERO.x && pPosition->y == NiPoint3::ZERO.y
+        && pPosition->z == NiPoint3::ZERO.z) {
+        pPosition->x = FLT_MAX;
+    }
+    CopyPoint(pPackage->m_pStartPosition, pPosition);
+}
+
+static inline void SetWalkDestination(MobileActor* pActor, const NiPoint3& kPoint) {
+    if (pActor->m_kActionData.m_kWalkDestination.x != kPoint.x || pActor->m_kActionData.m_kWalkDestination.y != kPoint.y
+        || pActor->m_kActionData.m_kWalkDestination.z != kPoint.z) {
+        pActor->m_kActionData.m_kWalkDestination = kPoint;
+    }
+}
+
+static inline bool CanWalk(MobileActor* pActor) {
+    return ((Actor*)pActor->m_pReference->m_pBaseObject)->CanWalk();
+}
+
+// Remembers where the actor starts and in which cell. An actor that left that cell goes back
+// first: straight there when it flies or swims, else by a path. With a distance to wander it
+// gets a path over the cell's path grid.
+bool AIPackageWander::IsRunning() {   // 0x00533750
+    if (m_bStarted || m_bDone) return true;
+    m_bFinalized = false;
+    if (!m_pOwningActor || !m_pOwningActor->IsActiveInline()) return false;
+    if (!m_bUnknown4F) {
+        m_fStartGameHour = g_pWorldController->m_pGvarGameHour->GetFloatValue();
+        NiPoint3* pHome = &m_pOwningActor->m_kActionData.m_kHomePosition;
+        SetStart(this, pHome);
+        Cell* pCell = m_pOwningActor->GetCell();
+        if (pCell) {
+            if (!pCell->IsInterior()) {
+                m_pDestinationCell = g_pDataHandler->GetExteriorCell((int)m_pStartPosition->x >> 13, (int)m_pStartPosition->y >> 13);
+            } else {
+                m_pDestinationCell = pCell;
+            }
+        }
+        m_pOwningActor->GetAnimationController()->StopTurning();
+        m_pOwningActor->m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_WAIT);
+        m_bUnknown4F = true;
+    }
+    unsigned int uiDistance = m_iDistance;
+    if (uiDistance == 0.0f) {
+        m_pOwningActor->m_sGreetDuration = 0;
+        m_fStartGameHour = g_pWorldController->m_pGvarGameHour->GetFloatValue();
+    } else {
+        Cell* pCell = m_pDestinationCell;
+        MobileActor* pActor = m_pOwningActor;
+        if (pCell && pActor->GetCell() != pCell) {
+            if (m_pOwningActor->GetMovementBit(MOVEMENT_BIT_FLYING) || m_pOwningActor->GetMovementBit(MOVEMENT_BIT_SWIMMING)) {
+                NiPoint3* pStart = m_pStartPosition;
+                m_kTargetPosition = *(NiPoint3*)&GetPointOrOrigin(pStart);
+                SetWalkDestination(m_pOwningActor, m_kTargetPosition);
+                if (!m_pOwningActor->WalkTo(&m_kTargetPosition)) {
+                    if (!m_pOwningActor->TurnTowards(&m_kTargetPosition, 15.0f, false)) return false;
+                    m_pOwningActor->m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_WALK;
+                    return false;
+                }
+            }
+            if (m_pOwningActor->m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_FLEE) {
+                m_pPathGrid = m_pOwningActor->GetCell()->GetPathGrid();
+                if (m_pPathGrid) m_pOwningActor->StartPathTo(m_pOwningActor->m_kActionData.m_kHomePosition);
+            }
+            if (m_pOwningActor->m_kActionData.m_cAIBehaviorState != AI_BEHAVIOR_FLEE) {
+                m_pOwningActor->ClearMovementFlags();
+                m_pOwningActor->m_kActionData.m_cAIBehaviorState = AI_BEHAVIOR_UNDECIDED;
+                m_bStarted = true;
+                m_bDone = true;
+                return true;
+            }
+            return false;
+        }
+        if (m_iDistance && CanWalk(m_pOwningActor) && m_pDestinationCell) {
+            m_pPathGrid = m_pDestinationCell->GetPathGrid();
+            if (m_pPathGrid && m_pPathGrid->m_usNodeCount && !m_pPath) {
+                m_sFailedPaths = 0;
+                m_pPath = new AIPath;
+                m_pPath->m_pActor = m_pOwningActor;
+                m_pPath->m_pTarget = 0;
+                m_pPath->Start(m_pPathGrid, m_pDestinationCell);
+            }
+        }
+    }
     m_bStarted = true;
     return true;
 }

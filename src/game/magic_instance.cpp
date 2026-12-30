@@ -47,15 +47,19 @@ void MagicInstanceController::RetireMagicCastedByActor(Reference* pActor) {   //
 }
 
 // The serial of the first cast at work on a reference.
+// The separate locals keep the second lookup in RetireMagicOnReference
+// inlined through find, with a call to lower_bound.
 static inline unsigned int GetFirstSerialOn(MagicInstanceController* pController, Reference* pReference) {
-    MobileActor* pMobile = (MobileActor*)pReference->GetAttachedMobileObject();
-    if (pMobile) return pController->GetSerialForTarget(pMobile, 0);
-    return 0;
+    MobileObject* pObject = pReference->GetAttachedMobileObject();
+    MobileActor* pMobile = (MobileActor*)pObject;
+    if (pMobile) {
+        unsigned int uiSerial = pController->GetSerialForTarget(pMobile, 0);
+        return uiSerial;
+    } else {
+        return 0;
+    }
 }
 
-// NOT MATCHING YET (0x00454f90): 206 of 211 bytes. In the second lookup the original calls the
-// map's lower_bound, where ours has it inlined and calls _Lbound. Tried: other forms of the two
-// helpers, one helper for both steps, and the loop as a for.
 void MagicInstanceController::RetireMagicOnReference(Reference* pReference) {   // 0x00454f90
     MagicSourceInstance* pSource = GetInstanceFromSerial(GetFirstSerialOn(this, pReference));
     while (pSource) {
@@ -65,10 +69,11 @@ void MagicInstanceController::RetireMagicOnReference(Reference* pReference) {   
     }
 }
 
+// Together with the state getters this leaves the serial map's find out of line.
+static inline int SourceType(MagicSourceCombo* pCombo) { return pCombo->m_ucSourceType; }
+
 // Only spells and powers: the abilities, diseases and curses stay. The original
 // passes over the first cast there is.
-// NOT MATCHING YET (0x00455610): the original calls the serial map's find out of line here, ours
-// is inlined (211 of 170 bytes with Service Pack 5).
 void MagicInstanceController::InterruptCasting(Reference* pCaster) {   // 0x00455610
     CasterMap::iterator it;
     it = m_mapReferenceToSerial.find(pCaster);
@@ -79,10 +84,10 @@ void MagicInstanceController::InterruptCasting(Reference* pCaster) {   // 0x0045
         itSource = m_mapSerialToInstance.find(it->second);
         if (itSource == m_mapSerialToInstance.end()) continue;
         MagicSourceInstance* pSource = itSource->second;
-        if (pSource->m_kStateBlock.m_iState == 0 && pSource->GetSourceCombo()->m_ucSourceType == MAGIC_SOURCE_SPELL) {
+        if (pSource->GetStateBlock()->m_iState == 0 && SourceType(pSource->GetSourceCombo()) == MAGIC_SOURCE_SPELL) {
             signed char cCastType = pSource->GetSourceCombo()->m_pSpell->m_cCastType;
             if (cCastType <= SPELL_CAST_SPELL || cCastType > SPELL_CAST_CURSE) {
-                pSource->m_kStateBlock.m_iState = MAGIC_EFFECT_STATE_ENDING;
+                pSource->GetStateBlock()->m_iState = MAGIC_EFFECT_STATE_ENDING;
             }
         }
     }

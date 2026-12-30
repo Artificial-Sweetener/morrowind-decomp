@@ -91,7 +91,7 @@ public:
     virtual bool IsLeftPartOfPair();                       // 0xB8
     virtual bool IsEssential();                            // 0xBC
     virtual bool IsRespawn();                              // 0xC0
-    virtual void VirtualSlotC4();
+    virtual bool VirtualSlotC4();                          // 0xC4: actor flag 0x200; false for other objects
     virtual int GetUses();                                 // 0xC8
     virtual int GetEnchantCapacity();                      // 0xCC
     virtual Enchantment* GetEnchantment();                 // 0xD0

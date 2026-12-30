@@ -6,6 +6,7 @@
 #include <game/node_transform.h>
 #include <game/projectile_manager.h>
 #include <game/splash_controller.h>
+#include <game/texture.h>
 #include <game/util.h>
 #include <game/world_controller.h>
 #include <ni/NiNode.h>
@@ -26,7 +27,7 @@ SplashController::~SplashController() {   // 0x0054b750
     for (i = 0; i < m_iModelCount; i++) g_pDataHandler->GetNonDynamicData()->GetMeshData()->ReleaseMesh(m_apModels[i]);
     for (i = 0; i < m_iTextureCount; i++) {
         m_aspTextures[m_iTextureCount] = 0;
-        m_aspUnknown30[m_iTextureCount] = 0;
+        m_aspSourceTextures[m_iTextureCount] = 0;
     }
     m_iModelCount = 0;
     m_iTextureCount = 0;
@@ -34,7 +35,7 @@ SplashController::~SplashController() {   // 0x0054b750
 
 // Puts a random model into the world, with one of the textures (by index) on
 // everything in it that has one.
-void SplashController::Spawn(const NiPoint3* pPosition, int iTexture, int iUnused) {   // 0x0054bac0
+void SplashController::Spawn(const NiPoint3* pPosition, int iTexture, float fUnused) {   // 0x0054bac0
     Splash* pSplash = new Splash;
     int iModel = TES3_Rand(0) % m_iModelCount;
     pSplash->m_pNode = g_pDataHandler->CloneNode(m_apModels[iModel]);

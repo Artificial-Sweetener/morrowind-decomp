@@ -1,25 +1,9 @@
 // AnimationData: starting animation groups.
-#include <game/animation_data.h>
-#include <game/debug.h>
+#include <game/animation_timing.h>
 #include <game/keyframe_sequence.h>
 
-// Cast a scene object to this (NiObjectNET::GetName).
-struct NamedObject {
-    const char* GetName();                         // 0x006ea1b0
-};
-
 float AnimationData::GetActionTiming(unsigned char ucGroup, int iAction) {   // 0x00470a70
-    if (ucGroup >= ANIM_GROUP_COUNT) {
-        ReportWarning("Invalid anim group in '%s' (index %d too big).", ((NamedObject*)m_pActorNode)->GetName(), ucGroup);
-        return 0.0f;
-    }
-    AnimationGroup* pGroup = m_apAnimationGroups[ucGroup];
-    if (!pGroup) {
-        ReportWarning("No pointer in '%s' for this anim group %s (%d).", ((NamedObject*)m_pActorNode)->GetName(),
-                      g_apcAnimationGroupNames[ucGroup], ucGroup);
-        return 0.0f;
-    }
-    return pGroup->GetActionTime(iAction);
+    return GetGroupActionTiming(this, ucGroup, iAction);
 }
 
 // A looping group that is playing already is not started again before the end

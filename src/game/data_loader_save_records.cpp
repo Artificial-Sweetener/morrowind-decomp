@@ -179,12 +179,12 @@ void DataLoader::LoadSaveGameRecords(bool bUnused) {   // 0x004c54c0
         Actor* pOwner = (Actor*)p->m_pData;
         switch (pOwner->m_kObjectType.Get()) {
         case OBJECT_TYPE_CONTAINER:
-            ((LoadedInventory*)&pOwner->m_kInventory)->ResolveItems(this, pOwner);
+            pOwner->m_kInventory.ResolveItems(this, pOwner);
             break;
         case OBJECT_TYPE_CREATURE:
         case OBJECT_TYPE_NPC:
-            ((LoadedInventory*)&pOwner->m_kInventory)->ResolveItems(this, pOwner);
-            if (pOwner->m_kEquipment.GetCount()) ((LoadedActor*)pOwner)->ResolveEquipment(this);
+            pOwner->m_kInventory.ResolveItems(this, pOwner);
+            if (pOwner->m_kEquipment.GetCount()) pOwner->ResolveEquipment(this);
             break;
         }
         iPercent = CountRecords(1);

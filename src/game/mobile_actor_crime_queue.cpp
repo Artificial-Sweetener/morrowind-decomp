@@ -54,6 +54,132 @@ void MobileActor::ProcessCommittedCrimes() {   // 0x00521eb0
     }
 }
 
+void __cdecl UI_ShowNotice(const char* pcText, int iA, int iB);   // 0x005f90c0: working name
+
+const int GMST_sWerewolfAlarmMessage = 0x251;
+
+// Accessors that the original inlines. Working names.
+static inline int GetType(MobileActor* pMobile) { return pMobile->m_cActorType; }
+static inline IteratedList* GetFriends(MobileActor* pMobile) { return &pMobile->m_kListFriendlyActors; }
+static inline void AddCrime(std::list<CrimeEvent>& kCrimes, const CrimeEvent& kCrime) { kCrimes.insert(kCrimes.end(), kCrime); }
+
+// Deals with every crime this actor saw. One by the player or a friend of the
+// player becomes a witness reaction, which joins the end of the same list. In a
+// reaction m_pCriminal is the crime's victim (for a killing the criminal) and
+// m_pVictim the player. An actor that is attacked by anyone else calls its allies,
+// and a creature always does.
+void MobileActor::ProcessCrimes() {   // 0x00522040
+    while (((std::list<CrimeEvent>&)m_kWitnessedCrimes).size() != 0) {
+        CrimeEvent kCrime = ((std::list<CrimeEvent>&)m_kWitnessedCrimes).front();
+        // Nobody minds a crime against a creature that is not a friend.
+        if (kCrime.m_pVictim && !GetFriends(this)->Contains(kCrime.m_pVictim) && GetType(kCrime.m_pVictim) == ACTOR_TYPE_CREATURE) {
+            ((std::list<CrimeEvent>&)m_kWitnessedCrimes).pop_front();
+            continue;
+        }
+        MobileActor* pPlayer = g_pWorldController->GetMobilePlayer();
+        MobileActor* pCriminal = kCrime.m_pCriminal;
+        // Nobody knows who the werewolf is before the player is known as one.
+        switch (kCrime.m_iType) {
+        case CRIME_TYPE_ATTACK: {
+            bool bPlayersFriend = GetFriends(pPlayer)->Contains(kCrime.m_pCriminal);
+            if (bPlayersFriend && GetType(this)
+                && (!pCriminal->GetFlagWerewolf()
+                    || (GetType(pCriminal) == ACTOR_TYPE_PLAYER && g_pWorldController->GetMobilePlayer()->IsKnownWerewolf()))) {
+                CrimeEvent kReaction;
+                kReaction.m_pCriminal = kCrime.m_pVictim;
+                kReaction.m_fTimestamp = kCrime.m_fTimestamp;
+                kReaction.m_iType = CRIME_TYPE_WITNESS_REACTION;
+                *(NiPoint3*)kReaction.m_afPosition = *GetReferencePosition();
+                kReaction.m_strBountyKey = "attack";
+                kReaction.m_pVictimFaction = kCrime.m_pVictimFaction;
+                kReaction.m_pVictim = pPlayer;
+                AddCrime((std::list<CrimeEvent>&)m_kWitnessedCrimes, kReaction);
+            }
+            if (this == kCrime.m_pVictim && (!bPlayersFriend || !GetType(this)) && !m_cUnknown224) {
+                AlertAlliesAgainst(this, pCriminal);
+            }
+            break;
+        }
+        case CRIME_TYPE_KILLING:
+            if (GetFriends(pPlayer)->Contains(kCrime.m_pCriminal) && GetType(this)
+                && (!pCriminal->GetFlagWerewolf()
+                    || (GetType(pCriminal) == ACTOR_TYPE_PLAYER && g_pWorldController->GetMobilePlayer()->IsKnownWerewolf()))) {
+                CrimeEvent kReaction;
+                kReaction.m_pCriminal = pCriminal;
+                kReaction.m_fTimestamp = kCrime.m_fTimestamp;
+                kReaction.m_iType = CRIME_TYPE_WITNESS_REACTION;
+                *(NiPoint3*)kReaction.m_afPosition = *GetReferencePosition();
+                kReaction.m_strBountyKey = "killing";
+                kReaction.m_pVictimFaction = kCrime.m_pVictimFaction;
+                kReaction.m_pVictim = pPlayer;
+                AddCrime((std::list<CrimeEvent>&)m_kWitnessedCrimes, kReaction);
+            }
+            break;
+        case CRIME_TYPE_THEFT:
+            if (GetFriends(pPlayer)->Contains(kCrime.m_pCriminal) && GetType(this)) {
+                CrimeEvent kReaction;
+                kReaction.m_pCriminal = kCrime.m_pVictim;
+                kReaction.m_fTimestamp = kCrime.m_fTimestamp;
+                kReaction.m_iType = CRIME_TYPE_WITNESS_REACTION;
+                *(NiPoint3*)kReaction.m_afPosition = *GetReferencePosition();
+                kReaction.m_strBountyKey = "theft";
+                kReaction.m_iStolenValue = kCrime.m_iStolenValue;
+                kReaction.m_pVictimFaction = kCrime.m_pVictimFaction;
+                kReaction.m_pStolenFrom = kCrime.m_pStolenFrom;
+                kReaction.m_pVictim = pPlayer;
+                AddCrime((std::list<CrimeEvent>&)m_kWitnessedCrimes, kReaction);
+            }
+            break;
+        case CRIME_TYPE_PICKPOCKET:
+            if (GetFriends(pPlayer)->Contains(kCrime.m_pCriminal) && GetType(this)) {
+                CrimeEvent kReaction;
+                kReaction.m_pCriminal = kCrime.m_pVictim;
+                kReaction.m_fTimestamp = kCrime.m_fTimestamp;
+                kReaction.m_iType = CRIME_TYPE_WITNESS_REACTION;
+                *(NiPoint3*)kReaction.m_afPosition = *GetReferencePosition();
+                kReaction.m_strBountyKey = "pickpocket";
+                kReaction.m_pVictimFaction = kCrime.m_pVictimFaction;
+                kReaction.m_pStolenFrom = kCrime.m_pStolenFrom;
+                kReaction.m_pVictim = pPlayer;
+                AddCrime((std::list<CrimeEvent>&)m_kWitnessedCrimes, kReaction);
+            }
+            break;
+        case CRIME_TYPE_WEREWOLF:
+            if (m_cActorType) {
+                CrimeEvent kReaction;
+                kReaction.m_pCriminal = kCrime.m_pVictim;
+                kReaction.m_fTimestamp = kCrime.m_fTimestamp;
+                kReaction.m_iType = CRIME_TYPE_WITNESS_REACTION;
+                *(NiPoint3*)kReaction.m_afPosition = *GetReferencePosition();
+                kReaction.m_strBountyKey = "werewolf";
+                kReaction.m_pVictimFaction = kCrime.m_pVictimFaction;
+                kReaction.m_pVictim = pPlayer;
+                g_pWorldController->GetMobilePlayer()->SetKnownWerewolf(1);
+                AddCrime((std::list<CrimeEvent>&)m_kWitnessedCrimes, kReaction);
+                UI_ShowNotice((const char*)g_pWorldController->GetGameSettingValue(GMST_sWerewolfAlarmMessage), 0, 1);
+            }
+            break;
+        case CRIME_TYPE_TRESPASS:
+            if (GetFriends(pPlayer)->Contains(kCrime.m_pCriminal) && GetType(this)) {
+                CrimeEvent kReaction;
+                kReaction.m_pCriminal = kCrime.m_pVictim;
+                kReaction.m_fTimestamp = kCrime.m_fTimestamp;
+                kReaction.m_iType = CRIME_TYPE_WITNESS_REACTION;
+                *(NiPoint3*)kReaction.m_afPosition = *GetReferencePosition();
+                kReaction.m_strBountyKey = "trespass";
+                kReaction.m_pVictimFaction = kCrime.m_pVictimFaction;
+                kReaction.m_pVictim = pPlayer;
+                AddCrime((std::list<CrimeEvent>&)m_kWitnessedCrimes, kReaction);
+            }
+            break;
+        case CRIME_TYPE_WITNESS_REACTION:
+            ReactToCrime(kCrime);
+            break;
+        }
+        ((std::list<CrimeEvent>&)m_kWitnessedCrimes).pop_front();
+    }
+}
+
 // What was stolen while a menu is open; the menu reports it when it closes.
 // Working names.
 extern BaseObject* g_pMenuTheftOwner;   // 0x007d2054

@@ -228,6 +228,40 @@ Faction::~Faction() {
     }
 }
 
+// A faction's GetObjectID returns its name.
+void Faction::CopyFrom(Faction* pFrom) {
+    memcpy(m_acObjectID, pFrom->m_acObjectID, sizeof(m_acObjectID));
+    memcpy(m_acName, pFrom->GetObjectID(), sizeof(m_acName));
+    memcpy(m_aacRankNames, pFrom->m_aacRankNames, sizeof(m_aacRankNames));
+    memcpy(m_aiAttributes, pFrom->m_aiAttributes, 0xF0);   // up to the reactions
+    while (m_kReactions.GetCount()) {
+        FactionReaction* pReaction = (FactionReaction*)m_kReactions.GetFirst()->m_pData;
+        m_kReactions.RemoveData(pReaction);
+        if (!GetSharedStrings()) free(pReaction->m_pFaction);
+        delete pReaction;
+    }
+    SetSharedStrings(pFrom->GetSharedStrings());
+    for (IteratedList::Node* pNode = pFrom->m_kReactions.GetFirst(); pNode; pNode = pFrom->m_kReactions.GetNext()) {
+        FactionReaction* pReaction = (FactionReaction*)pNode->m_pData;
+        FactionReaction* pCopy = new FactionReaction;
+        if (!GetSharedStrings() && pReaction->m_pFaction) {
+            char* pcID = (char*)pReaction->m_pFaction;
+            char* pcCopy = (char*)malloc(strlen(pcID) + 1);
+            strcpy(pcCopy, pcID);
+            pCopy->m_pFaction = (Faction*)pcCopy;
+        } else {
+            pCopy->m_pFaction = pReaction->m_pFaction;
+        }
+        pCopy->m_iReaction = pReaction->m_iReaction;
+        m_kReactions.AddTail(pCopy);
+    }
+    FactionPlayerData kPlayer;
+    pFrom->SavePlayerData(&kPlayer);
+    m_uiPlayerMembershipFlags = kPlayer.m_uiFlags;
+    m_iPlayerRank = kPlayer.m_iRank;
+    m_iPlayerReputation = kPlayer.m_iReputation;
+}
+
 // An ANAM and INTV pair for each reaction to a faction that still exists.
 bool Faction::SaveRecordSpecific(TES3File* pFile) {
     WriteFileHeader(pFile);

@@ -4,11 +4,8 @@
 #include <game/inventory_data.h>
 #include <game/object.h>
 
-// NOT MATCHING YET (0x00633400): ours keeps the loop index in ebp and the
-// count on the stack; the original does the reverse (1 byte longer). Loop and
-// declaration variants did not change it.
 int InventoryData::AddStackTiles(ItemStack* pStack, int iTileType, Inventory* pInventory, int iUnused,
-                                 InventoryTile* pSource) {
+                                 InventoryTile* pSource) {   // 0x00633400
     int iAdded = 0;
     bool bTraded = IsTradedKind(iTileType, pStack->m_pObject->m_kObjectType.Get());
     pSource->m_cUnknown14 = 1;
@@ -25,7 +22,8 @@ int InventoryData::AddStackTiles(ItemStack* pStack, int iTileType, Inventory* pI
         if (i < iCount) {
             iAdded += AddTile(pStack->m_pObject, 0, iTileType, pInventory, iCount - i, bTraded, pSource) != 0;
         }
-        return iAdded;
+    } else {
+        iAdded += AddTile(pStack->m_pObject, 0, iTileType, pInventory, abs(pStack->m_iCount), bTraded, pSource) != 0;
     }
-    return AddTile(pStack->m_pObject, 0, iTileType, pInventory, abs(pStack->m_iCount), bTraded, pSource) != 0;
+    return iAdded;
 }

@@ -160,6 +160,25 @@ first as a direct `GetAttachment(...)` (judged against the full budget, not
 a share). Log the counts with the patched C2.DLL; the target count is
 usually exact to one site.
 
+Two inline calls next to each other in a nested helper are judged in order. When
+the original inlines the first and calls the second, the second must cost more
+than the first: more sites alone make VC6 refuse the first one as well. In
+`MobileActor::KeepFacing` (0x005268f0) `SetFacing` tests `IsActiveInline()` and
+then `IsDyingOrDeadAnim()`, and only the last use of the second is a call. Two
+things were needed: `IsDyingOrDeadAnim` reads its field through
+`GetActionData()`, and four inline calls follow the last `SetFacing`
+(`(GetMovementFlags(this) & LEFT) || (GetMovementFlags(this) & RIGHT)`, which VC6
+folds into one test, and `SetMovementFlags(this, GetMovementFlags(this) & ~...)`).
+To find such a pair, first add empty inline calls as a probe and read off how many
+sites the match needs, then look for the real calls. The dearer
+`IsDyingOrDeadAnim` also let `StartPathToActor` (0x0052fc50) call `StopFleeing`
+directly, where the cheap one had needed a helper around the call.
+Where an extra site goes matters. A getter between two nested sites lowers the
+share of the first one only. In `UI_ReportStolenBarterItem` (0x005a67d0) the
+original calls `_Eos` in a string assignment but inlines a later `push_back`:
+getters after the assignment and before the `push_back` gave that, while two
+more sites behind the `push_back` pushed its `insert` out of line as well.
+
 The declared cost of a getter in a shared header matters as much as its use.
 `NiNode::GetAt` (0x0041ca30) is inlined in small functions and called in large
 ones, always with the node as `this`, so the node's own getter must be the dear
@@ -170,10 +189,46 @@ such a change against every user of the header at once. The `BodyPartManager`
 constructor then also needs its real accessors (`SetNode`, `SetRotation`,
 `GetLocalPosition`): each is one more site, and they bring the share down.
 
+A callee refused at one level and accepted at another also shows how the helpers
+are nested. Siblings are each judged against what is left, but a callee's own
+callees only get a share, so a removal and the `delete` after it sit in one helper
+when the original expands the first and calls the second
+(`ProcessManager::RemovePlanner`, inside `FillProcessLists`). A destructor that
+repeats another member's code under the same lock label calls that member: only
+the extra level gives `~ProcessManager` the budget it had. Check every user of
+the helper together, since each one limits its size from another side.
+An inlined constructor's own statements count as well. `AIPath::TraceNodes`
+(0x00545a00) calls the point copy inside the first inlined
+`PathSearchNode::operator=`, and the list's deleting destructor after it, only
+when the node's inlined constructor is heavy enough. `SetDistance(0); SetSteps(0);
+SetCost(GetSteps() + GetDistance());` folds to the same three zero stores as
+`m_iCost = m_iSteps = m_iDistance = 0;`, so the out-of-line constructor
+(0x005446f0) matches with either and the weight shows only where it is inlined.
+Extra statements in the caller itself changed nothing.
+
+Before tuning a budget, fix the class from its own out-of-line copies. An
+`operator=` that returns `*this` is two bytes longer than a `void` one (0x00546d60
+and 0x00546db0 are `void`), and callers that test `al` show that `operator==`
+returns `bool`. A form that matches one caller with the wrong return type breaks
+the list's own functions.
+
 A smart pointer that ends every path as null should lose its final release. If
 yours keeps it, look for a search loop written out in the function: moving the
 loop to a helper that returns the found link can let VC6 fold the release
 (`BodyPart::CreateNode`).
+
+`std::list` code shows how much of the budget was left. In
+`ProcessManager::UpdateAIOneHour` (0x0056fcd0) the original expands
+`push_back` and the erase loop of `clear()`, but calls `_Buynode` and the
+destructor's `clear()`. Reading the fields directly expanded all of them.
+About eleven more sites after the list, all one-line accessors, gave the calls
+back, and many different choices of accessors matched.
+
+In the same function a pointer local before a call
+(`NiPoint3* pStart = pPackage->m_pStartPosition;`, then `GetPointOrOrigin(pStart)`)
+moved which scratch register came next everywhere after it. That also decided
+whether two identical `SetPosition` calls were merged into one. When registers
+rotate through a whole function, look for the cause at the first one that differs.
 
 ## Which variable is the base in `p[i]`
 
@@ -300,6 +355,12 @@ passes `kParser.m_iError`. Faithful, not beautiful.
   means both are locals declared ahead of the `if`.
 * Case blocks come out in source order, which is not the file's chunk order.
 * A struct with a constructor cannot be an unnamed local type (C2639).
+* When only scratch registers differ (`eax` for `ecx`), the cause can be a load
+  far above the first difference: VC6 hands scratch registers out in turn. A
+  named local for a loaded value instead of the bare member restarts the turn.
+  `Creature::LoadObjectSpecific` (0x0049c680) needed one for the form's flags
+  before the loop and one for a chunk's size in the `DODT` case. The order of
+  the `case` blocks made no difference there.
 
 ## Find-or-append list setters
 
@@ -463,6 +524,16 @@ When a loop ends `jne top; jmp past` and a `goto` out of the switch gives
 condition. VC6 removes the flag and keeps the original layout
 (`Cell::LoadWaterLevel`, 0x004e0990).
 
+## Early returns in an inlined helper
+
+An inlined helper written with guards (`if (a) return 1; ... if (b) return 1; for (...)`)
+and the same helper with nested `if`s can give the same instructions and still hand the
+caller's registers out differently. `Inventory::AddItemByReference` (0x00497bc0) kept a
+parameter in `ebp` and spilled `this`, the reverse of the original, until the gold pile
+helper it inlines was written with guards. Nothing in the function itself had to change.
+When only a swap of two long-lived variables is left, rewrite the inlined helpers' exits
+before trying variants of the caller.
+
 ## Failures that share the last test's body
 
 When every early rejection jumps to the `result = false` of the function's last
@@ -484,6 +555,13 @@ Written elsewhere it calls the sibling and every register after that moves
 (InventoryTile::SetFromStack, 0x006313e0).
 
 ## Comparison call order through an inline helper
+
+If the helper gets the calls in order but moves registers elsewhere, try a
+plain comparison and change the include order in that file. In
+`AttributeSpellEffect` (0x00519110), putting `world_controller.h` first
+among the game headers makes VC6 SP5 call `GetAttachedMobileObject()` before
+`GetMobilePlayer()` in the health bar checks. With that header last it calls
+the player getter first. C++ leaves the operand order of `==` unspecified.
 
 When the original makes the two calls of a comparison in the other order, put
 the comparison in an inline helper and pick its parameter order:
@@ -530,6 +608,38 @@ static inline bool IsDyingState(unsigned char ucState) {
 
 A `switch` on the two values gives a range test (`jb`/`ja`) instead
 (MobilePlayer::GetActiveAnimationData, 0x00568740).
+
+## Blocks in an odd order can be an inlined function
+
+At the end of `MobileActor::ReactToCrime` (0x00530fb0) the original has the
+blocks of `if (!iBounty || iBounty >= iLimit) { alert } else { add }` in this
+order, where the same lines written out give `jge alert`, `add`, `alert`:
+
+```asm
+je   alert
+cmp  edi, [esp+18h]
+jl   add
+alert: ...
+add: ...
+```
+
+Look for a function that ends the same way before reshaping the `if`. This one
+is `RespondToCrime(pTarget, iLimit, false)`, inlined. Its test is `!bAttack &&
+(!iBounty || iBounty >= iLimit)`. The constant argument is folded away and only
+the order of the blocks is left. A local `bool` or an inline `bool` helper gives
+the same order, so that such a helper matches does not prove it was there.
+
+A second sign was in the `std::string` that `GetValueByName` builds there: the
+original calls `_Tidy` and `_Eos` in the constructor and inlines the destructor.
+With `m_pData->GetValue(kName)` in the body, that pattern came up in none of
+about 1,800 variants of the caller. With one more inline call after the
+constructor (`PlayerBounty::GetValue`) it came up at once, and most small changes
+to the caller left it alone. When only a rare mix of accessors gives the right
+calls, look for a missing inline call in the callee.
+
+A file can hold the callee, what the callee calls and the caller in that order:
+`RespondToCrime` then calls `GetValueByName`, as its own copy in the original
+does, and `ReactToCrime` inlines both.
 
 ## Setting or clearing bits from a bool
 
@@ -611,6 +721,18 @@ AIPackageTravel::~AIPackageTravel() { Finalize(); Release(); }
 
 If instead an `operator delete` in the cleanup leaves an extra exception state
 store, include `<new>` so it is declared `throw()`.
+
+If a constructor's last call is duplicated for both results of a nested `new`,
+with no state store before it, VC6 has already compiled the callee and knows it
+can not throw: the function belongs in the callee's file. When VC6 then inlines
+the callee instead of calling it, the function has too few inline sites; read
+and write the object's fields through accessors (`InventoryData::SplitTile`).
+
+## A property key with half of it written
+
+`push 0; mov word ptr [k],cx; mov edx,[k]; push 0` before `GetProperty` is an
+`int` whose low half is written through a `UI_ID*`. A `PropertyKey` pushes both
+zeros first.
 
 ## A member read again after every call
 
@@ -709,6 +831,28 @@ If two saved registers are exchanged (say a parameter and a result that starts
 at zero), move the result's declaration down past the early returns, to just
 before the code that first needs it.
 
+The cause can also be a condition a long way from either register. In
+`CombatSession::RecheckAction` (0x00539410) `this` and the weapon were swapped all
+through until `if (a || b) x = 0;` in the last case became `if (a) x = 0; else if (b)
+x = 0;`. VC6 merges the two stores, so the instructions are the same. To find such a
+place, leave out one case or test at a time in a scratch copy and see which ones
+turn the registers round, then vary how the exits are written.
+
+## Which element a swap keeps in the temporary
+
+`t = a[j]; a[j] = a[i]; a[i] = t;` and the same with `i` and `j` exchanged load and
+store in different orders, and in a small function that moves the registers from the
+top on. If the original writes `a[j]` first, the temporary holds `a[j]`
+(`CombatSession::ChooseAttackDirection`, 0x005373b0). Arrays cleared with `= {0}` are
+cleared in the order they are declared.
+## A branch that returns, laid out behind a later loop
+
+When `if (n) { if (Contains(x)) return 100; } else { ... }` keeps both branches in line
+and the original jumps far ahead for the first, turn the test round: `if (!n) { ... }
+else if (Contains(x)) { return 100; }` (`MobileActor::GetActionWeightFight`,
+0x00530a20). The same function writes its werewolf condition out twice; an inline helper
+for it makes a `bool` first and comes out 15 bytes long.
+
 ## std::list methods come out whole from an explicit instantiation
 
 A run of small functions that unlink nodes, `operator new` a fixed node size and
@@ -788,6 +932,12 @@ and declare all of them, even unused ones. A condition on `[esp+0xc]` is on the
 third argument, and a forwarded call pushes arguments last-to-first, so
 `push a5; push a4; push 0x20; push a2; push a1` is `f(a1, a2, 0x20, a4, a5)`.
 
+In a handler that forwards its arguments, the event's type decides the registers.
+Declared and forwarded as `Property` (a `short`), it is passed over for a saved
+register and the owner gets it; as an `int`, the event takes that register and the owner
+stays on the stack. The loads look the same because the whole dword is pushed
+either way (`UI_EnchantSoulGemClick`).
+
 ## A key built after the menu lookup
 
 `FindMenu(id)` followed by a call that also takes the id as a `PropertyKey`
@@ -829,6 +979,14 @@ loads `pStack->m_pObject` before calling `GetMobilePlayer`, where the
 original calls first. A static inline helper that takes the second value as
 a parameter (`StopLightSound(pStack, GetMobilePlayer()->m_pReference)`)
 evaluates the argument first and gives the original's order.
+
+## A ternary argument or two calls
+
+`pText->SetText(c ? a : b)` and `if (c) pText->SetText(a); else pText->SetText(b);`
+can compile to the same instructions, because VC6 merges the two calls. The scratch
+registers after them still differ: VC6 hands out `eax`, `ecx` and `edx` in turn, and
+the second call used up one more. When a later id goes to the next register in turn
+and everything before it matches, try the two calls (`UI_ShowQuantityMenu`).
 
 ## A merged tail call
 
@@ -1041,6 +1199,11 @@ usually inside an inline setter:
 `PropertyValue kValue; kValue.m_iInteger = n; e->SetProperty(id, kValue, type);`
 The same setter taking a float explains `mov [esp+n],imm; mov edx,[esp+n]`.
 
+It holds for pointers too. When several branches set the same property and one of
+them computes the value before it loads the id, the value always lands in the same
+register because every branch goes through the `PropertyValue` setter; passing
+`(int)pValue` lets VC6 pick another register and costs a byte (`UI_OpenBarterMenu`).
+
 ## A property key loaded through eax: name the key
 
 `GetProperty(*(PropertyKey*)&g_id, ...)` can load the id into edx or ecx (6 bytes)
@@ -1048,6 +1211,13 @@ where the original has `mov eax,ds:g_id` (5 bytes), leaving the function one byt
 long with otherwise identical code. Declaring `PropertyKey kKey = *(PropertyKey*)&g_id;`
 and passing `kKey` gives the eax load. When a function reads the same property
 twice, reuse the one local and assign it again before the second read.
+If the object of the next call is then loaded too early, name the result as well:
+`Actor* pActor = (Actor*)pMenu->GetProperty(kKey, 8, 0, 0).m_pPointer;`.
+
+The same byte can hide behind other differences. In a loop with several iterators
+the wrong key register also swaps the registers of the iterators before the loop and
+moves the stores of the row's elements, so name the keys before reordering
+declarations (`UI_MagicMenu_UpdateEnchantedItemSelection`).
 
 ## An inherited size is asked of the parent
 
@@ -1065,6 +1235,13 @@ an inline helper that takes the address itself, such as
 (Disintegrate Weapon, Lock). A helper that looks the object up itself, or a
 local inside it, still gives the `add` form.
 
+The helper also decides when a float result is stored. With the member's getter
+called in a helper that takes the object and returns through a local
+(`float fMax = pPlayer->m_kHealth.GetBase(); return fMax;`), the value stays on the
+x87 stack while the next call's property id is loaded; called in place, it is stored
+first. Passing the member's own address or a reference fixes only one of the two
+(`UI_SetUpStatBars`).
+
 ## A lookup helper moves calls ahead of the other arguments
 
 With `inline MobileActor* Target(MagicEffectInstance* p)` returning
@@ -1076,6 +1253,26 @@ place: `((MobileActor*)pInstance->m_pTarget->GetAttachedMobileObject())->...`
 member read in a switch: `ActionData& kAction = <direct lookup>->m_kActionData;`
 keeps the two offsets apart (`add eax,0xcc` and then `+0x11`), where the lookup
 through the helper folds them into one (Invisibility).
+
+## A pointer's fields read before the call that fetches the object
+
+`mov edi,[eax+4]; mov ebp,[eax]; call GetMobilePlayer; mov eax,[eax+560h]; push edi;
+push ebp; mov ecx,eax` is an inline helper that takes the mobile actor as its first
+argument and keeps the actor in a local:
+
+```cpp
+static inline bool IsWearing(MobilePlayer* pPlayer, BaseObject* pItem, ItemData* pItemData) {
+    Actor* pActor = pPlayer->m_pNPCInstance;
+    return pActor->GetEquippedItemExact(pItem, pItemData) != 0;
+}
+```
+
+A helper that calls `GetMobilePlayer` itself gives the same instructions in the same
+order, but there the tile that the fields come from is given its register first and takes
+`edi`. With the player as an argument the two fields come first and the tile is left with
+`eax`, which also brings back the `mov eax,edi / jmp / xor eax,eax` after the inlined
+`new`. So when only the register of a pointer is wrong, look at who fetches the object in
+the inlined call after it (`InventoryData::AddTile`, 0x00632830).
 
 ## A map find called out of line
 
@@ -1115,6 +1312,14 @@ neither plain order matches. Pass both through
 called as `Same(GetMobilePlayer(), pRef->GetAttachedMobileObject())`: the
 arguments are evaluated right to left, and the body fixes the compare order
 (`TriggerSpellBoundArmorEvent`, 0x00466270).
+
+## Pass the object to a helper, not its field
+
+When all instructions agree but the wrong one of two parameters gets the
+register, look at what an inline helper takes. `GetDistance(pCaster, pPlayer)`, which
+reads both positions inside, puts `pCaster` in `ebx` as the original does;
+`GetDistance(pCaster->m_kPosition, *pPlayer->GetReferencePosition())` gives the
+register to `pTarget` (`CastSpellByID`, 0x00454930).
 
 ## Small signature facts
 
@@ -1262,6 +1467,13 @@ instead of `iMode != 2 ? g : 25` fixed the instruction order
 Passing the array element `m_ppExteriorCellBuffer[i]` to an inline helper that
 tests for null keeps the original's second test; a null-checked local lets VC6
 drop it (`DataHandler::UnloadCells`, `ReleaseOldestExteriorCell`).
+
+A loop can hide one too. `test eax,eax; je; mov ebp,[esp+14h]; je` before the first
+pass, with a parameter loaded between two jumps on the same test, is `if (!p) break;`
+at the top of the body of a `for (...; p; ...)`. VC6 folds it into the loop's own test
+at the bottom, but not in the copy ahead of the loop. It also moves all the pushes to
+the start of the function and leaves one exit (`Inventory::FindBestApparatus`,
+0x0049b770).
 
 ## Duplicated tail code is a duplicated inline helper
 
@@ -1479,10 +1691,29 @@ and compare the slot of each variable with the original's. In
 
 - Slots are given out by use, the most used variables nearest to `esp`, not by
   the order or the names of the declarations.
+- What counts looks like uses per byte: a large struct needs more uses to sit
+  as low as a small variable. A use that a later merge removes still counts.
+  `NPCInstance::LoadObjectSpecific` (0x004d8430) spills `this` two slots lower
+  once `if (x < 0) x = -n; else x = n;` stores twice; `if (x < 0) n = -n; x = n;`
+  gives the same instructions with one use less.
 - Variables whose scopes do not overlap share a slot, aligned to its end. A
   slot that is too large or too small is a structure of the wrong size.
 - The locals of an inlined function go with the compiler's own temporaries. An
   object in their slot was made in a small helper, not in the function.
+
+### Equal objects in a different stack order
+
+`MobileActor::ProcessCrimes` (0x00522040) builds a `CrimeEvent` in each of six
+`case` blocks. A first version had the right size, but five of the six were in
+the wrong slots. The object used most often is nearest to `esp`, and inlining
+changes how often each is used: in the original only the last two blocks inline
+`_Eos`, and only the last one inlines the list's `insert`. With that right, the
+order was right too.
+
+So compare the calls block by block before trying to move the variables. Blocks
+that repeat the same statements inline more towards the end, as fewer inline
+sites are left to share the budget. Where the original switches from call to
+inline code tells how many sites come after it.
 
 ## How a function leaves a loop
 
@@ -1503,6 +1734,13 @@ the headers declare. Three unrelated additions to three headers moved 7 bytes of
 `UI_EquipInventoryTileToPlayer`; leaving out any one of them put it right. After
 changing a shared header run the full build, and try moving a declaration that
 only one file needs into that file.
+
+It can also be a threshold. `SpellEffectOpen` (0x0045fb40) reloads two spilled
+locals in one order until `MobileActor` has one more member than before, and in
+the other order from then on. The unit included `<typeinfo.h>`, which it did not
+need; without that line it matches with 0 to 9 more members. When a header
+change breaks a unit that has nothing to do with it, first look for an include
+the unit can do without.
 
 ## A search that returns what it found
 
@@ -1564,6 +1802,11 @@ one matches, and adding a right getter often makes the score worse (6 bytes
 without any, 1 byte too long with four), so a step by step search misses it.
 One getter can also decide whether an import's address is kept in a register
 (`calloc` in `Race::LoadObjectSpecific`, 0x004a7920).
+The two sites can be far apart and need no value in common.
+`LeveledCreature::Resolve` (0x004cf870) needed `GetNPCInstance()` before its loop
+and `GetData()` on the picked node after it. With only the second the function is
+2 bytes long; with only the first the loop's variables get the wrong registers.
+Declaration orders and types did not help.
 
 ## Blends of floats
 
@@ -1624,6 +1867,10 @@ the function, used by every loop and by the code between them
 
 * `fild a; fidiv b` is `(float)a / (float)b`; `fild a; fild b; fdivp` has the
   divisor in a local first: `float fB = b; ... a / fB`.
+* `fld [eax]; fld [eax+4]; fld [eax+8]`, kept on the x87 stack while other arguments are
+  converted, is one float local per coordinate: `float fX = pFrom->x; ...
+  FindPath((int)fX, (int)fY, (int)fZ, ...)`. Reading through the pointer in the call, or
+  copying the point, loads each one just before its conversion (`AIPackageEscort::IsRunning`).
 * The stack cleanup after a call comes *after* the `fstp` of its scaled result
   when the scaling is a second statement: `double f = Rand(0); f /= 32767.0;`.
 
@@ -1679,6 +1926,12 @@ are pushed, `m[1][1] = m[0][0] = f();` after (`GetRotationMatrix`). For a near
 miss with one x87 store or load out of place, try parentheses around each
 assigned value and each sum before anything else.
 
+They also decide the order of a product that ends in a call. `(a - n) * f * Get()`
+leaves the call's result on the x87 stack and multiplies by it before `f` (`fsubr;
+fmulp; fmul [f]`). `((a - n) * f) * Get()`, or separate `*=` steps, gives `fsubr;
+fmul [f]; fmulp` (`ProcessManager::RollDetection`, 0x00570600). There the integer
+`n` also needed a local, or VC6 read it only after the call.
+
 ## A division that uses up both operands
 
 When the original divides with `fdivp` and ours with `fdivr` and a later
@@ -1727,6 +1980,12 @@ that follows; setting `kind = 1` before the test does not, and duplicates it
 `xor bl,bl` followed by `mov al,bl`, with `mov al,1` elsewhere, is a `bool` that
 every branch sets and one `return bDone;` at the end. Returning in the branches
 lets VC6 drop the variable (`TurnToFacing`, `IsInDarkness`).
+
+The same goes for a count. When the original keeps the count in `ebp` and the loop
+index on the stack, and ours does the reverse, look for a branch that returns its own
+result. Written `iAdded += f() != 0;` in an `else` with one `return iAdded;` below, it
+still returns directly in the code, because VC6 knows the count is 0 there, but the
+extra use gives the count the register (`InventoryData::AddStackTiles`, 0x00633400).
 
 ## A sum computed before the test it follows
 
@@ -1813,6 +2072,29 @@ In loops over a record's effects, helpers that take the record itself
 reference to the effect, decided which register the record and the effects got.
 A getter for one argument (`GetActor(this)`) did the rest (`RateAttackSpells`).
 
+`this` and the counter of a later loop, swapped, can also come from an array element
+that is read at the top. Read twice (`if (i != -1 && m_apItems[i]) return m_apItems[i];`),
+it is kept like a variable although the second read leaves no code; read once and tested
+by the caller, it is a temporary (`AIPlanner::RemovePackage`, 0x00564bd0).
+## A local that is read once per pass, kept as a variable
+
+VC6 puts a local that is read only once into the expression that reads it. The
+load then takes the next free scratch register, not the one the original has.
+When the original loads such a pointer into the same register before the loop
+and at its end, bind a reference to the local and read it through that:
+
+```cpp
+ItemStack* pStack = (ItemStack*)pNode->m_pData;
+ItemStack*& rpStack = pStack;
+while (pTile->m_pItem != rpStack->m_pObject && !bWrapped) {
+    ...
+    pStack = (ItemStack*)pNode->m_pData;
+}
+```
+
+The pointer stays a variable and gets its register with the others
+(`MobilePlayer::ReadyNextWeapon`).
+
 ## A value reached through a list node's getter
 
 `mov eax,[eax+8]` followed by `mov ecx,eax` before a member call, where reading
@@ -1881,6 +2163,22 @@ own: `float fDeltaTime = g_pWorldController->m_fDeltaTime; f(-(fDeltaTime * fCos
 `float fHalf = ...; float fLeft = m_fHoldBreathTime; if (fLeft < fHalf)`
 (`SurfaceForAir`).
 
+## One variable used for two actors
+
+In a formula that is worked out for two actors, two terms that share a stack slot
+(the first actor's luck and the second's) are one local that is assigned again, not
+two locals: `float fLuck = pThief->...; ... fLuck = ...;`
+(`MobileActor::Pickpocket`, 0x0052afd0). Two shapes from the same function:
+
+- A clamp that loads the value first and keeps it (`fld [v]; fild; fld st(1);
+  fcompp`) works on a copy: `float fResult = fChance; if (fResult > iMax) fResult =
+  iMax;`. A ternary in the `return` compares with memory instead.
+- `fild [iValue]; fmulp st(1)` is an `int` converted into a `float` local first. A
+  product with the `int`, or with a cast in the expression, is `fimul`.
+
+When only slots may differ, compare the two listings with every `[esp+N]` masked:
+it shows whether the instructions are already right.
+
 ## Starting values and `+=`
 
 A cost built as `f = base; f += factor * x;` keeps `base` in the variable's own
@@ -1906,6 +2204,11 @@ in a register all through, so it is used at the end: `if (b) {...} else if (...)
 {...} f(b);` with one call after both branches. VC6 copies the call into the
 short branch itself; writing it there twice changes the registers
 (`MobileActor::JumpingFalling`).
+
+A pointer spilled into a parameter's slot can also be the parameter itself, assigned
+again: a menu's event handler may write `pMenu = UI_FindMenu(id);` over the element
+it was given. As a separate local the pointer gets a slot of its own and the frame is
+4 bytes larger, even if the parameter is never read (`UI_QuickKeyChoice`).
 
 ## Constants for part of a vector
 
@@ -1964,6 +2267,23 @@ ours, the function used more inline setters than the draft. Turning plain
 assignments to members into setters moved `StartPathTo` from 767 differing bytes
 to its last 19. A setter on a freshly created object also changes the next scratch
 register (`ActorAnimationController`'s constructor).
+
+## An early return shows how much of the budget is left
+
+A local with an inlined destructor is destroyed at every exit, and each copy is
+inlined on its own. The copy at an early `return` comes first and gets a smaller
+share the more inline calls follow it. In `AIPath::AddNeighbors` (0x005460d0) that
+copy has `list::clear` inlined but calls the `begin` and `erase` inside it, while the
+copy at the end goes one level deeper. Compare the first copy with ours before
+anything else: it tells whether the rest of the function has too many inline calls
+or too few.
+
+Accessors that add no code change the share: `p != pList->GetEnd()` for `p`, a
+setter for one field, `GetChildren()` in the shared destructor. Which
+ones the function used follows from trying them together; here it no longer matches
+with any one of them left out. A class change has to be tried on every function
+that inlines the class, because a body that matches one spelling of the destructor
+does not match another.
 
 ## A shared reset function in constructors and destructors
 
@@ -2087,6 +2407,27 @@ shared epilogue where ours has the epilogue twice, put another function before
 it; its contents do not matter. A helper that is only ever inlined does not
 count (`LoadScreenManager::Render`; `MobileActor::StartPathTo` matches this way
 too).
+
+## A register saved after the early return
+
+VC6 can save a register only below an early `return`, but a second `return`
+inside the main loop may move the `push` up to the top of the function. If the
+original pushes `edi` late, leave the loop with `goto done` to the last `return`
+instead (`NPC::LoadObjectSpecific`, 0x004d6350). It also needed two variables,
+one for the first tag and one for the loop's.
+## An inline helper for a condition can swap the branches
+
+`if (!a || b != p) X else Y` puts Y first here, whichever way round it is
+written. With the condition in an inline helper, `if (!IsInstanceOf(a, p)) X else
+Y`, X comes first and no `bool` is left over. If the original also calls
+`DecRefCount` for the last smart pointer and inlines it before that, more small
+helpers use up the inlining budget (`ResetReferenceToContainer`, 0x00495690).
+## `xor eax, eax` after `new` can mean a repeated tail
+
+When the null path of `new` goes through `eax` in ours and straight past the
+store in the original, look at what follows the branch. If both branches end in
+the same steps, write them in both: VC6 merges the copies, but the store then
+matches (`Actor::CreateInstance`, 0x00496ff0).
 
 ## Exception states show the order of switch cases
 
@@ -2468,7 +2809,9 @@ returns `double`: `return sqrt(y * y + z * z + x * x);`, stored in a `float`.
 The same sum in a free function, returning `float`, or on a vector built by its
 constructor each give other code (`Vector3::GetLength`; found by
 `MobileProjectile::UpdateVisuals`, it also solved
-`EnterLeaveSimulationByDistance`).
+`EnterLeaveSimulationByDistance`). It is also the shape of a distance that is only
+compared (`IsBadPosition`, 0x0053ba20): there the `float` it is stored in matters, as
+comparing the `double` directly gives other code.
 
 ## A small colour or point class with its own copy
 
@@ -2619,6 +2962,9 @@ member again further down (0x004f1670).
   (`x = GetX() * f`) settles it. So does doing the whole product in a member that
   passes the parts on (`SetScaled(kPoint, f)`, `SetSum(kA, kB)`): the operands and
   the `lea` between them come out in the original's order.
+  Inside an inline function that returns a scaled point, call the getters on the
+  parameter itself: through a local reference to it the order changes for all
+  three parts (`MobileActor::CanFlyAt`, 0x005289d0).
 - **A chain of operators that return by value** (`(a + b) / t`, assigned through
   the out-of-line copy) is best written with operators declared on a type of the
   file's own, each with its address. The hidden results then get the right slots.
@@ -2633,6 +2979,12 @@ member again further down (0x004f1670).
 - **A loop whose early exits each step the list themselves** (`p = GetNext();
   continue;`) gives other register priorities than one step at the end: VC6 merges
   the copies only later.
+- **A jump into the shared step just past its `lea`** shows such an early step. In
+  `lea ebx,[ebp+4]; L: mov ecx,ebx; call GetNext`, one branch jumps to `L` and the
+  others to the `lea`: that branch has a `GetNext()` of its own, and VC6 merged the
+  two. The second call is also what puts the list's address in a register at the
+  first `GetFirst()`. A pointer or reference to the list spills it instead
+  (`ProcessManager::DetectPresence`, 0x00570a60).
 - **An `unsigned char` parameter** passed from memory is `xor ecx, ecx; mov cl,
   [..]; push ecx`. With an `int` parameter the same call uses another register, and
   the registers after it shift.
@@ -2651,6 +3003,8 @@ member again further down (0x004f1670).
 - **Test a named `bool`.** `cmp al, bl` on a call's result instead of `test al, al`,
   in a function that keeps 0 in `ebx`, is `bool bBehind = IsInFrontOfDoor(...); if
   (bBehind)` (`ActorHitObjectGround`).
+  An inline helper that returns the call's `bool` does the same (`CanWalk` in
+  `AIPackageWander::IsRunning`).
 - **An inline setter holds back what comes after it.** When a store of a constant
   byte stays in front of a load or an `or` that VC6 could move above it, it was made
   through a setter (`ActionData::SetAnimStateAttack`), not to the field.
@@ -2672,12 +3026,33 @@ member again further down (0x004f1670).
   calls through a vtable: with them the subtraction is finished before the next
   object's vtable is loaded, without them the load comes first. This was all that
   `PickNearbyReferences` needed, after about 600 other variants.
+- **Follow every early jump to its target before trying registers.** In
+  `AIPackage::ChooseRandomTarget` (0x005330a0) the `je` at the top lands in the middle
+  of what looked like one block, right after an `add esp,8`. The condition ended there,
+  and the rest of the "block" ran in both cases. Four saved registers against three was
+  only the result of that.
+- **A second test of a pointer that was just tested** leaves no code but keeps the
+  object it came from in use a little longer, so the pointer cannot take over that
+  object's register: `if (!p->m_pX) return 0; X* pX = p->m_pX; if (!pX) return 0;`. In
+  an inlined helper it shows only in the callers: `GetModelDepth` (0x0053b440) matches
+  with and without it, `GetDistanceToActorBounds` (0x0053add0) only with it.
+- **Two calls in one helper that fill different stack points** return their points by
+  value. Out of line the two temporaries share a slot and look like one local
+  (`GetModelDepth` again).
 - **The order of two independent lines at the top** can decide the stack slots much
   further down. In `CanSee` the second point is copied before the first one is
   raised; the other order moves the outer loop counter by one slot.
 - **A member that is expanded in one file and called in another** is declared in
   the header without a body and defined in the file that expands it, before its
   callers (`ActiveMagicEffect::CopyFrom`, `NodeProperties::DetachProperty`).
+- **A field read again that VC6 could have kept** was reached through another
+  expression. `pPlanner->m_pMobileActor->IsActiveInline()` followed by tests on a
+  local `pMobile` loads the actor's flags twice; through `pMobile` throughout, VC6
+  keeps them in a register, and every register after that changes
+  (`FillProcessLists`).
+- **A result that ends up in `eax` on every path** comes from a `return` in each
+  branch. One `pData` for all branches keeps it in `esi` or `edi`
+  (`PooledList::Remove`, seen where it is inlined).
 - **A function that fills a point for its caller** and takes the integers from last
   to first is `pResult->NiPoint3::NiPoint3((float)x, (float)y, (float)z); return
   pResult;`. Returning a point by value goes through a temporary
@@ -2717,6 +3092,25 @@ destructors too, where a `delete` comes before the members are let go.
 - An `x <= 0` test of an unsigned value compiles to `test`/`ja`, where `x < 1`
   gives `cmp 1`/`jae` and `x == 0` gives `jne`.
 
+## Calls after a site decide whether it is inlined
+
+`MobileActor::HitStunTestAndReportCrime` (0x00557840) inlines the first of three
+identical searches completely, but calls `IsActive` in the other two. It also calls
+`_Eos` in a string assignment and `_Construct` in a `push_back`, and inlines the rest
+of both. What a site may use depends on how many inline sites come after it:
+
+- Small accessors compile to the same instructions as the field, but each one is a
+  site. More of them *after* a call make the compiler stop earlier inside it. More of
+  them before it, in another branch, changed nothing here.
+- Only sites in the function's own body counted. One helper that calls two others was
+  one site at that point, so two helpers in a row did what a nested pair did not.
+- To find the number, put calls of an empty inline function at a few places in a scratch
+  copy and try every count. Then use real accessors at those places and remove the
+  empty ones. Look at which calls remain, not at the byte count.
+
+`if (IsNPC(kCrime.m_pVictim))` straight after `kCrime.m_pVictim = this` tests `this`, but
+the store stays before the `cmp`. With `if (IsNPC(this))` the `cmp` moves above it.
+
 ## Maps in ordinary code
 
 - **Include `game/tree_map.h` in place of `<map>`.** The game's `<xtree>` was a
@@ -2734,6 +3128,24 @@ destructors too, where a `delete` comes before the members are let go.
 - **The first node read once in each branch** (`if (!uiPrevious) pNode = first; else {
   loop }`) is two assignments in the source; one before the `if` is not split
   (`GetSerialForTarget`, 0x004555b0).
+
+## Four copies of one helper, inlined to different depths
+
+`MobileActor::CombatWeaponStrike` (0x00556f40) has two pairs of loops over an actor's
+friends. The first of each pair inlines `IsActive`, the second calls it.
+
+- That is not two helpers. It comes from the number of inline sites after the loops,
+  and the pattern changes with every one or two: 23 sites, 26 and 27 gave three
+  different patterns. Try every count, and compare the order of the calls. Their number
+  alone does not tell a right pattern from a wrong one.
+- The sites were ordinary accessors in the second half of the function: `GetReference()`
+  and `GetBaseObject()` for names and sounds, the audio controller, the test for combat
+  statistics.
+- With the right pattern, the target still lost its register to the saved list cursors.
+  `ActorTypeOf(pTarget)` for `pTarget->m_cActorType` kept it in `ebp` through the whole
+  function. An inlined accessor's parameter counts as more uses of the argument.
+- `return Contains(p) ? true : false;` leaves `setne` and a test after inlining.
+  `if (Contains(p)) return true; return false;` jumps straight to each result.
 
 ## What Service Pack 5 changes
 
@@ -2797,6 +3209,33 @@ A parked function whose note names one of these is worth another try.
 - **A size mismatch where every byte agrees** can be the function index: a function
   with an early return may be listed as two. Look for an entry that starts right after
   a `ret` and uses registers it never sets.
+
+## A flag that only some cases set, tested after the switch
+
+`ActorAnimationController::SwingAnimationStateMachine` (0x005415f0) seems to jump from
+two cases into the middle of a third, with that case's `else` part behind the whole
+switch. The source is plain:
+
+```cpp
+int iFollow = 0;
+switch (type) {
+case 1: iFollow = 11; break;
+case 2: iFollow = 22; break;
+case 4: ...; break;
+}
+if (iFollow) { ... }
+```
+
+No `test` remains, because every case leaves with a known value and jumps to its side
+of the `if`. The initial 0 is not stored either. `goto` into a case gave a different
+block order.
+
+Also there:
+
+- `fTiming += pWorld->GetDeltaTime()` loads the delta first, `fTiming +=
+  pWorld->m_fDeltaTime` loads `fTiming` first.
+- `IsNearZero` with `if (f > 0.0f) return f < e; return -f < e;` compares each sign
+  separately. `(f > 0.0f ? f : -f) < e` joins the two before one comparison.
 
 ## Lessons from the quest list
 
@@ -2931,6 +3370,11 @@ everywhere, so look at the structure with registers and slots masked first.
   BodyPart::CreateNode changes with the number of declarations in
   magic_effect.h: four anonymous unions there cost it 4 bytes. Only the full
   build shows this.
+  It goes by the total number of symbols, in bands: `SpellEffectOpen` (0x0045fb40)
+  swaps two loads with 2 to 16 more methods declared in mobile.h, and matches
+  with 0, 1, 24 or 32. A declaration, a parameter and an inline body each count, so
+  a new getter can be paid for by moving the body of a method with one user into
+  that user's file (`SetLastCollidePointZ`).
 
 ## Lessons from the magic instance controller (round 234)
 
@@ -3044,6 +3488,11 @@ everywhere, so look at the structure with registers and slots masked first.
   file: `ConstructObject` and `LoadRecords` share `s_pLoadingCell`.
 - **The first function of a file gets its ending copied to an early `return`**; with any function
   before it the returns share one ending (`LoadGameInGame`, `LoadGameMainMenu`).
+  The cases of a `switch` do the same: `CalculateBarterItemValue` (0x005a46e0) came out 36 bytes too
+  long as the first function of its file, with the scaling written out in three cases.
+- **`mov ecx, eax; cmp ecx, 0BF800000h` is a float compared with -1.0**, not an integer: write
+  `m_fCharge != -1.0f`. Comparing the bits of the same field through its integer or pointer member
+  leaves out the copy and picks another register (`CalculateBarterItemValue`).
 - **Step to the next node on both ways out of a loop body.** `if (!changed) { p = Next(p);
   continue; } ...; p = Next(p);` is merged into the same code as a `for`, but the node is used
   more often and gets its register first (the cells in `WriteRecords`).
@@ -3187,3 +3636,269 @@ everywhere, so look at the structure with registers and slots masked first.
   `data_handler.h` do.
 - **Take the names of settings from the table in the game**, not from what a number seems to mean:
   0x2D4 to 0x2D6 are `sXStrafe`, `sStrafe` and `sTurn`.
+## An array element read twice shares its index's register
+
+`mov ecx,[eax+ecx*4+0Ch]; test ecx,ecx; je` puts an element that is only tested into the
+register that held its index. An expression used once is a temporary, and VC6 gives it a new
+register (`edx`) while the index is still held. An expression that the source has twice is
+kept like a variable, and may take the index's register, even when the second read is folded
+away and leaves no code:
+
+```cpp
+if (iCount && iCurrent != -1 && m_apItems[iCurrent]) return m_apItems[iCurrent];
+return 0;
+```
+
+A named local, getters for the fields, a `bool` result and the order of the headers all
+kept `edx` (`ShareFriends`, 0x005648e0).
+## Lessons from the dialogue conditions
+
+- **A load whose value is never used can be a switch whose cases all do the same.**
+  `switch (p->GetType()) { case 7: ... case 12: delete p; break; default: delete p; }`
+  leaves only `mov eax,[esi]` before one `push esi; call`: the comparisons go when the
+  cases are merged, the load of the type stays. An empty switch, or an `if`/`else` with
+  the same two deletes, does not give it (`DialogueInfo::RemoveCondition`, 0x004aeb60).
+- **Such a switch also keeps the function a call.** It costs inlining budget although it
+  leaves almost no code. When the original calls a small function that yours inlines
+  everywhere, match that function first: its real source is probably bigger.
+- **One call among inlined uses of the same function comes from the nested share.** If the
+  original inlines a lookup everywhere except at one site, and even inlines it again after
+  that, the lookup is called from a helper there and is bigger than its share. Accessors in
+  the lookup (`p->GetNext()`, `p->GetType()`) make it big enough. Which cases use the
+  helper and which spell it out decides the site: `RemoveAllConditionData` (0x004aea20)
+  spells out its last case and calls the lookup in the one before; with a helper in the last
+  case too, `MemberVarsToConditionInfo` (0x004aed30) calls it there.
+- **The same member's address loaded twice** (`lea eax,[esi+24h]` for one call, `lea edi,[esi+24h]`
+  for later ones, with a register free in between) means the first use does not come before the
+  later ones on every path. `if (m_bMoving && Turn(&m_kTarget)) { ... } if (m_bMoving) { ... }`
+  gives that. With the second `if` inside the first, VC6 keeps one address for all of them, and
+  the jumps look the same either way (`AIPackageFollow::WalkToTarget`).
+- **`mov bl,1; test bl,bl`** is an inline helper with a result variable of its own, assigned to
+  the caller's flag. Set directly in the caller, the flag's test is jumped over
+  (`AIPackageFollow::WalkToTarget`).
+- **A member loaded before the call it is compared with** (`mov edi,[esi+1Ch]`, the call, then
+  `fild qword`) is a local of its own, `unsigned int uiDistance = m_iDistance;`. Written straight
+  into the comparison it is loaded after the call (`AIPackageWander::ChooseWanderTarget`).
+## Lessons from `PlaySpellVFX` (0x00515d60)
+
+- **A float stored and read straight back** (`fstp [f]; fld [f]; fcomp [zero]; fld [f]`) with
+  no jump to the first `fld` is a value rounded to single precision before it is tested.
+  Store it through an alias, `volatile float& fStored = fSize;`, and test the variable
+  itself. (`SelectWeapon` and `GetHitDistance` have the opposite case: a `const volatile`
+  alias that is only read.) A `volatile` variable gives the same test, but its later
+  pushes become `fld; fstp [esp]` instead of `mov; push`. Try it only after ordinary forms:
+  VC6 kept the value on the FPU stack with every helper, macro, cast and `double` tried.
+- **That alias needs `if`/`else`**: `if (k == 0.0f) fStored = f; else fStored = f * k;` merges
+  into one `fstp` after the `fmul`. Scaling `f` first, or a ternary, leaves out the reload.
+- **`fld [a]; fmul st,st(1)` and a later `fstp st(0)`**, where ours has `fmul [a]`: copy one
+  factor into the result and multiply that, `fResult = a; fResult *= b;`.
+- **A clean-up that sits in one arm of an `if`** can be written once after all the arms. VC6
+  moves it into the only arm that needs it, and the shared code that follows goes with it.
+- **The same check in several arms as one inline helper** changes how the inlining budget is
+  shared out: with `CheckScale` in all three, `NiPointer`'s constructor further down becomes a
+  call, as in the original.
+- **Reading a point's fields into itself** (`k = NiPoint3(k.x - m.x, ...)`) stores each result
+  before the next load. With both operands in points of their own, the loads are grouped.
+- **Scratch registers that are one step off from an argument on** (`mov ecx,[esi+14h]; push ecx`
+  where the original uses eax, and every scratch register after it moved too): read the member
+  into a local first and pass the local (`AIPackageWander::WalkToTarget`).
+## Lessons from `VFXManager`'s destructor
+
+- **`clear()` on a member list and the list's own destructor get different budgets.** The original
+  calls the range `erase` in both, but `begin()` only in the destructor. `kList.erase(kList.begin(),
+  kList.end())` inlines the range `erase` in the body; `kList.clear()` puts it one level deeper,
+  where it stays a call.
+- **What comes after an inline call decides whether its own calls are inlined.** The share of a
+  helper's calls gets smaller with each later inline call, so one getter at the end of the
+  function (`GetParent()`) turned `IsKindOf` in the loop back into a call.
+- **`it++` costs more of the budget than `++it`** and compiles to the same code. If only the last
+  small calls of a function are inlined where the original calls them, try that and the null
+  test of the usual node cast (`if (pObject) return ...; return 0;`) before anything bigger.
+- **To find out how much is missing**, add one inline function with a few lines of arithmetic whose
+  result is not used, and vary its length. When some length matches, replace it with real
+  code of that size; it must not stay in the source.
+## Lessons from the breathing check (`MobileActor::CanBreathe`, 0x005299f0)
+
+- **eax and ecx swapped for a reference and a height in a sum**: read the reference through the
+  inline `GetReference()` and write the sum inside the condition, with no local for it. With
+  the local, or with `m_pReference`, the registers stay swapped. Either order of the sum works.
+## Lessons from the choice of an actor's group (`SelectActorAnimation`, 0x0053f2d0)
+
+- **`xor ebx,ebx; mov bl,[n]; add bl,43h; push ebx`, with bl stored after the call**, is a sum passed
+  to an `unsigned char` parameter and written out again for the assignment:
+  `if (Has(iWeapon + 0x43)) m_ucGroup = iWeapon + 0x43;`. An `unsigned char` local for the sum
+  goes through a stack slot of its own, and an `int` local is masked with `and`.
+- **`mov [n],eax` for a value of which only the low byte is read** (`mov bl,[n]`) is an `int`
+  local. An `unsigned char` one is stored as a byte, `mov [n+3],al`.
+## When only the order of an address differs
+
+`ActorAnimationController::ActionDataStateMachine` (0x0053fba0, 3,815 bytes) had its exact
+size and two wrong bytes: `[eax+edx+0x38]` where the original has `[edx+eax+0x38]`, in two reads
+of `m_acCurrentAnimGroup[m_ucAnimSectionCurrentAction]`. No rewrite of those two reads alone
+changed them.
+
+- The order depends on how many values the compiler tracks in the whole function. Real locals and
+  parameters of inlined functions count, also in code far away from the read. Unused locals and
+  constant arguments do not.
+- The accessor `GetCurrentGroup(i)` adds such a parameter at each of its seven calls. Reading the
+  array directly, together with a free `Unitize(Direction&)` instead of a member function, gave
+  the original's order. With only one of the two it stayed wrong.
+- The count has thresholds. As it fell, three float multiplications went wrong one after the
+  other, then the two reads became right, and only then the multiplications again. List the offsets
+  of the wrong bytes for each variant, not only their number: the variant with six wrong bytes was
+  closer than the one with two.
+
+Also there:
+
+- `f(p->m_fTiming) >= p->GetActionTiming(...)`: the timing is loaded before the call when an
+  inline accessor returns it, and after the call when it is a plain member.
+- To copy a struct in part, write one plain statement for each member in the original's order. An
+  inline `Follow(other)` helper gave other registers.
+## Lessons from turning towards a point (`TurnToward`, 0x0053ed30)
+
+- **`fabsf(f)` and `(float)fabs(f)` are not the same to VC6.** Both give `fld; fsub; fabs`, but in
+  a sum of two they let the scheduler move other instructions differently: with `(float)fabs` the
+  next statement's `mov al,[n]; test al,al` came between the load and the subtraction. Here only
+  the last of the two had to be `fabsf`, and the axes had to be added x first.
+## Lessons from the SplashController constructor
+
+- **An instance of a template pointer type counts against inlining.** With the loaded textures as
+  `NiPointer<Texture>`, the type `TextureMap` uses too, VC6 called `operator=` instead of inlining it
+  in `SplashController::SplashController` (0x0054b390). As `NiPointer<SourceTexture>`, which they
+  are, everything is inlined as in the original. A call to a folded `NiPointer` method that the
+  original does not have can mean that a member has another pointer type.
+- **Independent stores to globals are moved around, so one match does not prove their order.** Four
+  units matched with the statics of `TextureMap::TextureMap` in a wrong order. This constructor
+  keeps another value in a register there and matches with only two of the 24 orders. The other
+  four match with the order that is used now, too.
+- **`Texture* pTexture = m_aspX[n]; Set((T*)m_aspY[n], pTexture);`** loads the texture first. With
+  both read in the argument list, the other pointer is first.
+## Lessons from the head tracking (`AnimationData::HeadTracking`, 0x0046f910)
+
+- **`fld st(1); fld st(0); fmul st(1)` at the start of a vector's length** is an inline length that
+  returns `double`, `double GetLength() const { return sqrt(..); }`, put into a `float`. With one that
+  returns `float` the copy is missing. The same inline gives all three lengths of this function.
+- **`mov [n],eax; fld [n]; fadd` for the z of a copied point** where ours adds to the value it has
+  just loaded: two points are copied first and changed after, `kA = p; kB = q; kA.z += f; kB.z += g;`.
+  With each `+=` right behind its own copy the second point is loaded with `fld`.
+- **`jne` over a short epilogue of its own in one branch** of an `if`/`else` that returns early came
+  from `if (a || b) return;`. Two `if`s gave a `je` to the shared ending and a `jmp`.
+- **A frame too big by one vector** when a local is only passed as an out parameter: put it and the
+  call into an inline helper (`GetBoxTop`). Its slot is then shared with the other vectors.
+- **An inline getter for a matrix column** takes the vector to fill as a parameter here. Returning it
+  by value stored y with `fstp` and changed the registers up to the next calls.
+## Lessons from the facing (`ActorAnimationController::GetFacingTo`, 0x0053efa0)
+
+- **`fld [n]; fmul [f]` for one part of a vector and `fld [f]; fmul [m]` for another** when both are
+  scaled by the same float: the vector is a copy of an earlier one, `kZero = ZERO; kAxis = kZero;
+  kAxis.y = 1.0f;`. Copied straight from the constant, every part had the float first.
+- **Two values popped after a dot product is stored, where ours pops one**: one part was a constant.
+  Set it on the copy (`kAxis.y = 1.0f` after `kAxis = kZero`), not on the vector it is copied from.
+- **A normalized vector in another slot than the difference it comes from** is a second variable,
+  filled part by part in both branches. Normalizing the difference in place reuses its slot.
+- **`x * x` before `y * y`, both read from memory**, came from `y * y + x * x + z * z`.
+## Lessons from SpellEffectEvent
+
+- **The form of each player test decides the registers of the whole function.** The same test can
+  go through a helper on the `Reference*`, a helper on the `MobileObject*`, or be written out.
+  Each inlined parameter counts as a local, and past a limit VC6 swaps saved registers everywhere
+  and adds a stack slot. When only registers differ, change these forms one test at a time, also
+  in tests far from the first difference.
+- **`p->m_pTarget->GetAttachedMobileObject() == g_pWorldController->GetMobilePlayer()` written out
+  asks for the player first.** Through an inline helper that takes the reference or the mobile
+  object, the target is asked first.
+- **`iMin + (int)(rand() * range * C)` in one expression turns into a `sub` with the constant
+  negated.** With the float in its own variable (`float f = ...; return (int)f + iMin;`) it is
+  `ftol` and `add`.
+- **`goto done` to one `return bChanged;`** loads the variable at each exit; an early
+  `return bChanged;` where it is still false becomes `xor al,al`.
+- **Two more names in the enum of `game/game_setting_ids.h` change `SpellEffectOpen` and
+  `BodyPart::CreateNode`.** Run the full build after adding a setting id there; the two this
+  function needs are constants in its own file.
+- **Two loads that swap after a header elsewhere gained a name** depend on how many names come
+  before the function. Drop includes the file does not need before changing any code: without
+  `game/actor.h`, which other headers bring in anyway, the function is exact again.
+- **A deque iterator assigned from `begin()`** can give the right load order yet spill a flag
+  much earlier in the function. In `UpdateCameraMode` all four iterators shared one stack slot.
+  Moving the third-person hand lookup into the inline helper that calls the effect loop kept
+  `bAttacking` in `bl` and restored both the frame size and the projectile call registers.
+- **A point local shared by two branches** can depend on the source order even when
+  VC6 emits the same branches. In `UpdateCameraPosition`, putting the orbit branch first
+  lets its offset share the first-person body position's stack slot. Copying the offset
+  into a local in the inline addition helper lets the two earlier camera references
+  share a slot as well. With either change alone the frame was too large.
+- **Clamp a float with two ternaries** to keep the two comparisons on the x87 stack.
+  For the orbit calculations in `UpdateCameraPosition`, cast the whole product of
+  the sine or cosine and the distance to float. Casting just the trig result spilled
+  the distance and changed the order of the multiplies.
+- **Grouping the squared components** changes x87 stack use in `CameraOrbit::ClipOffset`.
+  For the clearance vector, `sqrt((x * x + z * z) + y * y)` consumes z early and keeps x
+  live for the scaling step. The ungrouped sum was two bytes shorter.
+- **A local for the picked node** before calling `GetNodeReference` selects the registers
+  for the flag tests and distance store in both pick loops. The two scene-node lookups
+  use `GetReference()` to put the virtual receiver directly in ECX.
+- **An unsigned byte used as an array index** can need two separate conversions.
+  `AnimationData::UpdateGroupSound` compares the initial group as a byte, then
+  converts it to an unsigned index. Later iterations fetch the next group directly.
+  That leaves the key index in EBX at the end of the loop and avoids an extra stack slot.
+- **A getter for the data manager** can change the argument order of a series of
+  calls. Using `GetNonDynamicData()` throughout the creature sound selection shares
+  the load of the base object and the call to `GetCreatureSound`.
+- **A member loaded between a null test and its branch** (`cmp esi,ebx; mov ecx,[edi+34h]; je`) is
+  read into a local before the `if`: `MobileActor* pActor = m_pOwningActor; if (pCell &&
+  pActor->GetCell() != pCell)` (`AIPackageWander::IsRunning`).
+## Lessons from the movement physics (`MovementPhysics`, 0x0053e270)
+
+- **The order in which VC6 adds squares or products follows its numbering of the function's
+  locals and temporaries**, not the order in the source: all six orders of `x * x + y * y + z * z`
+  gave the same code, and one local more or less, anywhere in the function, changed it. When
+  only such an order is left, first remove locals that need no name.
+- **Brackets round the factors of one term (`(z) * (z)`) can move just that term.** Round x or
+  y they did nothing here, and `(z * z)` gave quite different code. The wind and the movement
+  are normalised by two functions; only the wind's has the brackets.
+- **`lea edi,[eax+2CCh]; mov eax,[edi]` for a member with a vtable** is an inline getter called
+  twice, `GetEncumbrance(p).GetCurrent() > GetEncumbrance(p).GetBase()`. A local pointer gives
+  `add edi,2CCh` after the vtable is loaded.
+- **`test dl,1` with no jump after it** is an `if` whose two branches were the same.
+- **The registers of a reference and a height swapped in a sum**: read the reference through
+  `GetReference()` and write both water-level tests in one condition.
+## Lessons from the choice of the movement animation (`SelectMovementAnimationAndUpdate`, 0x00540a90)
+
+- **`fld [a]; fstp [b]` for a float that is only copied** is an inline setter with a `float`
+  parameter, `SetMovementSpeed(p, m_fSpeedMultiplier)`. The plain assignment copies through an
+  integer register. Setting a constant, or a local, gives the same code both ways.
+- **A byte stored in a stack slot before a call, then read back whole with `and reg,0FFh`** is an
+  `unsigned char` argument of an inline function, evaluated before the object it is used on:
+  `GetTravelDistance(pReference->GetAttachedAnimationData(), m_ucAnimGroupMovement)`. Indexing the
+  array directly reads the member after the call.
+- **A pointer member loaded after the `push` in every branch of a switch** means that the inline
+  function holding the switch takes the owner. Passing the pointer loads it before.
+- **Two registers swapped where a call goes through an actor's reference**: use `GetReference()`.
+## Lessons from the player's visuals (`MobilePlayer::UpdateVisuals`, 0x005679e0)
+
+- **One pointer copied to several places, `mov ebp,eax; mov [n],eax; mov ebx,ebp`**, is an inline
+  getter called again for each use: `GetReference()->m_kPosition.x, GetReference()->m_kPosition.y`.
+  Reading the member each time, or a local, copies it less often.
+- **A point copied without its unused z** is declared first and assigned after,
+  `NiPoint3 k; k = *p;`. Initialising it, `NiPoint3 k = *p;`, copies all three.
+- **`fstp [n]` for the z of a difference whose length is taken, x and y staying on the stack**, is
+  an inline `operator-` that returns `Offset(a.x - b.x, a.y - b.y, a.z - b.z)`. A constructor that
+  takes the two points kept z on the stack too.
+- **`sar eax,0Dh; shl eax,0Dh`** is an inline `(int)f >> 13` multiplied by 8192. Shifted back
+  with `<< 13` it becomes one `and`.
+## Lessons from the blood splash
+
+`SplashController::SpawnBloodSplash` (0x0054b8b0) is mostly vector arithmetic in small helpers.
+
+- **`fst [f]; fmulp` or `fstp [f]; fmul [f]`** for the first of three products with one factor: the
+  order of the helper's parameters decides it. `Scale(GetWidth(p), kPoint)` gives the first form
+  and `Scale(kPoint, GetWidth(p))` the second. The order of the factors inside the helper changes
+  nothing.
+- **Two constant factors in a row that are not combined.** With
+  `return (float)(p->m_usHeightRescaled * 0.03125f);` a later `* 0.2f` stays a multiplication of its
+  own. Without the cast VC6 multiplies by one combined constant.
+- **A length computed from copies on the x87 stack** (`fld st(2); fmul st(3)`) had
+  `double fZ = kPoint.z; double fY = kPoint.y;` in the helper that normalises. With `fY` declared
+  first, y was not reloaded from memory as in the original.
+- **An argument that is pushed after a call for another argument**: that call's result was a local.
+  VC6 would otherwise push the last argument before the call.

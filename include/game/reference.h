@@ -9,6 +9,7 @@
 
 class ItemData;
 class AnimationData;
+class MobileActor;
 class MobileObject;
 class NiLight;
 class ReferenceList;
@@ -251,10 +252,11 @@ public:
     void RunItemScript();                                                 // 0x004e7170
     Attachment* GetAttachment(int iType);           // 0x004e4bc0 (also inlined)
     bool CanUseLockTool(BaseObject* pTool, ItemData* pItemData);   // 0x004eb0d0: working name
+    void UseLockTool(MobileActor* pUser, BaseObject* pTool, ItemData* pData);   // 0x004eb160: working name
     void AppendAttachment(Attachment* pAttachment); // 0x004e4be0 (also inlined)
     // The data of the first attachment of a type (MWSE AttachmentType).
     AnimationData* GetAttachedAnimationData();      // 0x004e4ce0
-    void UpdateBipedParts();                        // 0x004e8b50 (MWSE updateBipedParts)
+    bool UpdateBipedParts();                        // 0x004e8b50 (MWSE updateBipedParts)
     NiNode* GetSceneNode() { return m_spSceneNode; }   // 0x0050fb90 out of line
     AnimationStateAttachment* GetAttachedAnimationStateAttachment();   // 0x004e4d50: working name
     void* GetAttachedBodyPartManager();             // 0x004e50c0

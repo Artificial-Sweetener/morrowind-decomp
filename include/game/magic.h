@@ -53,6 +53,12 @@ struct OldEffect {
 };
 MW_ASSERT_SIZE(OldEffect, 0x20);
 
+// The magnitude range of an effect, copied as one value.
+struct EffectMagnitude {
+    int m_iMin;
+    int m_iMax;
+};
+
 // MWSE Spell. The effects (8 x 0x18 bytes from +0x34) are not declared yet.
 // One effect of a spell, enchantment or potion (MWSE Effect).
 struct Effect {
@@ -73,8 +79,13 @@ struct Effect {
     signed char m_cRangeType;     // +0x04: self, touch, target (the code writes a byte)
     int m_iRadius;                // +0x08
     int m_iDuration;              // +0x0C
-    int m_iMagnitudeMin;          // +0x10
-    int m_iMagnitudeMax;          // +0x14
+    union {
+        struct {
+            int m_iMagnitudeMin;  // +0x10
+            int m_iMagnitudeMax;  // +0x14
+        };
+        EffectMagnitude m_kMagnitude;
+    };
 
     // The magicka cost: the mean magnitude times the duration and a tenth of
     // the base cost, plus radius times a twentieth of it; half again on
@@ -89,8 +100,7 @@ struct Effect {
         m_cRangeType = kFrom.m_cRangeType;
         m_iRadius = kFrom.m_iRadius;
         m_iDuration = kFrom.m_iDuration;
-        m_iMagnitudeMin = kFrom.m_iMagnitudeMin;
-        m_iMagnitudeMax = kFrom.m_iMagnitudeMax;
+        m_kMagnitude = kFrom.m_kMagnitude;
         return *this;
     }
 

@@ -48,7 +48,9 @@ class NPC : public Actor {
 public:
     NPC();                             // 0x004d5980
     virtual bool IsGuard();            // 0x164 (override): 0x004da5e0
+    virtual bool LoadObjectSpecific(TES3File* pFile);         // 0x04 (override): 0x004d6350
     NPCStats* GetStats();              // 0x0050f930: (NPCStats*)&m_sLevel
+    virtual bool SaveRecordSpecific(TES3File* pFile);         // 0x08 (override): 0x004d5f00
     virtual const char* GetRaceID();                          // 0x54 (override): 0x004d5ca0
     virtual const char* GetClassID();                         // 0x58 (override): 0x004d5cc0
     virtual const char* GetFactionID();                       // 0x5C (override): 0x004d5cf0
@@ -122,10 +124,12 @@ public:
     NPCStats* GetStats();                                     // 0x0050f940: &m_pNPC->m_sLevel
     NPC* GetBaseNPC();                                        // 0x004daec0: m_pNPC
     virtual ~NPCInstance();                                   // 0x004d83d0
+    virtual bool LoadObjectSpecific(TES3File* pFile);         // 0x04 (override): 0x004d8430
     virtual void ReevaluateEquipment();                       // 0x110 (override): 0x004d9a20
     virtual void ResolveInternalIDs(NonDynamicData* pData);   // 0xE0 (override): 0x004d9980
     // Working names.
     void SetAIData(void* pData, Reference* pReference);       // 0x004da210
+    bool SetupBodyParts(Reference* pReference);               // 0x004d9e10: false without a body part manager
     void SetDispositionClamped(int iDisposition);             // 0x004da2e0
     void SetReputationClamped(int iReputation);               // 0x004da310
     virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004d9870

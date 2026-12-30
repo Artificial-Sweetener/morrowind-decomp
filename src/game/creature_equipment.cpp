@@ -1,12 +1,15 @@
 // TES3::CreatureInstance: the weapon, shield and light a creature is seen with.
+#include <game/anim_group.h>
 #include <game/armor.h>
 #include <game/arrow_bone.h>
 #include <game/body_part.h>
 #include <game/creature.h>
+#include <game/item_data.h>
 #include <game/node_cast.h>
 #include <game/node_transform.h>
 #include <game/object_type.h>
 #include <game/reference.h>
+#include <game/weapon.h>
 #include <game/world_controller.h>
 #include <game/audio_controller.h>
 
@@ -109,5 +112,36 @@ void CreatureInstance::DetachLight(Reference* pReference) {   // 0x0049eed0
         m_pLight->ReleaseClone(pReference);
         m_pLight = 0;
         m_spLightNode = 0;
+    }
+}
+
+// Creatures that can hold things put on the shield in the best condition,
+// unless their weapon needs both hands.
+void CreatureInstance::ReevaluateEquipment() {   // 0x0049ef60
+    if (!(m_uiActorFlags & CREATURE_FLAG_WEAPON_AND_SHIELD) || !(m_kInventory.m_ucFlags & 1)) return;
+    for (IteratedList::Node* pNode = m_kInventory.m_kItemStacks.GetFirst(); pNode; pNode = m_kInventory.m_kItemStacks.GetNext()) {
+        ItemStack* pStack = (ItemStack*)pNode->m_pData;
+        ItemData* pItemData = 0;
+        float fWorn = 0.0f;
+        if (pStack->m_pVariables) pItemData = pStack->m_pVariables->m_pData[0];
+        if (pStack->m_pObject->m_kObjectType.Get() == OBJECT_TYPE_ARMOR) {
+            Armor* pArmor = (Armor*)pStack->m_pObject;
+            if (pArmor->m_iSlot == ARMOR_SLOT_SHIELD) {
+                EquipmentStack* pWeapon = GetEquippedWeapon();
+                if (pWeapon) {
+                    unsigned char ucGroup = g_aucWeaponTypeAnimationGroups[((Weapon*)pWeapon->m_pObject)->m_cWeaponType];
+                    if (ucGroup != ANIM_GROUP_THROW_WEAPON && ucGroup != ANIM_GROUP_WEAPON_ONE_HAND) continue;
+                }
+                float fCondition;
+                if (pItemData) fCondition = (float)pItemData->m_iCondition;
+                else fCondition = (float)pArmor->GetDurability();
+                EquipmentStack* pWorn = GetEquippedArmorBySlot(ARMOR_SLOT_SHIELD);
+                if (pWorn) {
+                    if (pWorn->m_pItemData) fWorn = (float)pWorn->m_pItemData->m_iCondition;
+                    else fWorn = (float)pWorn->m_pObject->GetDurability();
+                }
+                if (fCondition > fWorn) EquipItem(pStack->m_pObject, pItemData, 0, 0);
+            }
+        }
     }
 }

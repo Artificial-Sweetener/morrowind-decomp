@@ -90,6 +90,7 @@ public:
     void SetText(const char* pcText);               // 0x0058ad30
     void SetEventHandler(int iEvent, void* pfnHandler);   // 0x005b03e0: working name; SetProperty with the callback type
     void SetIcon(const char* pcPath);               // 0x0058ae20
+    const char* GetIcon();                          // 0x00580fc0: working name
     void SetVisibleUnlessTrue(bool bVisible);       // 0x0057f270
     void RestoreVisibility();                       // 0x0057f290: back to the last update's
     void SetVisible(bool bVisible);                 // 0x0057f2a0
@@ -216,7 +217,9 @@ public:
     // Stores a property value without the handlers. Working name.
     void SetPropertyRaw(UI_ID id, int iValue, unsigned char ucType);   // 0x005829c0
     void ReaddToParent();                          // 0x00583400: working name; takes itself out of its parent and adds itself back
-    void MoveToParent(Element* pParent, int iUnknown);   // 0x00583300: working name; moves to the top of the parent
+    // Moves to before itBefore among the parent's children, or to the top when
+    // it is null. Returns its new place.
+    std::vector<Element*>::iterator MoveToParent(Element* pParent, std::vector<Element*>::iterator itBefore);   // 0x00583300: working name
 
     char m_cTag;                                    // +0x000: 'X' alive, 'x' destroyed
     char m_pad001[3];
@@ -284,7 +287,9 @@ public:
     int m_iClipMaxX;                                // +0x12C
     int m_iClipMinY;                                // +0x130
     int m_iClipMaxY;                                // +0x134
-    char m_pad138[0x14C - 0x138];
+    char m_pad138[0x144 - 0x138];
+    float m_fImageScaleX;                           // +0x144: MWSE imageScaleX
+    float m_fImageScaleY;                           // +0x148
     float m_fRed;                                   // +0x14C: colour, 0-1
     float m_fGreen;                                 // +0x150
     float m_fBlue;                                  // +0x154

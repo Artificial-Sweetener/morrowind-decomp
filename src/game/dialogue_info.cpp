@@ -51,10 +51,23 @@ void DialogueInfo::UnloadId() {
 }
 
 DialogueCondition* DialogueInfo::FindCondition(int iType) {
-    for (DialogueCondition* p = m_pConditions; p; p = p->m_pNext) {
-        if (p->m_iType == iType) return p;
+    for (DialogueCondition* p = m_pConditions; p; p = p->GetNext()) {
+        if (p->GetType() == iType) return p;
     }
     return 0;
+}
+
+inline void DialogueInfo::RemoveConditionByType(int iType) {
+    DialogueCondition* pCondition = FindCondition(iType);
+    if (pCondition) RemoveCondition(pCondition);
+}
+
+inline void DialogueInfo::RemoveConditional(int iType) {
+    DialogueCondition* pCondition = FindCondition(iType);
+    if (pCondition) {
+        delete pCondition->GetValue();
+        RemoveCondition(pCondition);
+    }
 }
 
 void DialogueInfo::ConditionInfoToMemberVars() {
@@ -96,9 +109,6 @@ void DialogueInfo::ConditionInfoToMemberVars() {
 }
 
 // The conditionals look for type i + 7 when clearing, not i: an original slip.
-// NOT MATCHING YET (0x004aed30): VC6 inlines RemoveCondition (860 bytes
-// against 548), as in RemoveAllConditionData; the setters stay out of line
-// as in the original.
 void DialogueInfo::MemberVarsToConditionInfo() {
     for (int i = 0; i < 13; i++) {
         switch (i) {
@@ -106,67 +116,56 @@ void DialogueInfo::MemberVarsToConditionInfo() {
             if (g_pDialogueLoadActor) {
                 SetActorCondition(g_pDialogueLoadActor);
             } else {
-                DialogueCondition* pCondition = FindCondition(DIALOGUE_CONDITION_ACTOR);
-                if (pCondition) RemoveCondition(pCondition);
+                RemoveConditionByType(DIALOGUE_CONDITION_ACTOR);
             }
             break;
         case DIALOGUE_CONDITION_RACE:
             if (g_pDialogueLoadRace) {
                 SetRaceCondition(g_pDialogueLoadRace);
             } else {
-                DialogueCondition* pCondition = FindCondition(DIALOGUE_CONDITION_RACE);
-                if (pCondition) RemoveCondition(pCondition);
+                RemoveConditionByType(DIALOGUE_CONDITION_RACE);
             }
             break;
         case DIALOGUE_CONDITION_CLASS:
             if (g_pDialogueLoadClass) {
                 SetClassCondition(g_pDialogueLoadClass);
             } else {
-                DialogueCondition* pCondition = FindCondition(DIALOGUE_CONDITION_CLASS);
-                if (pCondition) RemoveCondition(pCondition);
+                RemoveConditionByType(DIALOGUE_CONDITION_CLASS);
             }
             break;
         case DIALOGUE_CONDITION_NPC_FACTION:
             if (g_pDialogueLoadNPCFaction) {
                 SetNPCFactionCondition(g_pDialogueLoadNPCFaction);
             } else {
-                DialogueCondition* pCondition = FindCondition(DIALOGUE_CONDITION_NPC_FACTION);
-                if (pCondition) RemoveCondition(pCondition);
+                RemoveConditionByType(DIALOGUE_CONDITION_NPC_FACTION);
             }
             break;
         case DIALOGUE_CONDITION_CELL:
             if (g_pDialogueLoadCell) {
                 SetCellCondition(g_pDialogueLoadCell);
             } else {
-                DialogueCondition* pCondition = FindCondition(DIALOGUE_CONDITION_CELL);
-                if (pCondition) RemoveCondition(pCondition);
+                RemoveConditionByType(DIALOGUE_CONDITION_CELL);
             }
             break;
         case DIALOGUE_CONDITION_PC_FACTION:
             if (g_pDialogueLoadPCFaction) {
                 SetPCFactionCondition(g_pDialogueLoadPCFaction);
             } else {
-                DialogueCondition* pCondition = FindCondition(DIALOGUE_CONDITION_PC_FACTION);
-                if (pCondition) RemoveCondition(pCondition);
+                RemoveConditionByType(DIALOGUE_CONDITION_PC_FACTION);
             }
             break;
         case DIALOGUE_CONDITION_SOUND_PATH:
             if (g_pcDialogueLoadSoundPath) {
                 SetSoundPathCondition(g_pcDialogueLoadSoundPath);
             } else {
-                DialogueCondition* pCondition = FindCondition(DIALOGUE_CONDITION_SOUND_PATH);
-                if (pCondition) RemoveCondition(pCondition);
+                RemoveConditionByType(DIALOGUE_CONDITION_SOUND_PATH);
             }
             break;
         case 7: case 8: case 9: case 10: case 11: case 12:
             if (g_akDialogueLoadConditionals[i - 7].m_ucType) {
                 SetConditional(&g_akDialogueLoadConditionals[i - 7], i - 7);
             } else {
-                DialogueCondition* pCondition = FindCondition(i + 7);
-                if (pCondition) {
-                    delete pCondition->m_pValue;
-                    RemoveCondition(pCondition);
-                }
+                RemoveConditional(i + 7);
             }
             break;
         default:
@@ -175,54 +174,35 @@ void DialogueInfo::MemberVarsToConditionInfo() {
     }
 }
 
-// NOT MATCHING YET (0x004aea20): VC6 inlines RemoveCondition into every case
-// (572 bytes against 320), where the original calls it and inlines only
-// FindCondition (out of line again from the sound path case on). Defining
-// this before RemoveCondition does not stop it; RemoveCondition itself does
-// not match yet, and its real form is probably what keeps it out of line.
 void DialogueInfo::RemoveAllConditionData() {
     while (m_pConditions) {
         int iType = m_pConditions->m_iType;
         switch (iType) {
-        case DIALOGUE_CONDITION_ACTOR: {
-            DialogueCondition* pCondition = FindCondition(DIALOGUE_CONDITION_ACTOR);
-            if (pCondition) RemoveCondition(pCondition);
+        case DIALOGUE_CONDITION_ACTOR:
+            RemoveConditionByType(DIALOGUE_CONDITION_ACTOR);
             break;
-        }
-        case DIALOGUE_CONDITION_RACE: {
-            DialogueCondition* pCondition = FindCondition(DIALOGUE_CONDITION_RACE);
-            if (pCondition) RemoveCondition(pCondition);
+        case DIALOGUE_CONDITION_RACE:
+            RemoveConditionByType(DIALOGUE_CONDITION_RACE);
             break;
-        }
-        case DIALOGUE_CONDITION_CLASS: {
-            DialogueCondition* pCondition = FindCondition(DIALOGUE_CONDITION_CLASS);
-            if (pCondition) RemoveCondition(pCondition);
+        case DIALOGUE_CONDITION_CLASS:
+            RemoveConditionByType(DIALOGUE_CONDITION_CLASS);
             break;
-        }
-        case DIALOGUE_CONDITION_NPC_FACTION: {
-            DialogueCondition* pCondition = FindCondition(DIALOGUE_CONDITION_NPC_FACTION);
-            if (pCondition) RemoveCondition(pCondition);
+        case DIALOGUE_CONDITION_NPC_FACTION:
+            RemoveConditionByType(DIALOGUE_CONDITION_NPC_FACTION);
             break;
-        }
-        case DIALOGUE_CONDITION_CELL: {
-            DialogueCondition* pCondition = FindCondition(DIALOGUE_CONDITION_CELL);
-            if (pCondition) RemoveCondition(pCondition);
+        case DIALOGUE_CONDITION_CELL:
+            RemoveConditionByType(DIALOGUE_CONDITION_CELL);
             break;
-        }
-        case DIALOGUE_CONDITION_PC_FACTION: {
-            DialogueCondition* pCondition = FindCondition(DIALOGUE_CONDITION_PC_FACTION);
-            if (pCondition) RemoveCondition(pCondition);
+        case DIALOGUE_CONDITION_PC_FACTION:
+            RemoveConditionByType(DIALOGUE_CONDITION_PC_FACTION);
             break;
-        }
-        case DIALOGUE_CONDITION_SOUND_PATH: {
-            DialogueCondition* pCondition = FindCondition(DIALOGUE_CONDITION_SOUND_PATH);
-            if (pCondition) RemoveCondition(pCondition);
+        case DIALOGUE_CONDITION_SOUND_PATH:
+            RemoveConditionByType(DIALOGUE_CONDITION_SOUND_PATH);
             break;
-        }
         case 7: case 8: case 9: case 10: case 11: case 12: {
             DialogueCondition* pCondition = FindCondition(iType);
             if (pCondition) {
-                delete pCondition->m_pValue;
+                delete pCondition->GetValue();
                 RemoveCondition(pCondition);
             }
             break;
@@ -233,30 +213,31 @@ void DialogueInfo::RemoveAllConditionData() {
     }
 }
 
-// The one before it is found by type.
-// NOT MATCHING YET (0x004aeb60): the original reloads the type (a dead
-// `mov eax,[esi]`) before each delete (78 bytes vs 74). The original is
-// never inlined into its callers (RemoveAllConditionData and
-// MemberVarsToConditionInfo) where ours always is, so the real form is
-// probably something VC6 will not inline. Tried: a destructor,
-// an inline helper with an empty switch or if on the type, and `#include <new>`
-// (the exception-state idiom; no change).
+// The one before it is found by type. The original tells conditionals apart
+// when deleting, but both ways do the same: only the load of the type is left.
 void DialogueInfo::RemoveCondition(DialogueCondition* pCondition) {
     int iType = pCondition->m_iType;
+    DialogueCondition* pLast = 0;
     DialogueCondition* pPrevious = 0;
     for (DialogueCondition* p = m_pConditions; p; p = p->m_pNext) {
         if (p->m_iType == iType) {
-            if (pPrevious) {
-                pPrevious->m_pNext = pCondition->m_pNext;
-                delete pCondition;
-                return;
-            }
+            pPrevious = pLast;
             break;
         }
-        pPrevious = p;
+        pLast = p;
     }
-    m_pConditions = pCondition->m_pNext;
-    delete pCondition;
+    if (pPrevious) {
+        pPrevious->m_pNext = pCondition->m_pNext;
+    } else {
+        m_pConditions = pCondition->m_pNext;
+    }
+    switch (pCondition->GetType()) {
+    case 7: case 8: case 9: case 10: case 11: case 12:
+        delete pCondition;
+        break;
+    default:
+        delete pCondition;
+    }
 }
 
 inline void DialogueInfo::AppendCondition(DialogueCondition* pCondition) {
@@ -361,6 +342,49 @@ DialogueCondition* DialogueInfo::SetConditional(const DialogueConditional* pCond
     pCondition = new DialogueCondition(DIALOGUE_CONDITION_CONDITIONAL + iIndex, pConditional);
     AppendCondition(pCondition);
     return pCondition;
+}
+
+// The conditions go through the g_*DialogueLoad* globals: the variable names
+// of the old ones are freed and those of the new ones duplicated. The sound
+// path is swapped instead, so the old one is freed with pFrom.
+void DialogueInfo::Merge(DialogueInfo* pFrom, bool bCopySource) {
+    ConditionInfoToMemberVars();
+    char* pcBuffer = g_kThreadSafeStringBuffer.Get();
+    if (bCopySource) {
+        strcpy(m_pLoadLinkNode->m_pcName, pFrom->GetId());
+        strcpy(m_pLoadLinkNode->m_pcPrevious, pFrom->GetPreviousId());
+        strcpy(m_pLoadLinkNode->m_pcNext, pFrom->GetNextId());
+        if (pFrom->GetDeleted()) SetDeleted(true);
+        SetSourceMod(pFrom->GetSourceMod());
+        SetFlag01(pFrom->GetSourceMod()->GetFlag01());
+        m_lFileOffset = pFrom->m_lFileOffset;
+    }
+    SetEmptyInventory(pFrom->HasResultScript());   // the same bit as HasResultScript
+    memcpy(&m_ucType, &pFrom->m_ucType, 12);       // up to m_cPCRank
+    DialogueCondition* pSoundPath = pFrom->FindCondition(DIALOGUE_CONDITION_SOUND_PATH);
+    char* pcOldSoundPath = g_pcDialogueLoadSoundPath;
+    SetFlag40(pFrom->IsQuestName());
+    SetFlag100(pFrom->IsQuestFinished());
+    SetFlag200(pFrom->IsQuestRestart());
+    SetSharedStrings(pFrom->GetSharedStrings());
+    int i;
+    for (i = 0; i < 6; i++) {
+        DialogueConditional& kConditional = g_akDialogueLoadConditionals[i];
+        if (kConditional.HasVariableName()) free(kConditional.m_pValue);
+    }
+    pFrom->ConditionInfoToMemberVars();
+    for (i = 0; i < 6; i++) {
+        DialogueConditional& kConditional = g_akDialogueLoadConditionals[i];
+        if (kConditional.HasVariableName()) {
+            int iSize = strlen((char*)kConditional.m_pValue) + 1;
+            strcpy(pcBuffer, (char*)kConditional.m_pValue);
+            kConditional.m_pValue = calloc(1, iSize + 1);
+            strcpy((char*)kConditional.m_pValue, pcBuffer);
+        }
+    }
+    RemoveAllConditionData();
+    MemberVarsToConditionInfo();
+    if (pSoundPath) pSoundPath->m_pValue = pcOldSoundPath;
 }
 
 // Only a response someone has given is saved.

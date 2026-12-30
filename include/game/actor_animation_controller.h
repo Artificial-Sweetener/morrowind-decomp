@@ -17,6 +17,14 @@ class NiPoint3;
 // Applies an alpha to a scene graph. Working name.
 void SetNodeAlpha(NiNode* pNode, float fAlpha);      // 0x00467790
 
+// What a part of the body plays next. Working names.
+struct NextAnimation {
+    unsigned char m_ucGroup;                     // +0x00: ANIM_GROUP_*
+    int m_iStartFlag;                            // +0x04: ANIM_START_*
+    float m_fTiming;                             // +0x08: where to start it; -1 for the usual place
+    int m_iLoopCount;                            // +0x0C: -1 for no end
+};
+
 class ActorAnimationController {
 public:
     ActorAnimationController();                  // 0x0053da30
@@ -26,6 +34,8 @@ public:
     virtual void VirtualSlot08();
     virtual void VirtualSlot0C();
     virtual void AttachModel(NiNode* pNode);     // 0x10: SetModelNode, or the player's
+    virtual NiMatrix3 GetRotation();             // 0x14: 0x0053f100
+    virtual void GetMovementDelta(NiPoint3* pResult);        // 0x18: 0x0053eed0
     void SetMobileActor(MobileActor* pActor);    // 0x0053de70: with its reference and animation
     void SetUnknown70(NiMatrix3 kMatrix);         // 0x0045e9b0: copies into m_kUnknown70
 
@@ -40,12 +50,12 @@ public:
     void SetApproachSpeed(float fDistance);                  // 0x0053ec70
     void Reset();                                            // 0x0053ddc0
     void RefreshAnimationData();                             // 0x0053deb0
-    void GetMovementDelta(NiPoint3* pResult);                // 0x0053eed0
     // Holds the attack, striking when the swing is let go or is long enough.
     void UpdateAttackSwing(bool bReleased);                  // 0x00541460
     void ReleaseAttackSwing();                               // 0x00541530
     void SwingAnimationStateMachine();                                     // 0x005415f0
-    void MovementPhysics();                                     // 0x0053e270
+    void MovementPhysics();                      // 0x0053e270
+    void Jump();                                 // 0x00541ca0: working name
     void SelectActorAnimation();                                     // 0x0053f2d0
     void ActionDataStateMachine();                                     // 0x0053fba0
     void SelectMovementAnimationAndUpdate(float fDeltaTime, int iUnknown);       // 0x00540a90
@@ -63,7 +73,6 @@ public:
     void SetModelNode(NiNode* pNode);            // 0x00542150
     // Virtuals, declared as plain methods. Working names.
     void UpdateRotation();                       // 0x0053eeb0
-    NiMatrix3 GetRotation();                     // 0x0053f100
 
     // include/ni does not declare NiMaterialProperty as an NiProperty yet.
     NiMaterialProperty* GetMaterial() { return (NiMaterialProperty*)m_spMaterialProperty.m_pObject; }
@@ -96,11 +105,12 @@ public:
     bool m_bTurning;                             // +0x9A: working name
     char m_pad9B;
     int m_iShouldJump;                           // +0x9C: 1 to jump, 2 once it has
-    int m_iUnknownA0;                            // +0xA0
-    char m_padA4[0xD4 - 0xA4];
+    float m_fHeadwind;                           // +0xA0: how much of the wind is in its face; below -0.5 it shields its eyes. Working name.
+    NextAnimation m_akNextAnimations[ANIM_PART_COUNT];   // +0xA4
 };
 MW_ASSERT_OFFSET(ActorAnimationController, m_pMobileActor, 0x38);
 MW_ASSERT_OFFSET(ActorAnimationController, m_spMaterialProperty, 0x44);
+MW_ASSERT_OFFSET(ActorAnimationController, m_akNextAnimations, 0xA4);
 MW_ASSERT_SIZE(ActorAnimationController, 0xD4);
 
 class PlayerAnimationController : public ActorAnimationController {

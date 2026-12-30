@@ -249,7 +249,7 @@ public:
     // infinite x.
     void SetFootPoint(const NiPoint3& kPoint);                 // 0x00561960
     void SetFootHeight(float fHeight);                         // 0x00561a10: working name
-    void SetLastCollidePointZ(float fZ) { m_fLastCollidePointZ = fZ; }
+    void SetLastCollidePointZ(float fZ);   // inline in collision_resolver_clamp.cpp
     IteratedList* GetItemStacks();                                 // 0x00521620
     bool GetFlagWerewolf() { return (m_uiActorFlags >> 10) & 1; }   // 0x0050f6a0 out of line
     bool GetFlagInCombat() { return (m_uiActorFlags >> 16) & 1; }   // 0x0050f710 out of line
@@ -720,9 +720,11 @@ public:
     virtual void SetFacing(float fFacing);                     // 0x44 (override): 0x00524c50
     virtual NiMatrix3 GetOrientation();                        // 0x48 (override): 0x00524ca0
     bool IsActiveInline();   // IsActive as inlined by some callers: game/mobile_active.h
-    // Working name: playing, or past, the death animation.
+    ActionData& GetActionData() { return m_kActionData; }
+    // Working name: playing, or past, the death animation. Reading the state
+    // through the getter makes this dearer to inline than IsActiveInline.
     bool IsDyingOrDeadAnim() {
-        return m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DEAD || m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_DYING;
+        return GetActionData().m_ucAnimStateAttack == ATTACK_STATE_DEAD || GetActionData().m_ucAnimStateAttack == ATTACK_STATE_DYING;
     }
     // Working names for the next five.
     void SetAnimationController(ActorAnimationController* pController);   // 0x00521670
@@ -736,6 +738,7 @@ public:
     // (-1 for no friend), and all of them, except where it is 3. Working names.
     int GetFriendsState224();                                  // 0x00556de0
     void SetFriendsState224(int iState);                       // 0x00556e50
+    void CombatWeaponStrike();                                 // 0x00556f40 (MWSE combatWeaponStrike)
     // Working names. Back to the last good position.
     void StepBack();                                           // 0x005231e0
     void SetGroundCorners(unsigned char ucCorners);            // 0x00526490: ACTOR_CORNER_*
@@ -767,7 +770,9 @@ public:
     // Runs down the held breath under water and hurts the actor once it is out.
     // Working name.
     void UpdateHeldBreath(float fDeltaTime);                   // 0x005298e0
+    void SetHoldBreathTime(float fTime);                       // 0x005299e0: folded setter
     bool CanBreathe();                                         // 0x005299f0: working name
+    bool Persuade(int iRoll, int iAction);                      // 0x00529d10 (MWSE persuade)
     void DriftWhileSwimming();                                 // 0x00528870: working name
     void DriftWhileFlying();                                   // 0x00528c10: working name
     // Working name. Up to 511 units away along each axis, or by the active
@@ -804,7 +809,6 @@ public:
     void CreateAnimationController();                          // 0x005216b0: working name
     bool FoundUsableFloor();                                   // 0x0052d420
     void ActivateAbilities();                                  // 0x0052c9b0
-    void BurnOutLight();                                       // 0x00525100
     Actor* GetActorBaseInline();   // GetActorBase as inlined by some callers: game/mobile_actor_base.h
     void StartCombat(MobileActor* pTarget);                   // 0x00530470 (MWSE: startCombat)
     // Turns towards a point by at most fMaxStep degrees. Working name.
@@ -848,7 +852,7 @@ public:
     virtual unsigned char GetReadiedWeaponAnimationGroup();    // 0xEC
     virtual void OnWeaponEquip();                              // 0xF0
     virtual void OnReleaseProjectile();                        // 0xF4
-    virtual void OnNewProjectile();                            // 0xF8
+    virtual void BurnOutLight();                               // 0xF8: 0x00525100
     virtual void ResolveArrowBone();                           // 0xFC
     virtual void SetArrowBone(int iUnknown);                   // 0x100
     // Looks for ground under each corner of the actor and gives the highest, its
@@ -997,6 +1001,7 @@ public:
     void UpdateBehavior();                                     // 0x00521ce0
     void PerformBehavior();                                    // 0x0052eaa0: by m_cAIBehaviorState
     void ProcessCrimes();                                      // 0x00522040 (MWSE)
+    void ReactToCrime(CrimeEvent kCrime);                      // 0x00530fb0: working name; a crime of type 3
     // A dead or paralysed actor sinks; a dead one is then dropped from the
     // simulation. Working name.
     void UpdateCorpseFalling();                              // 0x0052e9c0
@@ -1141,6 +1146,7 @@ public:
     MobileNPC(Reference* pReference);                          // 0x0054c930
     Actor* GetNPCInstance() { return m_pNPCInstance; }         // 0x0050f950 out of line
     virtual ~MobileNPC();                                      // 0x0054ca50
+    virtual void ChangeWerewolf(bool b);                       // 0xB0 (override): 0x0054dd10
     virtual void Save(TES3File* pFile);                        // 0x04 (override): 0x0054cb40
     // The weapon's range, or the fists' from the hand-to-hand skill.
     virtual int GetWeaponAttackMin();                          // 0xBC (override): 0x0054d160
@@ -1196,13 +1202,17 @@ struct MarkLocation {
 class MobilePlayer : public MobileNPC {
 public:
     void LoadPlayerData(TES3File* pFile);                      // 0x00567040: the PCDT record; working name
+    void SavePlayerData(TES3File* pFile);                      // 0x00566770: the PCDT record; working name
     float GetHoldBreathTime() const { return m_fHoldBreathTime; }   // inline
     Reference* GetFirstPersonReference();                      // 0x0050f9e0: m_pFirstPersonReference
     Birthsign* GetBirthsign();                                 // 0x0050f9f0: m_pBirthsign
     virtual ~MobilePlayer();                                   // 0x005662f0 (MWSE)
     // Readies the weapon and lowers the spell. Working name.
     void SetWeaponReady();                                     // 0x0056a100
+    virtual void UpdateVisuals();                              // 0x1C (override): 0x005679e0
     virtual void SetPosition(float* pPosition);                // 0x40 (override): 0x00568700: the camera moves too
+    virtual void Simulate();                                   // 0x20 (override): 0x00567cb0
+    virtual void ChangeWerewolf(bool b);                       // 0xB0 (override): 0x0056c920
     virtual void OnDeath();                                    // 0xB8 (override): 0x0056a120 (MWSE)
     virtual void OnWeaponEquip();                              // 0xF0 (override): 0x0056a280
     virtual void ResolveArrowBone();                           // 0xFC (override): 0x0056a360
@@ -1228,6 +1238,9 @@ public:
     // Working names. What the next and previous spell keys do.
     void ReadyNextMagic();                                     // 0x0056c4e0
     void ReadyPreviousMagic();                                 // 0x0056c690
+    // Working names. What the next and previous weapon keys do.
+    void ReadyNextWeapon();                                    // 0x0056c090
+    void ReadyPreviousWeapon();                                // 0x0056c2a0
     void SetupCameras();                                       // 0x00566500 (MWSE)
     void UpdateFirstPersonBody();                              // 0x005684e0: working name
     float GetNightEye();                                       // 0x0056b8a0: working name
@@ -1236,6 +1249,7 @@ public:
     // Working names. A key for 'LOCK', an enchantment for 'ENCH', and actors.
     void SetDetectionDistance(int iType, int iDistance);       // 0x0056b8b0
     void ServeJailTime(int iDays);                             // 0x0056b5d0
+    void SpendJailTime();                                      // 0x0056a620: working name
     void UpdateHealthState();                                  // 0x005679c0
     void StopPlayerCombat();                                   // 0x00568780: working name
     // The player's magic light follows whichever body is shown.
@@ -1390,6 +1404,14 @@ MW_ASSERT_SIZE(ProjectileSaveData, 0xB8);
 // A spell's projectile; it hands its hits to the cast's MagicSourceInstance.
 class MobileSpellProjectile : public MobileProjectile {
 public:
+    MobileSpellProjectile(Reference* pReference, MobileActor* pFiringActor, unsigned int uiSerial)
+        : MobileProjectile(pReference, pFiringActor) {
+        m_kObjectType.m_iType = 'PSPM';   // MPSP
+        m_fRotationSpeed = 0.0f;
+        m_uiActorFlags &= ~0x10;
+        m_uiSpellInstanceSerial = uiSerial;
+    }
+    virtual ~MobileSpellProjectile();                          // 0x00 (override): 0x005740a0
     virtual void UpdateVisuals();                              // 0x1C (override): 0x00574ba0
     virtual void OnActorCollision(int iCollision);             // 0x80 (override): 0x00574c20
     virtual void InitPhysics(float fSwing, float fDamage);     // 0x9C (override): 0x00574180

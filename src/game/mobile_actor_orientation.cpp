@@ -4,6 +4,9 @@
 #include <game/mobile_active.h>
 #include <game/ni_matrix.h>
 
+static inline unsigned short GetMovementFlags(const MobileObject* pMobile) { return pMobile->m_usMovementFlags; }
+static inline void SetMovementFlags(MobileObject* pMobile, unsigned short usFlags) { pMobile->m_usMovementFlags = usFlags; }
+
 void MobileActor::SetFacing(float fFacing) {
     MobileObject::SetFacing(fFacing);
     if (IsActiveInline() && !IsDyingOrDeadAnim() && m_pActorAnimationController)
@@ -12,7 +15,7 @@ void MobileActor::SetFacing(float fFacing) {
 
 NiMatrix3 MobileActor::GetOrientation() {
     if (IsActiveInline() && !IsDyingOrDeadAnim() && m_pActorAnimationController)
-        return m_pActorAnimationController->GetRotation();
+        return m_pActorAnimationController->ActorAnimationController::GetRotation();
     return g_kDefaultOrientation;
 }
 
@@ -57,11 +60,11 @@ void MobileActor::TurnToFace(NiPoint3* pPoint) {   // 0x00526db0
     }
 }
 
-// NOT MATCHING YET (0x005268f0): 454 bytes against 451. Everything agrees but
-// the last IsDyingOrDeadAnim, which the original calls and ours has inlined.
-// Tried helpers of all sizes for the tests and the turns; they move the limit
-// too far, to IsActive.
-bool MobileActor::KeepFacing(NiPoint3* pPoint, float fMaxAngle) {
+// Turns towards a point once it is more than fMaxAngle degrees off, and goes on
+// until the actor faces it. False while a turn of 15 degrees wasn't enough.
+// The four uses of the flags' getter and setter at the end are inline calls that
+// use up the budget: the last IsDyingOrDeadAnim, in SetFacing, is a call.
+bool MobileActor::KeepFacing(NiPoint3* pPoint, float fMaxAngle) {   // 0x005268f0
     bool bFacing = true;
     if (m_fSteerAwayTime > 0.0f) return bFacing;
     if (IsDyingOrDeadAnim()) return true;
@@ -82,8 +85,8 @@ bool MobileActor::KeepFacing(NiPoint3* pPoint, float fMaxAngle) {
             MobileActor::SetFacing(fDegrees * DEG_TO_RAD + GetFacing());
         }
     }
-    if (bFacing && (m_usMovementFlags & (MOVEMENT_TURN_LEFT | MOVEMENT_TURN_RIGHT))) {
-        m_usMovementFlags &= ~(MOVEMENT_TURN_LEFT | MOVEMENT_TURN_RIGHT);
+    if (bFacing && ((GetMovementFlags(this) & MOVEMENT_TURN_LEFT) || (GetMovementFlags(this) & MOVEMENT_TURN_RIGHT))) {
+        SetMovementFlags(this, GetMovementFlags(this) & ~(MOVEMENT_TURN_LEFT | MOVEMENT_TURN_RIGHT));
     }
     return bFacing;
 }

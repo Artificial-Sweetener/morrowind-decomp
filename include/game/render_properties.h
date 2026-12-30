@@ -160,9 +160,9 @@ public:
         m_eFilterMode = FILTER_BILINEAR;
         m_uiTextureCoords = 0;
         ms_sPS2L = 0;
+        ms_sPS2K = -75;
         ms_ucUnknown46A = 0;
         ms_ucUnknown46B = 0;
-        ms_sPS2K = -75;
         ms_iCount++;
     }
     virtual ~TextureMap();

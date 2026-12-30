@@ -3,9 +3,10 @@
 #include <game/ai_planner.h>
 #include <game/mobile.h>
 
-// AIPlanner::GetActivePackage, inlined.
+// The active package, if its slot is filled. The slot is read twice, to test it and to
+// return it, which decides the registers of RemovePackage.
 static inline AIPackage* FindActivePackage(AIPlanner* pPlanner) {
-    if (pPlanner->m_iNextOpenPackageIndex && pPlanner->m_iCurrentPackageIndex != -1) {
+    if (pPlanner->m_iNextOpenPackageIndex && pPlanner->m_iCurrentPackageIndex != -1 && pPlanner->m_apPackages[pPlanner->m_iCurrentPackageIndex]) {
         return pPlanner->m_apPackages[pPlanner->m_iCurrentPackageIndex];
     }
     return 0;
@@ -30,12 +31,7 @@ void AIPlanner::RemovePackages(bool bAll) {   // 0x00564b30
     m_iNextOpenPackageIndex = 0;
 }
 
-// NOT MATCHING YET (0x00564bd0): same code with esi and edi swapped. Tried a
-// goto out of the search loop, an early return and indexing by iIndex; and
-// (maintenance rounds) other loops, inline helpers for the test, the delete and
-// the whole search. A second null test of the active package gives the right
-// registers, and 4 bytes too many.
-void AIPlanner::RemovePackage(int iIndex) {
+void AIPlanner::RemovePackage(int iIndex) {   // 0x00564bd0
     AIPackage* pPackage = FindActivePackage(this);
     if (pPackage && m_apPackages[iIndex] == pPackage) FinishPackage(pPackage);
     for (int i = 0; i < m_iNextOpenPackageIndex; i++) {

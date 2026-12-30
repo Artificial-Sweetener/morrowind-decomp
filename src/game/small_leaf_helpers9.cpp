@@ -52,22 +52,6 @@ void KeyedListOwnerB::RemoveByTarget(int iTarget) {
     }
 }
 
-struct LinkOwner {
-    char m_pad00[0xC];
-    IteratedList* m_pLinks;                     // +0x0C
-    void Link(LinkOwner* pOther, bool bSecond); // 0x004f3140
-};
-
-void LinkOwner::Link(LinkOwner* pOther, bool bSecond) {
-    for (IteratedList::Node* p = m_pLinks->GetFirst(); p; p = m_pLinks->GetNext()) {
-        if (*(LinkOwner**)p->m_pData == pOther) return;
-    }
-    LinkOwner** ppSlot = new LinkOwner*;
-    *ppSlot = pOther;
-    m_pLinks->AddTail(ppSlot);
-    if (!bSecond) pOther->Link(this, true);
-}
-
 struct TripleOut {
     char m_pad00[0x5C];
     int m_iA;                                   // +0x5C

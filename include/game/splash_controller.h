@@ -8,6 +8,7 @@
 
 class MobileActor;
 class NiNode;
+class SourceTexture;
 
 // A splash being shown. Working names here and below.
 struct Splash {
@@ -20,8 +21,8 @@ class SplashController {
 public:
     SplashController();                                  // 0x0054b390
     ~SplashController();                                 // 0x0054b750
-    void Spawn(const NiPoint3* pPosition, int iTexture, int iUnused);   // 0x0054bac0
-    void SpawnBloodSplash(MobileActor* pDefender, MobileActor* pAttacker);   // a hit that drew blood
+    void Spawn(const NiPoint3* pPosition, int iTexture, float fUnused);   // 0x0054bac0
+    void SpawnBloodSplash(MobileActor* pDefender, MobileActor* pAttacker);   // 0x0054b8b0: a hit that drew blood
     void Update(float fDeltaTime);                       // 0x0054bc70
     void Remove(Splash* pSplash);                        // 0x0054bc10
     // The first object at or below pObject with a texturing property, after
@@ -32,7 +33,7 @@ public:
     int m_iTextureCount;                   // +0x04
     NiNode* m_apModels[5];                 // +0x08
     float m_afDurations[5];                // +0x1C
-    NiPointer<NiAVObject> m_aspUnknown30[8];   // +0x30: released with the textures
+    NiPointer<SourceTexture> m_aspSourceTextures[8];   // +0x30: what the properties below show
     NiPointer<NiProperty> m_aspTextures[8];    // +0x50: texturing properties
     IteratedList* m_pSplashes;   // +0x70
 };

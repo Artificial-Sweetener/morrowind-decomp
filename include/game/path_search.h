@@ -16,18 +16,15 @@ struct PathGridPoint {
     int y;
     int z;
 
-    PathGridPoint& operator=(const PathGridPoint& kOther) {   // 0x00546d60
+    PathGridPoint() {}
+    void operator=(const PathGridPoint& kOther) {             // 0x00546d60
         x = kOther.x;
         y = kOther.y;
         z = kOther.z;
-        return *this;
     }
-    int operator==(const PathGridPoint& kOther) const {       // 0x00546d80
+    bool operator==(const PathGridPoint& kOther) const {      // 0x00546d80
         return x == kOther.x && y == kOther.y && z == kOther.z;
     }
-    // The same two as out-of-line functions. Working names.
-    void Set(const PathGridPoint& kOther);                    // 0x00546d60
-    int IsSame(const PathGridPoint& kOther) const;            // 0x00546d80
     bool operator<(const PathGridPoint& kOther) const;
     bool operator!=(const PathGridPoint& kOther) const;
     bool operator>(const PathGridPoint& kOther) const;
@@ -57,12 +54,24 @@ class PathSearchNode {
 public:
     PathSearchNode();                                         // 0x005446f0
     PathSearchNode(const PathSearchNode& kOther);             // 0x00544780
-    void Assign(const PathSearchNode& kOther);                // 0x00546db0: working name
-    ~PathSearchNode() {                                       // 0x00544870
-        m_pChildren->clear();
-        delete m_pChildren;
-        m_pChildren = 0;
+    void operator=(const PathSearchNode& kOther) {            // 0x00546db0
+        m_kPoint = kOther.GetPoint();
+        m_kParentPoint = kOther.GetParent();
+        m_iSteps = kOther.m_iSteps;
+        m_iDistance = kOther.m_iDistance;
+        m_iCost = kOther.m_iCost;
+        m_pChildren->assign(kOther.m_pChildren->begin(), kOther.m_pChildren->end());
     }
+    ~PathSearchNode();                                        // 0x00544870: inline in path_search_node.h
+    const PathGridPoint& GetPoint() const { return m_kPoint; }
+    const PathGridPoint& GetParent() const { return m_kParentPoint; }
+    std::list<PathSearchNode>* GetChildren() const { return m_pChildren; }
+    int GetSteps() const { return m_iSteps; }
+    int GetDistance() const { return m_iDistance; }
+    void SetPoint(const PathGridPoint& kPoint) { m_kPoint = kPoint; }
+    void SetSteps(int iSteps) { m_iSteps = iSteps; }
+    void SetDistance(int iDistance) { m_iDistance = iDistance; }
+    void SetCost(int iCost) { m_iCost = iCost; }
     // Equal when they are at the same point; ordered by cost.
     bool operator==(const PathSearchNode& kOther) const { return m_kPoint == kOther.m_kPoint; }
     bool operator!=(const PathSearchNode& kOther) const { return !(*this == kOther); }
@@ -94,11 +103,17 @@ public:
     // Fills m_kPoints; whether there is a way.
     bool FindPath(int iFromX, int iFromY, int iFromZ, int iToX, int iToY, int iToZ);   // 0x00545100
     void ToGridPoint(float fX, float fY, float fZ, PathGridPoint* pPoint);   // 0x00544e80
+    void ToGridPoint(WorldPoint kPoint, PathGridPoint* pPoint);              // 0x00544e80 (the same function)
     WorldPoint ToWorld(const PathGridPoint* pPoint);                         // 0x00544eb0
     // Fills m_kPoints from the goal back to the start.
     void BuildPoints(PathSearchNode* pGoal);                                 // 0x00545830
     // Adds pNode and the nodes the way to it came through to pNodes.
     std::list<PathSearchNode>* TraceNodes(std::list<PathSearchNode>* pNodes, PathSearchNode* pNode);   // 0x00545a00
+    // The node in the list at the same point as pNode, else a copy of pNode. Working name.
+    PathSearchNode FindNodeAtPoint(std::list<PathSearchNode>* pList, const PathSearchNode* pNode);   // 0x00545010
+    // Gives pNode a child for each point of the grid that its own is linked to,
+    // with the steps so far and the distance still to go. Working name.
+    void AddNeighbors(PathSearchNode* pNode);                                // 0x005460d0
     // Keeps the actor walking from point to point until the path is finished.
     void Follow();                                                           // 0x00546370
     // Moves the actor on towards pPoint, the next point of the path.
@@ -134,9 +149,6 @@ MW_ASSERT_OFFSET(AIPath, m_pActor, 0xB4);
 MW_ASSERT_OFFSET(AIPath, m_bInterior, 0xD0);
 MW_ASSERT_OFFSET(AIPath, m_kNextPoint, 0xE4);
 MW_ASSERT_SIZE(AIPath, 0xF4);
-
-// The node in the list at the same point as pNode, else a copy of pNode. Working name.
-PathSearchNode __stdcall FindNodeAtPoint(std::list<PathSearchNode>* pList, const PathSearchNode* pNode);   // 0x00545010
 
 // Whether pPoint is in the list. Working name.
 bool __stdcall ListContainsPoint(std::list<PathGridPoint>* pList, const PathGridPoint* pPoint);   // 0x00544fd0

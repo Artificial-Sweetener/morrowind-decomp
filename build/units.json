@@ -101,6 +101,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004958b0",
+          "name": "?EquipItem@Actor@@QAEPAVBaseObject@@PAV2@PAVItemData@@PAPAUEquipmentStack@@PAVMobileActor@@@Z"
+        },
+        {
           "address": "0x00496680",
           "name": "?UnequipAllItems@Actor@@QAEXPAVMobileActor@@@Z"
         },
@@ -135,6 +139,20 @@
         {
           "address": "0x00496f40",
           "name": "?GetEquippedLight@Actor@@QAEPAUEquipmentStack@@XZ"
+        },
+        {
+          "address": "0x00495110",
+          "name": "?ResolveEquipment@Actor@@QAEXPAVNonDynamicData@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/actor_unequip_item.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00496710",
+          "name": "?UnequipItem@Actor@@QAEPAUEquipmentStack@@PAVBaseObject@@_NPAVMobileActor@@1PAVItemData@@@Z"
         }
       ]
     },
@@ -1265,6 +1283,34 @@
       ]
     },
     {
+      "source": "src/game/container_instance_create.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004a41b0",
+          "name": "?InitializeReference@Container@@UAEXPAVReference@@@Z"
+        },
+        {
+          "address": "0x004a42d0",
+          "name": "?AddItem@Container@@UAEXPAVBaseObject@@HH@Z"
+        },
+        {
+          "address": "0x004a4460",
+          "name": "?OnCloseInventory@ContainerInstance@@UAEXPAVReference@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/container_reset_reference.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00495690",
+          "name": "?ResetReferenceToContainer@@YAXPAVActor@@PAVReference@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/container.cpp",
       "module": "game",
       "functions": [
@@ -1295,6 +1341,10 @@
         {
           "address": "0x004a4410",
           "name": "??0ContainerInstance@@QAE@XZ"
+        },
+        {
+          "address": "0x004a46e0",
+          "name": "?LoadObjectSpecific@ContainerInstance@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x004a51a0",
@@ -1439,6 +1489,34 @@
       ]
     },
     {
+      "source": "src/game/dialogue_info_load.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004af490",
+          "name": "?LoadObjectSpecific@DialogueInfo@@UAE_NPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/journal_html.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00414fa0",
+          "name": "?Save@JournalHTML@@QAEXPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x00415040",
+          "name": "?Load@JournalHTML@@QAEXPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x00415150",
+          "name": "?UpdateJournal@JournalHTML@@QAEXPAVDialogueInfo@@PAVMobileActor@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/dialogue_info.cpp",
       "module": "game",
       "functions": [
@@ -1449,6 +1527,18 @@
         {
           "address": "0x004aea00",
           "name": "?FindCondition@DialogueInfo@@QAEPAUDialogueCondition@@H@Z"
+        },
+        {
+          "address": "0x004aea20",
+          "name": "?RemoveAllConditionData@DialogueInfo@@QAEXXZ"
+        },
+        {
+          "address": "0x004aeb60",
+          "name": "?RemoveCondition@DialogueInfo@@QAEXPAUDialogueCondition@@@Z"
+        },
+        {
+          "address": "0x004aed30",
+          "name": "?MemberVarsToConditionInfo@DialogueInfo@@QAEXXZ"
         },
         {
           "address": "0x004aef60",
@@ -1491,6 +1581,10 @@
           "name": "?UnloadId@DialogueInfo@@QAEXXZ"
         },
         {
+          "address": "0x004aff10",
+          "name": "?Merge@DialogueInfo@@QAEXPAV1@_N@Z"
+        },
+        {
           "address": "0x004af3f0",
           "name": "?SaveRecordSpecific@DialogueInfo@@UAE_NPAVTES3File@@@Z"
         },
@@ -1517,6 +1611,16 @@
         {
           "address": "0x004aebb0",
           "name": "?ConditionInfoToMemberVars@DialogueInfo@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/dialogue_info_filter.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b0190",
+          "name": "?Filter@DialogueInfo@@QAE_NPAVObject@@PAVReference@@_NPAVDialogue@@@Z"
         }
       ]
     },
@@ -1609,6 +1713,10 @@
         {
           "address": "0x004accf0",
           "name": "??1Faction@@UAE@XZ"
+        },
+        {
+          "address": "0x004ad110",
+          "name": "?CopyFrom@Faction@@QAEXPAV1@@Z"
         },
         {
           "address": "0x004acda0",
@@ -2073,6 +2181,16 @@
       ]
     },
     {
+      "source": "src/game/inventory_add_count.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00497cd0",
+          "name": "?AddItemCount@Inventory@@QAEHPAVMobileActor@@PAVBaseObject@@HH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/inventory.cpp",
       "module": "game",
       "functions": [
@@ -2099,6 +2217,10 @@
         {
           "address": "0x004997a0",
           "name": "?GetItemData@Inventory@@QAEPAVItemData@@PAVBaseObject@@H@Z"
+        },
+        {
+          "address": "0x004998e0",
+          "name": "?Save@Inventory@@QAEXPAVTES3File@@_N@Z"
         },
         {
           "address": "0x0049a000",
@@ -2137,12 +2259,64 @@
           "name": "?IsSoulGem@@YA_NPAVBaseObject@@@Z"
         },
         {
+          "address": "0x0049ac30",
+          "name": "?TrapSoul@Inventory@@QAE_NPAVMobileActor@@@Z"
+        },
+        {
           "address": "0x0049b570",
           "name": "?FindBestAmmo@Inventory@@QAEPAUItemStack@@PAVWeapon@@@Z"
         },
         {
+          "address": "0x0049b770",
+          "name": "?FindBestApparatus@Inventory@@QAEPAVApparatus@@H@Z"
+        },
+        {
           "address": "0x0049b7f0",
           "name": "?RemoveItemDataFromStack@@YAXPAUItemStack@@PAVItemData@@_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/inventory_resolve.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00499bd0",
+          "name": "?ResolveItems@Inventory@@QAEXPAVNonDynamicData@@PAVObject@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/inventory_run_item_scripts.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049a4c0",
+          "name": "?RunItemScripts@Inventory@@QAEXPAVReference@@@Z"
+        },
+        {
+          "address": "0x0049a670",
+          "name": "_$E5"
+        }
+      ]
+    },
+    {
+      "source": "src/game/inventory_scripted_item_data.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049a2b0",
+          "name": "?CreateScriptedItemData@Inventory@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/inventory_add_reference.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00497bc0",
+          "name": "?AddItemByReference@Inventory@@QAEPAVItemData@@PAVMobileActor@@PAVReference@@PAH@Z"
         }
       ]
     },
@@ -2237,16 +2411,6 @@
       ]
     },
     {
-      "source": "src/game/player_bounty_value.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x00532df0",
-          "name": "?GetValueByName@PlayerBounty@@QAEHPBD@Z"
-        }
-      ]
-    },
-    {
       "source": "src/game/kill_counter.cpp",
       "module": "game",
       "functions": [
@@ -2315,6 +2479,10 @@
           "name": "?ResolveInternalIDs@LeveledCreature@@UAEXPAVNonDynamicData@@@Z"
         },
         {
+          "address": "0x004cf870",
+          "name": "?Resolve@LeveledCreature@@QAEPAVBaseObject@@XZ"
+        },
+        {
           "address": "0x004cfc40",
           "name": "?RemoveEntry@LeveledCreature@@QAE_NPAVBaseObject@@G@Z"
         },
@@ -2355,6 +2523,10 @@
         {
           "address": "0x004d0ad0",
           "name": "?ResolveInternalIDs@LeveledItem@@UAEXPAVNonDynamicData@@@Z"
+        },
+        {
+          "address": "0x004d0bd0",
+          "name": "?PickItem@LeveledItem@@QAEPAVBaseObject@@XZ"
         },
         {
           "address": "0x004d0e60",
@@ -2529,8 +2701,16 @@
           "name": "?RetireMagicCastedByActor@MagicInstanceController@@QAEXPAVReference@@@Z"
         },
         {
+          "address": "0x00454f90",
+          "name": "?RetireMagicOnReference@MagicInstanceController@@QAEXPAVReference@@@Z"
+        },
+        {
           "address": "0x004553b0",
           "name": "?GetInstanceFromSerial@MagicInstanceController@@QAEPAVMagicSourceInstance@@I@Z"
+        },
+        {
+          "address": "0x00455610",
+          "name": "?InterruptCasting@MagicInstanceController@@QAEXPAVReference@@@Z"
         },
         {
           "address": "0x004556c0",
@@ -2911,6 +3091,10 @@
           "name": "?GetFatigueTerm@MobileActor@@QAEMXZ"
         },
         {
+          "address": "0x0052afd0",
+          "name": "?Pickpocket@MobileActor@@QAE_NHPAV1@@Z"
+        },
+        {
           "address": "0x00527a60",
           "name": "?ApplyJumpFatigueCost@MobileActor@@QAEXXZ"
         },
@@ -3023,6 +3207,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_actor_can_fly.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005289d0",
+          "name": "?CanFlyAt@MobileActor@@QAE_NPBVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_offhand.cpp",
       "module": "game",
       "functions": [
@@ -3039,6 +3233,10 @@
         {
           "address": "0x005298e0",
           "name": "?UpdateHeldBreath@MobileActor@@QAEXM@Z"
+        },
+        {
+          "address": "0x005299f0",
+          "name": "?CanBreathe@MobileActor@@QAE_NXZ"
         }
       ]
     },
@@ -3758,6 +3956,16 @@
       ]
     },
     {
+      "source": "src/game/npc_load.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d6350",
+          "name": "?LoadObjectSpecific@NPC@@UAE_NPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/npc.cpp",
       "module": "game",
       "functions": [
@@ -3788,6 +3996,10 @@
         {
           "address": "0x004d5df0",
           "name": "?GetModelPath@NPC@@UAEPBDXZ"
+        },
+        {
+          "address": "0x004d5f00",
+          "name": "?SaveRecordSpecific@NPC@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x004d7060",
@@ -3872,6 +4084,16 @@
         {
           "address": "0x004db030",
           "name": "?ModReputation@NPCInstance@@UAEXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/npc_instance_load.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d8430",
+          "name": "?LoadObjectSpecific@NPCInstance@@UAE_NPAVTES3File@@@Z"
         }
       ]
     },
@@ -4040,6 +4262,10 @@
           "name": "?CreateProjectile@ProjectileManager@@QAEPAVMobileProjectile@@PAVObject@@PAVMobileActor@@@Z"
         },
         {
+          "address": "0x005751b0",
+          "name": "?AddSpellProjectile@ProjectileManager@@QAEPAVMobileSpellProjectile@@PAVObject@@PAVMobileActor@@I@Z"
+        },
+        {
           "address": "0x00575310",
           "name": "?DisableProjectile@ProjectileManager@@QAEXPAVMobileProjectile@@@Z"
         },
@@ -4058,6 +4284,14 @@
         {
           "address": "0x005754f0",
           "name": "?SaveProjectiles@ProjectileManager@@QAEXPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x005755e0",
+          "name": "?LoadProjectiles@ProjectileManager@@QAEXPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x00575710",
+          "name": "?InitProjectiles@ProjectileManager@@QAEXPAVNonDynamicData@@@Z"
         }
       ]
     },
@@ -4432,6 +4666,16 @@
         {
           "address": "0x004e7050",
           "name": "?EnsureScriptDataIsInstanced@Reference@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/reference_update_biped_parts.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004e8b50",
+          "name": "?UpdateBipedParts@Reference@@QAE_NXZ"
         }
       ]
     },
@@ -6072,6 +6316,16 @@
       ]
     },
     {
+      "source": "src/game/menu_enchantment_create.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c3d90",
+          "name": "?TES3_AttemptCreateEnchantedItem@@YA_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_enchantment_input.cpp",
       "module": "game",
       "functions": [
@@ -6870,10 +7124,6 @@
           "name": "?RemoveByTarget@KeyedListOwnerB@@QAEXH@Z"
         },
         {
-          "address": "0x004f3140",
-          "name": "?Link@LinkOwner@@QAEXPAU1@_N@Z"
-        },
-        {
           "address": "0x00660c40",
           "name": "?Get@TripleOut@@QAEXPAH00@Z"
         }
@@ -7646,6 +7896,16 @@
       ]
     },
     {
+      "source": "src/game/menu_enchanting_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c3840",
+          "name": "?TES3_UI_UpdateEnchantingMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_repair_enchant_open.cpp",
       "module": "game",
       "functions": [
@@ -7724,6 +7984,144 @@
       ]
     },
     {
+      "source": "src/game/menu_inventory_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005cadd0",
+          "name": "?MenuInventory_OnUpdate@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_inventory_drag.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005cb530",
+          "name": "?UI_InventoryOnUpdateDrag@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_inventory_select_tile.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005cbae0",
+          "name": "?UI_SelectInventoryTile@@YAPAVInventoryTile@@PAV1@HPAVElement@@@Z"
+        },
+        {
+          "address": "0x005d0870",
+          "name": "?UI_UnequipInventoryTile@@YAXPAVInventoryTile@@HPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_barter_transfer.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a6170",
+          "name": "?UI_TransferBarterItems@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_barter_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a3e80",
+          "name": "?UI_BarterOnUpdate@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_barter_crime.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a67d0",
+          "name": "?UI_ReportStolenBarterItem@@YAXPAVPhysicalObject@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_barter_services.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a5f00",
+          "name": "?UI_MerchantTradesIn@@YA_NPAUEquipmentStack@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_barter_filter.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a5430",
+          "name": "?TES3_FilterBarterTile@@YA_NPAVInventoryTile@@PAVBaseObject@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/barter_pricing.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a46e0",
+          "name": "?CalculateBarterItemValue@@YAHPAUEquipmentStack@@@Z"
+        },
+        {
+          "address": "0x005a66c0",
+          "name": "?BarterOffer@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_quick_key_clicks.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00607540",
+          "name": "?UI_QuickKeyChoice@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_quantity_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00603540",
+          "name": "?UI_ShowQuantityMenu@@YAXPBDPAVBaseObject@@PAVItemData@@HPAX@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_item_selection.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e2e80",
+          "name": "?UI_MagicMenu_UpdateEnchantedItemSelection@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_barter_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a3c00",
+          "name": "?UI_OpenBarterMenu@@YAXPAVActor@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_barter_close.cpp",
       "module": "game",
       "functions": [
@@ -7754,12 +8152,120 @@
       ]
     },
     {
+      "source": "src/game/menu_effect_click.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c2e50",
+          "name": "?UI_EnchantEffectClick@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x005c69d0",
+          "name": "?UI_EnchantHasEffect@@YA_NPAVMagicEffect@@HH@Z"
+        },
+        {
+          "address": "0x00621990",
+          "name": "?UI_SpellmakingEffectClick@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x006231f0",
+          "name": "?UI_SpellmakingHasEffect@@YA_NPAVMagicEffect@@HH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_enchant_event.cpp",
       "module": "game",
       "functions": [
         {
           "address": "0x005c3250",
           "name": "?UI_EnchantmentForward@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_spellmaking_buy.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00622740",
+          "name": "?UI_BuyMadeSpell@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_spellmaking_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00622020",
+          "name": "?TES3_UI_UpdateSpellmakingMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_effect_help.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c6650",
+          "name": "?UI_EnchantEffectHelp@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x00622e70",
+          "name": "?UI_SpellmakingEffectHelp@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_spellmaking_chance.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006224e0",
+          "name": "?UI_UpdateSpellmakingChance@@YAXHHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_effect_list.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c3500",
+          "name": "?UI_FillEnchantingEffects@@YAXXZ"
+        },
+        {
+          "address": "0x00621ce0",
+          "name": "?UI_FillSpellmakingEffects@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_effect_sort.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c36d0",
+          "name": "?UI_SortEnchantingMenu@@YAXXZ"
+        },
+        {
+          "address": "0x00621eb0",
+          "name": "?UI_SortSpellmakingMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_effect_reflow.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c2a30",
+          "name": "?UI_EnchantmentMenuUpdate@@YA_NPAVElement@@@Z"
+        },
+        {
+          "address": "0x00621520",
+          "name": "?UI_SpellmakingReflow@@YA_NPAVElement@@@Z"
         }
       ]
     },
@@ -103668,10 +104174,6 @@
           "name": "?Clear@F004979f0@@QAEXXZ"
         },
         {
-          "address": "0x0049a670",
-          "name": "?Init@F0049a670@@QAEXXZ"
-        },
-        {
           "address": "0x0049c0b0",
           "name": "?Get@F0049c0b0@@QAEHXZ"
         },
@@ -117949,6 +118451,16 @@
       "compiler": "vc70"
     },
     {
+      "source": "src/game/creature_load.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049c680",
+          "name": "?LoadObjectSpecific@Creature@@UAE_NPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/creature.cpp",
       "module": "game",
       "functions": [
@@ -118043,6 +118555,10 @@
           "name": "?RemoveAll@Inventory@@QAEXXZ"
         },
         {
+          "address": "0x00498530",
+          "name": "?AddItem@Inventory@@QAEHPAVMobileActor@@PAVBaseObject@@H_NPAPAVItemData@@@Z"
+        },
+        {
           "address": "0x00499040",
           "name": "?RemoveStack@Inventory@@QAEXPAUItemStack@@_N@Z"
         },
@@ -118065,6 +118581,40 @@
         {
           "address": "0x0049b870",
           "name": "?DestroyAllItemData@Inventory@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/actor_clone_id.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00494c70",
+          "name": "?CopyFromBaseActor@Actor@@QAEXPAV1@_N@Z"
+        },
+        {
+          "address": "0x00494db0",
+          "name": "?SetCloneID@Actor@@QAEXPAV1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/actor_instance.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00496ff0",
+          "name": "?CreateInstance@Actor@@QAEPAV1@PAVReference@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/actor_save_worn_list.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00494fa0",
+          "name": "?SaveWornList@Actor@@QAEXPAVTES3File@@@Z"
         }
       ]
     },
@@ -118755,6 +119305,10 @@
         {
           "address": "0x00464c90",
           "name": "?SpellEffectExtraSpell@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
+        },
+        {
+          "address": "0x00464bb0",
+          "name": "?SpellEffectSunDamage@@YAXPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H@Z"
         }
       ]
     },
@@ -118879,6 +119433,10 @@
         {
           "address": "0x00534080",
           "name": "?Finalize@AIPackageWander@@UAEXXZ"
+        },
+        {
+          "address": "0x005330a0",
+          "name": "?ChooseRandomTarget@AIPackage@@QAEXXZ"
         }
       ]
     },
@@ -118886,6 +119444,10 @@
       "source": "src/game/ai_package_walk_to.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x005333b0",
+          "name": "?WalkToTarget@AIPackageWander@@UAE_NXZ"
+        },
         {
           "address": "0x00534740",
           "name": "?WalkToTarget@AIPackageTravel@@UAE_NXZ"
@@ -119035,6 +119597,16 @@
       ]
     },
     {
+      "source": "src/game/splash_controller_blood.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0054b8b0",
+          "name": "?SpawnBloodSplash@SplashController@@QAEXPAVMobileActor@@0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_actor_surface.cpp",
       "module": "game",
       "functions": [
@@ -119059,6 +119631,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_actor_persuasion.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00529d10",
+          "name": "?Persuade@MobileActor@@QAE_NHH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_actor_clear.cpp",
       "module": "game",
       "functions": [
@@ -119078,7 +119660,17 @@
         },
         {
           "address": "0x0054bac0",
-          "name": "?Spawn@SplashController@@QAEXPBVNiPoint3@@HH@Z"
+          "name": "?Spawn@SplashController@@QAEXPBVNiPoint3@@HM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/splash_controller_create.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0054b390",
+          "name": "??0SplashController@@QAE@XZ"
         }
       ]
     },
@@ -119117,9 +119709,23 @@
       ]
     },
     {
+      "source": "src/game/mobile_player_jail.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0056a620",
+          "name": "?SpendJailTime@MobilePlayer@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_player_fine_thief.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x0056ae70",
+          "name": "?PayFine@MobilePlayer@@QAEXXZ"
+        },
         {
           "address": "0x0056b3a0",
           "name": "?PayFineThief@MobilePlayer@@QAEXXZ"
@@ -119189,6 +119795,16 @@
         {
           "address": "0x00554ba0",
           "name": "?IsCloserTouchHit@@YA_NPAVMobileActor@@PAVNiNode@@0PAMUWorldPoint@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_projectile_stats.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00572970",
+          "name": "?InitStats@MobileProjectile@@UAEXMM@Z"
         }
       ]
     },
@@ -119427,6 +120043,10 @@
         {
           "address": "0x00499550",
           "name": "?RemoveItemCount@Inventory@@QAEHPAVMobileActor@@PAVBaseObject@@PAVItemData@@H_N@Z"
+        },
+        {
+          "address": "0x0049b090",
+          "name": "?DropItem@Inventory@@QAEXPAVMobileActor@@PAVBaseObject@@PAVItemData@@HVPointArgument@@3_N@Z"
         }
       ]
     },
@@ -119445,6 +120065,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00468190",
+          "name": "??1VFXManager@@QAE@XZ"
+        },
+        {
           "address": "0x00468d00",
           "name": "?Remove@VFXManager@@QAEXPAUVisualEffect@@@Z"
         },
@@ -119459,6 +120083,10 @@
         {
           "address": "0x004691e0",
           "name": "?RemoveForSerialForReference@VFXManager@@QAEXIPAVReference@@@Z"
+        },
+        {
+          "address": "0x00469390",
+          "name": "?ResetOnNewScene@VFXManager@@QAEXXZ"
         }
       ]
     },
@@ -119575,6 +120203,16 @@
         {
           "address": "0x004708d0",
           "name": "?MergeAnimGroups@AnimationData@@QAEXPAVAnimationGroup@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/animation_root_travel.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0046fd80",
+          "name": "?CalculateRootTravelDistance@AnimationData@@QAEXE@Z"
         }
       ]
     },
@@ -119755,6 +120393,10 @@
           "name": "?TurnToPoint@MobileActor@@QAEXPAVNiPoint3@@@Z"
         },
         {
+          "address": "0x005268f0",
+          "name": "?KeepFacing@MobileActor@@QAE_NPAVNiPoint3@@M@Z"
+        },
+        {
           "address": "0x00526db0",
           "name": "?TurnToFace@MobileActor@@QAEXPAVNiPoint3@@@Z"
         }
@@ -119879,6 +120521,10 @@
           "name": "?DetectByActor@ProcessManager@@QAE_NPAVMobileActor@@0@Z"
         },
         {
+          "address": "0x00570a60",
+          "name": "?DetectPresence@ProcessManager@@QAE_NPAVMobileActor@@_N@Z"
+        },
+        {
           "address": "0x00570c60",
           "name": "?DetectAttack@ProcessManager@@QAE_NPAVMobileActor@@@Z"
         }
@@ -119981,6 +120627,16 @@
         {
           "address": "0x00466760",
           "name": "?UnsummonCreature@@YAXPAVMagicSourceInstance@@PAUMagicEffectInstance@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/spell_effect_event.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00518460",
+          "name": "?SpellEffectEvent@@YA_NPAVMagicSourceInstance@@MPAUMagicEffectInstance@@H_N2PAXABVtype_info@@H3@Z"
         }
       ]
     },
@@ -120227,6 +120883,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_actor_fight_weight.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00530a20",
+          "name": "?GetActionWeightFight@MobileActor@@QAEMPAV1@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_actor_carried_light.cpp",
       "module": "game",
       "functions": [
@@ -120297,6 +120963,30 @@
         {
           "address": "0x0049eed0",
           "name": "?DetachLight@CreatureInstance@@QAEXPAVReference@@@Z"
+        },
+        {
+          "address": "0x0049ef60",
+          "name": "?ReevaluateEquipment@CreatureInstance@@UAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/creature_instance_load.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049d6e0",
+          "name": "?LoadObjectSpecific@CreatureInstance@@UAE_NPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/process_manager_sneak.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00570600",
+          "name": "?RollDetection@ProcessManager@@QAE_NPAVMobileActor@@0H@Z"
         }
       ]
     },
@@ -120321,6 +121011,16 @@
         {
           "address": "0x00556320",
           "name": "?AlertAlliesAgainst@MobileActor@@QAEXPAV1@0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_actor_weapon_strike.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00556f40",
+          "name": "?CombatWeaponStrike@MobileActor@@QAEXXZ"
         }
       ]
     },
@@ -120601,12 +121301,56 @@
       ]
     },
     {
+      "source": "src/game/npc_constructor.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d5980",
+          "name": "??0NPC@@QAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/npc_auto_calculate.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d78f0",
+          "name": "?AutoCalculate@NPC@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/npc_disposition.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004da330",
+          "name": "?CalculateDisposition@NPC@@QAEH_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/npc_equipment.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d9a20",
+          "name": "?ReevaluateEquipment@NPCInstance@@UAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/npc_model.cpp",
       "module": "game",
       "functions": [
         {
           "address": "0x004d80c0",
           "name": "?CloneNewModelWithBodyParts@NPC@@UAEPAVNiNode@@PAVReference@@@Z"
+        },
+        {
+          "address": "0x004d9e10",
+          "name": "?SetupBodyParts@NPCInstance@@QAE_NPAVReference@@@Z"
         },
         {
           "address": "0x004da0f0",
@@ -120664,18 +121408,6 @@
       "source": "src/game/path_grid_node.cpp",
       "module": "game",
       "functions": [
-        {
-          "address": "0x004f30c0",
-          "name": "??1PathGridNode@@QAE@XZ"
-        },
-        {
-          "address": "0x004f3120",
-          "name": "?GetPosition@PathGridNode@@QBEPAVNiPoint3@@PAV2@@Z"
-        },
-        {
-          "address": "0x004f31a0",
-          "name": "?Hide@PathGridNode@@QAEXXZ"
-        },
         {
           "address": "0x004f3240",
           "name": "?SetNodeName@PathGridNode@@QAEXH@Z"
@@ -120737,6 +121469,16 @@
         {
           "address": "0x0048e930",
           "name": "?CopyNode@DataHandler@@QAEPAVNiNode@@PAV2@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_player_input.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00568910",
+          "name": "?UpdateCrosshairTarget@MobilePlayer@@QAEXXZ"
         }
       ]
     },
@@ -120831,6 +121573,16 @@
         {
           "address": "0x005213c0",
           "name": "?LoadActorData@MobileActor@@UAEXPBX@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_player_load.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00567040",
+          "name": "?LoadPlayerData@MobilePlayer@@QAEXPAVTES3File@@@Z"
         }
       ]
     },
@@ -121149,12 +121901,26 @@
       ]
     },
     {
+      "source": "src/game/magic_source_touch_hit.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00517b40",
+          "name": "?TouchHit@MagicSourceInstance@@QAE_NPAUCollision@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/magic_source_magnitude.cpp",
       "module": "game",
       "functions": [
         {
           "address": "0x00519900",
           "name": "?OnAbsorbedMagic@MagicSourceInstance@@QAEXPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x00518380",
+          "name": "?GetMagnitudeForIndex@MagicSourceInstance@@QAEHH@Z"
         }
       ]
     },
@@ -121181,6 +121947,16 @@
         {
           "address": "0x004571e0",
           "name": "?find@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$multimap@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@QAE?AViterator@12@ABQAVReference@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/magic_instance_cast.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00454930",
+          "name": "?CastSpellByID@MagicInstanceController@@QAEIPAVReference@@PBDM0@Z"
         }
       ]
     },
@@ -121665,12 +122441,50 @@
       ]
     },
     {
+      "source": "src/game/actor_animation_facing_to.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053efa0",
+          "name": "?GetFacingTo@ActorAnimationController@@QAEMPAVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/animation_head_tracking.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0046f910",
+          "name": "?HeadTracking@AnimationData@@QAEXPAVReference@@0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/animation_data_split.cpp",
       "module": "game",
       "functions": [
         {
           "address": "0x0046bb50",
           "name": "?SplitSequence@AnimationData@@QAE_NPAPAVKeyframeSequence@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_topic_refresh.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00636210",
+          "name": "?UI_TopicMenuUnfocus@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x00636270",
+          "name": "?UI_RefreshTopicMenu@@YAXXZ"
+        },
+        {
+          "address": "0x00636660",
+          "name": "?UI_PlaceTopicMenu@@YA_NPAVElement@@@Z"
         }
       ]
     },
@@ -121929,6 +122743,16 @@
         {
           "address": "0x00517e40",
           "name": "?CheckResist@@YAXPAVMagicSourceInstance@@PAUMagicEffectInstance@@HH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/magic_attribute_effect.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00519110",
+          "name": "?AttributeSpellEffect@@YA_NPAVMagicSourceInstance@@_NPAXABVtype_info@@PAUMagicEffectInstance@@MH@Z"
         }
       ]
     },
@@ -122308,7 +123132,7 @@
         },
         {
           "address": "0x0053f100",
-          "name": "?GetRotation@ActorAnimationController@@QAE?AVNiMatrix3@@XZ"
+          "name": "?GetRotation@ActorAnimationController@@UAE?AVNiMatrix3@@XZ"
         }
       ]
     },
@@ -122387,6 +123211,16 @@
       ]
     },
     {
+      "source": "src/game/animation_movement_physics.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053e270",
+          "name": "?MovementPhysics@ActorAnimationController@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/animation_movement_speed.cpp",
       "module": "game",
       "functions": [
@@ -122400,6 +123234,10 @@
       "source": "src/game/inventory_item_data.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00498900",
+          "name": "?AddStack@Inventory@@QAEXPAUItemStack@@@Z"
+        },
         {
           "address": "0x004997f0",
           "name": "?DeleteItemData@Inventory@@QAEXPAVBaseObject@@PAVItemData@@@Z"
@@ -123411,9 +124249,23 @@
       ]
     },
     {
+      "source": "src/game/inventory_stack_tiles.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00633400",
+          "name": "?AddStackTiles@InventoryData@@QAEHPAUItemStack@@HPAVInventory@@HPAVInventoryTile@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/inventory_tile.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00632ae0",
+          "name": "?SplitTile@InventoryData@@QAEPAVInventoryTile@@PAPAV2@H@Z"
+        },
         {
           "address": "0x00631350",
           "name": "??0InventoryTile@@QAE@XZ"
@@ -123429,6 +124281,10 @@
         {
           "address": "0x00631680",
           "name": "?SetFromReference@InventoryTile@@QAEXPAVReference@@HIH@Z"
+        },
+        {
+          "address": "0x00632830",
+          "name": "?AddTile@InventoryData@@QAEPAVInventoryTile@@PAVBaseObject@@PAVItemData@@HPAVInventory@@HHPAV2@@Z"
         },
         {
           "address": "0x00632fc0",
@@ -123651,12 +124507,26 @@
       ]
     },
     {
+      "source": "src/game/ai_planner_friends.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005648e0",
+          "name": "?ShareFriends@@YAXPAVMobileActor@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ai_planner_remove.cpp",
       "module": "game",
       "functions": [
         {
           "address": "0x00564c50",
           "name": "?RemoveCurrentPackage@AIPlanner@@QAEXXZ"
+        },
+        {
+          "address": "0x00564bd0",
+          "name": "?RemovePackage@AIPlanner@@QAEXH@Z"
         },
         {
           "address": "0x00564d60",
@@ -123815,6 +124685,10 @@
         {
           "address": "0x00572600",
           "name": "??1MobileProjectile@@UAE@XZ"
+        },
+        {
+          "address": "0x005740a0",
+          "name": "??1MobileSpellProjectile@@UAE@XZ"
         }
       ]
     },
@@ -123967,6 +124841,10 @@
         {
           "address": "0x00536550",
           "name": "?insert@?$list@UWorldPoint@@V?$allocator@UWorldPoint@@@std@@@std@@QAEXViterator@12@Vconst_iterator@12@1@Z"
+        },
+        {
+          "address": "0x00533750",
+          "name": "?IsRunning@AIPackageWander@@UAE_NXZ"
         }
       ]
     },
@@ -124039,6 +124917,20 @@
         {
           "address": "0x005379e0",
           "name": "?SelectShield@CombatSession@@QAEXPBUEquipmentStack@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/combat_session_actions.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005373b0",
+          "name": "?ChooseAttackDirection@CombatSession@@QAEHXZ"
+        },
+        {
+          "address": "0x00539410",
+          "name": "?RecheckAction@CombatSession@@QAEXXZ"
         }
       ]
     },
@@ -124227,6 +125119,14 @@
         {
           "address": "0x00531980",
           "name": "?RespondToCrime@MobileActor@@QAEXPAV1@H_N@Z"
+        },
+        {
+          "address": "0x00532df0",
+          "name": "?GetValueByName@PlayerBounty@@QAEHPBD@Z"
+        },
+        {
+          "address": "0x00530fb0",
+          "name": "?ReactToCrime@MobileActor@@QAEXVCrimeEvent@@@Z"
         }
       ]
     },
@@ -124275,6 +125175,10 @@
           "name": "?TakeDamage@MobileActor@@QAEXM_N@Z"
         },
         {
+          "address": "0x00557840",
+          "name": "?HitStunTestAndReportCrime@MobileActor@@QAEXM_N@Z"
+        },
+        {
           "address": "0x00558b40",
           "name": "?PickNewTarget@MobileActor@@QAE_NXZ"
         }
@@ -124313,6 +125217,16 @@
         {
           "address": "0x0055a3f0",
           "name": "?Save@MobileCreature@@UAEXPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_npc_werewolf.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0054dd10",
+          "name": "?ChangeWerewolf@MobileNPC@@UAEX_N@Z"
         }
       ]
     },
@@ -124488,7 +125402,7 @@
         },
         {
           "address": "0x0053eed0",
-          "name": "?GetMovementDelta@ActorAnimationController@@QAEXPAVNiPoint3@@@Z"
+          "name": "?GetMovementDelta@ActorAnimationController@@UAEXPAVNiPoint3@@@Z"
         },
         {
           "address": "0x0053ef10",
@@ -124507,6 +125421,56 @@
         {
           "address": "0x0053e070",
           "name": "?ProcessActions@ActorAnimationController@@QAEXM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/animation_select_movement.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00540a90",
+          "name": "?SelectMovementAnimationAndUpdate@ActorAnimationController@@QAEXMH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/animation_swing_states.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005415f0",
+          "name": "?SwingAnimationStateMachine@ActorAnimationController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/actor_animation_approach.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053ed30",
+          "name": "?TurnToward@ActorAnimationController@@QAE_NPAVNiPoint3@@0_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/animation_action_states.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053fba0",
+          "name": "?ActionDataStateMachine@ActorAnimationController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/animation_select_group.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053f2d0",
+          "name": "?SelectActorAnimation@ActorAnimationController@@QAEXXZ"
         }
       ]
     },
@@ -124593,12 +125557,20 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0053ba20",
+          "name": "?IsBadPosition@@YA_NPBVNiPoint3@@0@Z"
+        },
+        {
           "address": "0x0053b440",
           "name": "?GetModelDepth@@YAMPAVMobileObject@@@Z"
         },
         {
           "address": "0x0053c2a0",
           "name": "?GetExteriorCellAt@@YAPAVCell@@PBVNiPoint3@@@Z"
+        },
+        {
+          "address": "0x0053add0",
+          "name": "?GetDistanceToActorBounds@@YAMPAVMobileActor@@0_N@Z"
         }
       ]
     },
@@ -124695,6 +125667,10 @@
         {
           "address": "0x0052c010",
           "name": "?PickUpItem@MobileActor@@QAEXPAVReference@@PAH@Z"
+        },
+        {
+          "address": "0x00522040",
+          "name": "?ProcessCrimes@MobileActor@@QAEXXZ"
         }
       ]
     },
@@ -124796,7 +125772,7 @@
       "functions": [
         {
           "address": "0x00525100",
-          "name": "?BurnOutLight@MobileActor@@QAEXXZ"
+          "name": "?BurnOutLight@MobileActor@@UAEXXZ"
         }
       ]
     },
@@ -124859,6 +125835,16 @@
       ]
     },
     {
+      "source": "src/game/process_manager_ai_hour.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0056fcd0",
+          "name": "?UpdateAIOneHour@ProcessManager@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/process_manager_clear.cpp",
       "module": "game",
       "functions": [
@@ -124893,6 +125879,26 @@
       ]
     },
     {
+      "source": "src/game/process_manager_lists.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00571190",
+          "name": "?FillProcessLists@ProcessManager@@QAEXM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/process_manager_movement.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0056f250",
+          "name": "?CalculateMovement@ProcessManager@@QAEXM@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mob_manager_setup.cpp",
       "module": "game",
       "functions": [
@@ -124909,6 +125915,40 @@
         {
           "address": "0x005684e0",
           "name": "?UpdateFirstPersonBody@MobilePlayer@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_player_simulate.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00567cb0",
+          "name": "?Simulate@MobilePlayer@@UAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_player_weapon_keys.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0056c090",
+          "name": "?ReadyNextWeapon@MobilePlayer@@QAEXXZ"
+        },
+        {
+          "address": "0x0056c2a0",
+          "name": "?ReadyPreviousWeapon@MobilePlayer@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_player_visuals.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005679e0",
+          "name": "?UpdateVisuals@MobilePlayer@@UAEXXZ"
         }
       ]
     },
@@ -124947,6 +125987,16 @@
       ]
     },
     {
+      "source": "src/game/mob_manager_add.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005636a0",
+          "name": "?AddMob@MobManager@@QAEXPAVReference@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mob_manager_create.cpp",
       "module": "game",
       "functions": [
@@ -124967,10 +126017,6 @@
         {
           "address": "0x00544780",
           "name": "??0PathSearchNode@@QAE@ABV0@@Z"
-        },
-        {
-          "address": "0x00546db0",
-          "name": "?Assign@PathSearchNode@@QAEXABV1@@Z"
         }
       ]
     },
@@ -125053,6 +126099,14 @@
         {
           "address": "0x00547480",
           "name": "??_GPathSearchNode@@QAEPAXI@Z"
+        },
+        {
+          "address": "0x005467a0",
+          "name": "?pop_front@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAEXXZ"
+        },
+        {
+          "address": "0x00546a20",
+          "name": "?sort@?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@QAEXXZ"
         }
       ]
     },
@@ -125113,20 +126167,6 @@
       ]
     },
     {
-      "source": "src/game/path_grid_point.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x00546d60",
-          "name": "?Set@PathGridPoint@@QAEXABU1@@Z"
-        },
-        {
-          "address": "0x00546d80",
-          "name": "?IsSame@PathGridPoint@@QBEHABU1@@Z"
-        }
-      ]
-    },
-    {
       "source": "src/game/path_grid_point_search.cpp",
       "module": "game",
       "functions": [
@@ -125166,7 +126206,7 @@
         },
         {
           "address": "0x00545010",
-          "name": "?FindNodeAtPoint@@YG?AVPathSearchNode@@PAV?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@PBV1@@Z"
+          "name": "?FindNodeAtPoint@AIPath@@QAE?AVPathSearchNode@@PAV?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@PBV2@@Z"
         },
         {
           "address": "0x00545080",
@@ -125175,6 +126215,10 @@
         {
           "address": "0x00545830",
           "name": "?BuildPoints@AIPath@@QAEXPAVPathSearchNode@@@Z"
+        },
+        {
+          "address": "0x005460d0",
+          "name": "?AddNeighbors@AIPath@@QAEXPAVPathSearchNode@@@Z"
         }
       ]
     },
@@ -126271,6 +127315,16 @@
       ]
     },
     {
+      "source": "src/game/menu_time_pass_hour.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006350b0",
+          "name": "?UI_PassHour@@YAX_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_magic_time_pass_and_map_handlers.cpp",
       "module": "game",
       "functions": [
@@ -126383,12 +127437,52 @@
       ]
     },
     {
+      "source": "src/game/menu_book_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005ab6c0",
+          "name": "?UI_BuildBookMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/book_text.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005aca60",
+          "name": "?UI_LayOutBookText@@YAXPAD_N@Z"
+        },
+        {
+          "address": "0x005acea0",
+          "name": "?UI_ParseBookTag@@YAHPAD@Z"
+        },
+        {
+          "address": "0x005ad340",
+          "name": "?UI_SplitBookPages@@YAX_N@Z"
+        },
+        {
+          "address": "0x005ad6f0",
+          "name": "?ShowBookPage@@YAXPAVElement@@H_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_book_zoom.cpp",
       "module": "game",
       "functions": [
         {
           "address": "0x005ac520",
           "name": "?UI_ScaleBookMenu@@YAXH@Z"
+        },
+        {
+          "address": "0x005ac2a0",
+          "name": "?UI_ShowBookMenu@@YAXPBD@Z"
+        },
+        {
+          "address": "0x005ac5c0",
+          "name": "?UI_BookMenuButtonState@@YA_NPAVElement@@GHH0@Z"
         }
       ]
     },
@@ -126564,6 +127658,10 @@
       "source": "src/game/menu_stat_and_inventory_setup.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x005f2f50",
+          "name": "?UI_SetUpStatBars@@YAXPAVElement@@@Z"
+        },
         {
           "address": "0x005c9ca0",
           "name": "?UI_SetUpInventoryMenu@@YAXPAVElement@@@Z"
@@ -127105,6 +128203,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0052aa50",
+          "name": "?GetBuyPrice@UI_Merchant@@QAEHHH@Z"
+        },
+        {
           "address": "0x00616690",
           "name": "?UI_BuySpell@@YA_NPAVElement@@HHH0@Z"
         }
@@ -127179,6 +128281,62 @@
         {
           "address": "0x005ba7b0",
           "name": "?UI_CountSkillSlots@@YAHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_journal_open.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d62b0",
+          "name": "?UI_ShowJournal@@YAXXZ"
+        },
+        {
+          "address": "0x005d6a10",
+          "name": "?UI_CloseJournal@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_journal_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d59d0",
+          "name": "?UI_BuildJournalMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_journal_bookmark.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d73c0",
+          "name": "?UI_JournalLetterClick@@YA_NHHHHPAVElement@@@Z"
+        },
+        {
+          "address": "0x005d76e0",
+          "name": "?UI_ShowJournalTopicLetters@@YA_NXZ"
+        },
+        {
+          "address": "0x005d7cd0",
+          "name": "?UI_ShowJournalQuests@@YA_NHHHHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_journal_topic_text.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d67e0",
+          "name": "?UI_BuildJournalTopicText@@YAXPAVDialogue@@@Z"
+        },
+        {
+          "address": "0x005d84d0",
+          "name": "?UI_BuildJournalQuestText@@YAXPAVQuest@@@Z"
         }
       ]
     },
@@ -127380,6 +128538,10 @@
       "source": "src/game/menu_item_clicks.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x005c3160",
+          "name": "?UI_EnchantSoulGemClick@@YA_NPAVElement@@FHH0@Z"
+        },
         {
           "address": "0x00611770",
           "name": "?UI_SaveOverClick@@YA_NHHHHPAVElement@@@Z"
@@ -127607,6 +128769,16 @@
         {
           "address": "0x005cc720",
           "name": "?TES3_FilterInventoryTile@@YA_NPAVInventoryTile@@PAVBaseObject@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_inventory_icons.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005cc910",
+          "name": "?UI_UpdateInventoryTiles@@YAXXZ"
         }
       ]
     },
@@ -128022,6 +129194,26 @@
       ]
     },
     {
+      "source": "src/game/mobile_player_werewolf.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0056c920",
+          "name": "?ChangeWerewolf@MobilePlayer@@UAEX_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_player_save.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00566770",
+          "name": "?SavePlayerData@MobilePlayer@@QAEXPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_player_weapon.cpp",
       "functions": [
         {
@@ -128059,6 +129251,288 @@
         {
           "address": "0x00523aa0",
           "name": "?OnDeath@MobileActor@@UAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/path_grid_save.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f3120",
+          "name": "?GetPosition@PathGridNode@@QBEPAVNiPoint3@@PAV2@@Z"
+        },
+        {
+          "address": "0x004f3d10",
+          "name": "?SaveRecordSpecific@PathGrid@@UAE_NPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005dfea0",
+          "name": "?UI_BuildMagicMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_delete_spell.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e6170",
+          "name": "?UI_OnDeleteSpellAnswer@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_item_click.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e2060",
+          "name": "?UI_MagicMenuItemClick@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_item_charge.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e1db0",
+          "name": "?UI_UpdateItemCharge@@YAXPAVItemData@@_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_collect.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005dfd50",
+          "name": "?UI_CollectPlayerSpells@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_chance.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e1570",
+          "name": "?UI_GetSpellChance@@YAMPAVSpell@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_readied.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e16a0",
+          "name": "?UI_FindReadiedMagicEntry@@YAPAVElement@@_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_spells.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e3d10",
+          "name": "?UI_UpdateSpellsList@@YAXPAVSpell@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/animation_data_sound.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0046f4e0",
+          "name": "?UpdateGroupSound@AnimationData@@QAEXPAVReference@@_NH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/path_grid_release.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f30c0",
+          "name": "??1PathGridNode@@QAE@XZ"
+        },
+        {
+          "address": "0x004f3f80",
+          "name": "?LoadObjectSpecific@PathGrid@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004f44a0",
+          "name": "?ReleaseNodes@PathGrid@@QAEX_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/player_camera_clip.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005434f0",
+          "name": "?ClipOffset@CameraOrbit@@QAEMVPointArgument@@PAVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/path_grid_hide.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f31a0",
+          "name": "?Hide@PathGridNode@@QAEXXZ"
+        },
+        {
+          "address": "0x004f48d0",
+          "name": "?Hide@PathGrid@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/path_grid_load.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f3140",
+          "name": "?Link@PathGridNode@@QAEXPAU1@_N@Z"
+        },
+        {
+          "address": "0x004f40e0",
+          "name": "?Load@PathGrid@@QAE_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/player_camera_position.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00542e60",
+          "name": "?UpdateCameraPosition@PlayerAnimationController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/path_grid_display.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f4560",
+          "name": "?Show@PathGrid@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/player_camera_mode.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00542570",
+          "name": "?UpdateCameraMode@PlayerAnimationController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_enchantments.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e3070",
+          "name": "?UI_UpdateContainerContents@@YAXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_effect_icons.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e2480",
+          "name": "?UpdateActiveMagicEffectIcons@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/path_search_trace.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00545a00",
+          "name": "?TraceNodes@AIPath@@QAEPAV?$list@VPathSearchNode@@V?$allocator@VPathSearchNode@@@std@@@std@@PAV23@PAVPathSearchNode@@@Z"
+        },
+        {
+          "address": "0x00546d60",
+          "name": "??4PathGridPoint@@QAEXABU0@@Z"
+        },
+        {
+          "address": "0x00546d80",
+          "name": "??8PathGridPoint@@QBE_NABU0@@Z"
+        },
+        {
+          "address": "0x00546db0",
+          "name": "??4PathSearchNode@@QAEXABV0@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_package_start.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00534da0",
+          "name": "?IsRunning@AIPackageEscort@@UAE_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/world_controller_music.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040f7c0",
+          "name": "?UpdateEventMusic@WorldController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/magic_spell_vfx.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00515d60",
+          "name": "?PlaySpellVFX@@YAPAUVisualEffect@@PAVMagicSourceInstance@@MUVector3@@PAVReference@@PAVNiAVObject@@PAVStatic@@H_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_package_wander_target.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00533d00",
+          "name": "?ChooseWanderTarget@AIPackageWander@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ai_package_follow_walk.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00535b30",
+          "name": "?WalkToTarget@AIPackageFollow@@UAE_NXZ"
         }
       ]
     }

@@ -17,6 +17,10 @@ public:
     void ResolveCollisions(float fDeltaTime);      // 0x005753a0
     void SaveProjectiles(TES3File* pFile);         // 0x005754f0
     void LoadProjectiles(TES3File* pFile);         // 0x005755e0: working name
+    // Turns the loaded records into projectiles. Named after its lock label.
+    void InitProjectiles(NonDynamicData* pData);   // 0x00575710
+    // Makes one and lets it fly. Named after its lock label.
+    MobileSpellProjectile* AddSpellProjectile(Object* pObject, MobileActor* pFiringActor, unsigned int uiSerial);   // 0x005751b0
     // Working names for the next two.
     MobileProjectile* CreateProjectile(Object* pObject, MobileActor* pFiringActor);   // 0x00575100
     void Update();                                 // 0x00575410

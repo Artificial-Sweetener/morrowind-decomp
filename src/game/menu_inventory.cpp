@@ -20,6 +20,7 @@
 #include <game/magic_instance.h>
 #include <game/mobile.h>
 #include <game/npc.h>
+#include <game/object_type.h>
 #include <game/race.h>
 #include <game/reference.h>
 #include <game/script.h>

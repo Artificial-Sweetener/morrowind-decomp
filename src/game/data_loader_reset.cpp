@@ -330,13 +330,13 @@ void DataLoader::ResetAlteredStuff(bool bUnused) {   // 0x004c6dc0
         int iType = pOwner->m_kObjectType.Get();
         switch (iType) {
         case OBJECT_TYPE_CONTAINER:
-            ((LoadedInventory*)&pOwner->m_kInventory)->ResolveItems(this, pOwner);
+            pOwner->m_kInventory.ResolveItems(this, pOwner);
             break;
         case OBJECT_TYPE_CREATURE:
         case OBJECT_TYPE_NPC:
-            ((LoadedInventory*)&pOwner->m_kInventory)->ResolveItems(this, pOwner);
+            pOwner->m_kInventory.ResolveItems(this, pOwner);
             if (pOwner->m_kEquipment.GetCount()) {
-                ((LoadedActor*)pOwner)->ResolveEquipment(this);
+                pOwner->ResolveEquipment(this);
             } else if (pOwner->IsActorInstance()) {
                 if (iType == OBJECT_TYPE_NPC) {
                     ((NPC*)pOwner)->ReevaluateEquipment();

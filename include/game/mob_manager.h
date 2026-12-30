@@ -38,6 +38,7 @@ public:
     void ResetCollisionGroup();                      // 0x0056fa80
     void ClampAllActors();                           // 0x00570ea0
     void ResetActors();                              // 0x00571110
+    void UpdateAIOneHour();                          // 0x0056fcd0
     void ResetActor(MobileActor* pActor);            // 0x00570f40: working name
     // Working names for the next five.
     ProcessManager();                                // 0x0056e880
@@ -49,9 +50,9 @@ public:
     void CreatePlayer();                             // 0x0056eae0
     void AddPlanner(MobileActor* pActor);            // 0x0056ef60
     bool IsWithinRange(MobileActor* pActor, MobileActor* pTarget, float fRange);   // 0x00570440
+    // Takes the actor out of the simulation and frees its AI. Name from the
+    // lock label.
     void RemovePlanner(AIPlanner* pPlanner);         // inline
-    // Takes the actor out of the simulation and frees its AI. Working name.
-    void DeletePlanner(AIPlanner* pPlanner);         // inline
     void RemoveAllPlanners();                        // 0x0056f0d0
     void ForgetActor(Reference* pReference);   // forgets an actor's AI
     void CheckPlayerDist();               // 0x0056f730

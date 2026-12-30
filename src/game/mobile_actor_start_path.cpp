@@ -4,7 +4,7 @@
 #include <game/ai_position.h>
 #include <game/cell.h>
 #include <game/mobile_active.h>
-#include <game/path_search.h>
+#include <game/path_search_node.h>
 #include <game/reference.h>
 #include <game/vector3.h>
 
@@ -104,11 +104,6 @@ void MobileActor::StartPathTo(Vector3 kPoint) {   // 0x00530040
     }
 }
 
-// With the four failure calls in this helper, VC6 leaves both list inserts out of line.
-static inline void PathFailed(MobileActor* pActor, PathFailure eReason) {
-    pActor->StopFleeing(eReason);
-}
-
 // The same for the way to another actor, unless that one is out of play, dying,
 // or cannot be seen. If the target's cell has no path point close enough, the
 // path ends at m_kTurnTarget; if it has one, that is added twice.
@@ -117,7 +112,7 @@ void MobileActor::StartPathToActor(MobileActor* pTarget) {   // 0x0052fc50
     else SaveStateToResume(this);
     if (!pTarget || !pTarget->IsActiveInline() || pTarget->IsDyingOrDeadAnim() ||
         pTarget->m_aiEffectAttributes[EFFECT_ATTRIBUTE_INVISIBILITY] || pTarget->m_aiEffectAttributes[EFFECT_ATTRIBUTE_CHAMELEON] >= 75) {
-        PathFailed(this, PATH_FAILURE_NO_TARGET);
+        StopFleeing(PATH_FAILURE_NO_TARGET);
         return;
     }
     Cell* pCell = GetCell();
@@ -137,11 +132,11 @@ void MobileActor::StartPathToActor(MobileActor* pTarget) {   // 0x0052fc50
             kPoint = *(const NiPoint3*)&FindClosestPathPoint(this, &kPoint);
         }
         if (!m_pPath->FindPath((int)kFrom.x, (int)kFrom.y, (int)kFrom.z, (int)kPoint.x, (int)kPoint.y, (int)kPoint.z)) {
-            PathFailed(this, PATH_FAILURE_NO_WAY);
+            StopFleeing(PATH_FAILURE_NO_WAY);
             return;
         }
         if (!m_pPath->m_kPoints.size()) {
-            PathFailed(this, PATH_FAILURE_EMPTY);
+            StopFleeing(PATH_FAILURE_EMPTY);
             return;
         }
         if (!bSameCell) {
@@ -155,6 +150,6 @@ void MobileActor::StartPathToActor(MobileActor* pTarget) {   // 0x0052fc50
         }
         m_kActionData.SetAIBehaviorState(AI_BEHAVIOR_FLEE);
     } else {
-        PathFailed(this, PATH_FAILURE_NO_GRID);
+        StopFleeing(PATH_FAILURE_NO_GRID);
     }
 }

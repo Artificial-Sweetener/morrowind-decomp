@@ -19,12 +19,15 @@ const int EFFECT_RANGE_TOUCH = 1;
 // Units of the game world per foot of an effect's radius.
 #define UNITS_PER_FOOT 22.1f
 
-// NOT MATCHING YET (0x00517b40): 781 of 764 bytes. The original keeps the effect's
-// address and the loop counter in edi and ebp and stores pEffects once without
-// reading it again; ours reaches the effect through a pointer to its m_iRadius.
-// Tried: helpers for each test, a nested if, a walking pointer, a reference to the
-// collider.
-bool MagicSourceInstance::TouchHit(Collision* pCollision) {   // 0x00517b40
+namespace {
+// VC6 emits this helper before TouchHit, which lets both returns share an epilogue.
+bool IsPlayer(MobileObject* pMobile) {
+    if (pMobile == g_pWorldController->GetMobilePlayer()) return true;
+    return false;
+}
+}
+
+bool MagicSourceInstance::TouchHit(Collision* pCollision) {
     bool bHitPlayer = false;
     IteratedList kActors;
     Effect* pEffects = m_kSourceCombo.GetSourceEffects();
@@ -35,7 +38,8 @@ bool MagicSourceInstance::TouchHit(Collision* pCollision) {   // 0x00517b40
         Quaternion kRotation;
         kRotation = Quaternion::IDENTITY;
         if (m_pCaster->GetSceneNode()) kRotation.FromRotation(NODE_TRANSFORM(m_pCaster->GetSceneNode())->GetLocalRotation());
-        MagicEffect* pMagicEffect = g_pDataHandler->GetNonDynamicData()->GetMagicEffect(pEffect->m_sEffectID);
+        // VC6 reloads the effect record separately for the hit and area visuals.
+        MagicEffect* volatile pMagicEffect = g_pDataHandler->GetNonDynamicData()->GetMagicEffect(pEffect->m_sEffectID);
         if (!pEffect->m_iRadius && !pCollision->m_pColliderRef) {
             m_kStateBlock.m_iState = MAGIC_EFFECT_STATE_RETIRED;
             return false;
@@ -51,26 +55,36 @@ bool MagicSourceInstance::TouchHit(Collision* pCollision) {   // 0x00517b40
                 m_kStateBlock.m_iState = MAGIC_EFFECT_STATE_WORKING;
             }
             break;
-        default:
+        default: {
+            MagicEffect* pHitEffect = pMagicEffect;
             m_kStateBlock.m_iState = MAGIC_EFFECT_STATE_RETIRED;
-            PlaySpellVFX(this, 1.0f, pCollision->m_kPoint, 0, 0, (Static*)pMagicEffect->GetHitEffect(), i, 0);
+            PlaySpellVFX(this, 1.0f, pCollision->m_kPoint, 0, 0, (Static*)pHitEffect->GetHitEffect(), i, 0);
             break;
+        }
         case OBJECT_TYPE_CREATURE:
         case OBJECT_TYPE_NPC:
+            // VC6 assigns registers before merging the three state stores.
             if (!SpellHit(pCollision->m_pColliderRef, i)) {
                 OnAbsorbedMagic((MobileActor*)pCollision->m_pColliderRef->GetAttachedMobileObject());
-            } else if (pCollision->m_pColliderRef->GetAttachedMobileObject() == g_pWorldController->GetMobilePlayer()) {
+                m_kStateBlock.m_iState = MAGIC_EFFECT_STATE_WORKING;
+            } else if (IsPlayer(pCollision->m_pColliderRef->GetAttachedMobileObject())) {
                 bHitPlayer = true;
+                m_kStateBlock.m_iState = MAGIC_EFFECT_STATE_WORKING;
+            } else {
+                m_kStateBlock.m_iState = MAGIC_EFFECT_STATE_WORKING;
             }
-            m_kStateBlock.m_iState = MAGIC_EFFECT_STATE_WORKING;
             break;
         }
 
         if (pEffect->m_iRadius > 0) {
-            PlaySpellVFX(this, 2.0f * pEffect->m_iRadius, pCollision->m_kPoint, 0, 0, (Static*)pMagicEffect->GetAreaEffect(), i, 0);
+            MagicEffect* pAreaEffect = pMagicEffect;
+            // The visual uses the first effect's radius. Actor range uses the current one.
+            PlaySpellVFX(this, 2.0f * pEffects[0].m_iRadius, pCollision->m_kPoint, 0, 0,
+                         (Static*)pAreaEffect->GetAreaEffect(), i, 0);
             kActors.RemoveAll();
+            float fRadius = pEffect->m_iRadius * UNITS_PER_FOOT;
             ProcessManager* pProcess = g_pWorldController->m_pMobManager->m_pProcessManager;
-            pProcess->FindActorsInProximity(&pCollision->m_kPoint, pEffect->m_iRadius * UNITS_PER_FOOT, &kActors);
+            pProcess->FindActorsInProximity(&pCollision->m_kPoint, fRadius, &kActors);
             for (IteratedList::Node* pNode = kActors.GetFirst(); pNode; pNode = kActors.GetNext()) {
                 Reference* pTarget = ((MobileActor*)pNode->GetData())->m_pReference;
                 if (pTarget == pCollision->m_pColliderRef) continue;
@@ -78,7 +92,7 @@ bool MagicSourceInstance::TouchHit(Collision* pCollision) {   // 0x00517b40
                 if (!SpellHit(pTarget, i)) {
                     OnAbsorbedMagic((MobileActor*)pNode->GetData());
                     kActors.RemoveNode(pNode);
-                } else if (pTarget->GetAttachedMobileObject() == g_pWorldController->GetMobilePlayer()) {
+                } else if (IsPlayer(pTarget->GetAttachedMobileObject())) {
                     bHitPlayer = true;
                 }
             }
