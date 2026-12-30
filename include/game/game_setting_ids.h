@@ -40,6 +40,7 @@ enum GameSettingID {
     GMST_sEnchanting = 0x1DE,
     GMST_sJoystickNotFound = 0x1DF,
     GMST_sJournalEntry = 0x1E0,
+    GMST_sDay = 0x1E1,
     GMST_sName = 0x1E7,
     GMST_sAttributesMenu1 = 0x1F0,
     GMST_sNotifyMessage1 = 0x1FB,
