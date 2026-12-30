@@ -129635,6 +129635,16 @@
       ]
     },
     {
+      "source": "src/game/menu_enchantment_fill.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c19b0",
+          "name": "?UI_FillEnchantmentMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_multi_dock.cpp",
       "module": "game",
       "functions": [
