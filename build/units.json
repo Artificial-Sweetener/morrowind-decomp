@@ -5030,6 +5030,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004c30f0",
+          "name": "?CreateAnimationGroups@@YAHPAVKeyframeSequence@@PBDPAPAVAnimationGroup@@@Z"
+        },
+        {
           "address": "0x004c3ae0",
           "name": "?DeleteAnimationGroups@@YAXPAVAnimationGroup@@@Z"
         }

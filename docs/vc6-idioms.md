@@ -4043,6 +4043,16 @@ of `NPCInstance` and `CreatureInstance`).
 - **One smart pointer whose destructor is called and others written out in the same function**: the called
   one sits in a small helper that returns the plain pointer.
 
+## Lessons from CreateAnimationGroups (0x004c30f0)
+
+- **Every instruction right, but spilled variables have each other's stack slots**: the slots go by how often a
+  variable is used, and VC6 counts before it merges the equal ends of branches. Look for a block that was
+  written twice. The volume in a note is cut off in both arms of `if (pcSeparator) {...} else {...}`, one for
+  the comma and one for the space, as the pitch is after it. `if (!p) p = strchr(...)` gives the same code
+  with one use less.
+- **A null test of a pointer that cannot be null** (`lea esi,[eax+1]`; `test esi,esi`) hints at the same: the
+  test stands after the `if` and also covers the path where nothing was found.
+
 ## Lessons from round 250 (path search and MobileActor)
 
 - **`cmp al,bl` (a register that holds 0) after each of several virtual calls**: an inline helper with a

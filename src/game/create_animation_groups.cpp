@@ -90,12 +90,6 @@ static inline void CloseGroup(AnimationGroup** apOpen, AnimationGroup* pGroup) {
     }
 }
 
-// NOT MATCHING YET (0x004c30f0): every instruction is right, but three variables
-// have each other's place on the stack: the original has i and pcVolume (which
-// share one) before fTime and pcBuffer, ours after. The place depends on how
-// often a variable is used, and one more use of pcVolume in the loop over spaces
-// gives the right order. Tried: other forms of that loop and of the split into
-// volume and pitch, AddSound written out, one counter for several loops.
 int CreateAnimationGroups(KeyframeSequence* pSequence, const char* pcPath, AnimationGroup** ppGroups) {   // 0x004c30f0
     bool bOldSuppress = g_bSuppressWarningDialog;
     bool bProblem = false;
@@ -118,12 +112,12 @@ int CreateAnimationGroups(KeyframeSequence* pSequence, const char* pcPath, Anima
             char* pcNote = pKeys[uiKey].m_pcText;
             while (pcNote && strlen(pcNote)) {
                 if (*pcNote == '\r') pcNote = GetNextLine(pcNote);
-                if (strncmp(pcNote, "Sound:", strlen("Sound:")) && strncmp(pcNote, "SoundGen:", strlen("SoundGen:"))) {
+                if (_strnicmp(pcNote, "Sound:", strlen("Sound:")) && _strnicmp(pcNote, "SoundGen:", strlen("SoundGen:"))) {
                     int iGroup;
                     bool bFound = false;
                     if (iLastGroup) {
                         sprintf(pcBuffer, "%s:", g_apcAnimationGroupNames[iLastGroup]);
-                        if (!strncmp(pcNote, pcBuffer, strlen(pcBuffer))) {
+                        if (!_strnicmp(pcNote, pcBuffer, strlen(pcBuffer))) {
                             iGroup = iLastGroup;
                             bFound = true;
                         }
@@ -131,7 +125,7 @@ int CreateAnimationGroups(KeyframeSequence* pSequence, const char* pcPath, Anima
                     if (!bFound) {
                         for (iGroup = 0; iGroup < ANIM_GROUP_COUNT; iGroup++) {
                             sprintf(pcBuffer, "%s:", g_apcAnimationGroupNames[iGroup]);
-                            if (!strncmp(pcNote, pcBuffer, strlen(pcBuffer))) {
+                            if (!_strnicmp(pcNote, pcBuffer, strlen(pcBuffer))) {
                                 iLastGroup = iGroup;
                                 bFound = true;
                                 break;
@@ -145,7 +139,7 @@ int CreateAnimationGroups(KeyframeSequence* pSequence, const char* pcPath, Anima
                             if (iAction == -1) break;
                             sprintf(pcBuffer, "%s: %s", g_apcAnimationGroupNames[iGroup],
                                     g_aapcAnimationActionNames[iAction][g_aiAnimGroupAttackKind[iGroup]]);
-                            if (!strncmp(pcNote, pcBuffer, strlen(pcBuffer))) {
+                            if (!_strnicmp(pcNote, pcBuffer, strlen(pcBuffer))) {
                                 if (pPrevious && pPrevious->GetGroup() == iGroup) {
                                     pGroup = pPrevious;
                                 } else {
@@ -212,7 +206,7 @@ int CreateAnimationGroups(KeyframeSequence* pSequence, const char* pcPath, Anima
                     }
                 } else {
                     bool bSoundGen = false;
-                    if (!strncmp(pcNote, "SoundGen:", strlen("SoundGen:"))) bSoundGen = true;
+                    if (!_strnicmp(pcNote, "SoundGen:", strlen("SoundGen:"))) bSoundGen = true;
                     if (pGroup) {
                         char* pcEnd = strchr(pcNote, '\r');
                         if (pcEnd) *pcEnd = 0;
@@ -221,22 +215,27 @@ int CreateAnimationGroups(KeyframeSequence* pSequence, const char* pcPath, Anima
                         char* pcVolume = 0;
                         char* pcPitch = 0;
                         char* pcSeparator = strchr(pcBuffer, ',');
-                        if (!pcSeparator) pcSeparator = strchr(pcBuffer, ' ');
                         if (pcSeparator) {
                             pcVolume = pcSeparator + 1;
                             *pcSeparator = 0;
-                            if (pcVolume) {
-                                while (*pcVolume == ' ' && *pcVolume != '\r') pcVolume++;
-                                pcSeparator = strchr(pcVolume, ',');
+                        } else {
+                            pcSeparator = strchr(pcBuffer, ' ');
+                            if (pcSeparator) {
+                                pcVolume = pcSeparator + 1;
+                                *pcSeparator = 0;
+                            }
+                        }
+                        if (pcVolume) {
+                            while (*pcVolume == ' ' && *pcVolume != '\r') pcVolume++;
+                            pcSeparator = strchr(pcVolume, ',');
+                            if (pcSeparator) {
+                                pcPitch = pcSeparator + 1;
+                                *pcSeparator = 0;
+                            } else {
+                                pcSeparator = strchr(pcVolume, ' ');
                                 if (pcSeparator) {
                                     pcPitch = pcSeparator + 1;
                                     *pcSeparator = 0;
-                                } else {
-                                    pcSeparator = strchr(pcVolume, ' ');
-                                    if (pcSeparator) {
-                                        pcPitch = pcSeparator + 1;
-                                        *pcSeparator = 0;
-                                    }
                                 }
                             }
                         }
