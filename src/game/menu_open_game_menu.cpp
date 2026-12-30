@@ -1,13 +1,13 @@
 // The answer to the message shown when the player dies.
 #include <game/data_handler.h>
 #include <game/data_loader.h>
+#include <game/message_box.h>
 #include <game/tes3_file.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
 
 // Opens or closes the menus after a change of menu mode. Working name.
 void UI_UpdateMenuMode();                       // 0x00594d80
-int UI_GetMessageBoxButton();                             // 0x005f2160
 
 // 0 loads the last saved game; 1, or no game to load, opens the game menu.
 bool UI_OnDeathMessageAnswer() {

@@ -2,6 +2,7 @@
 #include <float.h>
 #include <game/animation_data.h>
 #include <game/debug.h>
+#include <game/ni_matrix.h>
 #include <game/node_transform.h>
 #include <game/util.h>
 
@@ -58,10 +59,6 @@ void AnimationData::UpdateMovementDelta(float fTiming, NiPoint3* pPosition, bool
     if (_isnan(m_kPositionDeltaMovementRoot.x)) ReportWarning("Animation::UpdateDelta #QNAN 2");
     *pPosition = NODE_TRANSFORM(m_spMovementRootNode)->m_kLocalPosition;
 }
-
-// pResults[i] = kRotation * pPoints[i] + kTranslation. Working name.
-void TransformPoints(const NiMatrix3& kRotation, const NiPoint3& kTranslation, unsigned int uiCount,
-                     const NiPoint3* pPoints, NiPoint3* pResults);   // 0x006e8760
 
 bool AnimationData::GetMovementDelta(NiPoint3* pResult, bool bRotate, bool bFlat) {   // 0x00470400
     if (!m_pActorNode) return false;

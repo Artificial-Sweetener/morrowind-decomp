@@ -1,5 +1,6 @@
 // Small member functions whose classes are otherwise unknown. Class and
 // member names are working names unless a header already has the class.
+#include <game/debug.h>
 #include <game/iterated_list.h>
 #include <game/loaded_records.h>
 #include <game/movie_player.h>
@@ -149,11 +150,9 @@ unsigned long __stdcall PlayMovieThread(MoviePlayer* pMovie) {   // 0x004244a0
     return 0;
 }
 
-void __cdecl ShowWarning(const char* pcFormat, ...);   // 0x00477400
-
 void ShowTitledWarning(const char* pcText, const char* pcTitle) {   // 0x00476c40
-    if (pcTitle) ShowWarning("%s: %s", pcTitle, pcText);
-    else ShowWarning(pcText);
+    if (pcTitle) ReportWarning("%s: %s", pcTitle, pcText);
+    else ReportWarning(pcText);
 }
 
 class GrowingArray {

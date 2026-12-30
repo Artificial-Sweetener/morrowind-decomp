@@ -22,8 +22,8 @@ void SetWarningHandler(WarningHandler pfnHandler);          // 0x00694450
 void ShowTitledWarning(const char* pcText, const char* pcTitle);   // 0x00476c40
 
 extern bool g_bSkipProgramFlows;                // 0x007c8f73
-extern char g_acProgramFlowText[260];           // 0x007c8b7c
-extern char g_acProgrammerText[260];            // 0x007c8e58
+extern char g_acYesText[260];           // 0x007c8b7c
+extern char g_acNoText[260];            // 0x007c8e58
 extern char g_acWarningText[260];               // 0x007c8d14
 
 void InitialiseLogs() {                         // 0x00476c70
@@ -32,8 +32,8 @@ void InitialiseLogs() {                         // 0x00476c70
     DeleteFileA("ProgramFlow.txt");
     DeleteFileA("ProgrammerOutput.txt");
     g_bSkipProgramFlows = GetPrivateProfileIntA("General", "SkipProgramFlows", 0, ".\\Morrowind.ini") != 0;
-    memset(g_acProgramFlowText, 0, sizeof(g_acProgramFlowText));
-    memset(g_acProgrammerText, 0, sizeof(g_acProgrammerText));
+    memset(g_acYesText, 0, sizeof(g_acYesText));
+    memset(g_acNoText, 0, sizeof(g_acNoText));
     memset(g_acWarningText, 0, sizeof(g_acWarningText));
 }
 

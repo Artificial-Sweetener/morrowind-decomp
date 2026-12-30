@@ -16,7 +16,6 @@ bool ShouldBodyFloat(MobileActor* pActor);   // 0x0053b4c0
 void UI_UpdateSwimFill(float fCurrent);     // 0x006300e0
 
 enum {
-    CELL_FLAG_HAS_WATER = 2,
     GMST_fFatigueSneakBase = 0x401,
     GMST_fFatigueSneakMult = 0x402
 };

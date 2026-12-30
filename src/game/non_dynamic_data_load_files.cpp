@@ -43,7 +43,6 @@ enum LoadFilesSetting {
 
 const unsigned int MAX_ACTIVE_FILES = 256;
 
-int GetGameLanguage();                      // 0x004678f0: working name
 void UI_SetLoadingText(const char* pcText);   // 0x005deef0
 bool __cdecl AddMasterFiles(TES3File* pFile, StlList* pFiles, IteratedList* pDone);   // 0x004bb0b0
 

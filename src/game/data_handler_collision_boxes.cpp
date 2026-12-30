@@ -1,4 +1,5 @@
 // DataHandler: showing and hiding the collision boxes under a scene root.
+#include <game/collision_box_setup.h>
 #include <game/data_handler.h>
 #include <game/node_cast.h>
 #include <game/node_children.h>
@@ -17,9 +18,6 @@ struct ModelBoundView {
     char m_pad00[0x78];
     void* m_pModelBound;             // +0x78 (MWSE modelABV)
 };
-
-// Builds or hides the box drawn around one object's bounds. Working name.
-void ShowBoundingBox(NiNode* pNode, bool bShow);   // 0x0048ded0
 
 void DataHandler::UpdateCollisionBoxes(NiNode* pNode) {
     if (!pNode) return;

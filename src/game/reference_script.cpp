@@ -40,7 +40,7 @@ void Reference::EnsureScriptDataIsInstanced() {
     ((ItemData*)pAttachment->m_pData)->m_pScript = pScript;
     if (((ItemData*)pAttachment->m_pData)->m_pScript) {
         ((ItemData*)pAttachment->m_pData)->m_pVariables =
-            ((Script*)((ItemData*)pAttachment->m_pData)->m_pScript)->FUN_004ff600();
+            ((Script*)((ItemData*)pAttachment->m_pData)->m_pScript)->CopyVariables();
     }
 tail:
     int iType = pBaseObject->m_kObjectType.Get();

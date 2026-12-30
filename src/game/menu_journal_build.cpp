@@ -1,6 +1,7 @@
 // Building the journal menu: the book menu with the journal's buttons and its
 // bookmark. Function names are working names.
 #include <stdio.h>
+#include <game/language.h>
 #include <game/string_buffer.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
@@ -52,7 +53,6 @@ bool UI_JournalTopicsBookmarkState(int iUnused, short sEvent);        // 0x005d7
 bool UI_JournalQuestsBookmarkState(int iUnused, short sEvent);        // 0x005d7a80
 bool UI_CloseJournalMenu();                         // 0x005d76a0
 bool UI_BookMenuButtonState(Element* pElement, unsigned short usEvent, int iA, int iB, Element* pSource);   // 0x005ac5c0
-int GetGameLanguage();                              // 0x004678f0: working name
 
 static inline PropertyValue ValueOf(int iValue) {
     PropertyValue kValue;

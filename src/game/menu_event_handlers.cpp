@@ -2,6 +2,7 @@
 // working names.
 #include <stdio.h>
 #include <windows.h>
+#include <game/message_box.h>
 #include <game/string_buffer.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
@@ -21,7 +22,6 @@ extern UI_ID g_idMenuMessage_button_num;            // 0x007d48d4
 extern UI_ID g_idMenuMulti_last_menu;               // 0x007d4a72
 extern bool g_bGoodbyeChoice;                       // 0x007d3568
 extern bool g_bMessageKeepMenuMode;                 // 0x007d49e8
-extern int g_g007b88c0;                             // 0x007b88c0
 
 void __cdecl UI_SetDialogueActor(void* pActor);     // 0x005ffcf0: working name
 
@@ -73,7 +73,7 @@ bool __cdecl UI_MessageButtonClick(Element* pElement, int iA, int iEvent, int iC
     if (iEvent == 0x20) {
         Element* pMenu = pElement->GetTopLevelParent();
         PropertyKey kButton = *(PropertyKey*)&g_idMenuMessage_button_num;
-        g_g007b88c0 = pElement->GetProperty(kButton, 1, 0, 0).m_iInteger;
+        g_iMessageBoxButton = pElement->GetProperty(kButton, 1, 0, 0).m_iInteger;
         PropertyKey kResult = *(PropertyKey*)&g_idMenuMessage_on_result;
         void (__cdecl* pfnResult)(Element*, int, int, int, int) =
             (void (__cdecl*)(Element*, int, int, int, int))pMenu->GetProperty(kResult, 0x20, 0, 0).m_pPointer;

@@ -8,6 +8,7 @@
 #include <game/creature.h>
 #include <game/data_handler.h>
 #include <game/magic_effect.h>
+#include <game/mob_manager.h>
 #include <game/mobile.h>
 #include <game/mobile_active.h>
 #include <game/node_transform.h>

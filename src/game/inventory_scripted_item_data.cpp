@@ -23,7 +23,7 @@ void Inventory::CreateScriptedItemData() {
             if (!pItemData->m_pScript) {
                 pItemData->m_pScript = pScript;
                 if (pItemData->m_pScript) {
-                    pItemData->m_pVariables = ((Script*)pItemData->m_pScript)->FUN_004ff600();
+                    pItemData->m_pVariables = ((Script*)pItemData->m_pScript)->CopyVariables();
                 }
             }
         }

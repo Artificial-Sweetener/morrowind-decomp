@@ -25,7 +25,6 @@ inline void MobileObject::SetLastCollidePointZ(float fZ) { m_fLastCollidePointZ 
 extern float g_fStepHeight;       // 0x007b1e1c: 32. Working name, after the message in ClampWalking
 extern float g_fMaxClampDrop;     // 0x007b1e18: 64. Working name
 
-#define CELL_FLAG_HAS_WATER 2
 // Kept between the feet and the ground.
 #define GROUND_GAP 2.0f
 // FindGround looks at the references whose bounds come this near to the actor,

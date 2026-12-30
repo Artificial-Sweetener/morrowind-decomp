@@ -7,14 +7,13 @@
 #include <game/point3.h>
 #include <game/point_argument.h>
 #include <game/reference.h>
+#include <game/unit_axes.h>
 #include <game/vector3.h>
 #include <ni/NiNode.h>
 
 #define PI 3.1415927f
 #define HINGE_DISTANCE 10.0f   // how near to the model's origin a hinge is
 
-extern const NiPoint3 g_kUnitX;         // 0x007de690
-extern const NiPoint3 g_kHeadingAxis;   // 0x007de6a4: the direction of heading 0. Working name.
 
 static inline float GetLength2D(const NiPoint3& kPoint) {
     // VC6 loads y once and duplicates it for the square.

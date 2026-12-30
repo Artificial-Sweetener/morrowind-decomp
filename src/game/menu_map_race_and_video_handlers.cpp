@@ -3,6 +3,7 @@
 // working names unless a header already has them.
 #include <game/game.h>
 #include <game/cell.h>
+#include <game/message_box.h>
 #include <game/ni_matrix.h>
 #include <game/node_transform.h>
 #include <game/ui.h>
@@ -14,7 +15,6 @@ extern UI_ID g_idMenuMapNoteEdit;               // 0x007d4800
 extern UI_ID g_idMenuMapNoteEdit_click_x;       // 0x007d47f4
 extern UI_ID g_idMenuMapNoteEdit_click_y;       // 0x007d47b0
 extern UI_ID g_idMenuMapNoteEdit_cell;          // 0x007d47da
-extern "C" int __cdecl UI_GetMessageBoxButton();          // 0x005f2160
 void __cdecl UI_UpdateMapNotes();                    // 0x005e99c0
 
 bool UI_DeleteMapNote() {                       // 0x005f0c60

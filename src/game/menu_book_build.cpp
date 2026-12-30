@@ -1,4 +1,5 @@
 // Building the book menu. Function names are working names.
+#include <game/language.h>
 #include <game/ui.h>
 #include <game/ui_parts.h>
 
@@ -35,7 +36,6 @@ bool UI_BookNextPage();                             // 0x005ac970
 bool UI_CloseBook();                                // 0x005ac7f0
 // Shows the picture for the state a button of the book or the journal is in.
 bool UI_BookMenuButtonState(Element* pElement, unsigned short usEvent, int iA, int iB, Element* pSource);   // 0x005ac5c0
-int GetGameLanguage();                              // 0x004678f0: working name
 
 static inline PropertyValue ValueOf(int iValue) {
     PropertyValue kValue;

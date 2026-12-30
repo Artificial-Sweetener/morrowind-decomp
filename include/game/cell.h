@@ -312,6 +312,8 @@ MW_ASSERT_OFFSET(PathGrid, m_pCell, 0x18);
 MW_ASSERT_OFFSET(PathGrid, m_kNodes, 0x20);
 MW_ASSERT_OFFSET(PathGrid, m_bIsLoaded, 0x38);
 
+#define CELL_FLAG_HAS_WATER 2   // of m_uiCellFlags
+
 class Cell : public BaseObject {
 public:
     Cell();                                                   // 0x004db500

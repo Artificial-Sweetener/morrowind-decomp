@@ -10,19 +10,18 @@
 #include <game/global_variable.h>
 #include <game/input_controller.h>
 #include <game/load_screen_manager.h>
+#include <game/message_box.h>
 #include <game/mouse_controller.h>
 #include <game/node_transform.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
 #include <ni/NiNode.h>
 
-int UI_GetMessageBoxButton();                   // 0x005f2160: -1 until one is clicked
-void ResetUnknown7B88C0();                      // 0x005f2170: forgets the clicked button
 void UI_UpdateMenuMode();                        // 0x00594d80
 void LoadMessageTexts();                        // 0x00476cf0
 
-extern char g_acProgramFlowText[260];           // 0x007c8b7c: the "Yes" button
-extern char g_acProgrammerText[260];            // 0x007c8e58: the "No" button
+extern char g_acYesText[260];           // 0x007c8b7c: the "Yes" button
+extern char g_acNoText[260];            // 0x007c8e58: the "No" button
 extern char g_acWarningText[260];               // 0x007c8d14: "Continue running executable?"
 extern char g_acErrorSaveName[100];             // 0x007c8b14: the game saved when an error ends the program; working name
 extern bool g_bErrorSaveNameRead;               // 0x007c8f70: working name
@@ -201,9 +200,9 @@ void ReportWarning(const char* pcFormat, ...) {   // 0x00477400
 
             MessageBeep(MB_ICONASTERISK);
             if (bOfferYesToAll) {
-                UI_ShowQuestionBox(acText, g_acProgramFlowText, g_acProgrammerText, "Yes To All", 0);
+                UI_ShowQuestionBox(acText, g_acYesText, g_acNoText, "Yes To All", 0);
             } else {
-                UI_ShowQuestionBox(acText, g_acProgramFlowText, g_acProgrammerText, 0);
+                UI_ShowQuestionBox(acText, g_acYesText, g_acNoText, 0);
             }
             bool bMenuModeOnEvent = g_pWorldController->m_bFlagEventMenuModeOn;
             bool bMenuModeOffEvent = g_pWorldController->m_bFlagEventMenuModeOff;
@@ -232,7 +231,7 @@ void ReportWarning(const char* pcFormat, ...) {   // 0x00477400
                 iAnswer = IDCANCEL;
                 break;
             }
-            ResetUnknown7B88C0();
+            UI_ForgetMessageBoxButton();
             UI_CloseMessageMenu();
             g_pWorldController->m_bFlagMenuMode = bMenuMode;
             g_pWorldController->m_bFlagEventMenuModeOn = bMenuModeOnEvent;
@@ -271,8 +270,8 @@ int AskWarning(const char* pcText, ...) {       // 0x00477b50
     }
     LoadMessageTexts();
     MessageBeep(MB_ICONASTERISK);
-    UI_ShowQuestionBox(pcText, g_acProgramFlowText, g_acProgrammerText, 0);
-    ResetUnknown7B88C0();
+    UI_ShowQuestionBox(pcText, g_acYesText, g_acNoText, 0);
+    UI_ForgetMessageBoxButton();
     bool bMenuModeOnEvent = g_pWorldController->m_bFlagEventMenuModeOn;
     bool bMenuModeOffEvent = g_pWorldController->m_bFlagEventMenuModeOff;
     bool bMenuMode = g_pWorldController->m_bFlagMenuMode;
@@ -297,7 +296,7 @@ int AskWarning(const char* pcText, ...) {       // 0x00477b50
         iAnswer = IDNO;
         break;
     }
-    ResetUnknown7B88C0();
+    UI_ForgetMessageBoxButton();
     UI_CloseMessageMenu();
     g_pWorldController->m_bFlagMenuMode = bMenuMode;
     g_pWorldController->m_bFlagEventMenuModeOn = bMenuModeOnEvent;

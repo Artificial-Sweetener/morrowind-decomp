@@ -1,6 +1,7 @@
 // Build the enchanting window, including the two effect panes and the service price.
 #include <stdio.h>
 #include <game/game_setting_ids.h>
+#include <game/language.h>
 #include <game/string_buffer.h>
 #include <game/ui.h>
 #include <game/ui_parts.h>
@@ -26,7 +27,6 @@ extern UI_ID g_idMenuEnchantment_Cancelbutton;
 extern bool g_bEnchantingService;
 extern int g_aiItemCastTypeSettings[];   // 0x007947b8
 
-int GetGameLanguage();
 bool UI_ShowEnchantCastTypeHelp(Element*, int, int, int, Element*);
 bool UI_ClickEnchantItem(int, int, int, int);
 bool UI_EnchantSoulGemClick(Element*, Property, int, int, Element*);

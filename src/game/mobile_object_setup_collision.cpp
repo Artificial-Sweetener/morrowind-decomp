@@ -1,5 +1,6 @@
 // MobileObject and MobileProjectile: making the box they collide as.
 #include <game/bounding_volume.h>
+#include <game/collision_box_setup.h>
 #include <game/collision_group.h>
 #include <game/data_handler.h>
 #include <game/mobile.h>
@@ -7,29 +8,6 @@
 #include <game/node_propagation.h>
 #include <game/reference.h>
 #include <ni/NiPoint3.h>
-
-// Working names.
-void ShowBoundingBox(NiNode* pNode, bool bShow);        // 0x0048ded0
-int CollideMobileObject(NodeCollideRecord* pRecord);    // 0x0055f300
-
-// The unit axes and (1, 1, 1).
-extern const NiPoint3 g_kUnitX;         // 0x007de690
-extern const NiPoint3 g_kHeadingAxis;   // 0x007de6a4: y
-extern const NiPoint3 g_kVfxUpAxis;     // 0x007de6c0: z
-extern const NiPoint3 g_kUnitAll;       // 0x007de6e0
-
-#define MIN_BOUND_RADIUS 0.01f   // below it the node's bound is out of date
-
-struct NiBound {
-    NiPoint3 m_kCentre;   // +0x00
-    float m_fRadius;      // +0x0C
-};
-
-static inline PhysicalObject* GetPhysicalObject(Reference* pReference) { return (PhysicalObject*)pReference->m_pBaseObject; }
-
-static inline void ShowBox(NiNode* pNode, bool bShow) { ShowBoundingBox(pNode, bShow); }
-
-static inline float GetBoundRadius(NiNode* pNode) { return ((NiBound*)pNode->GetWorldBound())->m_fRadius; }
 
 // Gives a box along the axes its place and half its size.
 static inline void SetBox(NiBoxBV* pBox, const NiPoint3& kCentre, float fSizeX, float fSizeY, float fSizeZ) {

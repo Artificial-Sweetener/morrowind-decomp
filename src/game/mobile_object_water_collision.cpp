@@ -15,7 +15,6 @@
 #include <game/water_controller.h>
 #include <ni/NiNode.h>
 
-#define CELL_FLAG_HAS_WATER 2
 
 extern const float g_fWaterStep;   // 0x007b1e14: 8. Working name.
 

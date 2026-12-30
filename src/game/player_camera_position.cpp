@@ -4,12 +4,14 @@
 #include <game/global_setters.h>
 #include <game/input_controller.h>
 #include <game/mobile.h>
+#include <game/ni_matrix.h>
 #include <game/node_transform.h>
 #include <game/npc.h>
 #include <game/point_argument.h>
 #include <game/race.h>
 #include <game/reference.h>
 #include <game/shadow_manager.h>
+#include <game/unit_axes.h>
 #include <game/world_controller.h>
 #include <ni/NiCamera.h>
 
@@ -17,10 +19,6 @@ static const int GMST_i1stPersonSneakDelta = 0x43D;
 
 extern float g_fOrbitAngle;            // 0x007d00c8
 extern float g_fPlayerEyeHeight;       // 0x007d1558
-extern const NiPoint3 g_kVfxUpAxis;    // 0x007de6c0
-
-void TransformPoints(const NiMatrix3& kRotation, const NiPoint3& kTranslation, unsigned int uiCount,
-                     const NiPoint3* pPoints, NiPoint3* pResults);   // 0x006e8760
 
 struct CameraOrbit {
     float ClipOffset(PointArgument kOrigin, NiPoint3* pOffset);   // 0x005434f0

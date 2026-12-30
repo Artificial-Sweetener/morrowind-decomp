@@ -16,7 +16,6 @@
 #include <game/world_controller.h>
 
 #define PLAYER_POSITIONS 30
-#define CELL_FLAG_HAS_WATER 2
 
 // The last places the player stood, as a ring: the count of all of them, the
 // newest at count % PLAYER_POSITIONS. Working names.

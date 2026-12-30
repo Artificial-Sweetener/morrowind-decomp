@@ -2783,6 +2783,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0058e8a0",
+          "name": "?KeyboardInput@MenuInputController@@QAE_NXZ"
+        },
+        {
           "address": "0x0058e9c0",
           "name": "?FlushBufferedTextEvents@MenuInputController@@QAEXXZ"
         }
@@ -4833,7 +4837,7 @@
         },
         {
           "address": "0x004ff600",
-          "name": "?FUN_004ff600@Script@@QAEPAVScriptVariables@@XZ"
+          "name": "?CopyVariables@Script@@QAEPAVScriptVariables@@XZ"
         },
         {
           "address": "0x004ffb90",
@@ -7413,7 +7417,7 @@
         },
         {
           "address": "0x005f2170",
-          "name": "?ResetUnknown7B88C0@@YAXXZ"
+          "name": "?UI_ForgetMessageBoxButton@@YAXXZ"
         },
         {
           "address": "0x00660c20",

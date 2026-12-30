@@ -8,6 +8,7 @@
 #include <math.h>
 #include <game/ai_planner.h>
 #include <game/ai_position.h>
+#include <game/collision_group.h>
 #include <game/mob_manager.h>
 #include <game/mobile_active.h>
 #include <game/node_velocity.h>
@@ -247,7 +248,7 @@ void MobileObject::ResetCollisionGroup() {
                 MobileActor* pMobile = ((AIPlanner*)p->m_pData)->m_pMobileActor;
                 if (pMobile && pMobile != this && pMobile->m_pCollisionGroup && m_pReference->m_spSceneNode) {
                     NiNode* pRoot = FindRootCollisionNode(m_pReference->m_spSceneNode);
-                    if (pRoot) pMobile->m_pCollisionGroup->FUN_006fd610(pRoot);
+                    if (pRoot) ((CollisionGroup*)pMobile->m_pCollisionGroup)->RemoveCollidee(pRoot);
                 }
             }
             pPlanners->m_pCursor = pCursor;

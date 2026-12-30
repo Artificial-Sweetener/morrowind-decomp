@@ -5,6 +5,7 @@
 #include <game/actor_animation_controller.h>
 #include <game/ai_behavior.h>
 #include <game/attack_state.h>
+#include <game/cell.h>
 #include <game/collision_step.h>
 #include <game/debug.h>
 #include <game/mobile_active.h>
@@ -22,7 +23,6 @@ extern NiPoint3 g_akPlayerPositions[PLAYER_POSITIONS];   // 0x007cf3f0
 extern unsigned int g_uiPlayerPositionCount;       // 0x007cf638
 extern unsigned short g_usPlayerStepBackCount;     // 0x007cf63c: in a row
 
-#define CELL_FLAG_HAS_WATER 2
 
 // How far under the surface most actors already count as swimming.
 #define SWIM_DEPTH 64.0f

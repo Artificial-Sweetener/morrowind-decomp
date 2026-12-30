@@ -1,5 +1,6 @@
 // Building the dialogue menu and installing its handlers. Function names are
 // working names.
+#include <game/language.h>
 #include <game/menu_dialog.h>
 #include <game/ui_parts.h>
 
@@ -20,7 +21,6 @@ extern UI_ID g_idPartScrollPane_hide_if_unneeded;   // 0x007d81a4
 extern bool g_bUnknown7B2CB4;                       // 0x007b2cb4
 extern bool g_bUnknown7B2CB5;                       // 0x007b2cb5
 
-int GetGameLanguage();                              // 0x004678f0: working name
 void UI_DialogResize();                             // 0x005bfdf0
 void UI_DialogReflow();                             // 0x005bfcc0
 void UI_DialogDestroy();                            // 0x005be610: working name

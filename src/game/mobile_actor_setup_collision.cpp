@@ -1,6 +1,7 @@
 // MobileActor: making the boxes it collides as.
 #include <game/actor.h>
 #include <game/bounding_volume.h>
+#include <game/collision_box_setup.h>
 #include <game/collision_group.h>
 #include <game/data_handler.h>
 #include <game/debug.h>
@@ -11,25 +12,8 @@
 #include <game/reference.h>
 #include <ni/NiPoint3.h>
 
-// Working names.
-void ShowBoundingBox(NiNode* pNode, bool bShow);        // 0x0048ded0
-int CollideMobileActor(NodeCollideRecord* pRecord);     // 0x0055ef30
-
-// The unit axes and (1, 1, 1).
-extern const NiPoint3 g_kUnitX;         // 0x007de690
-extern const NiPoint3 g_kHeadingAxis;   // 0x007de6a4: y
-extern const NiPoint3 g_kVfxUpAxis;     // 0x007de6c0: z
-extern const NiPoint3 g_kUnitAll;       // 0x007de6e0
 extern float g_fStepHeight;             // 0x007b1e1c: 32
 
-#define MIN_BOUND_RADIUS 0.01f   // below it the node's bound is out of date
-
-struct NiBound {
-    NiPoint3 m_kCentre;   // +0x00
-    float m_fRadius;      // +0x0C
-};
-
-static inline PhysicalObject* GetPhysicalObject(Reference* pReference) { return (PhysicalObject*)pReference->m_pBaseObject; }
 static inline Actor* GetActorOf(MobileActor* pMobile) { return (Actor*)pMobile->m_pReference->m_pBaseObject; }
 
 // As MobileActor::IsPureSwimmer and IsPureFlyer.
@@ -52,10 +36,6 @@ static inline bool OnlyFlies(MobileActor* pMobile) {
     if (bCanSwim) return false;
     return true;
 }
-
-static inline void ShowBox(NiNode* pNode, bool bShow) { ShowBoundingBox(pNode, bShow); }
-
-static inline float GetBoundRadius(NiNode* pNode) { return ((NiBound*)pNode->GetWorldBound())->m_fRadius; }
 
 // Gives a box its place, how long its axes are and half its size.
 static inline void SetBox(NiBoxBV* pBox, const NiPoint3& kCentre, float fWidthScale, float fHeightScale, float fSizeX, float fSizeY, float fSizeZ) {

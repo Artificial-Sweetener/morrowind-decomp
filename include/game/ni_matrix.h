@@ -28,6 +28,10 @@ public:
     float m_pEntry[3][3];
 };
 
+// pResults[i] = kRotation * pPoints[i] + kTranslation. Working name.
+void TransformPoints(const NiMatrix3& kRotation, const NiPoint3& kTranslation, unsigned int uiCount,
+                     const NiPoint3* pPoints, NiPoint3* pResults);   // 0x006e8760
+
 extern const NiMatrix3 g_kIdentityMatrix;   // 0x007de664: working name
 extern NiMatrix3 g_kDefaultOrientation;     // 0x007de63c: working name
 

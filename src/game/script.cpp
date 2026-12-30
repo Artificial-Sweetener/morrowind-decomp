@@ -109,7 +109,7 @@ Script::~Script() {
     free(m_pUnknown54);
 }
 
-ScriptVariables* Script::FUN_004ff600() {
+ScriptVariables* Script::CopyVariables() {
     if (!m_kHeader.m_uiShortCount && !m_kHeader.m_uiLongCount && !m_kHeader.m_uiFloatCount
         && (!m_kVarValues.m_pHitWeapons || !m_kVarValues.m_pHitWeapons->m_uiCount)) {
         return 0;

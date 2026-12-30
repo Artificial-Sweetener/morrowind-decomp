@@ -15,10 +15,6 @@
 #include <game/world_controller.h>
 
 #define CELL_SHIFT 13             // a cell is 8192 units wide
-#define CELL_FLAG_HAS_WATER 2
-
-// Set when the references to collide with are out of date. Working name.
-enum { MOBILE_BIT_COLLISION_REFERENCES_OLD = 6 };
 
 static inline int ToCell(float f) { return (int)f >> CELL_SHIFT; }
 
