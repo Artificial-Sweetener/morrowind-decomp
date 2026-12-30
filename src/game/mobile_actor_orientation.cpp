@@ -90,3 +90,46 @@ bool MobileActor::KeepFacing(NiPoint3* pPoint, float fMaxAngle) {   // 0x005268f
     }
     return bFacing;
 }
+
+static inline NiPoint3 Difference(const NiPoint3& a, const NiPoint3& b) {
+    return NiPoint3(a.x - b.x, a.y - b.y, a.z - b.z);
+}
+
+// For relative turns, subtract the requested point from the reference position.
+bool MobileActor::TurnTowards(const NiPoint3* pPoint, float fMaxStep, bool bFromReference) {   // 0x005266d0
+    bool bFacing = true;
+    if (m_fSteerAwayTime > 0.0f) return bFacing;
+    if (IsDyingOrDead(this)) return true;
+
+    NiPoint3 kTarget = NiPoint3::ZERO;
+    if (bFromReference) kTarget = Difference(*GetReferencePosition(), *pPoint);
+    else kTarget = *pPoint;
+
+    float fDegrees = GetViewToPointWithFacing(GetFacing(), &kTarget);
+    if (ABS(fDegrees) > 1.0f) {
+        if (fDegrees > fMaxStep) {
+            m_usMovementFlags |= MOVEMENT_TURN_RIGHT;
+            fDegrees = fMaxStep * DEG_TO_RAD;
+            fDegrees += GetFacing();
+            MobileActor::SetFacing(fDegrees);
+            bFacing = false;
+        } else if (fDegrees < -fMaxStep) {
+            m_usMovementFlags |= MOVEMENT_TURN_LEFT;
+            fDegrees = fMaxStep * -DEG_TO_RAD;
+            fDegrees += GetFacing();
+            MobileActor::SetFacing(fDegrees);
+            bFacing = false;
+        } else {
+            fDegrees *= DEG_TO_RAD;
+            fDegrees += GetFacing();
+            // The final step calls IsActive out of line and checks the attack state directly.
+            MobileObject::SetFacing(fDegrees);
+            if (IsActive() && !IsDyingOrDead(this) && m_pActorAnimationController)
+                m_pActorAnimationController->VirtualSlot0C();
+        }
+    }
+    if (bFacing && ((GetMovementFlags(this) & MOVEMENT_TURN_LEFT) || (GetMovementFlags(this) & MOVEMENT_TURN_RIGHT))) {
+        SetMovementFlags(this, GetMovementFlags(this) & ~(MOVEMENT_TURN_LEFT | MOVEMENT_TURN_RIGHT));
+    }
+    return bFacing;
+}
