@@ -3,6 +3,7 @@
 #include <game/magic.h>
 #include <game/mobile.h>
 #include <game/npc.h>
+#include <game/skill.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
 
@@ -12,7 +13,7 @@ extern UI_ID g_idMenuServiceSpells;                 // 0x007d6208
 
 class UI_Merchant {
 public:
-    int GetBuyPrice(int iValue, int iUnknown);      // 0x0052aa50: working name
+    int GetBuyPrice(int iValue, int iBuying);        // 0x0052aa50: working name
 };
 
 class UI_SoundPlayer {
@@ -54,4 +55,53 @@ bool __cdecl UI_BuySpell(Element* pElement, int iEvent, int iData0, int iData1, 
         }
     }
     return true;
+}
+
+// MobileActor::GetFatigueTerm, inlined for both participants.
+static inline float FatigueTerm(MobileActor* pActor) {
+    float fBase = g_pWorldController->GetFloatGameSetting(GMST_fFatigueBase);
+    float fTerm = fBase;
+    float fFraction = 1.0f - pActor->m_kFatigue.GetNormalized();
+    fTerm -= g_pWorldController->GetFloatGameSetting(GMST_fFatigueMult) * fFraction;
+    if (fTerm < 0.0f) return 0.0f;
+    return fTerm;
+}
+
+static inline bool UseBuyPrice(bool bBuying, float fBuy, float fSell) {
+    if (bBuying) return true;
+    return fSell > fBuy;
+}
+
+int UI_Merchant::GetBuyPrice(int iValue, int iBuying) {
+    MobileNPC* pMerchant = (MobileNPC*)this;
+    if (pMerchant->m_cActorType != ACTOR_TYPE_NPC) return iValue;
+
+    MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer();
+    float fMercantile = pPlayer->GetSkillValue(SKILL_MERCANTILE);
+    if (fMercantile > 100.0f) fMercantile = 100.0f;
+    float fLuck = pPlayer->m_akAttributes[ATTRIBUTE_LUCK].GetCurrent() * 0.1f;
+    if (fLuck > 10.0f) fLuck = 10.0f;
+    float fPersonality = pPlayer->m_akAttributes[ATTRIBUTE_PERSONALITY].GetCurrent() * 0.2f;
+    if (fPersonality > 10.0f) fPersonality = 10.0f;
+    float fDisposition = pMerchant->GetDisposition() - 50.0f;
+    float fPlayer = FatigueTerm(pPlayer) * (fDisposition + fMercantile + fLuck + fPersonality);
+
+    float fNPCMercantile = pMerchant->GetSkillValue(SKILL_MERCANTILE);
+    if (fNPCMercantile > 100.0f) fNPCMercantile = 100.0f;
+    float fNPCLuck = pMerchant->m_akAttributes[ATTRIBUTE_LUCK].GetCurrent() * 0.1f;
+    if (fNPCLuck > 10.0f) fNPCLuck = 10.0f;
+    float fNPCPersonality = pMerchant->m_akAttributes[ATTRIBUTE_PERSONALITY].GetCurrent() * 0.2f;
+    if (fNPCPersonality > 10.0f) fNPCPersonality = 10.0f;
+    float fMerchant = FatigueTerm(pMerchant) * (fNPCPersonality + fNPCLuck + fNPCMercantile);
+
+    float fBuy = (100.0f - (fPlayer - fMerchant) * 0.5f) * 0.01;
+    float fSell = (50.0f - (fMerchant - fPlayer) * 0.5f) * 0.01;
+    if (UseBuyPrice((unsigned char)iBuying != 0, fBuy, fSell)) {
+        if (fBuy >= 1.0f) iValue += (int)((fBuy - 1.0f) * iValue);
+        else iValue = (int)(iValue * fBuy);
+    } else {
+        if (fSell >= 1.0f) iValue += (int)((fSell - 1.0f) * iValue);
+        else iValue = (int)(iValue * fSell);
+    }
+    return iValue < 1 ? 1 : iValue;
 }
