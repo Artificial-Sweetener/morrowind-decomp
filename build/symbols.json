@@ -19,6 +19,8 @@
     "?SetSquareSeen@MapController@@QAEXPAVCell@@GG@Z": "0x00420420",
     "?SetInteriorSeen@MapController@@QAEXPAVCell@@MM@Z": "0x00420520",
     "?GetPosition@PathGridNode@@QBE?AVNiPoint3@@XZ": "0x004f3120",
+    "?GetPosition@GridNode@@QBE?AUWorldPoint@@XZ": "0x004f3120",
+    "?ToGridPoint@AIPath@@QAEXUWorldPoint@@PAUPathGridPoint@@@Z": "0x00544e80",
     "?GetPosition@FileStream@@QAEIXZ": "0x00475850",
     "?ReportWarning@@YAXPBDZZ": "0x00477400",
     "?AskWarning@@YAHPBDZZ": "0x00477b50",

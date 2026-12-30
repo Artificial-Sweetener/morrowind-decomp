@@ -107,6 +107,7 @@ public:
     // Fills m_kPoints; whether there is a way.
     bool FindPath(int iFromX, int iFromY, int iFromZ, int iToX, int iToY, int iToZ);   // 0x00545100
     void ToGridPoint(float fX, float fY, float fZ, PathGridPoint* pPoint);   // 0x00544e80
+    void ToGridPoint(WorldPoint kPoint, PathGridPoint* pPoint);              // 0x00544e80 (the same function)
     WorldPoint ToWorld(const PathGridPoint* pPoint);                         // 0x00544eb0
     // Fills m_kPoints from the goal back to the start.
     void BuildPoints(PathSearchNode* pGoal);                                 // 0x00545830
@@ -114,6 +115,9 @@ public:
     std::list<PathSearchNode>* TraceNodes(std::list<PathSearchNode>* pNodes, PathSearchNode* pNode);   // 0x00545a00
     // The node in the list at the same point as pNode, else a copy of pNode. Working name.
     PathSearchNode FindNodeAtPoint(std::list<PathSearchNode>* pList, const PathSearchNode* pNode);   // 0x00545010
+    // Gives pNode a child for each point of the grid that its own is linked to,
+    // with the steps so far and the distance still to go. Working name.
+    void AddNeighbors(PathSearchNode* pNode);                                // 0x005460d0
     // Keeps the actor walking from point to point until the path is finished.
     void Follow();                                                           // 0x00546370
     // Moves the actor on towards pPoint, the next point of the path.
