@@ -2348,7 +2348,6 @@
     "??_7Skill@@6B@": "0x007493c0",
     "??_7GameSetting@@6B@": "0x00749868",
     "??_7SoundGenerator@@6B@": "0x0074a9ec",
-    "?AddStack@Inventory@@QAEXPAUItemStack@@@Z": "0x00498900",
     "?UI_SetLoadingBarPosition@@YAXM@Z": "0x004c7d90",
     "?SaveObjectRecord@NonDynamicData@@QAEXPAVBaseObject@@_N@Z": "0x004b8840",
     "?g_apcDialogueTypeNames@@3PAPBDA": "0x00793200",
