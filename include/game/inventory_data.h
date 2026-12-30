@@ -106,6 +106,9 @@ public:
     // Sets the count of an item's type-2 tile, removing it if the count was
     // already that.
     void SetItemTileCount(BaseObject* pItem, int iCount);  // 0x00633ec0
+    // Adds the tiles of an actor's inventory and of its equipped items; returns
+    // how many. Working name.
+    int AddEquippedTiles(Actor* pActor, int iTileType);   // 0x006337c0
     // Drops the tiles of equipped items; a clothing stack just loses one.
     int RemoveEquippedTiles(Actor* pActor, int iTileType);   // 0x00633d10
     // Whether a merchant buys this kind of item; true outside the barter

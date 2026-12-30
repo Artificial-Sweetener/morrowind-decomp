@@ -1100,6 +1100,11 @@ usually inside an inline setter:
 `PropertyValue kValue; kValue.m_iInteger = n; e->SetProperty(id, kValue, type);`
 The same setter taking a float explains `mov [esp+n],imm; mov edx,[esp+n]`.
 
+It holds for pointers too. When several branches set the same property and one of
+them computes the value before it loads the id, the value always lands in the same
+register because every branch goes through the `PropertyValue` setter; passing
+`(int)pValue` lets VC6 pick another register and costs a byte (`UI_OpenBarterMenu`).
+
 ## A property key loaded through eax: name the key
 
 `GetProperty(*(PropertyKey*)&g_id, ...)` can load the id into edx or ecx (6 bytes)
@@ -1107,6 +1112,8 @@ where the original has `mov eax,ds:g_id` (5 bytes), leaving the function one byt
 long with otherwise identical code. Declaring `PropertyKey kKey = *(PropertyKey*)&g_id;`
 and passing `kKey` gives the eax load. When a function reads the same property
 twice, reuse the one local and assign it again before the second read.
+If the object of the next call is then loaded too early, name the result as well:
+`Actor* pActor = (Actor*)pMenu->GetProperty(kKey, 8, 0, 0).m_pPointer;`.
 
 ## An inherited size is asked of the parent
 
