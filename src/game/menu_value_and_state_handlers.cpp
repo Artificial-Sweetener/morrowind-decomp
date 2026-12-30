@@ -198,12 +198,12 @@ bool UI_CloseSetValues() {                      // 0x0061c830
 }
 
 extern UI_ID g_idMenuContents_ObjectRefr;       // 0x007d3048
-extern void* g_pContentsUnknown;                // 0x007d317c
+extern int g_iContentsStolenValue;              // 0x007d317c
 void __cdecl UI_ReportContentsTheft();                    // 0x005b7c50
 void UI_CloseContentsMenu() {                   // 0x005b46b0
     Element* pMenu = UI_FindMenu(g_idMenuContents);
     if (pMenu) {
-        if (g_pContentsUnknown) UI_ReportContentsTheft();
+        if (g_iContentsStolenValue) UI_ReportContentsTheft();
         Element* pOpen = UI_FindMenu(g_idMenuContents);
         UI_SaveMenuPosition(pOpen, 0);
         PropertyKey kKey = *(PropertyKey*)&g_idMenuContents_ObjectRefr;
