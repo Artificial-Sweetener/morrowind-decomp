@@ -8256,6 +8256,16 @@
       ]
     },
     {
+      "source": "src/game/menu_count_show.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00603170",
+          "name": "?UI_ShowCountMenu@@YAXPBDMPAVInventoryTile@@PAVElement@@HH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_quantity_open.cpp",
       "module": "game",
       "functions": [
@@ -129943,6 +129953,16 @@
         {
           "address": "0x005f43a0",
           "name": "?UI_LayoutMultiMenu@@YAXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_enchanting_service.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c6ca0",
+          "name": "?UI_EnchantingServiceTookItem@@YA_NXZ"
         }
       ]
     }
