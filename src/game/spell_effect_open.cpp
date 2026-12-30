@@ -3,6 +3,7 @@
 #include <game/audio_controller.h>
 #include <game/crime_event.h>
 #include <game/data_handler.h>
+#include <game/door.h>
 #include <game/debug.h>
 #include <game/faction.h>
 #include <game/game.h>

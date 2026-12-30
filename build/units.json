@@ -5160,6 +5160,112 @@
       ]
     },
     {
+      "source": "src/game/ui_element_size.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00581130",
+          "name": "?SetWidth@Element@@QAEXH@Z"
+        },
+        {
+          "address": "0x00581210",
+          "name": "?SetHeight@Element@@QAEXH@Z"
+        },
+        {
+          "address": "0x00583060",
+          "name": "?RequestRelayout@Element@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_element_clip.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00587730",
+          "name": "?CheckMouseEventInElement@Element@@QAE_NHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_element_children.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0057b4a0",
+          "name": "?RemoveChild@Element@@QAEFPAV1@@Z"
+        },
+        {
+          "address": "0x0057b620",
+          "name": "?DetachChildNodes@Element@@QAEXPAVNiNode@@@Z"
+        },
+        {
+          "address": "0x0057b740",
+          "name": "?AttachChild@Element@@QAEPAPAV1@PAV1@PAPAV1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_element_properties.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0057b390",
+          "name": "?AllocateChild@Element@@SAPAV1@XZ"
+        },
+        {
+          "address": "0x00581f30",
+          "name": "?SetProperty@Element@@QAEXFHH@Z"
+        },
+        {
+          "address": "0x005829c0",
+          "name": "?SetPropertyRaw@Element@@QAEXFHE@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_element_filename.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00580fc0",
+          "name": "?GetFilename@Element@@QAEPBDXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_element_scene.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005837e0",
+          "name": "?ReattachChildNodes@Element@@QAEXPAV1@@Z"
+        },
+        {
+          "address": "0x00583950",
+          "name": "?UpdateSceneColour@Element@@QAEXXZ"
+        },
+        {
+          "address": "0x00586a00",
+          "name": "?UpdateNodes@Element@@QAEXXZ"
+        },
+        {
+          "address": "0x00587050",
+          "name": "?UpdateScreenPosition@Element@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_element_swap.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00583340",
+          "name": "?SwapPlaces@Element@@QAEXPAV1@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_opcode.cpp",
       "module": "game",
       "functions": [

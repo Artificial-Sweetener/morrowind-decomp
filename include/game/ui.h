@@ -50,6 +50,7 @@ struct PropertyEntry {
 
 class Element {
 public:
+    Element();                                      // 0x00577dc0
     ~Element();                                     // 0x00577fb0
     Element* CreateChild();
     Element* GetTopLevelParent();
@@ -79,6 +80,8 @@ public:
     void SetProperty(Property eProperty, PropertyValue kValue, int iType);   // 0x00581f30 (MWSE's signature)
     // Changes places with the sibling before it. Working name.
     void SwapWithPrevious(int iUnknown);            // 0x00583420
+    // Takes the place of pOther, which gets this one. Working name.
+    void SwapPlaces(Element* pOther);               // 0x00583340
     void PerformLayout(int bUpdateTimestamp);       // 0x00583b70
     // Hides the element (flagging the change) unless bVisible is true; it
     // never shows one.
@@ -86,6 +89,8 @@ public:
     // up to its menu (or the main root's).
     const char* GetText();                          // 0x00580bb0
     std::string GetTextString();                    // 0x00580c50: working name; GetText as a string object
+    // The same for the file name, with UI_PROPERTY_FILENAME_INHERIT. Working name.
+    const char* GetFilename();                      // 0x00580fc0
     void SetUnknown15C(void* pUnknown);              // 0x00580B90: stores it at +0x15C
     void SetText(const char* pcText);               // 0x0058ad30
     void SetEventHandler(int iEvent, void* pfnHandler);   // 0x005b03e0: working name; SetProperty with the callback type
@@ -208,7 +213,14 @@ public:
     void SetWidth(int iWidth);                      // 0x00581130: working name
     void SetHeight(int iHeight);                    // 0x00581210: working name
     static Element* AllocateChild();               // 0x0057b390: working name; allocates and constructs an element
-    void AttachChild(Element* pChild, int iUnknown);   // adds a child
+    // Adds a child before the given position, or at the end if that is null, and
+    // returns its position.
+    Element** AttachChild(Element* pChild, Element** ppBefore);   // 0x0057b740
+    // Takes the nodes of this element's children out of pNode. Working name.
+    void DetachChildNodes(NiNode* pNode);           // 0x0057b620
+    // Applies changes of visibility, colour and content to the scene nodes, down
+    // the tree. Working name.
+    void UpdateNodes();                             // 0x00586a00
     short RemoveChild(Element* pChild);             // 0x0057b4a0 (working name): 0x8002/0x8003 on failure
     void CallPostSetHandler(UI_ID idEvent, int iA, unsigned char ucType);   // 0x00582980: working name; calls the pointer in UI_PROPERTY_POST_PROCESS_SET
     // Asks the handler in UI_PROPERTY_PRE_PROCESS_SET whether a property may change;
@@ -229,7 +241,8 @@ public:
     std::vector<Element*> m_vChildren;              // +0x018
     Element* m_pParent;                             // +0x028
     std::map<Property, PropertyEntry> m_mapProperties;   // +0x02C
-    char m_pad03C[0x70 - 0x3C];
+    Element* m_pLastChild;                          // +0x03C: the child added last (working name)
+    char m_pad040[0x70 - 0x40];
     int m_iUpdateReqTimestamp;                      // +0x070
     bool m_bFlagExtendImageToBounds;                // +0x074
     bool m_bVisible;                                // +0x075
@@ -242,7 +255,8 @@ public:
     bool m_bFlagContentChanged;                     // +0x07C
     char m_pad07D[2];
     bool m_bFlagConsumeMouseEvents;                 // +0x07F
-    char m_pad080[3];
+    bool m_bHitTestNodeBox;                         // +0x080: the mouse has to be in the box of the scene node (working name)
+    char m_pad081[2];
     bool m_bUnknown083;                             // +0x083: set around the layout of a dragged window
     char m_pad084[0x88 - 0x84];
     NiAVObject* m_pSceneNode;                       // +0x088 (an NiPointer)
@@ -297,6 +311,7 @@ public:
     void* m_pUnknown15C;                            // +0x15C
     int m_iContentType;                             // +0x160 (a Property)
     std::string m_strRawText;                       // +0x164 (MWSE rawText)
+    std::string m_strFilename;                      // +0x174: of the image or model (working name)
 };
 MW_ASSERT_OFFSET(Element, m_id, 0x14);
 MW_ASSERT_OFFSET(Element, m_vChildren, 0x18);
@@ -310,6 +325,7 @@ MW_ASSERT_OFFSET(Element, m_pSceneNode, 0x88);
 MW_ASSERT_OFFSET(Element, m_iChildOffsetX, 0xF4);
 MW_ASSERT_OFFSET(Element, m_bFlagAutoWidth, 0x114);
 MW_ASSERT_OFFSET(Element, m_strRawText, 0x164);
+MW_ASSERT_SIZE(Element, 0x184);
 MW_ASSERT_OFFSET(Element, m_iContentType, 0x160);
 MW_ASSERT_OFFSET(Element, m_pUnknown15C, 0x15C);
 
