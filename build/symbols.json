@@ -3885,7 +3885,6 @@
     "?g_bLastCrimeReported@@3_NA": "0x007cfdac",
     "??4PackedNormal@@QAEAAU0@ABU0@@Z": "0x00553b60",
     "?NearlyEqual@@YA_NMM@Z": "0x005547e0",
-    "?WalkTo@MobileActor@@QAE_NPAVNiPoint3@@@Z": "0x00547e30",
     "?RecycleNode@PooledList@@QAEXPAUNode@1@@Z": "0x006bbea0",
     "??_GAIPlanner@@QAEPAXI@Z": "0x005714f0",
     "?Advance@PeriodicTimers@@QAE_NABUPeriodicTimer@@@Z": "0x0053a460",

@@ -120775,12 +120775,22 @@
       ]
     },
     {
+      "source": "src/game/mobile_actor_walk_to.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00547e30",
+          "name": "?WalkTo@MobileActor@@QAE_NPAVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_actor_steer.cpp",
       "module": "game",
       "functions": [
         {
           "address": "0x00548af0",
-          "name": "?SteerAlong@MobileActor@@QAEXVNiPoint3@@@Z"
+          "name": "?SteerAlong@MobileActor@@QAEXUWorldPoint@@@Z"
         }
       ]
     },
