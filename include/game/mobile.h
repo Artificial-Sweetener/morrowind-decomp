@@ -1240,6 +1240,7 @@ public:
     // Working names. A key for 'LOCK', an enchantment for 'ENCH', and actors.
     void SetDetectionDistance(int iType, int iDistance);       // 0x0056b8b0
     void ServeJailTime(int iDays);                             // 0x0056b5d0
+    void SpendJailTime();                                      // 0x0056a620: working name
     void UpdateHealthState();                                  // 0x005679c0
     void StopPlayerCombat();                                   // 0x00568780: working name
     // The player's magic light follows whichever body is shown.

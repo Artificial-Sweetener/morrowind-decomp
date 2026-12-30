@@ -119523,6 +119523,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_player_jail.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0056a620",
+          "name": "?SpendJailTime@MobilePlayer@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_player_fine_thief.cpp",
       "module": "game",
       "functions": [

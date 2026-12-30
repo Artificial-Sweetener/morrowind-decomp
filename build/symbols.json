@@ -3141,6 +3141,7 @@
     "?g_apcSkillIconNames@@3PAPBDA": "0x007bb158",
     "?g_cSkillIconPath@@3PADA": "0x007d6dbc",
     "?g_iUnknown7D7534@@3HA": "0x007d7534",
+    "?UI_PassHour@@YAX_N@Z": "0x006350b0",
     "?FadeIn@Fader@@QAEXMP6AXXZ@Z": "0x004092b0",
     "?g_iUnknown7BC068@@3HA": "0x007bc068",
     "?g_iSleepCreatureCount@@3HA": "0x007d7530",

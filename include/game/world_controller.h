@@ -237,7 +237,7 @@ public:
     bool m_bShowActorCollisionBoxes;         // +0x0D9
     char m_cDisableAI;                       // +0x0DA
     bool m_bStopGameLoop;                    // +0x0DB
-    char m_pad0DC[0xE0 - 0xDC];
+    bool m_abFlagUnknownDC[0xE0 - 0xDC];     // +0x0DC: [1] is set for the message after a jail sentence
     bool m_bFlagTeleportingDisabled;         // +0x0E0
     bool m_bFlagLevitationDisabled;          // +0x0E1
     bool m_bUseBestAttack;                   // +0x0E2
