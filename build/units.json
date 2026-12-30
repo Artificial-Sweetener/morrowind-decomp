@@ -129619,6 +129619,16 @@
           "name": "?WalkToTarget@AIPackageFollow@@UAE_NXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_multi_dock.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f6080",
+          "name": "?UI_DockMenu@@YA_NPAVElement@@@Z"
+        }
+      ]
     }
   ]
 }
