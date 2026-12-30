@@ -117,6 +117,7 @@ public:
     NiNode* GetRootNode() const { return m_pRootNode; }
     BodyPartManager(NiNode* pSkeleton, Reference* pReference);                    // 0x00472580
     ~BodyPartManager();                                                           // 0x00472b40
+    void RemoveAllLayers();                                                       // 0x00472b40: working name; same code as the destructor
     void RemoveEquippedLayers();                                                  // 0x00472d70
     ActiveBodyPart* GetActiveBodyPartForItem(BaseObject* pItem);                  // 0x00472da0
     // The item whose active body part shows the node in the clothing or armour layer. Working name.
