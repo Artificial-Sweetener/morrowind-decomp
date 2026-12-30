@@ -2266,6 +2266,13 @@ inside the main loop may move the `push` up to the top of the function. If the
 original pushes `edi` late, leave the loop with `goto done` to the last `return`
 instead (`NPC::LoadObjectSpecific`, 0x004d6350). It also needed two variables,
 one for the first tag and one for the loop's.
+## An inline helper for a condition can swap the branches
+
+`if (!a || b != p) X else Y` puts Y first here, whichever way round it is
+written. With the condition in an inline helper, `if (!IsInstanceOf(a, p)) X else
+Y`, X comes first and no `bool` is left over. If the original also calls
+`DecRefCount` for the last smart pointer and inlines it before that, more small
+helpers use up the inlining budget (`ResetReferenceToContainer`, 0x00495690).
 
 ## Exception states show the order of switch cases
 

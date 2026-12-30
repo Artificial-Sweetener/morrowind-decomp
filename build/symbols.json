@@ -3597,7 +3597,6 @@
     "?g_pLandQueryCell@@3PAVCell@@A": "0x007c9cc0",
     "?GetNormalAtPosition@Landscape@@QAE_NPBVNiPoint3@@PAV2@@Z": "0x004ccc30",
     "?GetNextInList@Object@@QAEPAV1@XZ": "0x006b6890",
-    "?ResetReferenceToContainer@@YAXPAVActor@@PAVReference@@@Z": "0x00495690",
     "?AddReferencesToCollisionGrid@DataHandler@@QAEXPAVReferenceList@@@Z": "0x00488ac0",
     "?g_bChangingCells@@3_NA": "0x007c9a78",
     "?g_bCollisionUpdatePending@@3_NA": "0x007c9bcc",
