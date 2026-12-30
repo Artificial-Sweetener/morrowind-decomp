@@ -2295,6 +2295,12 @@ written. With the condition in an inline helper, `if (!IsInstanceOf(a, p)) X els
 Y`, X comes first and no `bool` is left over. If the original also calls
 `DecRefCount` for the last smart pointer and inlines it before that, more small
 helpers use up the inlining budget (`ResetReferenceToContainer`, 0x00495690).
+## `xor eax, eax` after `new` can mean a repeated tail
+
+When the null path of `new` goes through `eax` in ours and straight past the
+store in the original, look at what follows the branch. If both branches end in
+the same steps, write them in both: VC6 merges the copies, but the store then
+matches (`Actor::CreateInstance`, 0x00496ff0).
 
 ## Exception states show the order of switch cases
 
