@@ -124915,6 +124915,16 @@
       ]
     },
     {
+      "source": "src/game/animation_action_states.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0053fba0",
+          "name": "?ActionDataStateMachine@ActorAnimationController@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/animation_select_group.cpp",
       "module": "game",
       "functions": [

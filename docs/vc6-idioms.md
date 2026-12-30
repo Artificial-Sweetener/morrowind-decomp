@@ -3582,3 +3582,27 @@ kept `edx` (`ShareFriends`, 0x005648e0).
   goes through a stack slot of its own, and an `int` local is masked with `and`.
 - **`mov [n],eax` for a value of which only the low byte is read** (`mov bl,[n]`) is an `int`
   local. An `unsigned char` one is stored as a byte, `mov [n+3],al`.
+## When only the order of an address differs
+
+`ActorAnimationController::ActionDataStateMachine` (0x0053fba0, 3,815 bytes) had its exact
+size and two wrong bytes: `[eax+edx+0x38]` where the original has `[edx+eax+0x38]`, in two reads
+of `m_acCurrentAnimGroup[m_ucAnimSectionCurrentAction]`. No rewrite of those two reads alone
+changed them.
+
+- The order depends on how many values the compiler tracks in the whole function. Real locals and
+  parameters of inlined functions count, also in code far away from the read. Unused locals and
+  constant arguments do not.
+- The accessor `GetCurrentGroup(i)` adds such a parameter at each of its seven calls. Reading the
+  array directly, together with a free `Unitize(Direction&)` instead of a member function, gave
+  the original's order. With only one of the two it stayed wrong.
+- The count has thresholds. As it fell, three float multiplications went wrong one after the
+  other, then the two reads became right, and only then the multiplications again. List the offsets
+  of the wrong bytes for each variant, not only their number: the variant with six wrong bytes was
+  closer than the one with two.
+
+Also there:
+
+- `f(p->m_fTiming) >= p->GetActionTiming(...)`: the timing is loaded before the call when an
+  inline accessor returns it, and after the call when it is a plain member.
+- To copy a struct in part, write one plain statement for each member in the original's order. An
+  inline `Follow(other)` helper gave other registers.
