@@ -14,6 +14,9 @@
 
 bool ShouldBodyFloat(MobileActor* pMobile);   // 0x0053b4c0
 
+inline void ActionData::SetAttackSwing(float fSwing) { m_fAttackSwing = fSwing; }
+inline void ActionData::SetSwingTimer(float fTimer) { m_fSwingTimer = fTimer; }
+
 void MobileActor::OnDeath() {   // 0x00523aa0
     ProcessCommittedCrimes();
     if (ShouldBodyFloat(this)) WaterImpact(true);
