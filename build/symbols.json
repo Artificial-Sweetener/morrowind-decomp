@@ -2403,7 +2403,6 @@
     "?UpdateTextKeys@AnimationData@@QAEXH@Z": "0x0046e970",
     "?g_fMaxHeadTrackDistance@@3MA": "0x007c8784",
     "?g_fInteriorHeadTrackMult@@3MA": "0x007c8788",
-    "?CalculateRootTravelDistance@AnimationData@@QAEXE@Z": "0x0046fd80",
     "?SetHeadNode@AnimationData@@QAEXPAVNiNode@@@Z": "0x004704b0",
     "?StartCurrentGroup@AnimationData@@QAEXHH@Z": "0x00470df0",
     "?g_kIdentityMatrix@@3VNiMatrix3@@B": "0x007de664",
