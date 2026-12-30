@@ -1571,6 +1571,11 @@ one matches, and adding a right getter often makes the score worse (6 bytes
 without any, 1 byte too long with four), so a step by step search misses it.
 One getter can also decide whether an import's address is kept in a register
 (`calloc` in `Race::LoadObjectSpecific`, 0x004a7920).
+The two sites can be far apart and need no value in common.
+`LeveledCreature::Resolve` (0x004cf870) needed `GetNPCInstance()` before its loop
+and `GetData()` on the picked node after it. With only the second the function is
+2 bytes long; with only the first the loop's variables get the wrong registers.
+Declaration orders and types did not help.
 
 ## Blends of floats
 

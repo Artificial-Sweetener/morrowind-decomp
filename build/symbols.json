@@ -2627,7 +2627,6 @@
     "?erase@?$list@UCombatSpell@@V?$allocator@UCombatSpell@@@std@@@std@@QAE?AViterator@12@V312@0@Z": "0x00539610",
     "?ShowBorders@Landscape@@QAEXE@Z": "0x004ce0e0",
     "??0LandTextureMap@@QAE@PAVNiRefObject@@IW4ClampMode@TextureMap@@W4FilterMode@3@@Z": "0x004ceec0",
-    "?Resolve@LeveledCreature@@QAEPAVBaseObject@@XZ": "0x004cf870",
     "?UpdateEnemyHealthBar@@YAXPAVStatistic@@@Z": "0x005f73d0",
     "?ForgetItemData@WorldController@@QAEXPAVItemData@@@Z": "0x00410740",
     "?AllocateChild@Element@@SAPAV1@XZ": "0x0057b390",

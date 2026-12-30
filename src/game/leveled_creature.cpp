@@ -213,10 +213,6 @@ void LeveledCreature::ResolveInternalIDs(NonDynamicData* pData) {
 
 // Picks among the entries at the highest level the player has reached (or at
 // every level up to it, with flag 1). Bit 24 of the gameplay flags traces it.
-// NOT MATCHING YET (0x004cf870): the original keeps the player's level on the
-// stack and the best level and start index in ebx and edi; ours keeps the level
-// in ebx (527 bytes vs 530). Tried: declaration orders, the condition inverted
-// and reversed, and the level's type.
 BaseObject* LeveledCreature::Resolve() {
     if (!GetSharedStrings() || !m_pItemList || !m_pItemList->m_uiCount) return 0;
     if (m_cChanceForNothing > 0) {
@@ -229,7 +225,7 @@ BaseObject* LeveledCreature::Resolve() {
             return 0;
         }
     }
-    int iLevel = g_pWorldController->GetMobilePlayer()->m_pNPCInstance->GetLevel();
+    int iLevel = g_pWorldController->GetMobilePlayer()->GetNPCInstance()->GetLevel();
     int iCount = 1;
     int iBestLevel = 0;
     int iStart = -1;
@@ -253,7 +249,8 @@ BaseObject* LeveledCreature::Resolve() {
     if (iStart != -1) {
         int iRand = TES3_Rand(0);
         int iShift = iRand % iCount;
-        BaseObject* pObject = ((LeveledListNode*)m_pItemList->GetAt(iStart + iShift)->m_pData)->m_pObject;
+        LeveledListNode* pPick = (LeveledListNode*)m_pItemList->GetAt(iStart + iShift)->GetData();
+        BaseObject* pObject = pPick->m_pObject;
         if (pObject && pObject->m_kObjectType.Get() == 'CVEL') {
             if (g_pWorldController->m_pMenuController->m_uiGameplayFlags & GAMEPLAY_FLAG_FULL_HELP) {
                 ConsolePrintf(g_pWorldController, "ILC '%s'- '%s' recalc", GetObjectID(), pObject->GetObjectID());
