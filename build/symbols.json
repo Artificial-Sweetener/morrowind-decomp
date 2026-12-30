@@ -3618,7 +3618,6 @@
     "??_7BaseObject@@6B@": "0x0074a2d8",
     "??_7Object@@6B@": "0x0074a444",
     "??_7PathGrid@@6B@": "0x0074a8f8",
-    "?Hide@PathGrid@@QAEXXZ": "0x004f48d0",
     "?g_pcDialogueResultScript@@3PADA": "0x007ca5a8",
     "?DoCommand@Script@@QAEXPAXPBDHPAVReference@@PAVScriptVariables@@PAVDialogueInfo@@PAVDialogue@@@Z": "0x0050e5a0",
     "?WriteBetaComment@Script@@QAEXXZ": "0x0050e880",

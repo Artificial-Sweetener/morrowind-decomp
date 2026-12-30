@@ -22,14 +22,6 @@ NiPoint3* PathGridNode::GetPosition(NiPoint3* pResult) const {   // 0x004f3120
     return pResult;
 }
 
-void PathGridNode::Hide() {   // 0x004f31a0
-    if (m_pSceneNode) {
-        for (unsigned int i = 0; i < NODE_CHILDREN(m_pSceneNode)->GetSize(); i++) ((DetachingNode*)m_pSceneNode)->DetachChildAt(i);
-        m_pPathGrid->m_spSceneNode->DetachChild(m_pSceneNode);
-        m_pSceneNode = 0;
-    }
-}
-
 void PathGridNode::SetNodeName(int iIndex) {   // 0x004f3240
     if (m_pSceneNode) {
         char* pcName = g_kThreadSafeStringBuffer.Get();
