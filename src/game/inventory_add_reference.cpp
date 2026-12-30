@@ -10,22 +10,19 @@
 
 // What a pile of gold is worth; 1 for everything else.
 static inline int GetGoldPileValue(BaseObject* pObject) {
-    if (pObject->m_kObjectType.Get() == 'CSIM') {
-        char* pcID = g_kThreadSafeStringBuffer.Get();
-        sprintf(pcID, "%s", pObject->GetObjectID());
-        if (!_strnicmp(pcID, "Gold_", 5)) {
-            for (int i = 1; i < 5; i++) {
-                if (pObject == g_akGoldPiles[i].m_pObject) return g_akGoldPiles[i].m_iValue;
-            }
-        }
+    if (pObject->m_kObjectType.Get() != 'CSIM') return 1;
+    char* pcID = g_kThreadSafeStringBuffer.Get();
+    sprintf(pcID, "%s", pObject->GetObjectID());
+    if (_strnicmp(pcID, "Gold_", 5)) return 1;
+    for (int i = 1; i < 5; i++) {
+        if (pObject == g_akGoldPiles[i].m_pObject) return g_akGoldPiles[i].m_iValue;
     }
     return 1;
 }
 
-// NOT MATCHING YET (0x00497bc0): ours keeps piCount in ebp and spills this,
-// where the original does the reverse (1 byte longer). A reference parameter
-// and several control-flow shapes did not change it.
-ItemData* Inventory::AddItemByReference(MobileActor* pMobile, Reference* pReference, int* piCount) {
+// Adds *piCount of the object. If the reference has item data, its count is
+// used instead, and data that a stack does not need is deleted first.
+ItemData* Inventory::AddItemByReference(MobileActor* pMobile, Reference* pReference, int* piCount) {   // 0x00497bc0
     BaseObject* pObject = pReference->m_pBaseObject;
     ItemData* pItemData = pReference->GetAttachedItemData();
     if (pItemData) {

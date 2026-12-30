@@ -483,6 +483,16 @@ When a loop ends `jne top; jmp past` and a `goto` out of the switch gives
 condition. VC6 removes the flag and keeps the original layout
 (`Cell::LoadWaterLevel`, 0x004e0990).
 
+## Early returns in an inlined helper
+
+An inlined helper written with guards (`if (a) return 1; ... if (b) return 1; for (...)`)
+and the same helper with nested `if`s can give the same instructions and still hand the
+caller's registers out differently. `Inventory::AddItemByReference` (0x00497bc0) kept a
+parameter in `ebp` and spilled `this`, the reverse of the original, until the gold pile
+helper it inlines was written with guards. Nothing in the function itself had to change.
+When only a swap of two long-lived variables is left, rewrite the inlined helpers' exits
+before trying variants of the caller.
+
 ## Failures that share the last test's body
 
 When every early rejection jumps to the `result = false` of the function's last
