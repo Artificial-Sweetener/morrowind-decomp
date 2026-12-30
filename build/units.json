@@ -2125,6 +2125,16 @@
       ]
     },
     {
+      "source": "src/game/inventory_add_count.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00497cd0",
+          "name": "?AddItemCount@Inventory@@QAEHPAVMobileActor@@PAVBaseObject@@HH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/inventory.cpp",
       "module": "game",
       "functions": [
