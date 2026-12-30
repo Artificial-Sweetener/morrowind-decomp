@@ -128061,6 +128061,16 @@
           "name": "?OnDeath@MobileActor@@UAEXXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_magic_layout.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e0aa0",
+          "name": "?UI_BuildMagicMenuLayout@@YAXPAVElement@@@Z"
+        }
+      ]
     }
   ]
 }
