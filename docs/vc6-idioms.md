@@ -3642,3 +3642,17 @@ Also there:
   four match with the order that is used now, too.
 - **`Texture* pTexture = m_aspX[n]; Set((T*)m_aspY[n], pTexture);`** loads the texture first. With
   both read in the argument list, the other pointer is first.
+## Lessons from the head tracking (`AnimationData::HeadTracking`, 0x0046f910)
+
+- **`fld st(1); fld st(0); fmul st(1)` at the start of a vector's length** is an inline length that
+  returns `double`, `double GetLength() const { return sqrt(..); }`, put into a `float`. With one that
+  returns `float` the copy is missing. The same inline gives all three lengths of this function.
+- **`mov [n],eax; fld [n]; fadd` for the z of a copied point** where ours adds to the value it has
+  just loaded: two points are copied first and changed after, `kA = p; kB = q; kA.z += f; kB.z += g;`.
+  With each `+=` right behind its own copy the second point is loaded with `fld`.
+- **`jne` over a short epilogue of its own in one branch** of an `if`/`else` that returns early came
+  from `if (a || b) return;`. Two `if`s gave a `je` to the shared ending and a `jmp`.
+- **A frame too big by one vector** when a local is only passed as an out parameter: put it and the
+  call into an inline helper (`GetBoxTop`). Its slot is then shared with the other vectors.
+- **An inline getter for a matrix column** takes the vector to fill as a parameter here. Returning it
+  by value stored y with `fstp` and changed the registers up to the next calls.
