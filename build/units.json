@@ -128363,6 +128363,16 @@
       ]
     },
     {
+      "source": "src/game/magic_spell_vfx.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00515d60",
+          "name": "?PlaySpellVFX@@YAPAUVisualEffect@@PAVMagicSourceInstance@@MUVector3@@PAVReference@@PAVNiAVObject@@PAVStatic@@H_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ai_package_wander_target.cpp",
       "module": "game",
       "functions": [
