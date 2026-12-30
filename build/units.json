@@ -129255,6 +129255,16 @@
       ]
     },
     {
+      "source": "src/game/menu_magic_tooltip.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e45c0",
+          "name": "?UI_ShowMagicTooltip@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ai_package_travel.cpp",
       "module": "game",
       "functions": [
