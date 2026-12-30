@@ -129635,6 +129635,16 @@
       ]
     },
     {
+      "source": "src/game/menu_multi_toggle_part.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f65f0",
+          "name": "?UI_ToggleMultiMenuPart@@YAXHH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_multi_undock.cpp",
       "module": "game",
       "functions": [

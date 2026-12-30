@@ -3688,7 +3688,6 @@
     "?UI_FillInventorySelectMenu@@YAHXZ": "0x005d3e70",
     "?UI_JournalOpenTopic@@YAXPAVDialogue@@@Z": "0x005d6650",
     "?UI_RestoreSavedLayout@@YA_NPAVElement@@FFZZ": "0x00587970",
-    "?UI_ToggleMultiMenuPart@@YAXHH@Z": "0x005f65f0",
     "?g_bUnknown7D3178@@3_NA": "0x007d3178",
     "?GetProperty@Element@@QAE?ATPropertyValue@@FHHH@Z": "0x00581440",
     "?AddCollidee@CollisionGroup@@QAEXPAVNiAVObject@@HH@Z": "0x006fd460",
