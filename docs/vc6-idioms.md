@@ -3728,3 +3728,9 @@ Also there:
   For the orbit calculations in `UpdateCameraPosition`, cast the whole product of
   the sine or cosine and the distance to float. Casting just the trig result spilled
   the distance and changed the order of the multiplies.
+- **Grouping the squared components** changes x87 stack use in `CameraOrbit::ClipOffset`.
+  For the clearance vector, `sqrt((x * x + z * z) + y * y)` consumes z early and keeps x
+  live for the scaling step. The ungrouped sum was two bytes shorter.
+- **A local for the picked node** before calling `GetNodeReference` selects the registers
+  for the flag tests and distance store in both pick loops. The two scene-node lookups
+  use `GetReference()` to put the virtual receiver directly in ECX.
