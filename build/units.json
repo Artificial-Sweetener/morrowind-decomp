@@ -7826,6 +7826,16 @@
       ]
     },
     {
+      "source": "src/game/menu_magic_item_selection.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e2e80",
+          "name": "?UI_MagicMenu_UpdateEnchantedItemSelection@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_barter_open.cpp",
       "module": "game",
       "functions": [

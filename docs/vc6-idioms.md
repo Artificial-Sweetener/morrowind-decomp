@@ -1130,6 +1130,11 @@ twice, reuse the one local and assign it again before the second read.
 If the object of the next call is then loaded too early, name the result as well:
 `Actor* pActor = (Actor*)pMenu->GetProperty(kKey, 8, 0, 0).m_pPointer;`.
 
+The same byte can hide behind other differences. In a loop with several iterators
+the wrong key register also swaps the registers of the iterators before the loop and
+moves the stores of the row's elements, so name the keys before reordering
+declarations (`UI_MagicMenu_UpdateEnchantedItemSelection`).
+
 ## An inherited size is asked of the parent
 
 The inline width and height getters test `m_pParent && m_iWidth == 0xFFFF80CD`
