@@ -3919,6 +3919,9 @@
     "?UI_HighlightMagicEntry@@YAXPAVElement@@HF@Z": "0x005e1ab0",
     "?Jump@ActorAnimationController@@QAEXXZ": "0x00541ca0",
     "__except_handler3": "0x00727860",
-    "?UI_ToggleMenuFromTitleButton@@YA_NPAVElement@@@Z": "0x005f62e0"
+    "?UI_ToggleMenuFromTitleButton@@YA_NPAVElement@@@Z": "0x005f62e0",
+    "?g_szSoulGemImage@@3PADA": "0x007b6c14",
+    "?g_szZeroText@@3PADA": "0x0078637c",
+    "?UI_SetTextWithCursor@@YAXPAVElement@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "0x0064ac70"
   }
 }
