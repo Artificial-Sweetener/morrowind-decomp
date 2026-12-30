@@ -130033,6 +130033,16 @@
           "name": "?UI_EnchantingServiceTookItem@@YA_NXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_enchantment_report.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c7020",
+          "name": "?UI_ReportStolenEnchantingItem@@YAXPAVPhysicalObject@@H@Z"
+        }
+      ]
     }
   ]
 }
