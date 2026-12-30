@@ -730,6 +730,13 @@ store in different orders, and in a small function that moves the registers from
 top on. If the original writes `a[j]` first, the temporary holds `a[j]`
 (`CombatSession::ChooseAttackDirection`, 0x005373b0). Arrays cleared with `= {0}` are
 cleared in the order they are declared.
+## A branch that returns, laid out behind a later loop
+
+When `if (n) { if (Contains(x)) return 100; } else { ... }` keeps both branches in line
+and the original jumps far ahead for the first, turn the test round: `if (!n) { ... }
+else if (Contains(x)) { return 100; }` (`MobileActor::GetActionWeightFight`,
+0x00530a20). The same function writes its werewolf condition out twice; an inline helper
+for it makes a `bool` first and comes out 15 bytes long.
 
 ## std::list methods come out whole from an explicit instantiation
 

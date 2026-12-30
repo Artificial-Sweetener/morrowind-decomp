@@ -120269,6 +120269,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_actor_fight_weight.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00530a20",
+          "name": "?GetActionWeightFight@MobileActor@@QAEMPAV1@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_actor_carried_light.cpp",
       "module": "game",
       "functions": [
