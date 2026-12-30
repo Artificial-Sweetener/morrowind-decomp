@@ -7,11 +7,6 @@
 #include <ni/NiNode.h>
 #include <ni/NiPoint3.h>
 
-NiPoint3* PathGridNode::GetPosition(NiPoint3* pResult) const {   // 0x004f3120
-    pResult->NiPoint3::NiPoint3((float)m_iX, (float)m_iY, (float)m_iZ);
-    return pResult;
-}
-
 void PathGridNode::SetNodeName(int iIndex) {   // 0x004f3240
     if (m_pSceneNode) {
         char* pcName = g_kThreadSafeStringBuffer.Get();

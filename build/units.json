@@ -121409,10 +121409,6 @@
       "module": "game",
       "functions": [
         {
-          "address": "0x004f3120",
-          "name": "?GetPosition@PathGridNode@@QBEPAVNiPoint3@@PAV2@@Z"
-        },
-        {
           "address": "0x004f3240",
           "name": "?SetNodeName@PathGridNode@@QAEXH@Z"
         }
@@ -129255,6 +129251,20 @@
         {
           "address": "0x00523aa0",
           "name": "?OnDeath@MobileActor@@UAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/path_grid_save.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f3120",
+          "name": "?GetPosition@PathGridNode@@QBEPAVNiPoint3@@PAV2@@Z"
+        },
+        {
+          "address": "0x004f3d10",
+          "name": "?SaveRecordSpecific@PathGrid@@UAE_NPAVTES3File@@@Z"
         }
       ]
     },
