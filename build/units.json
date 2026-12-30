@@ -122859,6 +122859,10 @@
         {
           "address": "0x0046bb50",
           "name": "?SplitSequence@AnimationData@@QAE_NPAPAVKeyframeSequence@@H@Z"
+        },
+        {
+          "address": "0x004704b0",
+          "name": "?SetHeadNode@AnimationData@@QAEXPAVNiNode@@@Z"
         }
       ]
     },
