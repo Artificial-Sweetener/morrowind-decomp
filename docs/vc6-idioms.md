@@ -1137,6 +1137,13 @@ an inline helper that takes the address itself, such as
 (Disintegrate Weapon, Lock). A helper that looks the object up itself, or a
 local inside it, still gives the `add` form.
 
+The helper also decides when a float result is stored. With the member's getter
+called in a helper that takes the object and returns through a local
+(`float fMax = pPlayer->m_kHealth.GetBase(); return fMax;`), the value stays on the
+x87 stack while the next call's property id is loaded; called in place, it is stored
+first. Passing the member's own address or a reference fixes only one of the two
+(`UI_SetUpStatBars`).
+
 ## A lookup helper moves calls ahead of the other arguments
 
 With `inline MobileActor* Target(MagicEffectInstance* p)` returning
