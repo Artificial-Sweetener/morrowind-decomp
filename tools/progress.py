@@ -223,7 +223,9 @@ def history_from_git(index: dict[int, int]) -> list[dict]:
             data = json.loads(git("show", f"{sha}:{rel}"))
         except (subprocess.CalledProcessError, json.JSONDecodeError):
             continue
-        addrs = {parse_addr(f["address"]) for u in data.get("units", []) for f in u.get("functions", [])}
+        # e8462351 lists nine functions without their address; the commit after it has them.
+        addrs = {parse_addr(f["address"]) for u in data.get("units", []) for f in u.get("functions", [])
+                 if "address" in f}
         addrs &= set(index)
         per_day[day] = {"date": day, "matched_functions": len(addrs),
                         "matched_bytes": sum(index[a] for a in addrs)}
