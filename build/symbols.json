@@ -2851,7 +2851,6 @@
     "?FindDropPoint@MenuInputController@@QAE_NPAVPhysicalObject@@PBVNiPoint3@@1MPAV3@PAPAVReference@@@Z": "0x00590560",
     "?UI_SpellmakingReflow@@YAXXZ": "0x00621520",
     "?FUN_00623310@@YAXXZ": "0x00623310",
-    "?UI_BuildSpellmakingMenu@@YAXPAVElement@@@Z": "0x00620b30",
     "?FUN_0062cda0@@YAXXZ": "0x0062cda0",
     "?FUN_005a9300@@YAXPAVElement@@HHHH@Z": "0x005a9300",
     "?UI_UpdateScrollBar@@YAXPAVElement@@HHH0@Z": "0x00647a60",
