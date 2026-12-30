@@ -129057,6 +129057,16 @@
       ]
     },
     {
+      "source": "src/game/menu_magic_delete_spell.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e6170",
+          "name": "?UI_OnDeleteSpellAnswer@@YA_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_magic_item_click.cpp",
       "module": "game",
       "functions": [
