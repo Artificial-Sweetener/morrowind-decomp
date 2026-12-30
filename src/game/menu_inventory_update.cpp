@@ -88,9 +88,9 @@ bool MenuInventory_OnUpdate(Element* pElement, int iEvent, int iData0, int iData
                     Element* pTileElement = *itTile;
                     InventoryTile* pTile = GetTile(pTileElement, *(PropertyKey*)&g_idMenuInventory_Thing);
                     if (pTile->m_uiFlags != TILE_FLAGS_EQUIPPED) {
-                        if (!strcmp("Textures\\menu_icon_magic_equip.tga", pTileElement->GetIcon())) {
+                        if (!strcmp("Textures\\menu_icon_magic_equip.tga", pTileElement->GetFilename())) {
                             pTileElement->SetIcon("Textures\\menu_icon_magic.tga");
-                        } else if (!strcmp("Textures\\menu_icon_equip.tga", pTileElement->GetIcon())) {
+                        } else if (!strcmp("Textures\\menu_icon_equip.tga", pTileElement->GetFilename())) {
                             pTileElement->SetIcon("Textures\\menu_icon_none.tga");
                         }
                         pTileElement->m_fAlpha = 1.0f;

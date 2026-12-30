@@ -48,6 +48,12 @@ struct PropertyEntry {
     unsigned char m_ucType;  // +0x04 (low 7 bits)
 };
 
+// What Element::UpdateSizes returns.
+struct ElementSize {
+    int m_iWidth;   // +0x00
+    int m_iHeight;  // +0x04
+};
+
 class Element {
 public:
     Element();                                      // 0x00577dc0
@@ -75,6 +81,11 @@ public:
     // And for an id passed as a Property (a short): an unsigned short id is then
     // loaded zero-extended (xor eax,eax; mov ax,id).
     PropertyValue GetProperty(Property eProperty, int iType, int iUnknown1, int iUnknown2);      // 0x00581440
+    // The function itself: from which element down the property may be inherited,
+    // and whether it may be. The three above are how callers pass the id.
+    PropertyValue GetProperty(Property eProperty, unsigned char ucType, Element* pSource, bool bInherit);   // 0x00581440
+    // The properties that are members of the element. Working name.
+    bool GetMemberProperty(Property eProperty, unsigned char ucType, Element* pSource, PropertyValue* pValue);   // 0x005816c0
     void SetProperty(Property eProperty, int iValue, int iType);   // 0x00581f30
     void SetPropertyInt(Property eProperty, int iValue);       // 0x0050fc30: SetProperty(eProperty, iValue, 1)
     void SetProperty(Property eProperty, PropertyValue kValue, int iType);   // 0x00581f30 (MWSE's signature)
@@ -82,7 +93,7 @@ public:
     void SwapWithPrevious(int iUnknown);            // 0x00583420
     // Takes the place of pOther, which gets this one. Working name.
     void SwapPlaces(Element* pOther);               // 0x00583340
-    void PerformLayout(int bUpdateTimestamp);       // 0x00583b70
+    void PerformLayout(bool bUpdateTimestamp);      // 0x00583b70
     // Hides the element (flagging the change) unless bVisible is true; it
     // never shows one.
     // The element's text; with text_inherit set, the first text found going
@@ -91,11 +102,11 @@ public:
     std::string GetTextString();                    // 0x00580c50: working name; GetText as a string object
     // The same for the file name, with UI_PROPERTY_FILENAME_INHERIT. Working name.
     const char* GetFilename();                      // 0x00580fc0
+    std::string GetFilenameString();                // 0x00581060: working name; GetFilename as a string object
     void SetUnknown15C(void* pUnknown);              // 0x00580B90: stores it at +0x15C
     void SetText(const char* pcText);               // 0x0058ad30
     void SetEventHandler(int iEvent, void* pfnHandler);   // 0x005b03e0: working name; SetProperty with the callback type
     void SetIcon(const char* pcPath);               // 0x0058ae20
-    const char* GetIcon();                          // 0x00580fc0: working name
     void SetVisibleUnlessTrue(bool bVisible);       // 0x0057f270
     void RestoreVisibility();                       // 0x0057f290: back to the last update's
     void SetVisible(bool bVisible);                 // 0x0057f2a0
@@ -139,6 +150,8 @@ public:
     Element* FindChildAfter(UI_ID id, Element** ppSkipUntil);   // 0x00582e60: working name
     Element* FindChildAfterTag58(UI_ID id, Element** ppSkipUntil);   // 0x00582cd0: working name
     Element* CreateWidget(UI_ID id, int iHandler, int iUnknown);   // 0x00588140
+    // The function itself; the one above is how some callers have it.
+    Element* CreateWidget(UI_ID id, void (__cdecl *pfnInitialize)(Element*), bool bReplace);
     // One for each kind of content. Working names.
     void UpdateModelContent();                       // 0x0057b880
     void UpdateTextContent(int iUnknown);            // 0x0057c3e0
@@ -221,6 +234,16 @@ public:
     // Applies changes of visibility, colour and content to the scene nodes, down
     // the tree. Working name.
     void UpdateNodes();                             // 0x00586a00
+    // The steps of PerformLayout. Working names.
+    ElementSize UpdateSizes();                      // 0x00583e60: returns the size it came to
+    void PlaceChildren();                           // 0x00584850
+    void AlignChildren();                           // 0x00586460
+    void AlignMenu();                               // 0x00586720
+    // The setters behind SetText and SetIcon. Working names.
+    void SetTextString(std::string strText);        // 0x00580d20
+    void SetFilename(std::string strPath);          // 0x0058af10
+    // Has the children without a text of their own show the new one. Working name.
+    void UpdateInheritedText(std::string strText);  // 0x00580ea0
     short RemoveChild(Element* pChild);             // 0x0057b4a0 (working name): 0x8002/0x8003 on failure
     void CallPostSetHandler(UI_ID idEvent, int iA, unsigned char ucType);   // 0x00582980: working name; calls the pointer in UI_PROPERTY_POST_PROCESS_SET
     // Asks the handler in UI_PROPERTY_PRE_PROCESS_SET whether a property may change;
