@@ -120835,6 +120835,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_player_load.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00567040",
+          "name": "?LoadPlayerData@MobilePlayer@@QAEXPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_player_initialize.cpp",
       "module": "game",
       "functions": [
