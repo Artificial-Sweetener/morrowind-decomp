@@ -2246,6 +2246,14 @@ it; its contents do not matter. A helper that is only ever inlined does not
 count (`LoadScreenManager::Render`; `MobileActor::StartPathTo` matches this way
 too).
 
+## A register saved after the early return
+
+VC6 can save a register only below an early `return`, but a second `return`
+inside the main loop may move the `push` up to the top of the function. If the
+original pushes `edi` late, leave the loop with `goto done` to the last `return`
+instead (`NPC::LoadObjectSpecific`, 0x004d6350). It also needed two variables,
+one for the first tag and one for the loop's.
+
 ## Exception states show the order of switch cases
 
 VC6 may place the cases of a small `switch` in reverse order, but it numbers the
