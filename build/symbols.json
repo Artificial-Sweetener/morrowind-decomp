@@ -3908,6 +3908,8 @@
     "?UI_SpellmakingEffectClick@@YA_NPAVElement@@HHH0@Z": "0x00621990",
     "?UI_SpellmakingEffectHelp@@YA_NPAVElement@@HHH0@Z": "0x00622e70",
     "?UI_ScrollEntryMouseOver@@YA_NPAVElement@@HHH0@Z": "0x0064c180",
+    "?g_aiMagicSchoolNameSettings@@3PAHA": "0x00794788",
+    "?g_aiSpellmakingSchoolSkills@@3PAHA": "0x007bac2c",
     "?g_aiCounterEffects@@3PAY04HA": "0x00787950"
   }
 }
