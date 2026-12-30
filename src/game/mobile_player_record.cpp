@@ -7,16 +7,9 @@
 #include <game/npc.h>
 #include <game/reference.h>
 
-// NOT MATCHING YET (0x005662f0): 516 bytes against 517, registers only. In
-// the first-person reference block the original loads g_pDataHandler into
-// ecx (ours eax), and the virtual delete of m_pReference takes its vtable in
-// eax (ours edx). Tried: GetNonDynamicData() and an inline delete helper,
-// a loop instead of memset, no local or an Object* local for the base object,
-// and a local for m_pReference. The AIPlanner local fixed the planner block.
-// Detaches and deletes the player's reference, the first-person reference
-// and NPC, and everything the player owns, then clears the fields.
+// Detach both references before deleting either one.
 MobilePlayer::~MobilePlayer() {
-    ::operator delete(m_pSavedAnimationState);
+    delete m_pSavedAnimationState;
     m_pSavedAnimationState = 0;
     if (m_pReference) m_pReference->SetMobile(0);
     if (m_pFirstPersonReference) m_pFirstPersonReference->SetMobile(0);

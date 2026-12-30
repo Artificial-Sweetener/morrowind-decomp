@@ -119833,6 +119833,16 @@
       ]
     },
     {
+      "source": "src/game/mobile_spell_projectile_launch.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00574230",
+          "name": "?LaunchProjectile@MobileSpellProjectile@@UAEXM@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_player_cameras.cpp",
       "module": "game",
       "functions": [
@@ -120399,6 +120409,10 @@
           "name": "?TurnToPoint@MobileActor@@QAEXPAVNiPoint3@@@Z"
         },
         {
+          "address": "0x005266d0",
+          "name": "?TurnTowards@MobileActor@@QAE_NPBVNiPoint3@@M_N@Z"
+        },
+        {
           "address": "0x005268f0",
           "name": "?KeepFacing@MobileActor@@QAE_NPAVNiPoint3@@M@Z"
         },
@@ -120775,12 +120789,22 @@
       ]
     },
     {
+      "source": "src/game/mobile_actor_walk_to.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00547e30",
+          "name": "?WalkTo@MobileActor@@QAE_NPAVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_actor_steer.cpp",
       "module": "game",
       "functions": [
         {
           "address": "0x00548af0",
-          "name": "?SteerAlong@MobileActor@@QAEXVNiPoint3@@@Z"
+          "name": "?SteerAlong@MobileActor@@QAEXUWorldPoint@@@Z"
         }
       ]
     },
@@ -122407,6 +122431,16 @@
         {
           "address": "0x00404ce0",
           "name": "?SetViewFrustum@DrawingCamera@@QAEXABVNiFrustum@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_inventory_select_fill.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d3e70",
+          "name": "?UI_FillInventorySelectMenu@@YAHXZ"
         }
       ]
     },
@@ -125919,6 +125953,16 @@
         {
           "address": "0x00563240",
           "name": "??0MobManager@@QAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mobile_player_record.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005662f0",
+          "name": "??1MobilePlayer@@UAE@XZ"
         }
       ]
     },
@@ -129617,6 +129661,96 @@
         {
           "address": "0x00535b30",
           "name": "?WalkToTarget@AIPackageFollow@@UAE_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_multi_enter.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f6830",
+          "name": "?UI_MultiMenuEnterMenuMode@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_spellmaking_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00620b30",
+          "name": "?UI_BuildSpellmakingMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_spell_click.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e1910",
+          "name": "?UI_MagicMenuSpellClick@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_enchantment_fill.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c19b0",
+          "name": "?UI_FillEnchantmentMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_multi_dock.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f6080",
+          "name": "?UI_DockMenu@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_multi_toggle_part.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f65f0",
+          "name": "?UI_ToggleMultiMenuPart@@YAXHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_multi_undock.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f5df0",
+          "name": "?UI_UndockMenu@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_enchant_item_click.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c5490",
+          "name": "?UI_EnchantItemClick@@YA_NHHHHPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/reference_set_leveled_base_reference.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004e7f30",
+          "name": "?SetLeveledBaseReference@Reference@@QAEXPAV1@_N@Z"
         }
       ]
     }
