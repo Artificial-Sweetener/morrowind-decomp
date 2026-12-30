@@ -3873,7 +3873,6 @@
     "?g_fPlayerEyeHeight@@3MA": "0x007d1558",
     "?UI_MagicMenuItemClick@@YA_NPAVElement@@HHH0@Z": "0x005e2060",
     "?UI_MagicMenuSpellClick@@YA_NPAVElement@@HHH0@Z": "0x005e1910",
-    "?UI_UpdateItemCharge@@YAXPAVItemData@@_N@Z": "0x005e1db0",
     "?g_akPlayerPositions@@3PAVNiPoint3@@A": "0x007cf3f0",
     "?g_uiPlayerPositionCount@@3IA": "0x007cf638",
     "?g_usPlayerStepBackCount@@3GA": "0x007cf63c",
