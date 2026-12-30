@@ -5382,6 +5382,16 @@
       ]
     },
     {
+      "source": "src/game/animation_data_frame_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0046c860",
+          "name": "?Update@AnimationData@@QAEXPAVReference@@MMM_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_opcode.cpp",
       "module": "game",
       "functions": [
@@ -125718,7 +125728,7 @@
       "functions": [
         {
           "address": "0x00540a90",
-          "name": "?SelectMovementAnimationAndUpdate@ActorAnimationController@@QAEXMH@Z"
+          "name": "?SelectMovementAnimationAndUpdate@ActorAnimationController@@QAEXM_N@Z"
         }
       ]
     },

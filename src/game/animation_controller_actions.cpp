@@ -29,7 +29,7 @@ void ActorAnimationController::ProcessActions(float fDeltaTime) {
         }
         SelectActorAnimation();
         ActionDataStateMachine();
-        SelectMovementAnimationAndUpdate(fDeltaTime, 0);
+        SelectMovementAnimationAndUpdate(fDeltaTime, false);
         MovementPhysics();
     }
 }

@@ -58,7 +58,7 @@ public:
     void Jump();                                 // 0x00541ca0: working name
     void SelectActorAnimation();                                     // 0x0053f2d0
     void ActionDataStateMachine();                                     // 0x0053fba0
-    void SelectMovementAnimationAndUpdate(float fDeltaTime, int iUnknown);       // 0x00540a90
+    void SelectMovementAnimationAndUpdate(float fDeltaTime, bool bUpdateAll);      // 0x00540a90
     float CalculateMovementSpeed();              // 0x0053e1a0
     void SetOpacity(float fOpacity);             // 0x00542030
     float GetFacingTo(NiPoint3* pPoint);         // 0x0053efa0: working name, radians

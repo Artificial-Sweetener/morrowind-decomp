@@ -19,7 +19,6 @@ void UpdateInventoryCharacterImage(int iForce);                            // 0x
 // Settings and groups that only this file asks for by number.
 enum { GMST_fWereWolfRunMult = 0x4D5 };
 enum {
-    ANIM_GROUP_SWIM_WALK_FORWARD = 0x2B,
     ANIM_GROUP_SWIM_WALK_BACK = 0x2C,
     ANIM_GROUP_SWIM_WALK_LEFT = 0x2D,
     ANIM_GROUP_SWIM_WALK_RIGHT = 0x2E,
@@ -40,12 +39,6 @@ enum {
     ANIM_GROUP_TURN_LEFT_TWO_WIDE = 0x75,
     ANIM_GROUP_TURN_RIGHT_TWO_WIDE = 0x76
 };
-
-// The first actions of a group that is not an attack.
-enum { ANIM_ACTION_START = 0, ANIM_ACTION_STOP = 1 };
-
-// AnimationData::m_uiFlags: the parts that were started or moved. Working names.
-enum { ANIM_FLAG_LOWER_BODY = 1, ANIM_FLAG_UPPER_BODY = 2, ANIM_FLAG_LEFT_ARM = 4 };
 
 #define MAX_RATE 10.0f               // of the playback
 #define STANDING_SPEED 0.75f         // of the speed, neither ahead nor back
@@ -121,7 +114,7 @@ static inline void MarkPart(ActorAnimationController* pController, int iPart) {
     }
 }
 
-void ActorAnimationController::SelectMovementAnimationAndUpdate(float fDeltaTime, int iUnknown) {   // 0x00540a90
+void ActorAnimationController::SelectMovementAnimationAndUpdate(float fDeltaTime, bool bUpdateAll) {   // 0x00540a90
     if (!m_pMobileActor) return;
     if (IsDeathGroup(m_ucAnimGroupMovement)) {
         if (m_pAnimationData->GetCurrentGroup(ANIM_PART_LOWER_BODY) != m_ucAnimGroupMovement) {
@@ -218,7 +211,7 @@ void ActorAnimationController::SelectMovementAnimationAndUpdate(float fDeltaTime
     // A paralysed actor stays as it is, unless it is dying or going down.
     if (!m_pMobileActor || m_pMobileActor->m_aiEffectAttributes[EFFECT_ATTRIBUTE_PARALYZE] <= 0 || m_pMobileActor->IsDyingOrDeadAnim()
         || !m_pMobileActor->IsNotKnockedDownOrOut() || m_pMobileActor->m_kActionData.m_ucAnimStateAttack == ATTACK_STATE_KNOCKED_DOWN) {
-        m_pAnimationData->Update(m_pMobileActor->m_pReference, fDeltaTime, -1.0f, 0, iUnknown);
+        m_pAnimationData->Update(m_pMobileActor->m_pReference, fDeltaTime, -1.0f, 0.0f, bUpdateAll);
     }
 
     // The block has been played: a shield that broke is taken off.

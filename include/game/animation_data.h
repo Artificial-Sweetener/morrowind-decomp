@@ -33,8 +33,46 @@ enum {
     ANIM_START_KEEP = 8
 };
 
-// The actions of a group that is not an attack, by number.
-enum { ANIM_ACTION_LOOP_STOP = 3 };
+// The actions of a group, by number: which ones it has depends on its kind (see
+// g_aapcAnimationActionNames, where the names are from). First those of a group that
+// is not an attack; one that plays once has only the first two.
+enum {
+    ANIM_ACTION_START = 0,
+    ANIM_ACTION_STOP = 1,
+    ANIM_ACTION_LOOP_START = 2,
+    ANIM_ACTION_LOOP_STOP = 3
+};
+
+// The actions that end a part of an attack: the group stops there.
+enum {
+    ANIM_ACTION_CREATURE_STOP = 2,
+    ANIM_ACTION_BLOCK_STOP = 2,
+    ANIM_ACTION_EQUIP_STOP = 2,            // weapons, lockpicks and spells
+    ANIM_ACTION_UNEQUIP_STOP = 5,
+    ANIM_ACTION_PICK_PROBE_STOP = 7,
+    ANIM_ACTION_SPELL_SELF_STOP = 8,
+    ANIM_ACTION_SPELL_TOUCH_STOP = 11,
+    ANIM_ACTION_SPELL_TARGET_STOP = 14,
+    ANIM_ACTION_SHOOT_FOLLOW_STOP = 14,
+    ANIM_ACTION_SLASH_SMALL_FOLLOW_STOP = 12,
+    ANIM_ACTION_SLASH_MEDIUM_FOLLOW_STOP = 14,
+    ANIM_ACTION_SLASH_LARGE_FOLLOW_STOP = 16,
+    ANIM_ACTION_CHOP_SMALL_FOLLOW_STOP = 23,
+    ANIM_ACTION_CHOP_MEDIUM_FOLLOW_STOP = 25,
+    ANIM_ACTION_CHOP_LARGE_FOLLOW_STOP = 27,
+    ANIM_ACTION_THRUST_SMALL_FOLLOW_STOP = 34,
+    ANIM_ACTION_THRUST_MEDIUM_FOLLOW_STOP = 36,
+    ANIM_ACTION_THRUST_LARGE_FOLLOW_STOP = 38
+};
+
+// m_uiFlags: the parts whose time does not move on in this frame, because their group
+// has just started, or all of them, once the frame is done. Working names.
+enum {
+    ANIM_FLAG_LOWER_BODY = 1,
+    ANIM_FLAG_UPPER_BODY = 2,
+    ANIM_FLAG_LEFT_ARM = 4,
+    ANIM_FLAG_ALL = 0xFFFF
+};
 
 // The head's model has keyframes for talking and for blinking, one after the
 // other, between text keys.
@@ -78,7 +116,10 @@ public:
     // Poses the model after a group starts on the lower body, in step with the
     // upper body if that has the same one.
     void PoseLowerBody(unsigned char ucGroup, int iBodyPart, int iStartFlag);   // 0x00470d40
-    void Update(class Reference* pReference, float fDeltaTime, float fTiming, int iUnknown1, int iUnknown2);   // 0x0046c860
+    // One frame of the actor's animations. With an fTiming other than -1 it only poses
+    // the model at that time, with the left arm fLeftArmOffset seconds ahead.
+    // bUpdateAll brings the whole model up to date, not just its controllers.
+    void Update(class Reference* pReference, float fDeltaTime, float fTiming, float fLeftArmOffset, bool bUpdateAll);   // 0x0046c860
     void UpdateTextKeys(int iUnknown);       // 0x0046e970: working name
     void UpdateGroupSound(Reference* pReference, bool bPlaySounds, int iBodyPart);   // 0x0046f4e0: working name
     // Turns the head of pReference, whose animation this is, to pTarget (MWSE).
@@ -119,7 +160,7 @@ public:
     float m_fHeadLookAngleX;                 // +0x02C
     float m_fHeadLookAngleZ;                 // +0x030
     float m_fHeadLookClosestDistance;        // +0x034
-    signed char m_acCurrentAnimGroup[3];     // +0x038: lower body, upper body, shield arm
+    signed char m_acCurrentAnimGroup[3];     // +0x038: by ANIM_PART_*; -1 for none
     int m_aiCurrentActionIndices[3];         // +0x03C
     int m_aiLoopCounts[3];                   // +0x048
     unsigned int m_uiFlags;                  // +0x054

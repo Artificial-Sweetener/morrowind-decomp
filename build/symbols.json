@@ -3857,7 +3857,6 @@
     "?g_aiAttachNodeSides@@3QBHB": "0x007896d0",
     "?g_apcExpressionErrors@@3PAPBDA": "0x00789abc",
     "?GetDisposition@MobileNPC@@UAEHXZ": "0x0054dc80",
-    "?Update@AnimationData@@QAEXPAVReference@@MMHH@Z": "0x0046c860",
     "?GetNextData@PooledList@@QAEPAXAAPAUNode@1@@Z": "0x006b2da0",
     "?g_kMobPick@@3UNiPick@@A": "0x007d12e8",
     "??0CollisionGroup@@QAE@XZ": "0x006fd310",

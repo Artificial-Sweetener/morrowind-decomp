@@ -3978,3 +3978,19 @@ of `NPCInstance` and `CreatureInstance`).
   (`FindElementUnderCursor` in menu_input_inlines.h).
 - **A class whose first fields are a pick's settings** is one: `MenuInputController` derives from
   `NiPick`, and its constructor calls `NiPick`'s.
+
+## Lessons from AnimationData::Update (0x0046c860)
+
+- **Inside `if (i == 0)` VC6 folds `a[i]` to `a[0]` late**: the address is the same, but stores keep
+  their source order and a value is loaded again after them. If a block for one index has stores in
+  order and reloads where yours caches, write the loop variable there, not the constant. It can
+  differ from line to line.
+- **`fstp` then `fld` of a sum that is tested next**: the sum is made by a small helper
+  (`AddTo(&kSum, kPoint)`); written out, VC6 keeps the value on the FPU stack (`fst`).
+- **`sub eax,2 / je` for a single value** is a `switch` with one case
+  and a `default`, not an `if`, which compares with 2.
+- **A loop over an array whose counter disappears** (`lea ebx,[this+38h]`, then compares
+  `ebx + (-38h - this)`): the element is read again at each use. A local copy keeps the counter.
+- **A small checked getter expanded 42 times** leaves little room for helpers around it. Here
+  four small ones fit; more of them, or one that holds two of the getter's calls, stop VC6 from
+  expanding something later in the function. Test helpers one at a time, then together.
