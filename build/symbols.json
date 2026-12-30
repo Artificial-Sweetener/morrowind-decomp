@@ -3777,7 +3777,6 @@
     "?g_pMapLoadCellNode@@3PAUNode@StlList@@A": "0x007ca9ac",
     "??0Node@StlList@@QAE@XZ": "0x004d3fa0",
     "?ReleaseObjectRoots@Cell@@QAEX_N@Z": "0x004e2480",
-    "?ReleaseNodes@PathGrid@@QAEX_N@Z": "0x004f44a0",
     "?g_apcAnimationGroupNames@@3PAPBDA": "0x0078a970",
     "?g_aapcAnimationActionNames@@3PAY07PBDA": "0x0078abc8",
     "?g_aiAnimGroupAttackKind@@3PAHA": "0x0078b0a8",
