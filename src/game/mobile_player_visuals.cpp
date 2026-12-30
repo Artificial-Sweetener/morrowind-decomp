@@ -16,9 +16,6 @@
 #define FOG_SHIFT 9                  // and has 16 squares of fog each way
 #define FOG_UPDATE_DISTANCE 256.0f
 
-// Set when the references to collide with are out of date. Working name.
-enum { MOBILE_BIT_COLLISION_REFERENCES_OLD = 6 };
-
 // How far one point is from another. Working type.
 struct Offset : public NiPoint3 {
     Offset(float fX, float fY, float fZ) {

@@ -1,5 +1,6 @@
 // Options menu: the New button swaps to its idle state (no game running: the click goes to
 // the game).
+#include <game/message_box.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
 
@@ -7,7 +8,6 @@ extern UI_ID g_idMenuOptions_Newidlebutton;     // 0x007d4fe6
 extern UI_ID g_idMenuOptions_Newoverbutton;     // 0x007d4f28
 extern UI_ID g_idMenuOptions_Newpressedbutton;  // 0x007d4f5c
 
-int UI_GetMessageBoxButton();                             // 0x005f2160
 void NewGame();                            // 0x005faea0
 
 bool UI_OptionsNewButtonReset() {

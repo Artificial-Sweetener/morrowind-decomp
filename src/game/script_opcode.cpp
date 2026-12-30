@@ -54,6 +54,7 @@
 #include <game/actor_animation_controller.h>
 #include <game/magic_instance.h>
 #include <game/font.h>
+#include <game/message_box.h>
 #include <game/object_type.h>
 
 class Actor;
@@ -161,8 +162,6 @@ void UpdateMagickaFillBar(float fCurrent, float fBase);   // 0x0050fbd0
 void UpdateFatigueFillBar(float fCurrent, float fBase);   // 0x0050fbf0
 MobileActor* UI_GetServiceActor();   // 0x005bfea0
 extern UI_ID g_idMenuDialog_start_disposition;     // 0x007d3486
-int UI_GetMessageBoxButton();       // 0x005f2160
-void ResetUnknown7B88C0();          // 0x005f2170
 void PlayMusicFile(const char* pcPath);   // 0x0045c930
 
 static inline NiPoint3 operator*(float f, const NiPoint3& kPt) {
@@ -283,7 +282,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // GetButtonPressed
         fResult = (float)UI_GetMessageBoxButton();
         if (fResult != -1.0f) {
-            ResetUnknown7B88C0();
+            UI_ForgetMessageBoxButton();
         }
         break;
     }

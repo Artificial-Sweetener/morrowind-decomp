@@ -15,5 +15,6 @@ extern int g_iLanguage;          // 0x007c8420 (a Language)
 // or Russian; anything else leaves it) and returns it. A this-call in the
 // original that never touches its object (MWSE).
 int LoadLanguageFromINI();       // 0x00467850
+int GetGameLanguage();           // 0x004678f0: g_iLanguage; working name
 
 #endif // GAME_LANGUAGE_H

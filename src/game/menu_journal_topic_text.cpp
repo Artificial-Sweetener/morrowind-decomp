@@ -6,6 +6,7 @@
 #include <game/data_handler.h>
 #include <game/dialogue.h>
 #include <game/font.h>
+#include <game/language.h>
 #include <game/quest.h>
 #include <game/string_buffer.h>
 #include <game/world_controller.h>
@@ -13,7 +14,6 @@
 extern char* g_pcJournalTopicText;         // 0x007d3e1c: working name
 extern unsigned int g_uiJournalTextSize;   // 0x007d3e20: working name
 
-int GetGameLanguage();                     // 0x004678f0: working name
 
 static inline void GrowJournalText(unsigned int uiLength) {
     if (uiLength >= g_uiJournalTextSize) {

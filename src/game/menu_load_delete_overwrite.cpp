@@ -4,6 +4,7 @@
 #include <game/data_handler.h>
 #include <game/data_loader.h>
 #include <game/game.h>
+#include <game/message_box.h>
 #include <game/string_buffer.h>
 #include <game/tes3_file.h>
 #include <game/ui.h>
@@ -27,7 +28,6 @@ struct SaveFileEntry {
     char m_szFileName[260];                         // +0x0C
 };
 
-int __cdecl UI_GetMessageBoxButton();               // 0x005f2160
 
 bool UI_LoadChosenSave() {   // 0x005dd4f0
     if (!UI_GetMessageBoxButton()) {

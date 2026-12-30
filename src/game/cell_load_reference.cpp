@@ -592,7 +592,7 @@ bool __cdecl Cell::LoadReference(Reference* pReference, TES3File* pFile, bool bM
                 ReportWarning("Local count for script '%s' differs from local count for saved reference data.\r\n",
                     ((Script*)pData->m_pScript)->GetObjectID());
             }
-            pData->m_pVariables = ((Script*)pData->m_pScript)->FUN_004ff600();
+            pData->m_pVariables = ((Script*)pData->m_pScript)->CopyVariables();
             break;
         }
         case 'DUPA': {   // a power used

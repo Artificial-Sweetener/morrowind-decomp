@@ -350,6 +350,7 @@ enum MobileActorFlagBit {
     MOBILE_BIT_ACTIVE_IN_SIMULATION = 2,
     MOBILE_BIT_AFFECTED_BY_GRAVITY = 4,
     MOBILE_BIT_COLLISION_ACTIVE = 5,
+    MOBILE_BIT_COLLISION_REFERENCES_OLD = 6,   // working name: the references to collide with are out of date
     MOBILE_BIT_USES_UNION_BV = 8,
     MOBILE_BIT_WEREWOLF = 10,
     MOBILE_BIT_UNDERWATER = 11,

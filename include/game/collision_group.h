@@ -11,6 +11,7 @@ public:
     ~CollisionGroup();       // 0x006fd390
     // Working names. The player collides with collidees, among others.
     void AddCollidee(NiAVObject* pCollidee, int iUnknown1, int iUnknown2);   // 0x006fd460
+    void RemoveCollidee(NiAVObject* pCollidee);                              // 0x006fd610
     bool ContainsCollidee(NiAVObject* pCollidee);                            // 0x006fd840
     void UpdateCollisionData();                                              // 0x006fd710
     void FindCollisions(float fDeltaTime);                                   // 0x006fd740

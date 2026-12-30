@@ -1,5 +1,6 @@
 // The quick key menu's "what to assign" answer. Function names are working names.
 #include <stdio.h>
+#include <game/message_box.h>
 #include <game/string_buffer.h>
 #include <game/ui.h>
 
@@ -18,7 +19,6 @@ extern SelectGame* g_pSelectGame;                   // 0x007c67dc
 bool UI_InventoryFilterUsable();                    // 0x00608a90
 bool UI_QuickMenuAssignSelected();                  // 0x00608af0
 void __cdecl TES3_UI_showInventorySelectMenu(void* pInventory, void (*pfnPicked)(), const char* pcTitle);   // 0x005d35b0
-int UI_GetMessageBoxButton();                       // 0x005f2160
 void UI_ShowMagicSelectMenu();                      // 0x005e7580
 void UI_LeaveMenuMode();                            // 0x00595450: working name; tells every open menu
 

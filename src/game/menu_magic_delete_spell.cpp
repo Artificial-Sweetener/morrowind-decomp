@@ -2,6 +2,7 @@
 #include <game/actor.h>
 #include <game/debug.h>
 #include <game/magic.h>
+#include <game/message_box.h>
 #include <game/mobile.h>
 #include <game/spell_list.h>
 #include <game/ui.h>
@@ -10,7 +11,6 @@
 
 extern UI_ID g_idMenuMagic_Spell;
 
-int UI_GetMessageBoxButton();
 void UI_ClearBirthSignLists(Element* pMenu);
 void UI_BuildMagicMenu(Element* pMenu);
 void UpdateActiveMagicEffectIcons();

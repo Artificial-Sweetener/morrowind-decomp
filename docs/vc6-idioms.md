@@ -4061,3 +4061,13 @@ of `NPCInstance` and `CreatureInstance`).
   (`AIPath::FindClosestNode`, 0x00545c40).
 - **The same pointer field loaded once per component** (`GetReference()->m_kPosition.x`, then `.y`) is a
   getter used for each component; the plain member is loaded once (`MobileActor::PhysicsC`, 0x00523da0).
+
+## Lessons from round 251 (maintenance)
+
+- **`return false` as `mov al,bl`, with `xor ebx,ebx` before the first call, while every success exit is
+  `mov al,1`**: one `bool bHandled = false` at the top that every branch sets and the end returns. VC6 copies
+  the end into the branches where it knows the value. For that a branch in the middle must set the flag and
+  go on, with the next test guarded by it (`if (!bHandled && ...)`), and not return
+  (`MenuInputController::KeyboardInput`, 0x0058e8a0).
+- **A `push` of an argument one instruction early**: a value read before the call sits in a local of its own
+  (`float fDelta = ...; m_fTimer += fDelta;`, same function).

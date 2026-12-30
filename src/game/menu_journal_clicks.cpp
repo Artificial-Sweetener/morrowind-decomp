@@ -3,6 +3,7 @@
 #include <game/data_handler.h>
 #include <game/dialogue.h>
 #include <game/iterated_list.h>
+#include <game/language.h>
 #include <game/mouse_controller.h>
 #include <game/quest.h>
 #include <game/ui.h>
@@ -41,7 +42,6 @@ extern bool g_bJournalShowingTopic;                 // 0x007d3e24: working name
 
 bool __cdecl UI_ScrollStepEvent(Element* pSource, int iA, int iB, int iC, Element* pLast);   // 0x00649bb0
 void __cdecl ShowBookPage(Element* pMenu, int iPage, int iUnknown);   // 0x005ad6f0
-int __cdecl GetGameLanguage();                      // 0x004678f0: working name
 void __cdecl UI_BuildJournalTopicText(Dialogue* pTopic);     // 0x005d67e0
 void __cdecl UI_BuildJournalQuestText(Quest* pQuest);     // 0x005d84d0
 void __cdecl UI_LayOutBookText(int iA, int iB);          // 0x005aca60

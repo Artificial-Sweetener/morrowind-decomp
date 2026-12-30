@@ -4,6 +4,7 @@
 #include <string.h>
 #include <game/class.h>
 #include <game/magic.h>
+#include <game/message_box.h>
 #include <game/mobile.h>
 #include <game/object.h>
 #include <game/reference.h>
@@ -68,7 +69,6 @@ void UI_UncoverMapDoor(Element* pElement) {     // 0x005eddd0
     }
 }
 
-int __cdecl UI_GetMessageBoxButton();                     // 0x005f2160
 void __cdecl UI_StartNewGame(int iA, int iB, int iC, int iD, int iE);   // 0x005fe7b0
 void __cdecl UI_StartNewGameRandomCharacter(int iA, int iB, int iC, int iD, int iE);   // 0x005fe0d0
 void __cdecl UI_DetachOptionsBackground(Element* pMenu);      // 0x005fcb30

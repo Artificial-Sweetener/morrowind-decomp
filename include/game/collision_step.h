@@ -6,13 +6,12 @@
 #include <game/collision_vector.h>
 #include <game/mob_manager.h>
 #include <game/pointer_assign.h>
+#include <game/unit_axes.h>
 #include <game/world_controller.h>
 #include <ni/NiAVObject.h>
 
 // Of the part of a step up to the collision, what is really taken.
 #define STEP_FACTOR 0.99f
-
-extern const NiPoint3 g_kVfxUpAxis;   // 0x007de6c0
 
 static inline const NiPoint3& GetNodeVelocity(NiAVObject* pNode) {
     return pNode->m_pkVelocities ? *(const NiPoint3*)pNode->m_pkVelocities : NiPoint3::ZERO;

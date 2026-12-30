@@ -1,5 +1,6 @@
 // Opens the repair or the enchantment menu depending on the current mode.
 #include <game/inventory_data.h>
+#include <game/message_box.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
 
@@ -7,7 +8,6 @@ extern UI_ID g_idMenuRepair;                    // 0x007d596c
 extern InventoryTile* g_pEnchantTile;           // 0x007d3b68
 extern bool g_bEnchantingService;                   // 0x007d36f0
 
-int UI_GetMessageBoxButton();                             // 0x005f2160
 void UI_ShowRepairMenu(InventoryTile* pTile);   // 0x0060d580: working name
 void UI_OpenEnchantmentMenu(InventoryTile* pTile);   // 0x005c2990
 

@@ -3,6 +3,7 @@
 #include <string.h>
 #include <windows.h>
 #include <game/input_controller.h>
+#include <game/language.h>
 
 extern "C" const GUID GUID_XAxis;                  // 0x0074b848
 extern "C" const GUID GUID_YAxis;                  // 0x0074b838
@@ -11,7 +12,6 @@ extern "C" const GUID GUID_RxAxis;                 // 0x0074b818
 extern "C" const GUID GUID_RyAxis;                 // 0x0074b808
 extern "C" const GUID GUID_RzAxis;                 // 0x0074b7f8
 
-int GetGameLanguage();                             // 0x004678f0: working name
 
 // For each language, the character of every scan code without and with Shift.
 struct CharacterTable {

@@ -244,7 +244,7 @@ bool ContainerInstance::LoadObjectSpecific(TES3File* pFile) {   // 0x004a46e0
                 ReportWarning("Local count for script '%s' differs from local count for container item of '%s'.\r\n",
                     ((Script*)pItemData->m_pScript)->GetObjectID(), PhysicalObject::GetObjectID());
             }
-            pItemData->m_pVariables = ((Script*)pItemData->m_pScript)->FUN_004ff600();
+            pItemData->m_pVariables = ((Script*)pItemData->m_pScript)->CopyVariables();
             break;
         }
         case 'DSLS': {

@@ -49,7 +49,7 @@ static inline void InitializeScripts(Inventory* pInventory, ItemStack* pStack, B
                 }
                 if (!pData->m_pScript) {
                     pData->m_pScript = pScript;
-                    if (pData->m_pScript) pData->m_pVariables = ((Script*)pData->m_pScript)->FUN_004ff600();
+                    if (pData->m_pScript) pData->m_pVariables = ((Script*)pData->m_pScript)->CopyVariables();
                     Actor* pActor = g_pWorldController->GetMobilePlayer()->m_pNPCInstance;
                     // Keep the actor in a local through the inventory comparison.
                     Actor*& rpActor = pActor;

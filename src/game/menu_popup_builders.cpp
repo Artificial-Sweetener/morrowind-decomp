@@ -1,6 +1,7 @@
 // Building the message box, loading bar, repair, map note and topic menus.
 // Function names are working names.
 #include <game/game.h>
+#include <game/message_box.h>
 #include <game/ui.h>
 #include <game/ui_parts.h>
 #include <game/world_controller.h>
@@ -30,7 +31,6 @@ extern UI_ID g_idMenuTopic_bucket;                  // 0x007d7568
 extern UI_ID g_idPartScrollPane_hide_if_unneeded;   // 0x007d81a4
 extern UI_ID g_idPartScrollPane_pane;               // 0x007d821c
 extern UI_ID g_idPartFillbar_show_text;             // 0x007d7af4
-extern int g_iUnknown7B88C0;                        // 0x007b88c0
 extern bool g_bUnknown7B2CB4;                       // 0x007b2cb4
 extern bool g_bUnknown7B2CB5;                       // 0x007b2cb5
 
@@ -84,7 +84,7 @@ void UI_BuildMessageMenu(Element* pMenu) {   // 0x005f18c0
     PropertyValue kAlign;
     kAlign.m_fFloat = 0.5f;
     pButtons->SetProperty(UI_PROPERTY_ALIGN_X, kAlign, 2);
-    g_iUnknown7B88C0 = -1;
+    g_iMessageBoxButton = -1;
     g_bUnknown7B2CB4 = false;
     g_bUnknown7B2CB5 = false;
 }

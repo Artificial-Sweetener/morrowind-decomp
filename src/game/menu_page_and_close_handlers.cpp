@@ -8,6 +8,7 @@
 #include <game/data_handler.h>
 #include <game/debug.h>
 #include <game/iterated_list.h>
+#include <game/message_box.h>
 #include <game/object_type.h>
 #include <game/reference.h>
 #include <game/string_buffer.h>
@@ -150,12 +151,11 @@ bool UI_DispatchMenuEvent(Element* pMenu, int iSecond, int iThird, int iFourth, 
 
 extern UI_ID g_idMenuMessage_button_num;        // 0x007d48d4
 extern bool g_bMessageKeepMenuMode;             // 0x007d49e8
-extern int g_iUnknown7B88C0;                    // 0x007b88c0
 
 bool UI_AnswerMessage(Element* pButton, int iFirst, int iSecond, int iThird, int iFourth) {   // 0x005f1fe0
     Element* pMenu = pButton->GetTopLevelParent();
     PropertyKey kNumber = *(PropertyKey*)&g_idMenuMessage_button_num;
-    g_iUnknown7B88C0 = pButton->GetProperty(kNumber, 1, 0, 0).m_iInteger;
+    g_iMessageBoxButton = pButton->GetProperty(kNumber, 1, 0, 0).m_iInteger;
     PropertyKey kResult = *(PropertyKey*)&g_idMenuMessage_on_result;
     MenuEventHandler pfnResult = (MenuEventHandler)pMenu->GetProperty(kResult, 0x20, 0, 0).m_pPointer;
     if (!g_bMessageKeepMenuMode) UI_RequestMenuModeOff(g_idMenuMessage);

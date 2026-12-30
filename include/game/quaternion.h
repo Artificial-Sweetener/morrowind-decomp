@@ -4,6 +4,7 @@
 #define GAME_QUATERNION_H
 
 #include <game/ni_matrix.h>
+#include <game/unit_axes.h>
 #include <ni/NiPoint3.h>
 
 struct Quaternion {
@@ -18,7 +19,5 @@ struct Quaternion {
 
     float m_fW, m_fX, m_fY, m_fZ;
 };
-
-extern const NiPoint3 g_kVfxUpAxis;     // 0x007de6c0: (0, 0, 1)
 
 #endif // GAME_QUATERNION_H
