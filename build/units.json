@@ -2403,16 +2403,6 @@
       ]
     },
     {
-      "source": "src/game/player_bounty_value.cpp",
-      "module": "game",
-      "functions": [
-        {
-          "address": "0x00532df0",
-          "name": "?GetValueByName@PlayerBounty@@QAEHPBD@Z"
-        }
-      ]
-    },
-    {
       "source": "src/game/kill_counter.cpp",
       "module": "game",
       "functions": [
@@ -125125,6 +125115,14 @@
         {
           "address": "0x00531980",
           "name": "?RespondToCrime@MobileActor@@QAEXPAV1@H_N@Z"
+        },
+        {
+          "address": "0x00532df0",
+          "name": "?GetValueByName@PlayerBounty@@QAEHPBD@Z"
+        },
+        {
+          "address": "0x00530fb0",
+          "name": "?ReactToCrime@MobileActor@@QAEXVCrimeEvent@@@Z"
         }
       ]
     },

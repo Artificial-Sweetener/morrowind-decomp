@@ -609,6 +609,38 @@ static inline bool IsDyingState(unsigned char ucState) {
 A `switch` on the two values gives a range test (`jb`/`ja`) instead
 (MobilePlayer::GetActiveAnimationData, 0x00568740).
 
+## Blocks in an odd order can be an inlined function
+
+At the end of `MobileActor::ReactToCrime` (0x00530fb0) the original has the
+blocks of `if (!iBounty || iBounty >= iLimit) { alert } else { add }` in this
+order, where the same lines written out give `jge alert`, `add`, `alert`:
+
+```asm
+je   alert
+cmp  edi, [esp+18h]
+jl   add
+alert: ...
+add: ...
+```
+
+Look for a function that ends the same way before reshaping the `if`. This one
+is `RespondToCrime(pTarget, iLimit, false)`, inlined. Its test is `!bAttack &&
+(!iBounty || iBounty >= iLimit)`. The constant argument is folded away and only
+the order of the blocks is left. A local `bool` or an inline `bool` helper gives
+the same order, so that such a helper matches does not prove it was there.
+
+A second sign was in the `std::string` that `GetValueByName` builds there: the
+original calls `_Tidy` and `_Eos` in the constructor and inlines the destructor.
+With `m_pData->GetValue(kName)` in the body, that pattern came up in none of
+about 1,800 variants of the caller. With one more inline call after the
+constructor (`PlayerBounty::GetValue`) it came up at once, and most small changes
+to the caller left it alone. When only a rare mix of accessors gives the right
+calls, look for a missing inline call in the callee.
+
+A file can hold the callee, what the callee calls and the caller in that order:
+`RespondToCrime` then calls `GetValueByName`, as its own copy in the original
+does, and `ReactToCrime` inlines both.
+
 ## Setting or clearing bits from a bool
 
 `flags = b ? flags | mask : flags & ~mask;` loads the field into the register

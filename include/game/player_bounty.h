@@ -50,6 +50,7 @@ public:
     void SetBountyValue(int iValue);                                          // 0x0055bd90
     // iValue is what was stolen in gold; the other crimes have a fixed price.
     void AddBountyForCrime(std::string& kCrime, int iValue);                  // 0x0055be50
+    int GetValue(std::string& kName) { return m_pData->GetValue(kName); }   // inline
     int GetValueByName(const char* pcName);                                   // 0x00532df0
 
     BountyData* m_pData;   // +0x00
