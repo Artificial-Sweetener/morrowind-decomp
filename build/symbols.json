@@ -2339,6 +2339,7 @@
     "?CopyFrom@SpellList@@QAEXPAV1@@Z": "0x004aca60",
     "?SetEmptyInventory@BaseObject@@QAEX_N@Z": "0x004eecc0",
     "?g_aiSchoolSkills@@3PAHA": "0x007926b8",
+    "?g_aiMenuSchoolSkills@@3PAHA": "0x007b7ff8",
     "?FUN_00491a60@@YAXPAVIteratedList@@PAVTES3File@@@Z": "0x00491a60",
     "?CopyFromBaseActor@Actor@@QAEXPAV1@H@Z": "0x00494c70",
     "?SetCloneID@Actor@@QAEXPAV1@@Z": "0x00494db0",

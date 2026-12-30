@@ -129027,6 +129027,16 @@
       ]
     },
     {
+      "source": "src/game/menu_magic_chance.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e1570",
+          "name": "?UI_GetSpellChance@@YAMPAVSpell@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_magic_readied.cpp",
       "module": "game",
       "functions": [
