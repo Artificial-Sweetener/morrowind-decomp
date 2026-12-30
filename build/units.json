@@ -5082,6 +5082,16 @@
       ]
     },
     {
+      "source": "src/game/data_loader_save_records.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c54c0",
+          "name": "?LoadSaveGameRecords@DataLoader@@QAEX_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/landscape.cpp",
       "module": "game",
       "functions": [

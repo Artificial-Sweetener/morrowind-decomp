@@ -2864,7 +2864,7 @@
     "?g_pEnchantTile@@3PAVInventoryTile@@A": "0x007d3b68",
     "?g_bEnchantingService@@3_NA": "0x007d36f0",
     "?UI_UpdateMenuMode@@YAXXZ": "0x00594d80",
-    "?LoadSaveGameRecords@DataLoader@@QAEX_N@Z": "0x004c54c0",
+    "?InitGlobals@WorldController@@QAEXXZ": "0x0040e920",
     "?UI_BuildConsoleMenu@@YAXPAVElement@@@Z": "0x005b1f60",
     "?OnConsoleMenuFocus@@YAXPAVElement@@HHH0@Z": "0x005b23e0",
     "?UI_ConsoleKey@@YAXXZ": "0x005b25f0",
