@@ -127483,6 +127483,20 @@
       ]
     },
     {
+      "source": "src/game/menu_journal_topic_text.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d67e0",
+          "name": "?UI_BuildJournalTopicText@@YAXPAVDialogue@@@Z"
+        },
+        {
+          "address": "0x005d84d0",
+          "name": "?UI_BuildJournalQuestText@@YAXPAVQuest@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_journal_clicks.cpp",
       "module": "game",
       "functions": [
