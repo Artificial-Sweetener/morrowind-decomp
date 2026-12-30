@@ -7844,6 +7844,16 @@
       ]
     },
     {
+      "source": "src/game/menu_barter_filter.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a5430",
+          "name": "?TES3_FilterBarterTile@@YA_NPAVInventoryTile@@PAVBaseObject@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/barter_pricing.cpp",
       "module": "game",
       "functions": [
