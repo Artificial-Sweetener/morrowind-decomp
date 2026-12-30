@@ -4,6 +4,7 @@
 #define GAME_SCRIPT_H
 
 #include <string.h>
+#include <game/infix_to_postfix.h>
 #include <game/object.h>
 
 class Dialogue;
@@ -130,27 +131,6 @@ extern int g_iScriptOpCode;   // 0x007a91c4
 // How many script functions have names; the compiler checks the table is
 // complete (0x11BD) when it starts.
 extern int g_iScriptFunctionNameCount;   // 0x007aaa24
-
-// The infix-to-postfix converter the compiler builds into each function
-// that compiles an expression (constructor 0x00478600, Parse 0x00478620,
-// trivial destructor folded to DebugTrace).
-class InfixToPostfix {
-public:
-    InfixToPostfix();                                        // 0x00478600
-    ~InfixToPostfix();                                       // 0x006e9a00 (folded)
-    char* Parse(const char* pcExpression, bool bFlag);       // 0x00478620
-    double Evaluate(const char* pcExpression, Script* pScript, int iBufferSize);   // 0x004790e0
-
-    int m_iError;              // +0x000: 0, or 5 when the expression fails
-    char m_pad004[0x444 - 0x004];
-    int m_iUnknown444;         // +0x444
-    char m_pad448[0x648 - 0x448];
-    int m_iUnknown648;         // +0x648
-    char m_pad64C[0x650 - 0x64C];
-};
-MW_ASSERT_OFFSET(InfixToPostfix, m_iUnknown444, 0x444);
-MW_ASSERT_OFFSET(InfixToPostfix, m_iUnknown648, 0x648);
-MW_ASSERT_SIZE(InfixToPostfix, 0x650);
 
 class ScriptCompiler {
 public:

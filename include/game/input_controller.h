@@ -168,6 +168,8 @@ public:
     void SetAxisRange(int iGamepad, LONG lMin, LONG lMax);
     void SetDeadZone(int iGamepad, DWORD dwDeadZone);   // in ten-thousandths of the range
 
+    unsigned int IsBackgroundMouseOn() const { return (unsigned int)m_iFlags >> 3 & 1; }   // BACKGROUND_MOUSE as 0 or 1
+
     int m_iFlags;                                // +0x00
     DirectInput8* m_pDirectInput;                // +0x04
     DirectInputDevice8* m_appGamepads[MAX_GAMEPADS];   // +0x08

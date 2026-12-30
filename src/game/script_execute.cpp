@@ -38,7 +38,6 @@
 extern char g_acScriptParamText[0x200];      // 0x007ce6f8: the text operand; working name
 extern NiPoint3 g_kScriptParamPosition;      // 0x007cea48: working name
 extern int g_iRestEnabled;                   // 0x007d5bb8: working name
-extern const char* g_apcExpressionErrors[];  // 0x00789abc: by InfixToPostfix::m_iError; working name
 
 // The scene node of pItem on the actor that has it equipped, or null. Working name.
 NiNode* GetEquippedItemNode(BaseObject* pItem, ItemData* pItemData, Reference* pWearer);   // 0x0050ec80

@@ -15,8 +15,6 @@
 #include <game/world_controller.h>
 
 InfixToPostfix::InfixToPostfix() {
-    m_iUnknown444 = -1;
-    m_iUnknown648 = -1;
     m_iError = 0;
 }
 

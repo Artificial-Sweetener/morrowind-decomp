@@ -21,12 +21,17 @@ public:
     // Picks the cursor shown; -1 hides it. Working name.
     void SetCursor(int iCursor, int iUnknown);   // 0x00408620
 
-    NiPointer<NiNode> GetCurrentCursor();        // 0x00593640: working name
+    // The nodes, held while the caller uses them. Working names.
+    NiPointer<NiNode> GetCursor(int iCursor);    // 0x004773d0
+    NiPointer<NiNode> GetCursorRoot();           // 0x004090e0
+    NiPointer<NiNode> GetCurrentCursor();        // 0x00593640
     void SetDepth(float fDepth);                 // 0x00408760: working name
     void SetPosition(int iX, int iY);            // 0x00408790: working name
     void Move(int iDeltaX, int iDeltaY);         // 0x00408820: working name
     // Takes off what was attached to the cursor. Working name.
     void DetachCarried();                        // 0x00408940
+    // Lets go of the item or spell on the cursor. Working name.
+    void DropCarried();                          // 0x004088c0
 
     NiPointer<NiNode> m_aspCursors[5];           // +0x00
     int m_iCursor;                               // +0x14: the one shown; working name

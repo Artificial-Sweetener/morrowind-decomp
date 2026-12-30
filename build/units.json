@@ -5452,6 +5452,48 @@
       ]
     },
     {
+      "source": "src/game/debug_message_texts.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00476cf0",
+          "name": "?LoadMessageTexts@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/debug_messages.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00476e20",
+          "name": "?ReportError@@YAXPBDZZ"
+        },
+        {
+          "address": "0x00477400",
+          "name": "?ReportWarning@@YAXPBDZZ"
+        },
+        {
+          "address": "0x00477b50",
+          "name": "?AskWarning@@YAHPBDZZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/infix_to_postfix.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00478e90",
+          "name": "?ReadToken@InfixToPostfix@@QAEXPAPBDPAD_N@Z"
+        },
+        {
+          "address": "0x004790e0",
+          "name": "?Evaluate@InfixToPostfix@@QAENPBDPAVScript@@H@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_opcode.cpp",
       "module": "game",
       "functions": [
