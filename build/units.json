@@ -129619,6 +129619,16 @@
           "name": "?WalkToTarget@AIPackageFollow@@UAE_NXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_multi_enter.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f6830",
+          "name": "?UI_MultiMenuEnterMenuMode@@YA_NPAVElement@@@Z"
+        }
+      ]
     }
   ]
 }
