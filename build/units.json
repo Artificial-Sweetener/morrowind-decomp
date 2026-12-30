@@ -7986,6 +7986,28 @@
       ]
     },
     {
+      "source": "src/game/menu_effect_click.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c2e50",
+          "name": "?UI_EnchantEffectClick@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x005c69d0",
+          "name": "?UI_EnchantHasEffect@@YA_NPAVMagicEffect@@HH@Z"
+        },
+        {
+          "address": "0x00621990",
+          "name": "?UI_SpellmakingEffectClick@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x006231f0",
+          "name": "?UI_SpellmakingHasEffect@@YA_NPAVMagicEffect@@HH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_enchant_event.cpp",
       "module": "game",
       "functions": [
