@@ -2157,6 +2157,10 @@
           "name": "?FindBestAmmo@Inventory@@QAEPAUItemStack@@PAVWeapon@@@Z"
         },
         {
+          "address": "0x0049b770",
+          "name": "?FindBestApparatus@Inventory@@QAEPAVApparatus@@H@Z"
+        },
+        {
           "address": "0x0049b7f0",
           "name": "?RemoveItemDataFromStack@@YAXPAUItemStack@@PAVItemData@@_N@Z"
         }

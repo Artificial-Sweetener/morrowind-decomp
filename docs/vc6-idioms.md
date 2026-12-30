@@ -1312,6 +1312,13 @@ Passing the array element `m_ppExteriorCellBuffer[i]` to an inline helper that
 tests for null keeps the original's second test; a null-checked local lets VC6
 drop it (`DataHandler::UnloadCells`, `ReleaseOldestExteriorCell`).
 
+A loop can hide one too. `test eax,eax; je; mov ebp,[esp+14h]; je` before the first
+pass, with a parameter loaded between two jumps on the same test, is `if (!p) break;`
+at the top of the body of a `for (...; p; ...)`. VC6 folds it into the loop's own test
+at the bottom, but not in the copy ahead of the loop. It also moves all the pushes to
+the start of the function and leaves one exit (`Inventory::FindBestApparatus`,
+0x0049b770).
+
 ## Duplicated tail code is a duplicated inline helper
 
 When the original repeats the same block in two branches (interior and
