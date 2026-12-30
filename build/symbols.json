@@ -3637,7 +3637,6 @@
     "??1?$NiPointer@VNiProperty@@@@QAE@XZ": "0x0040a880",
     "?Load@Font@@QAEXXZ": "0x0040c7b0",
     "??1FloatKey@@QAE@XZ": "0x0040cde0",
-    "?UpdateEventMusic@WorldController@@QAEXXZ": "0x0040f7c0",
     "??1RotationKey@@QAE@XZ": "0x0040cde0",
     "?_Inc@const_iterator@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$multimap@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@QAEXXZ": "0x00457250",
     "?_Insert@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$multimap@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@QAVReference@@I@2@@Z": "0x00457bf0",
@@ -3890,6 +3889,7 @@
     "??_GAIPlanner@@QAEPAXI@Z": "0x005714f0",
     "?Advance@PeriodicTimers@@QAE_NABUPeriodicTimer@@@Z": "0x0053a460",
     "?g_kPeriodicTimers@@3VPeriodicTimers@@A": "0x007cfb20",
+    "?SelectNextMusicTrack@WorldController@@QAE_NH@Z": "0x00410ea0",
     "?g_aiCounterEffects@@3PAY04HA": "0x00787950"
   }
 }

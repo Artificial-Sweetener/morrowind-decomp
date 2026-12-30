@@ -14,14 +14,16 @@ enum MusicSituation {
 
 static inline bool IsNearZero(float f) { return f > 0.0f ? f < 0.001f : -f < 0.001f; }
 
-// NOT MATCHING YET (0x0040f7c0): 8 bytes short. The original stores the volume
-// and loads it again before the near-zero test; ours keeps it in the register.
-void WorldController::UpdateEventMusic() {
+void WorldController::UpdateEventMusic() {   // 0x0040f7c0
     char* pcPath = g_kThreadSafeStringBuffer.Get();
     if (!m_pAudioController || !m_pAudioController->IsDirectSoundAvailable()) return;
     m_pAudioController->CommitDeferredSettings();
     m_pAudioController->UpdateMusic();
-    float fVolume = m_pAudioController->GetMusicVolume();
+    // Storing through the alias rounds the volume to single precision before it is
+    // tested; otherwise VC6 tests the value that is still on the FPU stack.
+    float fVolume;
+    volatile float& fStoredVolume = fVolume;
+    fStoredVolume = m_pAudioController->GetMusicVolume();
     bool bPlaying = (m_pAudioController->m_uiMusicFlags >> 1) & 1;
     if (IsNearZero(fVolume)) return;
     if (m_iMusicSituation == MUSIC_SPECIAL && bPlaying) return;
