@@ -7848,6 +7848,16 @@
       ]
     },
     {
+      "source": "src/game/menu_barter_transfer.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a6170",
+          "name": "?UI_TransferBarterItems@@YA_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_barter_update.cpp",
       "module": "game",
       "functions": [
