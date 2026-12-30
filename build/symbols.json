@@ -2345,7 +2345,6 @@
     "?FUN_00491a60@@YAXPAVIteratedList@@PAVTES3File@@@Z": "0x00491a60",
     "?CopyFromBaseActor@Actor@@QAEXPAV1@H@Z": "0x00494c70",
     "?SetCloneID@Actor@@QAEXPAV1@@Z": "0x00494db0",
-    "?ResolveEquipment@LoadedActor@@QAEXPAVNonDynamicData@@@Z": "0x00495110",
     "??_7CreatureInstance@@6B@": "0x00747bf4",
     "??_7Creature@@6B@": "0x00747a74",
     "??_7Birthsign@@6B@": "0x00747644",

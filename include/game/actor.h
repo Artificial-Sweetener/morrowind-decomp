@@ -283,6 +283,9 @@ public:
     int AddToInventory(BaseObject* pObject, int iCount, int iUnknown);   // 0x004957f0: working name
     // While loading, an equipment entry holds its item's position in the
     // inventory; drops that position and shifts the later ones. Working name.
+    // After loading: replaces the positions in the equipment by the items and
+    // their data, and drops what cannot be worn. Working name.
+    void ResolveEquipment(NonDynamicData* pData);                        // 0x00495110
     void RemoveEquipmentIndex(int iIndex);                               // 0x00495630
     void SaveWornList(TES3File* pFile);                                  // 0x00494fa0
     EquipmentStack* UnequipItem(BaseObject* pObject, bool bDeleteStack, MobileActor* pMobile,
