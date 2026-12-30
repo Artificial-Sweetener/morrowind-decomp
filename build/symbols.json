@@ -3864,7 +3864,7 @@
     "?TransformPoints@@YAXABVNiMatrix3@@ABVNiPoint3@@IPBV2@PAV2@@Z": "0x006e8760",
     "?FromEulerAnglesXYZ@NiMatrix3@@QAEXMMM@Z": "0x006e8d60",
     "?g_fPlayerEyeHeight@@3MA": "0x007d1558",
-    "?UI_MagicMenuSpellClick@@YA_NPAVElement@@HHH0@Z": "0x005e1910",
+    "?UI_DeleteSpellClick@@YA_NPAVElement@@HHH0@Z": "0x005e6020",
     "?g_akPlayerPositions@@3PAVNiPoint3@@A": "0x007cf3f0",
     "?g_uiPlayerPositionCount@@3IA": "0x007cf638",
     "?g_usPlayerStepBackCount@@3GA": "0x007cf63c",

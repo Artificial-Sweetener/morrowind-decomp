@@ -129645,6 +129645,16 @@
       ]
     },
     {
+      "source": "src/game/menu_magic_spell_click.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e1910",
+          "name": "?UI_MagicMenuSpellClick@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_enchantment_fill.cpp",
       "module": "game",
       "functions": [
