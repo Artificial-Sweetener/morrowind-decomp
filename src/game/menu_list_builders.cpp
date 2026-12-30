@@ -3,6 +3,7 @@
 #include <game/game.h>
 #include <game/input_controller.h>
 #include <game/ui.h>
+#include <game/ui_parts.h>
 #include <game/world_controller.h>
 
 extern UI_ID g_idMenuSkillsList;                    // 0x007d6688
@@ -16,7 +17,6 @@ extern UI_ID g_idMenuCtrls_key;                     // 0x007d3378
 
 Element* __cdecl CreateSkillsMenu(UI_ID id);        // 0x00595400
 void UI_BuildSkillServiceList(Element* pMenu);      // 0x0061e890
-extern "C" void UI_CreatePartTextSelect();                     // 0x0064c180
 bool UI_SpellmakingPickSkill(Element*);         // 0x0061eb20
 bool UI_BeginRebind(Element*, int, int, int, Element*);// 0x005bc800
 
@@ -41,7 +41,7 @@ void UI_ShowSkillServiceList(Element* pActorElement) {   // 0x0061e9c0
         Element* pRow = pContent->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
         pRow->SetAutoWidth(true);
         pRow->SetAutoHeight(true);
-        pRow = pRow->CreateWidget((UI_ID)UI_PROPERTY_NULL, (int)UI_CreatePartTextSelect, 0);
+        pRow = pRow->CreateWidget((UI_ID)UI_PROPERTY_NULL, UI_CreatePartTextSelect, false);
         pRow->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sSkillBlock + i));
         pRow->SetProperty((Property)(unsigned short)g_idMenuSkillsList_ListNumber, i, 1);
         pRow->SetProperty(UI_PROPERTY_CLICK, (int)UI_SpellmakingPickSkill, 0x20);

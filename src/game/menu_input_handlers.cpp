@@ -3,20 +3,12 @@
 #include <stdio.h>
 #include <game/audio_controller.h>
 #include <game/debug.h>
+#include <game/menu_frame_calls.h>
 #include <game/string_buffer.h>
 #include <game/ui.h>
 #include <game/weather_controller.h>
 #include <game/world_controller.h>
 
-struct DeferredCall {
-    Element* m_pElement;
-    void (*m_pfnHandler)();
-    int m_iUnused;                                  // left unset
-};
-struct CallSink {
-    void Push(DeferredCall kCall);                  // 0x0058e560
-    void Remove(DeferredCall kCall);                // 0x0058e7d0
-};
 // The one virtual of a weather this file calls.
 struct WeatherSound {
     virtual void Slot00();
@@ -48,11 +40,9 @@ struct SceneNodeHover {
 void __cdecl UI_MapHoverWorld(Element* pElement, int iProperty, int iData0, int iData1, Element* pSource);   // 0x005ed310: working name
 void __cdecl UI_MapHoverLocal(Element* pElement, int iProperty, int iData0, int iData1, Element* pSource);   // 0x005ed850: working name
 void TES3_AdjustLoopingSoundsVolume();              // 0x005a1e10
-void UI_MapDragStep();                              // 0x005eefe0: working name
-void UI_MapDestroyed();                             // 0x005eb760: working name
 
-inline CallSink* GetCallSink() {
-    return (CallSink*)g_pWorldController->m_pMenuController->m_pMenuInputController;
+static inline MenuInputController* GetMenuInput() {
+    return g_pWorldController->m_pMenuController->m_pMenuInputController;
 }
 
 static inline float GetSliderFraction(Element* pScrollBar) {
@@ -84,12 +74,12 @@ bool UI_AudioEffectsSlider() {   // 0x005a1d40
 }
 
 bool __cdecl UI_MapStartDrag(int iA, int iB, int iC, int iD, Element* pSource) {   // 0x005eef60
-    DeferredCall kCall;
+    FrameCall kCall;
     kCall.m_pElement = pSource;
     kCall.m_pfnHandler = UI_MapDragStep;
-    GetCallSink()->Remove(kCall);
-    GetCallSink()->Remove(kCall);
-    GetCallSink()->Push(kCall);
+    GetMenuInput()->RemoveFrameCall(kCall);
+    GetMenuInput()->RemoveFrameCall(kCall);
+    GetMenuInput()->AddFrameCall(kCall);
     return true;
 }
 
@@ -97,10 +87,10 @@ void UI_DestroyMapMenu() {   // 0x005e97a0
     Element* pMenu = UI_FindMenu(g_idMenuMap);
     if (pMenu) {
         DebugTrace(pMenu, UI_GetIDName(g_idMenuMap));
-        DeferredCall kCall;
+        FrameCall kCall;
         kCall.m_pElement = pMenu;
-        kCall.m_pfnHandler = UI_MapDestroyed;
-        GetCallSink()->Remove(kCall);
+        kCall.m_pfnHandler = UI_MapFrameUpdate;
+        GetMenuInput()->RemoveFrameCall(kCall);
         PropertyValue kNone;
         kNone.m_iInteger = UI_PROPERTY_NULL;
         pMenu->SetProperty(UI_PROPERTY_DESTROY, kNone, 0x10);
@@ -110,10 +100,10 @@ void UI_DestroyMapMenu() {   // 0x005e97a0
 
 void __cdecl UI_OnMapDestroy(Element* pMenu) {   // 0x005e9830
     DebugTrace(pMenu, UI_GetIDName(g_idMenuMap));
-    DeferredCall kCall;
+    FrameCall kCall;
     kCall.m_pElement = pMenu;
-    kCall.m_pfnHandler = UI_MapDestroyed;
-    GetCallSink()->Remove(kCall);
+    kCall.m_pfnHandler = UI_MapFrameUpdate;
+    GetMenuInput()->RemoveFrameCall(kCall);
     PropertyValue kNone;
     kNone.m_iInteger = UI_PROPERTY_NULL;
     pMenu->SetProperty(UI_PROPERTY_DESTROY, kNone, 0x10);

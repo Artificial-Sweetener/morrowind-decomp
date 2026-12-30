@@ -10,6 +10,7 @@
 #include <game/mobile.h>
 #include <game/string_buffer.h>
 #include <game/ui.h>
+#include <game/ui_parts.h>
 #include <game/world_controller.h>
 #include <ni/NiColor.h>
 
@@ -56,7 +57,6 @@ extern bool g_bBookBoldEnds;                        // 0x007d2b37
 void ReportWarning(const char* pcFormat, ...);      // 0x00477400
 void UI_ClearMagicLists();                          // 0x005ad630
 int ResolveAssetPath(const char* pcName, char* pcPath);   // 0x0047a960
-void UI_HypertextFactory(Element* pElement);        // 0x00640970: MWSE factoryHypertext
 
 static inline bool IsSameColour(const NiColor& kFirst, const NiColor& kSecond) {
     return kFirst.r == kSecond.r && kFirst.g == kSecond.g && kFirst.b == kSecond.b;
@@ -406,7 +406,7 @@ void ShowBookPage(Element* pMenu, int iPage, bool bHypertext) {   // 0x005ad6f0
                         }
                         if (g_pcSubstitutedText && g_pcSubstitutedText[pItem->m_iOffset]) {
                             if (bHypertext) {
-                                pText = pPage->CreateWidget(g_idMenuBook_hypertext, (int)UI_HypertextFactory, 0);
+                                pText = pPage->CreateWidget(g_idMenuBook_hypertext, UI_HypertextFactory, false);
                                 pText->SetText(g_pcSubstitutedText + pItem->m_iOffset);
                                 pText->SetPaletteColour(UI_PROPERTY_BLACK_COLOR);
                                 pText->SetProperty(UI_PROPERTY_USE_PARAGRAPH_HEIGHT, ValueOf(UI_PROPERTY_MIN), 0x10);

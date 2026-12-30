@@ -18,6 +18,7 @@
 #include <game/item_data.h>
 #include <game/magic.h>
 #include <game/magic_instance.h>
+#include <game/menu_frame_calls.h>
 #include <game/mobile.h>
 #include <game/npc.h>
 #include <game/object_type.h>
@@ -65,25 +66,10 @@ bool UI_OpenRepairOrEnchant();                  // 0x005d07d0
 // ItemData::m_iSoul when it is not a soul but an unset charge (-1.0f).
 const int CHARGE_UNSET = 0xBF800000;
 
-// A handler the menu input controller calls for a menu. The third member is
-// never set here, as in the original.
-struct DeferredCall {
-    Element* m_pElement;
-    void (*m_pfnHandler)();
-    int m_iUnused;
-};
-struct CallSink {
-    void Remove(DeferredCall kCall);            // 0x0058e7d0
-};
-void DeferredHandler();                         // 0x005d2400
-
-struct ElementStringSink {
-    void SetTextValue(std::string strText);     // 0x00580d20
-};
 
 // Element::SetText (0x0058ad30), which VC6 inlines here.
 static inline void SetElementText(Element* pElement, const char* pcText) {
-    ((ElementStringSink*)pElement)->SetTextValue(pcText);
+    pElement->SetTextString(pcText);
 }
 
 #define GetMessageText(iGameSetting) ((const char*)g_pWorldController->GetGameSettingValue(iGameSetting))
@@ -124,11 +110,11 @@ static inline void RefreshInventoryMenu() {
     }
 }
 
-static inline void RemoveDeferredCall() {
-    DeferredCall kCall;
-    kCall.m_pfnHandler = DeferredHandler;
+static inline void RemoveWorldTooltipCall() {
+    FrameCall kCall;
+    kCall.m_pfnHandler = UI_UpdateWorldTooltip;
     kCall.m_pElement = UI_FindMenu(g_idMenuInventory);
-    ((CallSink*)g_pWorldController->m_pMenuController->m_pMenuInputController)->Remove(kCall);
+    g_pWorldController->m_pMenuController->m_pMenuInputController->RemoveFrameCall(kCall);
 }
 
 static inline void DeleteHelpMenu() {
@@ -452,7 +438,7 @@ bool UI_EquipInventoryTileToPlayer(InventoryTile* pTile, int iUnknown) {   // 0x
                         pStack->m_pVariables->AddFirstEmpty(pTile->GetItemData());
                     }
                 }
-                RemoveDeferredCall();
+                RemoveWorldTooltipCall();
                 UI_ShowRepairMenu(pTile);
                 g_bUpdateInventoryImage = true;
                 return true;
@@ -466,7 +452,7 @@ bool UI_EquipInventoryTileToPlayer(InventoryTile* pTile, int iUnknown) {   // 0x
                 }
                 UI_InventoryAddTile(1, pTile);
                 UI_FindHelpLayerMenu(UI_ID_CURSOR_ICON);
-                RemoveDeferredCall();
+                RemoveWorldTooltipCall();
                 UI_ShowAlchemyMenu();
                 g_bUpdateInventoryImage = true;
                 return false;
@@ -492,7 +478,7 @@ bool UI_EquipInventoryTileToPlayer(InventoryTile* pTile, int iUnknown) {   // 0x
                 AudioController* pAudio = g_pWorldController->m_pAudioController;
                 g_pDataHandler->AddSoundById("Swallow", 0, 0, pAudio->m_ucVolumeEffects * pAudio->m_ucVolumeMaster / 250, 1.0f, 0);
                 UI_UpdateEncumbrance();
-                RemoveDeferredCall();
+                RemoveWorldTooltipCall();
                 DeleteHelpMenu();
                 delete pCombo;
                 g_bUpdateInventoryImage = true;
@@ -509,7 +495,7 @@ bool UI_EquipInventoryTileToPlayer(InventoryTile* pTile, int iUnknown) {   // 0x
                 DeleteHelpMenu();
                 g_pWorldController->m_pInventoryData->AddTile(pTile);
                 UI_UpdateInventoryTiles();
-                RemoveDeferredCall();
+                RemoveWorldTooltipCall();
                 g_bUpdateInventoryImage = true;
                 return false;
             case 'RGNI': {   // INGR

@@ -7,6 +7,7 @@
 #include <game/mobile.h>
 #include <game/string_buffer.h>
 #include <game/ui.h>
+#include <game/ui_element_dimensions.h>
 #include <game/world_controller.h>
 
 extern "C" __declspec(dllimport) int sprintf(char* pcBuffer, const char* pcFormat, ...);
@@ -23,14 +24,6 @@ const int TILE_HEIGHT = 44;
 const int MIN_WEIGHTBAR_WIDTH = 60;
 const int MIN_WIDTH_FOR_RATING_LABEL = 72;
 
-static inline int GetWidthOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iWidth == (int)UI_PROPERTY_INHERIT) return pElement->m_pParent->GetResolvedWidth();
-    return abs(pElement->m_iWidth);
-}
-static inline int GetHeightOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iHeight == (int)UI_PROPERTY_INHERIT) return pElement->m_pParent->GetResolvedHeight();
-    return abs(pElement->m_iHeight);
-}
 static inline int GetPaddingTop(Element* pElement) {
     if (pElement->m_iPaddingTop <= 0) return pElement->m_iPaddingAllSides;
     return pElement->m_iPaddingTop;
@@ -80,7 +73,7 @@ bool MenuInventory_OnUpdate(Element* pElement, int iEvent, int iData0, int iData
             iLongest = iLongest > iInColumn ? iLongest : iInColumn;
         }
         for (Element** ppTile = pBucket->m_vChildren.begin(); ppTile != pBucket->m_vChildren.end(); ppTile++) iCount++;
-        int iRows = (int)floor((double)(GetHeightOf(pFrame) / TILE_HEIGHT)) < 1 ? 1 : (int)floor((double)(GetHeightOf(pFrame) / TILE_HEIGHT));
+        int iRows = (int)floor((double)(UI_GetHeight(pFrame) / TILE_HEIGHT)) < 1 ? 1 : (int)floor((double)(UI_GetHeight(pFrame) / TILE_HEIGHT));
         int iColumns = (int)ceil((float)iCount / iRows);
         if (iRows != iLongest || g_bMenuInventoryUpdateRequested) {
             for (std::vector<Element*>::reverse_iterator itColumn = pContent->m_vChildren.rbegin(); itColumn != pContent->m_vChildren.rend(); ++itColumn) {
@@ -132,17 +125,17 @@ bool MenuInventory_OnUpdate(Element* pElement, int iEvent, int iData0, int iData
         Element* pBox = pElement->FindChild(g_idMenuInventory_character_box);
         Element* pImage = pElement->FindChild(g_idMenuInventory_CharacterImage);
         Element* pRating = pElement->FindChild(g_idMenuInventory_ArmorRating);
-        int iBox = GetHeightOf(pBox);
+        int iBox = UI_GetHeight(pBox);
         int iBottom = GetPaddingBottom(pBox);
         int iTop = GetPaddingTop(pBox);
-        int iRating = GetHeightOf(pRating);
+        int iRating = UI_GetHeight(pRating);
         int iRatingBottom = GetBorderBottom(pRating);
         int iRatingTop = GetBorderTop(pRating);
         int iHeight = iBox - iBottom - iTop - iRating - iRatingBottom - iRatingTop;
-        int iWidth = GetWidthOf(pImage);   // the original computes this width and never uses it
+        int iWidth = UI_GetWidth(pImage);   // the original computes this width and never uses it
         float fWidth = iHeight * 0.5f;
         iWidth = (int)floor(fWidth + 0.5f);
-        if (iWidth != GetWidthOf(pImage) || iHeight != GetHeightOf(pImage)) g_bMenuInventoryUpdateRequested = true;
+        if (iWidth != UI_GetWidth(pImage) || iHeight != UI_GetHeight(pImage)) g_bMenuInventoryUpdateRequested = true;
         pImage->SetProperty(UI_PROPERTY_WIDTH, iWidth, 1);
         pImage->SetProperty(UI_PROPERTY_HEIGHT, iHeight, 1);
         Element* pWeightbar = pElement->FindChild(g_idMenuInventory_Weightbar);

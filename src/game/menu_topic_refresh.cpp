@@ -6,6 +6,8 @@
 #include <game/iterated_list.h>
 #include <game/menu_dialog.h>
 #include <game/ui.h>
+#include <game/ui_element_dimensions.h>
+#include <game/ui_parts.h>
 
 extern UI_ID g_idMenuJournal;                       // 0x007d3dc0
 extern UI_ID g_idMenuMulti;                         // 0x007d4ab0
@@ -17,21 +19,6 @@ extern UI_ID g_idPartTextSelect_idle_color;         // 0x007d8384
 
 bool UI_HyperTextActorEvent(Element*, int, int, int, Element*);   // 0x006361b0
 void TES3_ui_updateTextSelectColorForState(Element* pElement, int iProperty, int iA, int iB, Element* pSource);   // 0x0064cb60
-
-class ElementStringSink {
-public:
-    void SetTextValue(std::string strText);         // 0x00580d20
-};
-
-static inline int GetWidthOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iWidth == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetResolvedWidth();
-    return abs(pElement->m_iWidth);
-}
-
-static inline int GetHeightOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iHeight == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetResolvedHeight();
-    return abs(pElement->m_iHeight);
-}
 
 static inline int GetMaxWidthOf(Element* pElement) {
     return (pElement->m_pParent && pElement->m_iMaxWidth == UI_PROPERTY_INHERIT) ? pElement->m_pParent->GetMaxWidth()
@@ -91,7 +78,7 @@ static inline void SetInteger(Element* pElement, UI_ID idProperty, int iValue) {
 
 // Element::SetText (0x0058ad30), which VC6 inlines here.
 static inline void SetElementText(Element* pElement, const char* pcText) {
-    ((ElementStringSink*)pElement)->SetTextValue(pcText);
+    pElement->SetTextString(pcText);
 }
 
 // Whether the menu may lose the focus to pSource: not to a menu other than the
@@ -123,7 +110,7 @@ void UI_RefreshTopicMenu() {
         for (IteratedList::Node* pNode = pTopics->GetFirst(); pNode; pNode = pTopics->GetNext()) {
             Dialogue* pTopic = (Dialogue*)pNode->m_pData;
             if (it == pList->m_vChildren.end() || strcmp((*it)->GetText(), pTopic->GetTopicName())) {
-                Element* pEntry = pBucket->CreateWidget(UI_PROPERTY_NULL, (int)UI_CreatePartTextSelect, 0);
+                Element* pEntry = pBucket->CreateWidget(UI_PROPERTY_NULL, UI_CreatePartTextSelect, false);
                 SetElementText(pEntry, pTopic->GetTopicName());
                 SetPointer(pEntry, g_idPartHyperText_dialog, pTopic);
                 SetHandler(pEntry, UI_PROPERTY_CLICK, (void*)UI_HyperTextActorEvent);
@@ -154,8 +141,8 @@ bool UI_PlaceTopicMenu(Element* pElement) {
     if (pMulti) {
         Element* pMain = pMulti->Get58(g_idMenuMulti_main);
         pMenu->TimingUpdate();
-        int iWidth = (int)floor(GetWidthOf(pMain) * 0.3333f) < GetMaxWidthOf(pMenu) ? (int)floor(GetWidthOf(pMain) * 0.3333f) : GetMaxWidthOf(pMenu);
-        int iHeight = GetHeightOf(pMain) < GetMaxHeightOf(pMenu) ? GetHeightOf(pMain) : GetMaxHeightOf(pMenu);
+        int iWidth = (int)floor(UI_GetWidth(pMain) * 0.3333f) < GetMaxWidthOf(pMenu) ? (int)floor(UI_GetWidth(pMain) * 0.3333f) : GetMaxWidthOf(pMenu);
+        int iHeight = UI_GetHeight(pMain) < GetMaxHeightOf(pMenu) ? UI_GetHeight(pMain) : GetMaxHeightOf(pMenu);
         int iX = pMain->m_iAbsoluteX;
         int iY = pMain->m_iAbsoluteY;
         pMenu->SetWidth(iWidth);

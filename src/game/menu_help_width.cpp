@@ -2,15 +2,12 @@
 // menu mode. Function names are working names.
 #include <stdlib.h>
 #include <game/ui.h>
+#include <game/ui_element_dimensions.h>
 #include <game/world_controller.h>
 
 extern UI_ID g_idMenuMulti_help_box;                // 0x007d4a60
 extern UI_ID g_idPartHelpMenu_main;                 // 0x007d7b60
 
-static inline int UI_WidthOf(Element* p) {
-    if (p->m_pParent && p->m_iWidth == UI_PROPERTY_INHERIT) return p->m_pParent->GetResolvedWidth();
-    return abs(p->m_iWidth);
-}
 static inline int UI_InnerWidth(Element* p, int iWidth) {
     int iLeft = p->m_iPaddingLeft;
     if (iLeft <= 0) iLeft = p->m_iPaddingAllSides;
@@ -47,11 +44,11 @@ void __cdecl UI_SizeHelpMenu(int iWidth) {   // 0x0063fcb0
             Element* pFrame = pHud->FindChild(g_idMenuMulti_help_box);
             if (pFrame) {
                 UI_SetPropertyOf(pHelp, UI_PROPERTY_XBOX_BUTTON_Y, UI_PROPERTY_TRUE);
-                UI_SetMaximumWidth(pHelp, UI_WidthOf(pFrame));
-                pHelp->SetWidth(UI_WidthOf(pFrame));
+                UI_SetMaximumWidth(pHelp, UI_GetWidth(pFrame));
+                pHelp->SetWidth(UI_GetWidth(pFrame));
                 pHelp->SetAutoWidth(false);
-                UI_SetMaximumWidth(pMain, UI_InnerWidth(pHelp, UI_WidthOf(pFrame)));
-                pMain->SetWidth(UI_InnerWidth(pHelp, UI_WidthOf(pFrame)));
+                UI_SetMaximumWidth(pMain, UI_InnerWidth(pHelp, UI_GetWidth(pFrame)));
+                pMain->SetWidth(UI_InnerWidth(pHelp, UI_GetWidth(pFrame)));
                 pMain->SetAutoWidth(false);
                 UI_SetPropertyOf(pMain, UI_PROPERTY_WRAP_TEXT, UI_PROPERTY_TRUE);
             }

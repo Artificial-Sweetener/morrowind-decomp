@@ -24,11 +24,6 @@ bool TES3_FilterInventoryTile(InventoryTile* pTile, BaseObject* pItem, ItemData*
 bool UI_InventoryOnUpdateDrag(Element* pElement, int iA, int iB, int iC, Element* pSource);
 bool UI_InventoryItemHover(int iA, int iB, int iC, int iD, Element* pSource);
 
-struct ElementStringSink {
-    void SetTextValue(std::string strText);
-    void SetIconValue(std::string strPath);
-};
-
 static inline EquipmentStack* GetWeapon(MobilePlayer* pPlayer) {
     EquipmentStack* pWeapon = pPlayer->m_pReadiedWeapon;
     return pWeapon;
@@ -47,7 +42,7 @@ static inline void SetInt(Element* p, Property id, int i) {
 
 // The nested setters affect how far VC6 inlines std::string construction.
 static inline void SetMenuText(Element* p, const char* pc) {
-    ((ElementStringSink*)p)->SetTextValue(pc);
+    p->SetTextString(pc);
 }
 
 static inline void SetWeaponTitle(Element* pMenu, BaseObject* pItem) {
@@ -55,7 +50,7 @@ static inline void SetWeaponTitle(Element* pMenu, BaseObject* pItem) {
 }
 
 static inline void SetTileIcon(Element* pElement, const char* pcPath) {
-    ((ElementStringSink*)pElement)->SetIconValue(pcPath);
+    pElement->SetFilename(pcPath);
 }
 
 static inline void SetFrameTexture(Element* p, const char* pc) {
@@ -155,7 +150,7 @@ static inline int GetStyle(InventoryTile* pTile) {
 }
 
 static inline void SetCount(Element* pCount, const char* pcBuffer) {
-    ((ElementStringSink*)pCount)->SetTextValue(pcBuffer);
+    pCount->SetTextString(pcBuffer);
     pCount->m_fAbsolutePositionAlignX = 1.0f;
     pCount->m_fAbsolutePositionAlignY = 1.0f;
     SetInherited(pCount, UI_PROPERTY_CLICK);

@@ -7,9 +7,11 @@
 #include <game/iterated_list.h>
 #include <game/magic_effect.h>
 #include <game/magic_instance.h>
+#include <game/menu_frame_calls.h>
 #include <game/mobile.h>
 #include <game/string_buffer.h>
 #include <game/ui.h>
+#include <game/ui_element_dimensions.h>
 #include <game/world_controller.h>
 
 extern UI_ID g_idMagicMenu_icons_list;
@@ -25,16 +27,7 @@ extern UI_ID g_idMenuMulti_magic_icons_3;
 extern UI_ID g_idMenuMulti_magic_icons_box;
 
 bool UI_ShowMagicEffectHelp(Element*, int, int, int, Element*);   // 0x005e4fc0
-bool UI_MagicMenuLimitSize();
 
-struct DeferredCall {
-    Element* m_pElement;
-    bool (*m_pfnHandler)();
-    int m_iUnused;
-};
-struct CallSink {
-    void Push(DeferredCall kCall);
-};
 
 struct IconSource {
     MagicSourceInstance* m_pSource;    // +0x00
@@ -58,12 +51,6 @@ MW_ASSERT_OFFSET(EffectIcon, m_pFadeSource, 0x18);
 MW_ASSERT_OFFSET(EffectIcon, m_bAbility, 0x28);
 
 extern IteratedList g_kBirthSignList;    // 0x007d4398: the magic menu's effect groups
-
-static inline int GetWidthOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iWidth == UI_PROPERTY_INHERIT)
-        return pElement->m_pParent->GetResolvedWidth();
-    return abs(pElement->m_iWidth);
-}
 
 static inline int GetLeftPadding(Element* pElement) {
     return pElement->m_iPaddingLeft > 0 ? pElement->m_iPaddingLeft : pElement->m_iPaddingAllSides;
@@ -205,7 +192,7 @@ void UpdateActiveMagicEffectIcons() {   // 0x005e2480
     if (pHud) {
         iCount = 0;
         Element* pLayout = pHud->Get58(g_idMenuMulti_magic_icons_layout);
-        int iWidth = GetWidthOf(pLayout);
+        int iWidth = UI_GetWidth(pLayout);
         int iLeft = GetLeftPadding(pLayout);
         int iRight = GetRightPadding(pLayout);
         int iColumns = (iWidth - iRight - iLeft) / 16;
@@ -261,8 +248,8 @@ void UpdateActiveMagicEffectIcons() {   // 0x005e2480
         pBox->SetVisible(true);
     else pBox->SetVisible(false);
 
-    DeferredCall kCall;
+    FrameCall kCall;
     kCall.m_pElement = pMenu;
     kCall.m_pfnHandler = UI_MagicMenuLimitSize;
-    ((CallSink*)g_pWorldController->m_pMenuController->m_pMenuInputController)->Push(kCall);
+    g_pWorldController->m_pMenuController->m_pMenuInputController->AddFrameCall(kCall);
 }

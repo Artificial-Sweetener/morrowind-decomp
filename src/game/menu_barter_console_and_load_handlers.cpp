@@ -7,6 +7,7 @@
 #include <game/audio_controller.h>
 #include <game/data_handler.h>
 #include <game/inventory_data.h>
+#include <game/menu_frame_calls.h>
 #include <game/mobile.h>
 #include <game/sound.h>
 #include <game/ui.h>
@@ -16,13 +17,12 @@ extern UI_ID g_idMenuBook;                      // 0x007d2a18
 extern Reference* g_pBookReference;             // 0x007d2b24
 extern bool g_bBookKeepMenuMode;                // 0x007d2b28
 void __cdecl UI_ClearMagicLists();              // 0x005ad630
-bool CancelDeferredCall(int iA, int iB, int iC, int iD, int iE);   // 0x005d25b0
 
 bool UI_CloseBook() {                           // 0x005ac7f0
     Element* pMenu = UI_FindMenu(g_idMenuBook);
     if (pMenu) delete pMenu;
     UI_ClearMagicLists();
-    CancelDeferredCall(0, 0, 0, 0, 0);
+    UI_StopWorldTooltip(0, 0, 0, 0, 0);
     AudioController* pAudio = g_pWorldController->m_pAudioController;
     g_pDataHandler->AddSoundById("Book close", 0, 0,
         pAudio->m_ucVolumeEffects * pAudio->m_ucVolumeMaster / 250, 1.0f, 0);

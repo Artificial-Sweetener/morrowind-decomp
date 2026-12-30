@@ -1,5 +1,8 @@
-// A constructor and update helpers for a few small classes. Class and
+// A window's constructor, and the inventory's help for objects in the world. Class and
 // member names are working names unless a header already has the class.
+#include <game/menu_frame_calls.h>
+#include <game/world_controller.h>
+
 class BaseWindow {
 public:
     BaseWindow(int iHandle);                    // 0x006b33a0
@@ -23,41 +26,20 @@ OwnedWindow::OwnedWindow(int iHandle, void* pOwner) : BaseWindow(iHandle) {
     m_iCopy = m_iField2C04;
 }
 
-struct DeferredCall {
-    int m_iElement;
-    void (*m_pfnHandler)();
-    int m_iUnused;                              // left unset by the callers below
-};
-int __cdecl FindMenuElement(unsigned short usID);   // 0x00595370
-void DeferredHandler();                         // 0x005d2400
-extern unsigned short g_usDeferredMenuID;       // 0x007d3988
 
-struct CallSink {
-    void Push(DeferredCall kCall);              // 0x0058e560
-    void Remove(DeferredCall kCall);            // 0x0058e7d0
-};
-struct CallOwner {
-    char m_pad00[0x10];
-    CallSink* m_pSink;                          // +0x10
-};
-struct CallGame {
-    char m_pad00[0x2E4];
-    CallOwner* m_pCalls;                        // +0x2E4
-};
-extern CallGame* g_pCallGame;                   // 0x007c67dc
 
-bool QueueDeferredCall() {                      // 0x005d2560
-    DeferredCall kCall;
-    kCall.m_pfnHandler = DeferredHandler;
-    kCall.m_iElement = FindMenuElement(g_usDeferredMenuID);
-    g_pCallGame->m_pCalls->m_pSink->Push(kCall);
+bool UI_StartWorldTooltip(Element* pElement, int iEvent, int iData0, int iData1, Element* pSource) {   // 0x005d2560
+    FrameCall kCall;
+    kCall.m_pfnHandler = UI_UpdateWorldTooltip;
+    kCall.m_pElement = UI_FindMenu(g_idMenuInventory);
+    g_pWorldController->m_pMenuController->m_pMenuInputController->AddFrameCall(kCall);
     return true;
 }
 
-bool CancelDeferredCall(int iA, int iB, int iC, int iD, int iE) {   // 0x005d25b0
-    DeferredCall kCall;
-    kCall.m_pfnHandler = DeferredHandler;
-    kCall.m_iElement = FindMenuElement(g_usDeferredMenuID);
-    g_pCallGame->m_pCalls->m_pSink->Remove(kCall);
+bool UI_StopWorldTooltip(Element* pElement, int iEvent, int iData0, int iData1, Element* pSource) {   // 0x005d25b0
+    FrameCall kCall;
+    kCall.m_pfnHandler = UI_UpdateWorldTooltip;
+    kCall.m_pElement = UI_FindMenu(g_idMenuInventory);
+    g_pWorldController->m_pMenuController->m_pMenuInputController->RemoveFrameCall(kCall);
     return true;
 }

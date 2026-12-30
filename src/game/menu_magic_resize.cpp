@@ -1,51 +1,37 @@
 // Keeping the magic menu at its width and height limits. Function names are
 // working names.
 #include <stdlib.h>
+#include <game/menu_frame_calls.h>
 #include <game/ui.h>
+#include <game/ui_element_dimensions.h>
 #include <game/world_controller.h>
 
-struct DeferredCall {
-    Element* m_pElement;
-    bool (*m_pfnHandler)();
-    int m_iUnused;                                  // left unset
-};
-struct CallSink {
-    void Remove(DeferredCall kCall);                // 0x0058e7d0
-};
 
-static inline int GetWidthOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iWidth == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetResolvedWidth();
-    return abs(pElement->m_iWidth);
-}
 static inline int GetMinWidthOf(Element* pElement) {
     if (pElement->m_pParent && pElement->m_iMinWidth == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetMinWidth();
     return pElement->m_iMinWidth;
-}
-static inline int GetHeightOf(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iHeight == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetResolvedHeight();
-    return abs(pElement->m_iHeight);
 }
 static inline int GetMinHeightOf(Element* pElement) {
     if (pElement->m_pParent && pElement->m_iMinHeight == UI_PROPERTY_INHERIT) return pElement->m_pParent->GetMinHeight();
     return pElement->m_iMinHeight;
 }
 
-bool UI_MagicMenuLimitSize() {   // 0x005e2ca0
+bool UI_MagicMenuLimitSize(Element* pElement, int iEvent, int iData0, int iData1, Element* pSource) {   // 0x005e2ca0
     Element* pMenu = UI_FindMenu(g_idMenuMagic);
     pMenu->TimingUpdate();
     pMenu->PerformLayout(1);
     pMenu->TimingUpdate();
-    bool bNarrow = GetWidthOf(pMenu) == GetMinWidthOf(pMenu);
-    bool bShort = GetHeightOf(pMenu) == GetMinHeightOf(pMenu);
+    bool bNarrow = UI_GetWidth(pMenu) == GetMinWidthOf(pMenu);
+    bool bShort = UI_GetHeight(pMenu) == GetMinHeightOf(pMenu);
     if (bNarrow) pMenu->SetWidth(GetMinWidthOf(pMenu));
     if (bShort) {
         pMenu->SetHeight(GetMinHeightOf(pMenu));
         pMenu->RequestRelayout();
     }
     pMenu->PerformLayout(1);
-    DeferredCall kCall;
+    FrameCall kCall;
     kCall.m_pElement = pMenu;
     kCall.m_pfnHandler = UI_MagicMenuLimitSize;
-    ((CallSink*)g_pWorldController->m_pMenuController->m_pMenuInputController)->Remove(kCall);
+    g_pWorldController->m_pMenuController->m_pMenuInputController->RemoveFrameCall(kCall);
     return true;
 }

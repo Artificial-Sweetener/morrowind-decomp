@@ -2,6 +2,7 @@
 // Function names are working names.
 #include <stdlib.h>
 #include <game/ui.h>
+#include <game/ui_element_dimensions.h>
 #include <game/world_controller.h>
 
 extern UI_ID g_idMenuDialog_topics_pane;            // 0x007d3450
@@ -22,15 +23,6 @@ public:
 
 bool __cdecl UI_ScrollStepForward(Element* pElement, int iEvent, int iA, int iB, Element* pSource);   // 0x00649bb0: working name
 
-static inline int UI_Width(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iWidth == (int)UI_PROPERTY_INHERIT) return pElement->m_pParent->GetResolvedWidth();
-    return abs(pElement->m_iWidth);
-}
-static inline int UI_Height(Element* pElement) {
-    if (pElement->m_pParent && pElement->m_iHeight == (int)UI_PROPERTY_INHERIT) return pElement->m_pParent->GetResolvedHeight();
-    return abs(pElement->m_iHeight);
-}
-
 static inline bool UI_Hit(Element* pPane, int* piX, int* piY, int iLeft, int iRight, int iBottom, int iTop) {
     return ((UI_HitTest*)pPane)->IsPointInside(piX, piY, iLeft, iRight, iBottom, iTop, 0);
 }
@@ -42,17 +34,17 @@ bool __cdecl UI_DialogScroll(Element* pElement, int iEvent, int iData0, int iDat
     int iMouseX = (int)((UI_MouseState*)g_pWorldController->m_pMouseController)->m_fX;
     int iMouseY = (int)((UI_MouseState*)g_pWorldController->m_pMouseController)->m_fY;
     int iY = pTopics->m_iAbsoluteY;
-    int iHeight = UI_Height(pTopics);
+    int iHeight = UI_GetHeight(pTopics);
     int iX = pTopics->m_iAbsoluteX;
-    int iWidth = UI_Width(pTopics);
+    int iWidth = UI_GetWidth(pTopics);
     if (UI_Hit(pTopics, &iMouseX, &iMouseY, pTopics->m_iAbsoluteX, iX + iWidth, iY - iHeight, iY)) {
         UI_ScrollStepForward(pTopics, iEvent, iData0, iData1, pTopics);
         return true;
     }
     iY = pScroll->m_iAbsoluteY;
-    iHeight = UI_Height(pScroll);
+    iHeight = UI_GetHeight(pScroll);
     iX = pScroll->m_iAbsoluteX;
-    iWidth = UI_Width(pScroll);
+    iWidth = UI_GetWidth(pScroll);
     if (UI_Hit(pScroll, &iMouseX, &iMouseY, pScroll->m_iAbsoluteX, iX + iWidth, iY - iHeight, iY)) {
         UI_ScrollStepForward(pScroll, iEvent, iData0, iData1, pScroll);
         return true;

@@ -11,6 +11,7 @@
 #include <game/quest.h>
 #include <game/string_buffer.h>
 #include <game/ui.h>
+#include <game/ui_parts.h>
 #include <game/world_controller.h>
 
 extern UI_ID g_idMenuJournal;                       // 0x007d3dc0
@@ -27,7 +28,6 @@ extern UI_ID g_idPartTextSelect_over_color;         // 0x007d834c
 extern UI_ID g_idPartTextSelect_pressed_color;      // 0x007d8476
 extern int g_iUnknown7D3E18;                        // 0x007d3e18
 
-extern "C" void UI_CreatePartHorizontalScrollPane();   // 0x00648fd0
 bool UI_JournalLinkClick(Element*, int, int, int, Element*);   // 0x005d70c0
 bool UI_JournalTopicClick(int, int, int, int, Element*);       // 0x005d7fd0
 void UI_JournalShowBookmarkButtons();               // 0x005d8130
@@ -55,7 +55,7 @@ static inline void CreateJournalList() {
     pBlock->m_fWidthProportional = 1.0f;
     pBlock->m_fHeightProportional = 1.0f;
     pBlock->SetVisible(false);
-    Element* pScroll = pBlock->CreateWidget(g_idMenuJournal_topicscroll, (int)UI_CreatePartHorizontalScrollPane, 0);
+    Element* pScroll = pBlock->CreateWidget(g_idMenuJournal_topicscroll, UI_CreatePartHorizontalScrollPane, false);
     pScroll->SetIcon(g_acEmptyText);
     Element* pContent = WidgetScrollPane_GetContentPane(pScroll);
     pContent->SetWidth(200);
@@ -88,7 +88,7 @@ bool UI_JournalLetterClick(int iA, int iB, int iC, int iD, Element* pSource) {
             aucFirst[1] = 0;
             if (aucFirst[0] >= 0x80) aucFirst[0] = g_aucTopicSortChars[aucFirst[0]];
             if (!_strnicmp(pcLetter, (char*)aucFirst, 1)) {
-                Element* pEntry = pPane->CreateWidget(UI_PROPERTY_NULL, (int)UI_CreatePartTextSelect, 0);
+                Element* pEntry = pPane->CreateWidget(UI_PROPERTY_NULL, UI_CreatePartTextSelect, false);
                 pEntry->SetText(pTopic->GetTopicName());
                 pEntry->SetProperty((Property)(unsigned short)g_idPartHyperText_dialog, (int)pTopic, 8);
                 pEntry->SetProperty(UI_PROPERTY_CLICK, (int)UI_JournalLinkClick, 0x20);
@@ -119,7 +119,7 @@ bool UI_ShowJournalTopicLetters() {
     pColumn->SetProperty(UI_PROPERTY_FLOW, PropertyOf(UI_PROPERTY_TOP_TO_BOTTOM), UI_PROPERTY_TYPE_PROPERTY);
     char* pcBuffer = g_kThreadSafeStringBuffer.Get();
     for (iLetter = 'A'; iLetter < 'N'; iLetter++) {
-        Element* pLetter = pColumn->CreateWidget(g_idMenuJournal_topics_index_1, (int)UI_CreatePartTextSelect, 0);
+        Element* pLetter = pColumn->CreateWidget(g_idMenuJournal_topics_index_1, UI_CreatePartTextSelect, false);
         if (iLetter == 'A') pLetter->SetMenuID(g_idMenuJournal_focus);
         SetColours(pLetter, UI_PROPERTY_JOURNAL_TOPIC_COLOR, UI_PROPERTY_JOURNAL_TOPIC_OVER_COLOR, UI_PROPERTY_JOURNAL_TOPIC_PRESSED_COLOR);
         pLetter->SetProperty(UI_PROPERTY_FOCUSABLE, PropertyOf(UI_PROPERTY_TRUE), UI_PROPERTY_TYPE_PROPERTY);
@@ -138,7 +138,7 @@ bool UI_ShowJournalTopicLetters() {
     kCentre.m_fFloat = 0.5f;
     pColumn->SetProperty(UI_PROPERTY_ALIGN_X, kCentre, 2);
     for (iLetter = 'N'; iLetter < 'Z' + 1; iLetter++) {
-        Element* pLetter = pColumn->CreateWidget(g_idMenuJournal_topics_index_2, (int)UI_CreatePartTextSelect, 0);
+        Element* pLetter = pColumn->CreateWidget(g_idMenuJournal_topics_index_2, UI_CreatePartTextSelect, false);
         SetColours(pLetter, UI_PROPERTY_JOURNAL_TOPIC_COLOR, UI_PROPERTY_JOURNAL_TOPIC_OVER_COLOR, UI_PROPERTY_JOURNAL_TOPIC_PRESSED_COLOR);
         pLetter->SetProperty(UI_PROPERTY_FOCUSABLE, PropertyOf(UI_PROPERTY_TRUE), UI_PROPERTY_TYPE_PROPERTY);
         pLetter->SetProperty(UI_PROPERTY_CLICK, (int)UI_JournalLetterClick, 0x20);
@@ -167,7 +167,7 @@ bool UI_ShowJournalQuests(int iA, int iB, int iC, int iD, int iE) {
         for (IteratedList::Node* pNode = pQuests->m_kQuests.GetFirst(); pNode; pNode = pQuests->m_kQuests.GetNext()) {
             Quest* pQuest = (Quest*)pNode->m_pData;
             if (pQuest->IsStarted() && (!pQuest->IsFinished() || g_bJournalShowsAllQuests)) {
-                Element* pEntry = pPane->CreateWidget(UI_PROPERTY_NULL, (int)UI_CreatePartTextSelect, 0);
+                Element* pEntry = pPane->CreateWidget(UI_PROPERTY_NULL, UI_CreatePartTextSelect, false);
                 pEntry->SetText(pQuest->m_pcName);
                 pEntry->SetProperty((Property)(unsigned short)g_idPartHyperText_dialog, (int)pQuest, 8);
                 pEntry->SetProperty(UI_PROPERTY_CLICK, (int)UI_JournalTopicClick, 0x20);

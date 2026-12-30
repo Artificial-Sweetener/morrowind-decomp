@@ -1,5 +1,6 @@
 // Building the book menu. Function names are working names.
 #include <game/ui.h>
+#include <game/ui_parts.h>
 
 extern UI_ID g_idMenuMulti_uses_small_help;         // 0x007d4ae8
 extern UI_ID g_idPartNonDragMenu_main;              // 0x007d7e50
@@ -27,7 +28,6 @@ extern UI_ID g_idMenuBook_journal_idle;             // 0x007d2aac
 extern UI_ID g_idMenuBook_journal_over;             // 0x007d29d4
 extern UI_ID g_idMenuBook_journal_pressed;          // 0x007d2a84
 
-void __cdecl UI_CreatePartNonDragMenu();            // 0x00642550
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
 bool UI_TakeBook();                                 // 0x005adb30
 bool UI_BookPreviousPage();                         // 0x005ac8c0
@@ -55,7 +55,7 @@ void UI_BuildBookMenu(Element* pMenu) {             // 0x005ab6c0
     pMenu->Reinitialize();
     pMenu->ReattachToParent(pParent);
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuBook, (int)UI_CreatePartNonDragMenu, 1);
+    pMenu->CreateWidget(g_idMenuBook, UI_CreatePartNonDragMenu, true);
     pMenu->SetProperty(UI_PROPERTY_USE_GLOBAL_ALPHA, ValueOf(UI_PROPERTY_FALSE), 0x10);
     pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)UI_IsConsoleEvent, 0x20);
     pMenu->m_fAlpha = 0.0f;

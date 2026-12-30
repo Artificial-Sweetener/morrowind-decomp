@@ -1,6 +1,7 @@
 // The magic menu layout used when there is no saved layout to restore.
 #include <game/menu_dialog.h>
 #include <game/ui.h>
+#include <game/ui_parts.h>
 #include <game/world_controller.h>
 
 extern bool g_bUnknown7B2CB4;
@@ -23,8 +24,6 @@ extern UI_ID g_idMenuMagic_item_names;
 extern UI_ID g_idMenuMagic_item_costs;
 extern UI_ID g_idMenuMagic_item_percents;
 
-extern "C" void UI_CreatePartDragMenu(Element*);
-extern "C" void UI_CreatePartHorizontalScrollPane();
 bool UI_ToggleMenuFromTitleButton(Element* pSource);   // 0x005f62e0
 
 static inline void SetFloatProperty(Element* pElement, Property eProperty, float fValue) {
@@ -67,7 +66,7 @@ void UI_BuildMagicMenuLayout(Element* pMenu) {   // 0x005e0aa0
     pMenu->Reinitialize();
     pMenu->ReattachToParent(pParent);
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuMagic, (int)UI_CreatePartDragMenu, 1);
+    pMenu->CreateWidget(g_idMenuMagic, UI_CreatePartDragMenu, true);
     pMenu->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sNone));
     UI_SetStandardProperty(pMenu, UI_PROPERTY_SAVABLE_MENU, UI_PROPERTY_TRUE, 0x10);
     UI_SetStandardProperty(pMenu, UI_PROPERTY_X_LOC, 240, 1);
@@ -127,7 +126,7 @@ void UI_BuildMagicMenuLayout(Element* pMenu) {   // 0x005e0aa0
     Element* pBody = pMain->CreateBlock(UI_PROPERTY_NULL, false);
     pBody->m_fWidthProportional = 1.0f;
     pBody->m_fHeightProportional = 1.0f;
-    Element* pScroll = pBody->CreateWidget(g_idMagicMenu_spells_list, (int)UI_CreatePartHorizontalScrollPane, 0);
+    Element* pScroll = pBody->CreateWidget(g_idMagicMenu_spells_list, UI_CreatePartHorizontalScrollPane, false);
     pScroll->m_fWidthProportional = 1.0f;
     pScroll->m_fHeightProportional = 1.0f;
     UI_SetStandardProperty(pScroll, UI_PROPERTY_BORDER, 4, 1);

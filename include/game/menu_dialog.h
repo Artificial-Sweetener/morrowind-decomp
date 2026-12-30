@@ -9,6 +9,7 @@
 #include <game/mobile.h>
 #include <game/reference.h>
 #include <game/ui.h>
+#include <game/ui_parts.h>
 #include <game/world_controller.h>
 
 // How UI_CreateResponseText shows a line. Working names.
@@ -62,7 +63,6 @@ extern UI_ID g_idPartScrollPane_pane;               // 0x007d821c
 extern UI_ID g_idPartScrollPane_vert_scrollbar;     // 0x007d81cc
 extern UI_ID g_idPartTextSelect_idle_color;         // 0x007d8384
 
-extern "C" void UI_CreatePartTextSelect();          // 0x0064c180
 void LoadMenuPosition(Element* pMenu, int iArg);    // 0x005972c0
 void UI_ScrollSetCurrent(Element* pScroll, int iCurrent);   // 0x00649da0
 

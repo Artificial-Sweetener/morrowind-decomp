@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <game/game.h>
 #include <game/ui.h>
+#include <game/ui_parts.h>
 #include <game/world_controller.h>
 
 extern UI_ID g_idMenuLoad;                          // 0x007d4080
@@ -15,9 +16,6 @@ extern UI_ID g_idMenuSave_Cancelbutton;             // 0x007d5da8
 extern UI_ID g_idMenuMulti_uses_small_help;         // 0x007d4ae8
 extern char g_acUnknown7D5C44[];                    // 0x007d5c44: the save menu's title text
 
-void __cdecl UI_CreatePartNonDragMenu();                        // 0x00642550
-extern "C" void UI_CreatePartHorizontalScrollPane();                     // 0x00648fd0
-extern "C" void UI_CreatePartButton();                     // 0x00639420
 void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
 void UI_FreeLoadMenuFiles(Element*);            // 0x005dd170
 bool __cdecl UI_CancelLoadMenu();   // 0x005dd6b0
@@ -28,7 +26,7 @@ bool __cdecl UI_CancelSaveMenu();   // 0x00611c70
 
 void UI_BuildLoadMenu(Element* pMenu) {   // 0x005dce20
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuLoad, (int)UI_CreatePartNonDragMenu, 1);
+    pMenu->CreateWidget(g_idMenuLoad, UI_CreatePartNonDragMenu, true);
     pMenu->SetAutoWidth(false);
     pMenu->SetAutoHeight(false);
     PropertyValue kHeight;
@@ -49,7 +47,7 @@ void UI_BuildLoadMenu(Element* pMenu) {   // 0x005dce20
     kFlow.m_iInteger = UI_PROPERTY_TOP_TO_BOTTOM;
     pList->SetProperty(UI_PROPERTY_FLOW, kFlow, 0x10);
     pList->CreateLabel(g_idMenuLoad_savelabel, (const char*)g_pWorldController->GetGameSettingValue(GMST_sLoadGame), 0, 0);
-    pList->CreateWidget(g_idMenuLoad_SaveScroll, (int)UI_CreatePartHorizontalScrollPane, 0);
+    pList->CreateWidget(g_idMenuLoad_SaveScroll, UI_CreatePartHorizontalScrollPane, false);
     Element* pFooter = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
     pFooter->m_fWidthProportional = 1.0f;
     pFooter->SetAutoHeight(true);
@@ -59,7 +57,7 @@ void UI_BuildLoadMenu(Element* pMenu) {   // 0x005dce20
     PropertyValue kAlign;
     kAlign.m_fFloat = 1.0f;
     pFooter->SetProperty(UI_PROPERTY_ALIGN_X, kAlign, 2);
-    Element* pOk = pFooter->CreateWidget(g_idMenuLoad_Okbutton, (int)UI_CreatePartButton, 0);
+    Element* pOk = pFooter->CreateWidget(g_idMenuLoad_Okbutton, UI_CreatePartButton, false);
     pOk->SetProperty(UI_PROPERTY_CLICK, (int)UI_CancelLoadMenu, 0x20);
     PropertyValue kBorder;
     kBorder.m_iInteger = 5;
@@ -70,7 +68,7 @@ void UI_BuildLoadMenu(Element* pMenu) {   // 0x005dce20
 void UI_BuildSaveMenu(Element* pMenu) {   // 0x00611350
     sprintf(g_acUnknown7D5C44, (const char*)g_pWorldController->GetGameSettingValue(GMST_sSaveGameFailed));
     pMenu->TimingUpdate();
-    pMenu->CreateWidget(g_idMenuSave, (int)UI_CreatePartNonDragMenu, 1);
+    pMenu->CreateWidget(g_idMenuSave, UI_CreatePartNonDragMenu, true);
     pMenu->SetAutoWidth(false);
     pMenu->SetAutoHeight(false);
     PropertyValue kHeight;
@@ -92,7 +90,7 @@ void UI_BuildSaveMenu(Element* pMenu) {   // 0x00611350
     kFlow.m_iInteger = UI_PROPERTY_TOP_TO_BOTTOM;
     pList->SetProperty(UI_PROPERTY_FLOW, kFlow, 0x10);
     pList->CreateLabel(g_idMenuSave_savelabel, (const char*)g_pWorldController->GetGameSettingValue(GMST_sSaveGame), 0, 0);
-    pList->CreateWidget(g_idMenuSave_SaveScroll, (int)UI_CreatePartHorizontalScrollPane, 0);
+    pList->CreateWidget(g_idMenuSave_SaveScroll, UI_CreatePartHorizontalScrollPane, false);
     Element* pFooter = pMenu->CreateBlock((UI_ID)UI_PROPERTY_NULL, 0);
     pFooter->m_fWidthProportional = 1.0f;
     pFooter->SetAutoHeight(true);
@@ -102,7 +100,7 @@ void UI_BuildSaveMenu(Element* pMenu) {   // 0x00611350
     PropertyValue kAlign;
     kAlign.m_fFloat = 1.0f;
     pFooter->SetProperty(UI_PROPERTY_ALIGN_X, kAlign, 2);
-    Element* pCancel = pFooter->CreateWidget(g_idMenuSave_Cancelbutton, (int)UI_CreatePartButton, 0);
+    Element* pCancel = pFooter->CreateWidget(g_idMenuSave_Cancelbutton, UI_CreatePartButton, false);
     pCancel->SetProperty(UI_PROPERTY_CLICK, (int)UI_CancelSaveMenu, 0x20);
     PropertyValue kBorder;
     kBorder.m_iInteger = 5;
