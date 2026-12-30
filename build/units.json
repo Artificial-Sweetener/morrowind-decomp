@@ -122435,6 +122435,16 @@
       ]
     },
     {
+      "source": "src/game/menu_inventory_select_fill.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d3e70",
+          "name": "?UI_FillInventorySelectMenu@@YAHXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_inventory_select_open.cpp",
       "module": "game",
       "functions": [
