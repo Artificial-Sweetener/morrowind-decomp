@@ -129263,6 +129263,16 @@
       ]
     },
     {
+      "source": "src/game/menu_magic_effect_help.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e4fc0",
+          "name": "?UI_ShowMagicEffectHelp@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/mobile_actor_simulate.cpp",
       "module": "game",
       "functions": [
