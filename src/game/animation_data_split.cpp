@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <game/animation_data.h>
+#include <game/body_part_manager.h>
 #include <game/keyframe_sequence.h>
 #include <game/node_cast.h>
 #include <game/node_children.h>
@@ -14,7 +15,6 @@ extern const char** g_aapcPartBones[ANIM_PART_COUNT];                      // 0x
 extern const char* g_aapcSequenceNames[ANIM_LAYER_COUNT][ANIM_PART_COUNT]; // 0x007889cc
 // The text keys around each HEAD_MORPH_*: "Talk: Start", "Talk: Stop" and so on.
 extern const char** g_aapcHeadMorphKeys[2];                                // 0x00788b3c
-extern const char* g_pcHeadBoneName;                                       // 0x007894a0: "Head"
 
 static inline NiKeyframeController* FindController(KeyframeSequence* pSequence, const char* pcBone) {
     for (unsigned int i = 0; i < pSequence->m_kBoneNames.m_uiSize; i++) {
@@ -72,27 +72,33 @@ static inline void SetTime(float& fTime, float fValue) {
     fTime = fValue;
 }
 
+static inline const char* GetText(const TextKey& k) { return k.m_pcText; }
+
+static __forceinline bool IsGeometry(NiAVObject* pChild) {
+    for (const NiRTTI* pType = pChild->GetRTTI(); pType; pType = ((const NodeCastRtti*)pType)->m_pBase) {
+        if (pType == &NiGeometry::m_RTTI) return true;
+    }
+    return false;
+}
+
 // The geometry is the first below the head bone of the model; the text keys are
 // on pHead. Without times for both morphs the head does not move.
-//
-// NOT MATCHING YET (0x004704b0): 477 bytes against 489. In the search of the
-// head bone's children the original keeps the address of their count in EBP and
-// the bone on the stack; ours reads both through the bone. Tried: references
-// to the count and to the array, getters and local pointers.
-void AnimationData::SetHeadNode(NiNode* pHead) {
+void AnimationData::SetHeadNode(NiNode* pHead) {   // 0x004704b0
     m_pHeadGeometry = 0;
     if (!pHead || !m_pActorNode) return;
-    NiNode* pHeadBone = (NiNode*)m_pActorNode->GetObjectByName(g_pcHeadBoneName);
-    if (!pHeadBone) return;
+    NiAVObject* pObject = m_pActorNode->GetObjectByName(g_apcAttachNodeNames[BODY_PART_HEAD]);
+    if (!pObject) return;
+    NiNode* pBone = (NiNode*)pObject;
     NiNode* pHeadNode = (NiNode*)(IsNode(pHead) ? pHead : 0);
     if (!pHeadNode) return;
     TextKeyData* pData = ((ExtraDataObject*)pHeadNode)->GetFirstExtraData();
     if (!pData || !IsKindOf(pData, &NiTextKeyExtraData::m_RTTI)) return;
 
-    for (unsigned int i = 0; i < ChildrenOf(pHeadBone)->GetSize(); i++) {
-        NiAVObject* pChild = ChildrenOf(pHeadBone)->GetAt(i);
-        if (pChild && IsKindOf(pChild, &NiGeometry::m_RTTI)) {
-            m_pHeadGeometry = pChild;
+    // Reusing pObject lets VC6 keep the address of the child count in EBP.
+    for (unsigned int i = 0; i < ChildrenOf(pBone)->GetSize(); i++) {
+        pObject = ChildrenOf(pBone)->GetAt(i);
+        if (pObject && IsGeometry(pObject)) {
+            m_pHeadGeometry = pObject;
             break;
         }
     }
@@ -104,7 +110,7 @@ void AnimationData::SetHeadNode(NiNode* pHead) {
     for (int iMorph = 0; iMorph < 2; iMorph++) {
         for (int iEnd = 0; iEnd < 2; iEnd++) {
             for (unsigned int i = 0; i < uiKeyCount; i++) {
-                if (strstr(pKeys[i].m_pcText, g_aapcHeadMorphKeys[iMorph][iEnd])) {
+                if (strstr(GetText(pKeys[i]), g_aapcHeadMorphKeys[iMorph][iEnd])) {
                     SetTime((&m_akHeadMorphs[iMorph].m_fStartTime)[iEnd], pKeys[i].m_fTime);
                 }
             }
