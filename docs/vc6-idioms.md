@@ -3541,3 +3541,18 @@ kept `edx` (`ShareFriends`, 0x005648e0).
 - **Scratch registers that are one step off from an argument on** (`mov ecx,[esi+14h]; push ecx`
   where the original uses eax, and every scratch register after it moved too): read the member
   into a local first and pass the local (`AIPackageWander::WalkToTarget`).
+## Lessons from `VFXManager`'s destructor
+
+- **`clear()` on a member list and the list's own destructor get different budgets.** The original
+  calls the range `erase` in both, but `begin()` only in the destructor. `kList.erase(kList.begin(),
+  kList.end())` inlines the range `erase` in the body; `kList.clear()` puts it one level deeper,
+  where it stays a call.
+- **What comes after an inline call decides whether its own calls are inlined.** The share of a
+  helper's calls gets smaller with each later inline call, so one getter at the end of the
+  function (`GetParent()`) turned `IsKindOf` in the loop back into a call.
+- **`it++` costs more of the budget than `++it`** and compiles to the same code. If only the last
+  small calls of a function are inlined where the original calls them, try that and the null
+  test of the usual node cast (`if (pObject) return ...; return 0;`) before anything bigger.
+- **To find out how much is missing**, add one inline function with a few lines of arithmetic whose
+  result is not used, and vary its length. When some length matches, replace it with real
+  code of that size; it must not stay in the source.
