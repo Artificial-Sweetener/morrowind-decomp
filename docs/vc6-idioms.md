@@ -4021,3 +4021,24 @@ of `NPCInstance` and `CreatureInstance`).
   written out and as a helper, before changing the helper itself.
 - **A getter for a pointer that is read again and again** (`GetParent()`) gives the operators in the same
   expression a smaller share of the budget: they become calls (`MirroredNode::UpdateWorldData`, 0x004762e0).
+
+## Lessons from round 249 (error messages and formulas)
+
+- **The register of each error block shows where its test stands.** VC6 hands `eax`, `ecx` and `edx` out
+  in turn to the blocks `m_iError = n; Trace(text[n])`, in the order it generates them. When that order
+  runs backwards inside one case, the tests are nested, `if (!IsEmpty()) { ... } else { error }`, and not
+  early returns. Blocks with the same number and register are then merged, and the last one stays
+  (`InfixToPostfix::Evaluate`, 0x004790e0).
+- **`if (!n) return 0; if (m_iError) return 0;` and `if (!n || m_iError) return 0;`** give the same code
+  there, but the extra exit changes which merged error block stays, 2,700 bytes further on.
+- **A flag set in every branch** (`kResult.m_bFloat = true` in three of four), not once before them,
+  decides whether VC6 merges the ends of two cases and which registers a value from an inline `Pop()` gets.
+- **`cmp byte ptr [token],0 / je`, then `lea eax,[token] / test eax,eax / je`** at the start of a loop:
+  the pointer is set to 0 when the text ends (`if (!*p) p = 0;`) and the loop tests the pointer.
+- **A value copy of a parameter** (`char* pcTo = pcToken;`) frees the parameter's stack slot, and a local
+  variable moves in (`InfixToPostfix::ReadToken`, 0x00478e90).
+- **Reading a field through a getter of its owner** (`g_pGame->GetLoadScreenManager()->IsSplashShown()`)
+  gives another register than the plain members. A flag getter that shifts an `unsigned int` gives `shr`,
+  one that shifts an `int` gives `sar` (`ReportError`, 0x00476e20).
+- **One smart pointer whose destructor is called and others written out in the same function**: the called
+  one sits in a small helper that returns the plain pointer.

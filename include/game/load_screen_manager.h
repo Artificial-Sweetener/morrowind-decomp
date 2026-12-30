@@ -56,6 +56,8 @@ public:
         return m_pMovie && (m_pMovie->GetState() == MOVIE_PLAYING || m_pMovie->GetState() == MOVIE_PAUSED);
     }
 
+    bool IsSplashShown() { return m_iState == LOAD_SCREEN_SPLASH; }
+
     // Finds the pictures there are.
     void ListSplashScreens();                // 0x00459a10
     // The path of a random picture, not the one shown last. "" if there are not
