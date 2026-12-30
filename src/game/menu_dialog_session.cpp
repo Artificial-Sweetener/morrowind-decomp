@@ -15,11 +15,9 @@ static inline int GetSpare(int iInner, int iLine) {
     return iInner - iInner / iLine * iLine;
 }
 
-// NOT MATCHING YET (0x005be3d0): the size is right, but the actor is in edi and
-// the menu in esi, and the original has them the other way round (38 bytes).
-// With the first TimingUpdate only for a new menu the registers are right, but
-// the original calls it always. Tried: helpers for getting the menu and
-// setting the actor, early return, and other locals.
+// Both branches call TimingUpdate. The compiler merges the two calls into one, but
+// only after it has chosen the registers.
+// 0x005be3d0
 void UI_OpenDialogueMenu(MobileActor* pActor) {
     Element* pOpen = UI_FindMenu(g_idMenuDialog);
     if (pOpen) UI_SetIntegerOf(pOpen, g_idMenuDialog_answer, -1);
@@ -29,8 +27,10 @@ void UI_OpenDialogueMenu(MobileActor* pActor) {
         if (!pMenu) {
             pMenu = UI_CreateMenu(g_idMenuDialog);
             UI_SetupDialogMenu(pMenu);
+            pMenu->TimingUpdate();
+        } else {
+            pMenu->TimingUpdate();
         }
-        pMenu->TimingUpdate();
         UI_RequestMenuModeOn(g_idMenuDialog);
         UI_HideWindows();
         LoadMenuPosition(pMenu, 0);
