@@ -2975,6 +2975,10 @@
           "name": "?GetFatigueTerm@MobileActor@@QAEMXZ"
         },
         {
+          "address": "0x0052afd0",
+          "name": "?Pickpocket@MobileActor@@QAE_NHPAV1@@Z"
+        },
+        {
           "address": "0x00527a60",
           "name": "?ApplyJumpFatigueCost@MobileActor@@QAEXXZ"
         },

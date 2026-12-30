@@ -1989,6 +1989,22 @@ own: `float fDeltaTime = g_pWorldController->m_fDeltaTime; f(-(fDeltaTime * fCos
 `float fHalf = ...; float fLeft = m_fHoldBreathTime; if (fLeft < fHalf)`
 (`SurfaceForAir`).
 
+## One variable used for two actors
+
+In a formula that is worked out for two actors, two terms that share a stack slot
+(the first actor's luck and the second's) are one local that is assigned again, not
+two locals: `float fLuck = pThief->...; ... fLuck = ...;`
+(`MobileActor::Pickpocket`, 0x0052afd0). Two shapes from the same function:
+
+- A clamp that loads the value first and keeps it (`fld [v]; fild; fld st(1);
+  fcompp`) works on a copy: `float fResult = fChance; if (fResult > iMax) fResult =
+  iMax;`. A ternary in the `return` compares with memory instead.
+- `fild [iValue]; fmulp st(1)` is an `int` converted into a `float` local first. A
+  product with the `int`, or with a cast in the expression, is `fimul`.
+
+When only slots may differ, compare the two listings with every `[esp+N]` masked:
+it shows whether the instructions are already right.
+
 ## Starting values and `+=`
 
 A cost built as `f = base; f += factor * x;` keeps `base` in the variable's own
