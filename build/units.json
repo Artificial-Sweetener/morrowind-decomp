@@ -129255,6 +129255,16 @@
       ]
     },
     {
+      "source": "src/game/ai_package_travel.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00534330",
+          "name": "?IsRunning@AIPackageTravel@@UAE_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/path_grid_save.cpp",
       "module": "game",
       "functions": [
