@@ -123493,6 +123493,16 @@
       ]
     },
     {
+      "source": "src/game/inventory_stack_tiles.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00633400",
+          "name": "?AddStackTiles@InventoryData@@QAEHPAUItemStack@@HPAVInventory@@HPAVInventoryTile@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/inventory_tile.cpp",
       "module": "game",
       "functions": [
@@ -123511,6 +123521,10 @@
         {
           "address": "0x00631680",
           "name": "?SetFromReference@InventoryTile@@QAEXPAVReference@@HIH@Z"
+        },
+        {
+          "address": "0x00632830",
+          "name": "?AddTile@InventoryData@@QAEPAVInventoryTile@@PAVBaseObject@@PAVItemData@@HPAVInventory@@HHPAV2@@Z"
         },
         {
           "address": "0x00632fc0",

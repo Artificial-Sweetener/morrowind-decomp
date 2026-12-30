@@ -3673,6 +3673,7 @@
     "?_Ufill@?$vector@PAVInventoryTile@@V?$allocator@PAVInventoryTile@@@std@@@std@@IAEXPAPAVInventoryTile@@IABQAV3@@Z": "0x00661140",
     "?_Ucopy@?$vector@PAVInventoryTile@@V?$allocator@PAVInventoryTile@@@std@@@std@@IAEPAPAVInventoryTile@@PBQAV3@0PAPAV3@@Z": "0x00421ed0",
     "?_Destroy@?$vector@PAVInventoryTile@@V?$allocator@PAVInventoryTile@@@std@@@std@@IAEXPAPAVInventoryTile@@0@Z": "0x0058d230",
+    "?size@?$vector@PAVInventoryTile@@V?$allocator@PAVInventoryTile@@@std@@@std@@QBEIXZ": "0x00661120",
     "?UI_ContentsOnUpdate@@YA_NPAVElement@@HHH0@Z": "0x005b4790",
     "?UI_BuildInventorySelectMenu@@YAXPAVElement@@@Z": "0x005d3390",
     "?UI_FillInventorySelectMenu@@YAHXZ": "0x005d3e70",
