@@ -123751,6 +123751,10 @@
           "name": "?RemoveCurrentPackage@AIPlanner@@QAEXXZ"
         },
         {
+          "address": "0x00564bd0",
+          "name": "?RemovePackage@AIPlanner@@QAEXH@Z"
+        },
+        {
           "address": "0x00564d60",
           "name": "?AddPackage@AIPlanner@@QAEXPAVAIPackage@@@Z"
         },

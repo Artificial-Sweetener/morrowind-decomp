@@ -1846,6 +1846,11 @@ In loops over a record's effects, helpers that take the record itself
 reference to the effect, decided which register the record and the effects got.
 A getter for one argument (`GetActor(this)`) did the rest (`RateAttackSpells`).
 
+`this` and the counter of a later loop, swapped, can also come from an array element
+that is read at the top. Read twice (`if (i != -1 && m_apItems[i]) return m_apItems[i];`),
+it is kept like a variable although the second read leaves no code; read once and tested
+by the caller, it is a temporary (`AIPlanner::RemovePackage`, 0x00564bd0).
+
 ## A value reached through a list node's getter
 
 `mov eax,[eax+8]` followed by `mov ecx,eax` before a member call, where reading
