@@ -84,7 +84,7 @@ public:
     int m_iCost;                                 // +0x1C: m_iSteps + m_iDistance
     int m_iSteps;                                // +0x20: from the start
     int m_iDistance;                             // +0x24: to the goal, along the axes
-    int m_iUnknown28;                            // +0x28
+    bool m_bStart;                               // +0x28
 };
 
 // The way an actor is going: a search over a cell's path grid, and the points it
@@ -102,6 +102,7 @@ public:
     void SetBounds(Cell* pCell);                                             // 0x00544c70
     // Fills m_kPoints; whether there is a way.
     bool FindPath(int iFromX, int iFromY, int iFromZ, int iToX, int iToY, int iToZ);   // 0x00545100
+    bool FindClosestNode(const PathSearchNode* pPoint, PathSearchNode* pNode);   // 0x00545c40: working name
     void ToGridPoint(float fX, float fY, float fZ, PathGridPoint* pPoint);   // 0x00544e80
     void ToGridPoint(WorldPoint kPoint, PathGridPoint* pPoint);              // 0x00544e80 (the same function)
     WorldPoint ToWorld(const PathGridPoint* pPoint);                         // 0x00544eb0
@@ -120,6 +121,8 @@ public:
     void WalkToNextPoint(NiPoint3* pPoint);                                  // 0x005464e0
     void EraseLists();                                                       // 0x00544f10
     void AddNodeIfMissing(const PathSearchNode* pNode);                      // 0x00545080
+    // Same lookup as the grid point list, comparing the point at the start of each node.
+    bool ListContainsPoint(std::list<PathSearchNode>* pList, const PathSearchNode* pNode);   // 0x00544fd0
 
     std::list<WorldPoint> m_kPoints;             // +0x00: still to walk to
     std::list<PathSearchNode> m_kOpenNodes;      // +0x0C: found but not looked at yet, the best first
