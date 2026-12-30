@@ -86,6 +86,7 @@ class JournalHTML {
 public:
     // The text, marking it as shown.
     char* GetText();                   // 0x00415140: working name
+    void DoNothing();                  // 0x006e9a00: folded, empty
     // Write and read the JOUR record. Working names.
     void Save(TES3File* pFile);        // 0x00414fa0
     void Load(TES3File* pFile);        // 0x00415040
