@@ -14,7 +14,7 @@ public:
     bool IsInventoryMenuUsable();                   // 0x00596810
 };
 
-void UI_MoveContentsTile(InventoryTile* pTile, int iCount, Element* pElement, int iUnknown);   // 0x005b4d70
+InventoryTile* UI_MoveContentsTile(InventoryTile* pTile, int iCount, Element* pElement, int iTakeAll);   // 0x005b4d70
 void UI_PutItemInContents(int iA, int iB);                  // 0x005b5d00
 void UI_UpdateContentsEncumbrance();                // 0x005b7830
 
