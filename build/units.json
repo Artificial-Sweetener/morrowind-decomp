@@ -118231,6 +118231,16 @@
       ]
     },
     {
+      "source": "src/game/actor_save_worn_list.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00494fa0",
+          "name": "?SaveWornList@Actor@@QAEXPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/actor_lifecycle.cpp",
       "module": "game",
       "functions": [
