@@ -129075,6 +129075,16 @@
       ]
     },
     {
+      "source": "src/game/menu_magic_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005dfea0",
+          "name": "?UI_BuildMagicMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_magic_delete_spell.cpp",
       "module": "game",
       "functions": [
