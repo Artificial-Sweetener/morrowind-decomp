@@ -7848,6 +7848,16 @@
       ]
     },
     {
+      "source": "src/game/menu_barter_services.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a5f00",
+          "name": "?UI_MerchantTradesIn@@YA_NPAUEquipmentStack@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_barter_filter.cpp",
       "module": "game",
       "functions": [
