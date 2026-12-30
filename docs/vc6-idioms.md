@@ -3684,3 +3684,13 @@ Also there:
   call into an inline helper (`GetBoxTop`). Its slot is then shared with the other vectors.
 - **An inline getter for a matrix column** takes the vector to fill as a parameter here. Returning it
   by value stored y with `fstp` and changed the registers up to the next calls.
+## Lessons from the facing (`ActorAnimationController::GetFacingTo`, 0x0053efa0)
+
+- **`fld [n]; fmul [f]` for one part of a vector and `fld [f]; fmul [m]` for another** when both are
+  scaled by the same float: the vector is a copy of an earlier one, `kZero = ZERO; kAxis = kZero;
+  kAxis.y = 1.0f;`. Copied straight from the constant, every part had the float first.
+- **Two values popped after a dot product is stored, where ours pops one**: one part was a constant.
+  Set it on the copy (`kAxis.y = 1.0f` after `kAxis = kZero`), not on the vector it is copied from.
+- **A normalized vector in another slot than the difference it comes from** is a second variable,
+  filled part by part in both branches. Normalizing the difference in place reuses its slot.
+- **`x * x` before `y * y`, both read from memory**, came from `y * y + x * x + z * z`.
