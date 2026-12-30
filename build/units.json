@@ -128061,6 +128061,16 @@
           "name": "?OnDeath@MobileActor@@UAEXXZ"
         }
       ]
+    },
+    {
+      "source": "src/game/cell_change_with_followers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0045c9b0",
+          "name": "?CellChangeWithFollowers@@YAXUVector3@@0PAVCell@@@Z"
+        }
+      ]
     }
   ]
 }
