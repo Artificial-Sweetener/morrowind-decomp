@@ -2929,6 +2929,8 @@ member again further down (0x004f1670).
 - **Test a named `bool`.** `cmp al, bl` on a call's result instead of `test al, al`,
   in a function that keeps 0 in `ebx`, is `bool bBehind = IsInFrontOfDoor(...); if
   (bBehind)` (`ActorHitObjectGround`).
+  An inline helper that returns the call's `bool` does the same (`CanWalk` in
+  `AIPackageWander::IsRunning`).
 - **An inline setter holds back what comes after it.** When a store of a constant
   byte stays in front of a load or an `or` that VC6 could move above it, it was made
   through a setter (`ActionData::SetAnimStateAttack`), not to the field.
@@ -3741,3 +3743,6 @@ Also there:
 - **A getter for the data manager** can change the argument order of a series of
   calls. Using `GetNonDynamicData()` throughout the creature sound selection shares
   the load of the base object and the call to `GetCreatureSound`.
+- **A member loaded between a null test and its branch** (`cmp esi,ebx; mov ecx,[edi+34h]; je`) is
+  read into a local before the `if`: `MobileActor* pActor = m_pOwningActor; if (pCell &&
+  pActor->GetCell() != pCell)` (`AIPackageWander::IsRunning`).
