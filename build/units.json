@@ -121835,6 +121835,10 @@
         {
           "address": "0x00519900",
           "name": "?OnAbsorbedMagic@MagicSourceInstance@@QAEXPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x00518380",
+          "name": "?GetMagnitudeForIndex@MagicSourceInstance@@QAEHH@Z"
         }
       ]
     },
