@@ -129877,6 +129877,16 @@
           "name": "?UI_MultiMenuLeaveMenuMode@@YA_NPAVElement@@@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_multi_layout.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f43a0",
+          "name": "?UI_LayoutMultiMenu@@YAXH@Z"
+        }
+      ]
     }
   ]
 }
