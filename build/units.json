@@ -101,6 +101,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004958b0",
+          "name": "?EquipItem@Actor@@QAEPAVBaseObject@@PAV2@PAVItemData@@PAPAUEquipmentStack@@PAVMobileActor@@@Z"
+        },
+        {
           "address": "0x00496680",
           "name": "?UnequipAllItems@Actor@@QAEXPAVMobileActor@@@Z"
         },
