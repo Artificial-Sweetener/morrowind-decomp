@@ -120353,6 +120353,10 @@
         {
           "address": "0x0049eed0",
           "name": "?DetachLight@CreatureInstance@@QAEXPAVReference@@@Z"
+        },
+        {
+          "address": "0x0049ef60",
+          "name": "?ReevaluateEquipment@CreatureInstance@@UAEXXZ"
         }
       ]
     },

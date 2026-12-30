@@ -2335,7 +2335,6 @@
     "?CopyFromBaseActor@Actor@@QAEXPAV1@H@Z": "0x00494c70",
     "?ResolveEquipment@LoadedActor@@QAEXPAVNonDynamicData@@@Z": "0x00495110",
     "??_7CreatureInstance@@6B@": "0x00747bf4",
-    "?ReevaluateEquipment@CreatureInstance@@UAEXXZ": "0x0049ef60",
     "??_7Creature@@6B@": "0x00747a74",
     "??_7Birthsign@@6B@": "0x00747644",
     "??_7Skill@@6B@": "0x007493c0",
