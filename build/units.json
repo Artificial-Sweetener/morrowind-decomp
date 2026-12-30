@@ -121491,6 +121491,16 @@
       ]
     },
     {
+      "source": "src/game/magic_instance_cast.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00454930",
+          "name": "?CastSpellByID@MagicInstanceController@@QAEIPAVReference@@PBDM0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/magic_instance_process.cpp",
       "module": "game",
       "functions": [

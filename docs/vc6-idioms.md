@@ -1250,6 +1250,14 @@ called as `Same(GetMobilePlayer(), pRef->GetAttachedMobileObject())`: the
 arguments are evaluated right to left, and the body fixes the compare order
 (`TriggerSpellBoundArmorEvent`, 0x00466270).
 
+## Pass the object to a helper, not its field
+
+When all instructions agree but the wrong one of two parameters gets the
+register, look at what an inline helper takes. `GetDistance(pCaster, pPlayer)`, which
+reads both positions inside, puts `pCaster` in `ebx` as the original does;
+`GetDistance(pCaster->m_kPosition, *pPlayer->GetReferencePosition())` gives the
+register to `pTarget` (`CastSpellByID`, 0x00454930).
+
 ## Small signature facts
 
 - A member function that never reads `ecx` is `static`; otherwise callers set

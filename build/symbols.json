@@ -3812,7 +3812,6 @@
     "?ClampAllActors@MobManager@@QAEXXZ": "0x00563cf0",
     "?g_pScrollReference@@3PAVReference@@A": "0x007d5ef4",
     "?UI_ShowContentsMenu@@YAXPAVPhysicalObject@@PAVReference@@PAVMobileActor@@H@Z": "0x005b4220",
-    "?CastSpellByID@MagicInstanceController@@QAEIPAVReference@@PBDM0@Z": "0x00454930",
     "?g_kLastTravelMarkerPosition@@3VNiPoint3@@A": "0x007d1580",
     "?GetPlacement@PlacementSource@@QAEPAUReferencePlacement@@XZ": "0x0045e5c0",
     "?CellChangeWithFollowers@@YAXUVector3@@0PAVCell@@@Z": "0x0045c9b0",
