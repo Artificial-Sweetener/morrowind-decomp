@@ -7,6 +7,7 @@
 
 class NiLight : public NiDynamicEffect {
 public:
+    NiLight();                     // 0x006f9940: white, dimmer 1
     static NiObject* CreateObject();
     static const NiRTTI m_RTTI;
 

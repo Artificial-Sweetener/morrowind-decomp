@@ -1201,6 +1201,7 @@ struct MarkLocation {
 
 class MobilePlayer : public MobileNPC {
 public:
+    virtual void CreateSceneLight();                           // 0x94 (override): 0x0056b920
     void LoadPlayerData(TES3File* pFile);                      // 0x00567040: the PCDT record; working name
     void SavePlayerData(TES3File* pFile);                      // 0x00566770: the PCDT record; working name
     float GetHoldBreathTime() const { return m_fHoldBreathTime; }   // inline
