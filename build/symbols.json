@@ -3870,7 +3870,6 @@
     "?TransformPoints@@YAXABVNiMatrix3@@ABVNiPoint3@@IPBV2@PAV2@@Z": "0x006e8760",
     "?FromEulerAnglesXYZ@NiMatrix3@@QAEXMMM@Z": "0x006e8d60",
     "?g_fPlayerEyeHeight@@3MA": "0x007d1558",
-    "?UI_FindReadiedMagicEntry@@YAPAVElement@@_N@Z": "0x005e16a0",
     "?UI_MagicMenuItemClick@@YA_NPAVElement@@HHH0@Z": "0x005e2060",
     "?UI_MagicMenuSpellClick@@YA_NPAVElement@@HHH0@Z": "0x005e1910",
     "?UI_UpdateItemCharge@@YAXPAVItemData@@_N@Z": "0x005e1db0",

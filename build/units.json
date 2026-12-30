@@ -129027,6 +129027,16 @@
       ]
     },
     {
+      "source": "src/game/menu_magic_readied.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e16a0",
+          "name": "?UI_FindReadiedMagicEntry@@YAPAVElement@@_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_magic_spells.cpp",
       "module": "game",
       "functions": [
