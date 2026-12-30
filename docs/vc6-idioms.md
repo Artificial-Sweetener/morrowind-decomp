@@ -4062,6 +4062,30 @@ of `NPCInstance` and `CreatureInstance`).
 - **The same pointer field loaded once per component** (`GetReference()->m_kPosition.x`, then `.y`) is a
   getter used for each component; the plain member is loaded once (`MobileActor::PhysicsC`, 0x00523da0).
 
+## Lessons from the parked Landscape functions
+
+- **Outer loop counters in the wrong stack slot**: write a product of the outer counter inside the inner loop
+  (`pPoint->m_fV = iRow * TEXTURE_PER_FIELD;`), not in a local before it. VC6 moves it out of the loop by
+  itself, but its own temporary is numbered after the counters (`CreateLandGeometry`, 0x004ca3c0).
+- **The first `fmul` of a converted vector one instruction early**: convert the three components into `float`
+  locals first and multiply them after (`Landscape::SaveRecordSpecific`, 0x004cb5e0).
+- **`esi` and `edi` swapped in a nested loop with a moving output pointer**: the original keeps a row pointer
+  that is copied from the inner one after each row. The copy leaves no instruction, but it counts as a use in
+  the outer loop and changes which pointer gets `esi` (same function).
+- **A cast whose null test uses `test reg,reg` although a zero register is there**: write it as nested `?:`
+  (`p ? (p->IsKindOf(...) ? p : 0) : 0`). VC6 then knows that the pointer is set and drops the test after a
+  test of the same pointer (`Landscape::ShowBorders`, 0x004ce0e0).
+- **Two points that share a stack slot** are declared in different scopes. Order of declaration in one scope
+  does not matter. The second side of the triangle in `Landscape::GetNormalAtPosition` (0x004ccc30) and
+  everything that uses it needed a block of their own.
+- **Which operand of an `fadd` or an `fmul` is loaded first, when both are locals in memory**, does not follow
+  the order in the source. It follows how VC6 numbers the variables, so change the route to them: a sum in a
+  `float` local of its own (`float fX = kPosition.x + kCorner.x; kPosition.x = fX;`) against `+=`, or a
+  reference to the point passed to the same inline helper. It can be chosen for each component
+  (`Landscape::SetNeighbours`, 0x004cbf10, and `GetNormalAtPosition`).
+- **Read the `literal-bad` lines first.** A wrong constant leaves every instruction the same, so it is easy to
+  miss among differing registers. In `SetNeighbours` the distance to the neighbouring cell is 2.0, not 256.0.
+
 ## Lessons from round 251 (maintenance)
 
 - **`return false` as `mov al,bl`, with `xor ebx,ebx` before the first call, while every success exit is
