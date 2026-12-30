@@ -128887,6 +128887,16 @@
       ]
     },
     {
+      "source": "src/game/menu_magic_effect_icons.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e2480",
+          "name": "?UpdateActiveMagicEffectIcons@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/path_search_trace.cpp",
       "module": "game",
       "functions": [
