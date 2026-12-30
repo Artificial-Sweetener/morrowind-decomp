@@ -8,8 +8,6 @@
 #include <game/reference.h>
 #include <game/world_controller.h>
 
-enum { ANIM_ACTION_LOOP_START = 2 };
-
 extern const char* g_aapcSequenceNames[ANIM_LAYER_COUNT][ANIM_PART_COUNT]; // 0x007889cc
 
 // The inline getter lets VC6 load the virtual call's receiver directly into ECX.

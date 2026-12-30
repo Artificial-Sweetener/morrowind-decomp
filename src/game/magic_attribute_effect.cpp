@@ -6,7 +6,7 @@
 #include <game/world_controller.h>
 #include <game/alchemy.h>
 // Declares nothing used below, but the health bar comparisons change without it.
-#include <game/critical_section.h>
+#include <game/npc.h>
 #include <game/magic_effect.h>
 #include <game/mobile.h>
 #include <game/reference.h>

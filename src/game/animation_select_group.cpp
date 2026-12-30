@@ -6,7 +6,6 @@
 
 // Groups that only this file asks for by number.
 enum {
-    ANIM_GROUP_SWIM_WALK_FORWARD = 0x2B,
     ANIM_GROUP_SWIM_WALK_BACK = 0x2C,
     ANIM_GROUP_SWIM_WALK_LEFT = 0x2D,
     ANIM_GROUP_SWIM_WALK_RIGHT = 0x2E,
