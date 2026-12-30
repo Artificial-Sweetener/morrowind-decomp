@@ -2605,7 +2605,6 @@
     "_?s_kDown@?1??HasFloorAt@MobileActor@@QAE_NPBVNiPoint3@@@Z@4UStaticDirection@@A": "0x007cf390",
     "?ClearResults@NiPick@@QAEXXZ": "0x006f2f80",
     "?PickObjects@NiPick@@QAE_NABVNiPoint3@@0_NM@Z": "0x006f3050",
-    "?ChooseRandomTarget@AIPackage@@QAEXXZ": "0x005330a0",
     "??1?$NiPointer@VNiAVObject@@@@QAE@XZ": "0x0040a880",
     "?CloneNode@DataHandler@@QAEPAVNiNode@@PAV2@@Z": "0x0048eb00",
     "?AllowBackgroundThread@DataHandler@@QAEXXZ": "0x0048eb60",

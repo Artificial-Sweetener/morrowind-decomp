@@ -2752,6 +2752,11 @@ member again further down (0x004f1670).
   calls through a vtable: with them the subtraction is finished before the next
   object's vtable is loaded, without them the load comes first. This was all that
   `PickNearbyReferences` needed, after about 600 other variants.
+- **Follow every early jump to its target before trying registers.** In
+  `AIPackage::ChooseRandomTarget` (0x005330a0) the `je` at the top lands in the middle
+  of what looked like one block, right after an `add esp,8`. The condition ended there,
+  and the rest of the "block" ran in both cases. Four saved registers against three was
+  only the result of that.
 - **The order of two independent lines at the top** can decide the stack slots much
   further down. In `CanSee` the second point is copied before the first one is
   raised; the other order moves the outer loop counter by one slot.
