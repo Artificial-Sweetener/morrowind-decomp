@@ -129631,6 +129631,16 @@
       ]
     },
     {
+      "source": "src/game/menu_multi_undock.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f5df0",
+          "name": "?UI_UndockMenu@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_enchant_item_click.cpp",
       "module": "game",
       "functions": [
