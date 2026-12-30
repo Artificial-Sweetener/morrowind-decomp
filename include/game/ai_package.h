@@ -145,6 +145,7 @@ public:
     virtual ~AIPackageEscort();                                 // 0x00534ad0
     virtual void Update();                                      // 0x04: 0x00535330
     virtual bool WalkToTarget();                                // 0x08: 0x00534b40
+    virtual bool IsRunning();                                   // 0x0C: 0x00534da0
     void ChooseDestination();                                   // 0x00535250: working name
     void SetTargetFromObject(PhysicalObject* pObject);         // 0x00534d40: working name
     virtual void Finalize();                                    // 0x10: 0x00535190

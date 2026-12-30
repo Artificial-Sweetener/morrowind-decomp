@@ -128453,6 +128453,16 @@
       ]
     },
     {
+      "source": "src/game/ai_package_start.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00534da0",
+          "name": "?IsRunning@AIPackageEscort@@UAE_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/world_controller_music.cpp",
       "module": "game",
       "functions": [

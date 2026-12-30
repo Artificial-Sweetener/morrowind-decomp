@@ -1775,6 +1775,10 @@ the function, used by every loop and by the code between them
 
 * `fild a; fidiv b` is `(float)a / (float)b`; `fild a; fild b; fdivp` has the
   divisor in a local first: `float fB = b; ... a / fB`.
+* `fld [eax]; fld [eax+4]; fld [eax+8]`, kept on the x87 stack while other arguments are
+  converted, is one float local per coordinate: `float fX = pFrom->x; ...
+  FindPath((int)fX, (int)fY, (int)fZ, ...)`. Reading through the pointer in the call, or
+  copying the point, loads each one just before its conversion (`AIPackageEscort::IsRunning`).
 * The stack cleanup after a call comes *after* the `fstp` of its scaled result
   when the scaling is a second statement: `double f = Rand(0); f /= 32767.0;`.
 
