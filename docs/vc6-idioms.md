@@ -3908,3 +3908,11 @@ Also there:
   first, y was not reloaded from memory as in the original.
 - **An argument that is pushed after a call for another argument**: that call's result was a local.
   VC6 would otherwise push the last argument before the call.
+## A function with a __try block
+
+`mov eax,1; ret` in the middle of a function, followed by `mov esp,[ebp-18h]`, is
+the filter and the handler of a `__try`/`__except`. They belong to the function
+around them. The frame of such a function keeps a slot for every local, used or not,
+and one for what each inlined getter returns, so its size tells how many getters the
+source called: too small, and a field read should go through one (`SaveRecordSpecific`
+of `NPCInstance` and `CreatureInstance`).

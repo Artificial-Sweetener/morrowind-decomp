@@ -660,12 +660,7 @@ class F0047d630 {
 public:
     int Get();
 };
-int F0047d630::Get() { return 8254456; }// 0x0049e83a
-class F0049e83a {
-public:
-    int Get();
-};
-int F0049e83a::Get() { return 1; }// 0x004b8907
+int F0047d630::Get() { return 8254456; }// 0x004b8907
 class F004b8907 {
 public:
     int Get();
@@ -675,12 +670,7 @@ class F004d3b60 {
 public:
     int Get();
 };
-int F004d3b60::Get() { return 2; }// 0x004d97dc
-class F004d97dc {
-public:
-    int Get();
-};
-int F004d97dc::Get() { return 1; }// 0x004dc35a
+int F004d3b60::Get() { return 2; }// 0x004dc35a
 class F004dc35a {
 public:
     int Get();

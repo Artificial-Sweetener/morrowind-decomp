@@ -104186,10 +104186,6 @@
           "name": "?ScalarDelete@F0049d4d0@@QAEPAV1@E@Z"
         },
         {
-          "address": "0x0049e83a",
-          "name": "?Get@F0049e83a@@QAEHXZ"
-        },
-        {
           "address": "0x0049f8c0",
           "name": "?Get@F0049f8c0@@QAEHXZ"
         },
@@ -104524,10 +104520,6 @@
         {
           "address": "0x004d82e0",
           "name": "?ScalarDelete@F004d82e0@@QAEPAV1@E@Z"
-        },
-        {
-          "address": "0x004d97dc",
-          "name": "?Get@F004d97dc@@QAEHXZ"
         },
         {
           "address": "0x004da590",
@@ -118581,6 +118573,20 @@
         {
           "address": "0x0049b870",
           "name": "?DestroyAllItemData@Inventory@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/actor_instance_save.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0049e700",
+          "name": "?SaveRecordSpecific@CreatureInstance@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004d9670",
+          "name": "?SaveRecordSpecific@NPCInstance@@UAE_NPAVTES3File@@@Z"
         }
       ]
     },
