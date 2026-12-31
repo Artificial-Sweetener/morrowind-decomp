@@ -122792,6 +122792,16 @@
       ]
     },
     {
+      "source": "src/game/menu_load_position.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005972c0",
+          "name": "?LoadMenuPosition@@YA_NPAVElement@@F@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_dialog_services.cpp",
       "module": "game",
       "functions": [
@@ -130791,7 +130801,7 @@
       "functions": [
         {
           "address": "0x005f6080",
-          "name": "?UI_DockMenu@@YA_NPAVElement@@@Z"
+          "name": "?UI_DockMenu@@YA_NPAVElement@@HHH0@Z"
         }
       ]
     },

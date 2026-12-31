@@ -3,7 +3,6 @@
 #include <game/world_controller.h>
 
 void UI_BuildSpellmakingMenu(Element* pMenu);      // 0x00620b30
-void LoadMenuPosition(Element* pMenu, int iArg);    // 0x005972c0
 void UI_IsConsoleEvent();                            // 0x0058f790: event handler
 void UI_SpellmakingReflow();                            // 0x00621520: event handler
 bool UI_FocusSpellmakingName();   // 0x00623310

@@ -4,7 +4,6 @@
 
 void UI_BuildMagicMenu(Element* pMenu);              // 0x005dfea0
 void UpdateActiveMagicEffectIcons();                            // 0x005e2480
-void LoadMenuPosition(Element* pMenu, int iArg);    // 0x005972c0
 
 void UI_ToggleMagicMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuMagic);

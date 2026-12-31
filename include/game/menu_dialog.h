@@ -63,7 +63,6 @@ extern UI_ID g_idPartScrollPane_pane;               // 0x007d821c
 extern UI_ID g_idPartScrollPane_vert_scrollbar;     // 0x007d81cc
 extern UI_ID g_idPartTextSelect_idle_color;         // 0x007d8384
 
-void LoadMenuPosition(Element* pMenu, int iArg);    // 0x005972c0
 void UI_ScrollSetCurrent(Element* pScroll, int iCurrent);   // 0x00649da0
 
 void UI_SetupDialogMenu(Element* pMenu);            // 0x005bdc20

@@ -7,7 +7,6 @@ extern UI_ID g_idPartDragMenu_on_end_drag;          // 0x007d7946
 extern UI_ID g_idPartDragMenu_on_end_resize;        // 0x007d7a2c
 
 void __cdecl UI_BuildTopicMenu(Element* pMenu);          // 0x00635d00
-void __cdecl LoadMenuPosition(Element* pMenu, int iArg);   // 0x005972c0
 void __cdecl UI_ScrollSetCurrent(Element* pElement, int iValue);   // 0x00649da0
 bool __cdecl UI_ScrollStepForward(Element* pElement, int iEvent, int iA, int iB, Element* pSource);   // 0x00649bb0
 bool __cdecl UI_SaveMenuGeometry(Element* pElement, int iEvent, int iA, int iB, Element* pSource);   // 0x0063d760

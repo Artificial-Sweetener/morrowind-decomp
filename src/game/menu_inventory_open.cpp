@@ -14,7 +14,6 @@ extern bool g_bUnknown7D3B6C;                       // 0x007d3b6c
 
 Element* __cdecl CreateSkillsMenu(UI_ID id);        // 0x00595400: creates a menu; working name
 void UI_SetUpInventoryMenu(Element* pMenu);         // 0x005c9ca0
-void __cdecl LoadMenuPosition(Element* pMenu, int iArg);   // 0x005972c0
 void UI_UpdateArmorRating();                        // 0x005cdc30
 void UpdateInventoryCharacterImage(int iArg);       // 0x005cd2a0
 void UI_UpdateInventoryPaperDoll();                 // 0x005cab40: working name
