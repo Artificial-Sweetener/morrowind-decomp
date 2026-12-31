@@ -11016,7 +11016,7 @@
       "functions": [
         {
           "address": "0x00440920",
-          "name": "?UpdateMoons@WeatherController@@QAEXH@Z"
+          "name": "?UpdateMoons@WeatherController@@QAEXM@Z"
         },
         {
           "address": "0x004424f0",
@@ -122352,6 +122352,10 @@
         {
           "address": "0x00456d10",
           "name": "?erase@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$multimap@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@QAE?AViterator@12@V312@@Z"
+        },
+        {
+          "address": "0x00457110",
+          "name": "?erase@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$multimap@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@QAE?AViterator@12@V312@0@Z"
         }
       ]
     },
@@ -123685,6 +123689,10 @@
       "source": "src/game/weather_moon.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00444e20",
+          "name": "?Update@Moon@@QAEXM@Z"
+        },
         {
           "address": "0x00446050",
           "name": "?GetPathPosition@Moon@@QAEMIM@Z"
