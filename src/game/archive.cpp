@@ -77,37 +77,41 @@ TES3Archive::~TES3Archive() {   // 0x00493a70
     delete[] m_piNameOffsets;
 }
 
-// NOT MATCHING YET (0x00493b20): the comparison of two hashes gives -1, 0 or 1 in
-// a register in the original, which is tested again after the inlined code; ours
-// jumps straight to the right branch. The rest has the original's structure. A
-// result of type signed char stops that but adds a movsx. Tried: ternaries, early
-// returns, an enum, a result by reference, a two-step helper.
 bool TES3Archive::FindFile(const FileNameHash& rHash, unsigned int* puiIndex, const char* pcName) {   // 0x00493b20
+    struct Probe {
+        unsigned int uiIndex;
+        int iOrder;
+    };
     m_kLock.Enter("TES3Archive::FindFile");
     FileNameHash kUnused;
     unsigned int uiLow = 0;
     unsigned int uiHigh = m_iFileCount;
-    unsigned int uiIndex = m_uiLastFound;
-    int iOrder;
-    if (uiIndex >= uiHigh || (iOrder = rHash.Compare(m_pHashes[uiIndex])) != 0) {
-        unsigned int uiHalf;
-        do {
-            uiHalf = (uiHigh - uiLow) / 2;
-            uiIndex = uiLow + uiHalf;
-            iOrder = rHash.Compare(m_pHashes[uiIndex]);
-            if (iOrder == 0) break;
-            if (iOrder > 0) {
-                uiLow = uiIndex;
-            } else {
-                uiHigh = uiIndex;
-            }
-        } while (uiHalf);
+    unsigned int uiHalf;
+    Probe kProbe;
+    if (m_uiLastFound < uiHigh) {
+        const Probe kLast = {m_uiLastFound, rHash.Compare(m_pHashes[m_uiLastFound])};
+        if (kLast.iOrder == 0) {
+            kProbe = kLast;
+            goto found;
+        }
     }
-    if (iOrder == 0 && m_pEntries[uiIndex].m_uiStart) {
-        *puiIndex = uiIndex;
-        m_uiLastFound = uiIndex;
+    do {
+        uiHalf = (uiHigh - uiLow) / 2;
+        kProbe.uiIndex = uiLow + uiHalf;
+        kProbe.iOrder = rHash.Compare(m_pHashes[kProbe.uiIndex]);
+        if (kProbe.iOrder == 0) break;
+        if (kProbe.iOrder > 0) {
+            uiLow = kProbe.uiIndex;
+        } else {
+            uiHigh = kProbe.uiIndex;
+        }
+    } while (uiHalf);
+found:
+    if (kProbe.iOrder == 0 && m_pEntries[kProbe.uiIndex].m_uiStart) {
+        *puiIndex = kProbe.uiIndex;
+        m_uiLastFound = kProbe.uiIndex;
         if (pcName && g_bCheckArchiveCollisions) {
-            const char* pcFound = GetFileName(uiIndex);
+            const char* pcFound = GetFileName(kProbe.uiIndex);
             if (pcFound && _stricmp(pcFound, pcName)) {
                 char acText[0x400];
                 sprintf(acText, "Collision between %s and %s", pcFound, pcName);

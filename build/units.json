@@ -6074,6 +6074,10 @@
           "name": "??1TES3Archive@@UAE@XZ"
         },
         {
+          "address": "0x00493b20",
+          "name": "?FindFile@TES3Archive@@QAE_NABVFileNameHash@@PAIPBD@Z"
+        },
+        {
           "address": "0x00493cd0",
           "name": "?GetArchiveFile@TES3Archive@@QAEPAVTES3ArchiveFile@@I@Z"
         },
