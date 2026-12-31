@@ -459,7 +459,7 @@ enum EffectAttribute {
 struct QuantizedDirection {
     short x, y, z;
 };
-NiPoint3 UnpackDirection(QuantizedDirection kPacked);   // 0x00532170
+Vector3 UnpackDirection(QuantizedDirection kPacked);    // 0x00532170
 extern short g_asZeroDirection[3];   // 0x007de70c: working name
 
 // What an actor is doing (MWSE ActionData), kept twice: now and before combat.

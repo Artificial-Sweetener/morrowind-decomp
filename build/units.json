@@ -125763,6 +125763,10 @@
         {
           "address": "0x0052e890",
           "name": "?SetHitTarget@ActionData@@QAEXPAVMobileActor@@H@Z"
+        },
+        {
+          "address": "0x00532170",
+          "name": "?UnpackDirection@@YA?AUVector3@@UQuantizedDirection@@@Z"
         }
       ]
     },
