@@ -71,7 +71,7 @@ void UI_UncoverMapDoor(Element* pElement) {     // 0x005eddd0
 
 void __cdecl UI_StartNewGame(int iA, int iB, int iC, int iD, int iE);   // 0x005fe7b0
 void __cdecl UI_StartNewGameRandomCharacter(int iA, int iB, int iC, int iD, int iE);   // 0x005fe0d0
-void __cdecl UI_DetachOptionsBackground(Element* pMenu);      // 0x005fcb30
+bool __cdecl UI_DetachOptionsBackground(Element* pMenu);      // 0x005fcb30
 
 bool UI_DispatchOptionsKey(int iA, int iB, int iC, int iD, int iE) {   // 0x005fe6a0
     Element* pMenu;

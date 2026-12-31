@@ -17,7 +17,7 @@ struct UI_RaceRecord {
 void __cdecl UI_SetPartSelectState1(Element*, bool);   // 0x0064caa0
 void __cdecl UI_SetPartSelectState4(Element*, bool);   // 0x0064cb20
 void __cdecl TES3_ui_updateTextSelectColorForState(Element* pElement, int iProperty, int iA, int iB, Element* pSource);   // 0x0064cb60
-void __cdecl UI_ShowRaceDetails(UI_RaceRecord* pRace);        // 0x0060c510: working name
+char* __cdecl UI_ShowRaceDetails(UI_RaceRecord* pRace);       // 0x0060c510: working name
 void RefreshSwitches();                                       // 0x0060aeb0
 // Event-call signature for UI_RotateRaceSexHead.
 bool __cdecl UI_RotateRaceSexHead(Element* pElement, int iEvent, int iData0, int iData1, Element* pSource);   // 0x0060c900
