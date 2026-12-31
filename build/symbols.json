@@ -2918,6 +2918,8 @@
     "?ReturnTrueHandler@@YA_NPAVElement@@HHH0@Z": "0x00727b50",
     "?UI_MapKey@@YAXXZ": "0x00727b50",
     "?_Nil@?$_Tree@JU?$pair@$$CBJU?$pair@HH@std@@@std@@U_Kfn@?$map@JU?$pair@HH@std@@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@2@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@std@@1PAU_Node@12@A": "0x007d1dd8",
+    "?_Nilrefs@?$_Tree@JU?$pair@$$CBJU?$pair@HH@std@@@std@@U_Kfn@?$map@JU?$pair@HH@std@@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@2@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@std@@1IA": "0x007d1dd4",
+    "?begin@?$_Tree@JU?$pair@$$CBJU?$pair@HH@std@@@std@@U_Kfn@?$map@JU?$pair@HH@std@@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@2@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@std@@QAE?AViterator@12@XZ": "0x0058d240",
     "?g_pMenuTheftOwner@@3PAVBaseObject@@A": "0x007d2054",
     "?g_fMenuTheftValue@@3MA": "0x007d2078",
     "?g_bMenuTheft@@3_NA": "0x007d207c",

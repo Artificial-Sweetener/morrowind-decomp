@@ -127756,6 +127756,10 @@
           "name": "?_Insert@?$_Tree@FU?$pair@$$CBFH@std@@U_Kfn@?$map@FHU?$less@F@std@@V?$allocator@H@2@@2@U?$less@F@2@V?$allocator@H@2@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@$$CBFH@2@@Z"
         },
         {
+          "address": "0x0058cf00",
+          "name": "??1?$_Tree@JU?$pair@$$CBJU?$pair@HH@std@@@std@@U_Kfn@?$map@JU?$pair@HH@std@@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@2@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@std@@QAE@XZ"
+        },
+        {
           "address": "0x0058d3c0",
           "name": "?_Inc@const_iterator@?$_Tree@JU?$pair@$$CBJU?$pair@HH@std@@@std@@U_Kfn@?$map@JU?$pair@HH@std@@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@2@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@std@@QAEXXZ"
         },
