@@ -130969,6 +130969,10 @@
           "name": "?Render@WaterShader@@QAEJHHH@Z"
         },
         {
+          "address": "0x0065f820",
+          "name": "?ReleaseParts@WaterCoupler@@QAEJXZ"
+        },
+        {
           "address": "0x006602c0",
           "name": "?ReleaseTextures@WaterCoupler@@QAEXXZ"
         },
