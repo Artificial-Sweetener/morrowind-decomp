@@ -2488,7 +2488,6 @@
     "?g_akScriptStatements@@3PAUScriptCommandName@@A": "0x007a9228",
     "?g_akScriptFunctions@@3PAUScriptCommandName@@A": "0x007a9540",
     "?g_pcScriptReferenceOperator@@3PBDB": "0x007a92b8",
-    "?ReadLine@ScriptCompiler@@QAE_NXZ": "0x004fce50",
     "?GetCurrentCell@DataHandler@@QAEPAVCell@@XZ": "0x0048e350",
     "?ForgetLandQueryCell@@YAXXZ": "0x0048e400",
     "?IsLineBlockedByLand@DataHandler@@QAE_NPBUVector3@@0PAU2@M@Z": "0x0048e7a0",
