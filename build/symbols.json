@@ -84,7 +84,6 @@
     "?PlaceChildren@Element@@QAEXXZ": "0x00584850",
     "?AlignChildren@Element@@QAEXXZ": "0x00586460",
     "?AlignMenu@Element@@QAEXXZ": "0x00586720",
-    "?UI_SaveMenuPosition@@YAXPAVElement@@H@Z": "0x00596fa0",
     "?UI_UpdateEncumbrance@@YAXXZ": "0x005cd1b0",
     "?UI_ShowMessageBox@@YAPAVElement@@PBD0_N@Z": "0x005f90c0",
     "?UI_UpdateFillBar@@YAXFMM@Z": "0x006262d0",

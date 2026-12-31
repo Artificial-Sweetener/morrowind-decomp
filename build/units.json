@@ -6928,6 +6928,16 @@
       ]
     },
     {
+      "source": "src/game/menu_save_position.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00596fa0",
+          "name": "?UI_SaveMenuPosition@@YAXPAVElement@@H@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_part_select_state.cpp",
       "module": "game",
       "functions": [
