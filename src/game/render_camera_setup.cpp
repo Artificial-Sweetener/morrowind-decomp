@@ -28,11 +28,9 @@ WorldControllerRenderCamera::WorldControllerRenderCamera() {   // 0x00432e60
     m_pRenderer = 0;
 }
 
-// NOT MATCHING YET (0x00432f10): the destructor. All it does is expand Release()
-// in place. That gives 278 of 280 bytes; the original calls the pointer
-// assignment (0x00471b00) for the scene root. One more small inline call after
-// Release() makes it exact, but none that makes sense here was found. An inline
-// CameraData destructor is not it.
+WorldControllerRenderCamera::~WorldControllerRenderCamera() {
+    Release();
+}
 
 void WorldControllerRenderCamera::Initialize(const RenderView* pView) {   // 0x00433030
     m_pRenderer = pView->m_pRenderer;
@@ -50,7 +48,14 @@ void WorldControllerRenderCamera::Initialize(const RenderView* pView) {   // 0x0
     }
 }
 
-void WorldControllerRenderCamera::Release() {   // 0x004331b0
+// Grouping the final clears leaves the scene-root assignment out of line in the destructor.
+static inline void ClearRenderScene(WorldControllerRenderCamera* pCamera) {
+    pCamera->m_spCameraRoot = 0;
+    pCamera->m_spRoot = 0;
+    pCamera->m_pRenderer = 0;
+}
+
+inline void WorldControllerRenderCamera::Release() {   // 0x004331b0
     if (m_spRoot) {
         int iBefore = NODE_CHILDREN(m_spRoot)->GetCount();
         DetachScene(m_spRoot.m_pObject);
@@ -60,9 +65,7 @@ void WorldControllerRenderCamera::Release() {   // 0x004331b0
                     NODE_PROPERTIES(m_spRoot)->GetName(), iBefore, NODE_CHILDREN(m_spRoot)->GetCount());
             OutputDebugStringA(acMessage);
         }
-        m_spCameraRoot = 0;
-        m_spRoot = 0;
-        m_pRenderer = 0;
+        ClearRenderScene(this);
     }
 }
 
