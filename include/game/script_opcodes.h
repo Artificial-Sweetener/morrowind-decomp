@@ -76,7 +76,9 @@ enum {
     // The functions that formulas know the parameters of (InfixToPostfix::Evaluate).
     SCRIPT_OP_GET_DISTANCE = 0x1001,
     SCRIPT_OP_GET_POS = 0x100A,
+    SCRIPT_OP_SET_POS = 0x100B,
     SCRIPT_OP_GET_ANGLE = 0x100C,
+    SCRIPT_OP_SET_ANGLE = 0x100D,
     SCRIPT_OP_GET_STARTING_POS = 0x100E,
     SCRIPT_OP_GET_STARTING_ANGLE = 0x100F,
     SCRIPT_OP_SCRIPT_RUNNING = 0x101D,
