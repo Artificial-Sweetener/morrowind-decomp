@@ -1,5 +1,6 @@
 // ActionData: its start values, target setters and packed directions.
 #include <game/mobile.h>
+#include <game/vector3.h>
 #include <ni/NiPoint3.h>
 #include <float.h>
 
@@ -51,11 +52,8 @@ void ActionData::SetHitTarget(MobileActor* pActor, int iUnused) {
     else m_pHitTarget = 0;
 }
 
-// NOT MATCHING YET (0x00532170): the original keeps x and y on the FPU stack
-// while it stores z (86 bytes, ours 102). Tried: float locals, the NiPoint3
-// constructor, inline helpers, division, a double scale and z first.
-NiPoint3 UnpackDirection(QuantizedDirection kPacked) {
-    NiPoint3 kResult;
+Vector3 UnpackDirection(QuantizedDirection kPacked) {
+    Vector3 kResult;
     kResult.x = kPacked.x * (1.0f / 16384.0f);
     kResult.y = kPacked.y * (1.0f / 16384.0f);
     kResult.z = kPacked.z * (1.0f / 16384.0f);
