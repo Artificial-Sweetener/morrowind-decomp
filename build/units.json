@@ -9646,6 +9646,10 @@
           "name": "?SetBackgroundToFog@WeatherController@@QAEXV?$NiPointer@VNiRenderer@@@@@Z"
         },
         {
+          "address": "0x0043eb80",
+          "name": "?SetFogColour@WeatherController@@QAEXV?$NiPointer@VNiFogProperty@@@@@Z"
+        },
+        {
           "address": "0x00440820",
           "name": "?EnableSky@WeatherController@@QAEXXZ"
         },
