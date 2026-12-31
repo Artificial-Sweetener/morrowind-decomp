@@ -2474,7 +2474,6 @@
     "?UI_CurrentMagicHelpEvent@@YA_NPAVElement@@HHH0@Z": "0x005f6ee0",
     "?UI_BuildStatReviewMenu@@YAXPAVElement@@@Z": "0x0062af20",
     "?g_akQuickKeys@@3PAUQuickKeySlot@@A": "0x007d56a0",
-    "?UI_QuickMenuShowSpell@@YAXPAVElement@@PAX@Z": "0x00607a40",
     "?GetNameOrEmpty@Cell@@QAEPBDXZ": "0x004b3120",
     "?g_acItemTraceIndent@@3PADA": "0x007cb144",
     "?g_cItemTraceDepth@@3CA": "0x007cb158",
