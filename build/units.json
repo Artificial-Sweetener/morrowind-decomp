@@ -127372,6 +127372,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00456540",
+          "name": "?erase@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@QAE?AViterator@12@V312@@Z"
+        },
+        {
           "address": "0x00456a80",
           "name": "?_Inc@const_iterator@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@QAEXXZ"
         },
@@ -130824,6 +130828,16 @@
         {
           "address": "0x005c32f0",
           "name": "?UI_CancelEnchantment@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_part_drag_menu.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0063b5e0",
+          "name": "?UI_CreatePartDragMenu@@YAXPAVElement@@@Z"
         }
       ]
     },
