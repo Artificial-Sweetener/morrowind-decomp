@@ -118293,6 +118293,10 @@
         {
           "address": "0x0067eaef",
           "name": "_self_destruct"
+        },
+        {
+          "address": "0x0067eb1f",
+          "name": "_jinit_memory_mgr"
         }
       ],
       "flags": [
@@ -118304,7 +118308,9 @@
       ],
       "compiler": "vc70",
       "data": {
-        "_free_pool": "0x0067ea0e"
+        "_free_pool": "0x0067ea0e",
+        "_request_virt_sarray": "0x0067e479",
+        "_request_virt_barray": "0x0067e4da"
       }
     },
     {
@@ -118951,6 +118957,10 @@
         {
           "address": "0x0067ac5c",
           "name": "_png_do_dither"
+        },
+        {
+          "address": "0x0067ad6a",
+          "name": "_png_build_gamma_table"
         },
         {
           "address": "0x0067b073",
@@ -127353,6 +127363,10 @@
       "source": "src/game/magic_serial_map.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00455dc0",
+          "name": "?erase@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@QAE?AViterator@12@V312@@Z"
+        },
         {
           "address": "0x00457610",
           "name": "?_Lrotate@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@IAEXPAU_Node@12@@Z"
