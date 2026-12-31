@@ -128800,6 +128800,10 @@
         {
           "address": "0x00577bd0",
           "name": "??1?$_Tree@FU?$pair@$$CBFH@std@@U_Kfn@?$map@FHU?$less@F@std@@V?$allocator@H@2@@2@U?$less@F@2@V?$allocator@H@2@@std@@QAE@XZ"
+        },
+        {
+          "address": "0x0058aae0",
+          "name": "?insert@?$_Tree@FU?$pair@$$CBFH@std@@U_Kfn@?$map@FHU?$less@F@std@@V?$allocator@H@2@@2@U?$less@F@2@V?$allocator@H@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@FU?$pair@$$CBFH@std@@U_Kfn@?$map@FHU?$less@F@std@@V?$allocator@H@2@@2@U?$less@F@2@V?$allocator@H@2@@std@@_N@2@ABU?$pair@$$CBFH@2@@Z"
         }
       ]
     },
