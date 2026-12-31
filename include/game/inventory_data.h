@@ -127,13 +127,16 @@ public:
                            int iFlags, InventoryTile* pTile);   // 0x00632830
     // One tile for each item with data and one for the rest; returns how many.
     int AddStackTiles(ItemStack* pStack, int iTileType, Inventory* pInventory, int iUnused, InventoryTile* pSource);   // 0x00633400
+    // Populates a tile from a stack and returns the resulting tile.
+    InventoryTile* AddStackTile(ItemStack* pStack, int iTileType, Inventory* pInventory, int iCount, int iFlags,
+                                InventoryTile* pTile);   // 0x00632500: working name
     void SortTiles(int iTileType);   // 0x00631ea0: working name
     // Working names. SplitTile takes iCount items off a tile and returns the
     // new tile that holds them. AddTile merges a tile with an equal one that is
     // already listed, and returns the tile that is left.
     InventoryTile* SplitTile(InventoryTile** ppTile, int iCount);   // 0x00632ae0
     InventoryTile* AddTile(InventoryTile* pTile);                   // 0x00632fc0
-    void AddInventoryItems(Inventory* pInventory, int iTileType);   // 0x00633510
+    int AddInventoryItems(Inventory* pInventory, int iTileType);   // 0x00633510
 
     std::vector<InventoryTile*> m_vecTiles;  // +0x00
     bool m_bUnknown10;                       // +0x10
