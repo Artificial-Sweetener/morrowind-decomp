@@ -27,6 +27,10 @@ void WaterSimulation::SetParameter(float fValue) {   // 0x00652180
     Apply();
 }
 
+void WaterSimulation::QueueRipple(float fX, float fY, float fSize) {   // 0x006523a0
+    m_kQueuedRipples.push_back(WaterRippleSample(fX, fY, fSize));
+}
+
 void WaterSimulation::SetSimulationMode(int iMode) {   // 0x00653bd0
     m_iSimulationMode = iMode;
     m_fUnknown14 = 0.9f;

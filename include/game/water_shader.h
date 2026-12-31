@@ -4,6 +4,7 @@
 #define GAME_WATER_SHADER_H
 
 #include <stddef.h>
+#include <vector>
 #include <game/d3d8_view.h>
 #include <game/water_controller.h>
 #include <ni/NiClasses.h>
@@ -21,6 +22,15 @@ public:
     virtual ~WaterResource();
 };
 
+struct WaterRippleSample {
+    WaterRippleSample(float fX, float fY, float fSize) : m_fX(fX), m_fY(fY), m_fSize(fSize) {}
+
+    float m_fX;
+    float m_fY;
+    float m_fSize;
+};
+MW_ASSERT_SIZE(WaterRippleSample, 0xC);
+
 // One field of the wave simulation, drawn into a texture.
 class WaterSimulation {
 public:
@@ -33,6 +43,7 @@ public:
     void operator delete(void* pBlock) { FreeCoupler(pBlock); }
 
     void Apply();                                        // 0x006521d0
+    void QueueRipple(float fX, float fY, float fSize);    // 0x006523a0
     void SetParameter(float fValue);                       // 0x00652180
     void SetSimulationMode(int iMode);                     // 0x00653bd0
     int GetCurrent();                                    // 0x00653490
@@ -56,7 +67,9 @@ public:
     float m_fUnknown258;                                 // +0x258
     float m_fUnknown25C;                                 // +0x25C
     float m_fUnknown260;                                 // +0x260
+    std::vector<WaterRippleSample> m_kQueuedRipples;      // +0x264
 };
+MW_ASSERT_OFFSET(WaterSimulation, m_kQueuedRipples, 0x264);
 
 // The object that runs the simulation on the card. Named by the string its
 // destructor logs.
