@@ -131597,6 +131597,14 @@
     {
       "source": "src/ni/ni_particles_copy.cpp",
       "module": "ni",
+      "compiler": "vc70",
+      "flags": [
+        "/O2",
+        "/Ob2",
+        "/G6",
+        "/GX",
+        "/MD"
+      ],
       "functions": [
         {
           "address": "0x006d2b30",
@@ -131607,6 +131615,14 @@
     {
       "source": "src/ni/ni_tri_based_geom_copy.cpp",
       "module": "ni",
+      "compiler": "vc70",
+      "flags": [
+        "/O2",
+        "/Ob2",
+        "/G6",
+        "/GX",
+        "/MD"
+      ],
       "functions": [
         {
           "address": "0x006f15b0",
