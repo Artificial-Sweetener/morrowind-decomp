@@ -2345,7 +2345,7 @@
     "_png_set_gray_1_2_4_to_8": "0x00679dbd",
     "_png_set_tRNS_to_alpha": "0x00679dbd",
     "?ReadHeader@TES3File@@QAEHXZ": "0x004b4940",
-    "?WriteHeader@ActiveFile@@QAEHXZ": "0x004b54a0",
+    "?CaptureSaveScreenshot@@YAPAVPixelData@@PBD@Z": "0x004b4f80",
     "?g_pcHyperlinkText@@3PADA": "0x007ca5ac",
     "?GetCount@ReferenceList@@QAEHXZ": "0x004ee8b0",
     "?ProcessMovedReference@Cell@@QAEXPAUCellMovedReference@@@Z": "0x004dc260",
