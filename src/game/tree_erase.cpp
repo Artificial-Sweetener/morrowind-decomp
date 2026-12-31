@@ -41,5 +41,50 @@ LongKeyTree::iterator LongKeyTree::erase(LongKeyTree::iterator kPosition) {
 #include <game/locked_tree_erase.inl>
 }
 
+// VC6 keeps the range erase's final begin() call at this inline depth.
+#pragma inline_depth(2)
+static inline LongKeyTree::iterator FirstAfterRangeErase(LongKeyTree& rTree) {
+    return rTree.begin();
+}
+#pragma inline_depth(8)
+
+template<>
+inline LongKeyTree::iterator LongKeyTree::erase(LongKeyTree::iterator kFirst, LongKeyTree::iterator kLast) {
+    if (size() == 0 || kFirst != begin() || kLast != end()) {
+        while (kFirst != kLast) {
+            erase(kFirst++);
+        }
+        return kFirst;
+    }
+
+    _Erase(_Root());
+    _Root() = _Nil;
+    _Size = 0;
+    _Lmost() = _Head;
+    _Rmost() = _Head;
+    return FirstAfterRangeErase(*this);
+}
+
+template<>
+LongKeyTree::~_Tree() {
+    erase(begin(), end());
+    _Freenode(_Head);
+    _Head = 0;
+    _Size = 0;
+
+    _Nodeptr pLastSentinel = 0;
+    {
+        std::_Lockit kLock;
+        if (--_Nilrefs == 0) {
+            pLastSentinel = _Nil;
+            _Nil = 0;
+        }
+    }
+
+    if (pLastSentinel) {
+        _Freenode(pLastSentinel);
+    }
+}
+
 template class std::_Tree<long, std::pair<const long, Map5Value>, Map5::_Kfn,
                           std::less<long>, std::allocator<Map5Value> >;
