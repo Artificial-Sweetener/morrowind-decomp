@@ -8980,8 +8980,15 @@
         {
           "address": "0x00626220",
           "name": "?UI_OpenStatMenu@@YAXXZ"
+        },
+        {
+          "address": "0x005fa950",
+          "name": "_$E28"
         }
-      ]
+      ],
+      "data": {
+        "_g_spOptionsBackground": "0x007d4f48"
+      }
     },
     {
       "source": "src/game/menu_quick_slots_misc.cpp",
