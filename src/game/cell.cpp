@@ -445,24 +445,25 @@ Cell::Cell() : m_kActors(0), m_kPersistentRefs(0), m_kTemporaryRefs(0) {
     m_pMapNotes = 0;
 }
 
-// NOT MATCHING YET (0x004db660): the last NiPointer release must call
-// NiRefObject::DecRefCount (VC6's inline budget runs out there); ours
-// inlines it, 10 bytes longer. Up to three more inline calls at any place in the
-// body, or leaving out the tests before the deletes, got no closer.
+// This inline group leaves the final NiPointer release as a DecRefCount call.
+static inline void ReleaseCellReferencesAndTerrain(Cell* pCell) {
+    if (!pCell->GetInteriorFlag() && pCell->m_pLandscape) delete pCell->m_pLandscape;
+    if (pCell->m_pPathGrid) delete pCell->m_pPathGrid;
+    pCell->m_kPersistentRefs.Clear();
+    pCell->m_kActors.Clear();
+    pCell->DeleteMapImage(0);
+    pCell->m_kTemporaryRefs.Clear();
+    while (pCell->m_kAllSourceMods.m_uiCount) {
+        IteratedList::Node* pNode = pCell->m_kAllSourceMods.GetFirst();
+        delete (CellSourceMod*)pNode->m_pData;
+        pCell->m_kAllSourceMods.RemoveNode(pNode);
+    }
+    if (pCell->m_pMoveRefSourceIDs) delete pCell->m_pMoveRefSourceIDs;
+}
+
 Cell::~Cell() {
     m_pPickObjectsRoot = 0;
-    if (!GetInteriorFlag() && m_pLandscape) delete m_pLandscape;
-    if (m_pPathGrid) delete m_pPathGrid;
-    m_kPersistentRefs.Clear();
-    m_kActors.Clear();
-    DeleteMapImage(0);
-    m_kTemporaryRefs.Clear();
-    while (m_kAllSourceMods.m_uiCount) {
-        IteratedList::Node* pNode = m_kAllSourceMods.GetFirst();
-        delete (CellSourceMod*)pNode->m_pData;
-        m_kAllSourceMods.RemoveNode(pNode);
-    }
-    if (m_pMoveRefSourceIDs) delete m_pMoveRefSourceIDs;
+    ReleaseCellReferencesAndTerrain(this);
     if (GetInteriorFlag()) {
         if (m_pInteriorFogOfWar) delete m_pInteriorFogOfWar;
     } else {
