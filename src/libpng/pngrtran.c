@@ -1,7 +1,6 @@
 /* NOT MATCHING YET:
  *   _png_read_transform_info      (0x00679dc6): transform-info layout differs from stock.
  *   _png_do_unpack                (0x00679eb1): 29 bytes differ; Microsoft unpack path.
- *   _png_build_gamma_table        (0x0067ad6a): gamma-table patch not reconstructed.
  *   _png_do_read_transformations  (0x0067b186): transform dispatch differs from stock.
  */
 
@@ -21,6 +20,11 @@
 
 #define PNG_INTERNAL
 #include "png.h"
+
+/* The D3DX read transforms omit RGB-to-gray conversion. Keep the shared
+ * png_struct layout from png.h while selecting the reduced transform code.
+ */
+#undef PNG_READ_RGB_TO_GRAY_SUPPORTED
 
 /* Set the action on getting a CRC error for an ancillary or critical chunk. */
 void
