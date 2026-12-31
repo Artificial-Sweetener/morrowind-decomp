@@ -131197,6 +131197,16 @@
           "name": "?UI_QuickMenuShowItem@@YAXPAVElement@@PAX1H@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_toggle_menu_mode.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00594c10",
+          "name": "?UI_ToggleMenuMode@@YAX_N@Z"
+        }
+      ]
     }
   ]
 }
