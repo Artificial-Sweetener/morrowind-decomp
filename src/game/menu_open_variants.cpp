@@ -2,6 +2,7 @@
 #include <game/debug.h>
 #include <game/iterated_list.h>
 #include <game/ui.h>
+#include <ni/NiRefObject.h>
 
 extern UI_ID g_idMenuSpecialization;            // 0x007d6878
 extern UI_ID g_idMenuInput;                     // 0x007d37e0
@@ -58,7 +59,11 @@ void UI_TraceInventoryMenu(Element* pMenu) {
     g_kPlayerWeapons.RemoveAll();
 }
 
-// NOT MATCHING YET (0x005fa950, 0x006095f0, 0x00609640, 0x00609690, 0x006096e0,
+// The options background is released at exit by the compiler-generated
+// destructor for this file-local pointer (0x005fa950).
+static NiPointer<NiRefObject> g_spOptionsBackground;    // 0x007d4f48
+
+// NOT MATCHING YET (0x006095f0, 0x00609640, 0x00609690, 0x006096e0,
 // 0x00609730, 0x00609780, 0x006097d0, 0x00609820): each drops a reference on a
 // global NiRefObject, but the original decrements through a separate load and
 // store (`mov edx,[eax+4]; dec edx; mov [eax+4],edx`) and re-tests the pointer
