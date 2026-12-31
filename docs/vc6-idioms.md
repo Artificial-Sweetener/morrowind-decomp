@@ -4257,3 +4257,28 @@ the menu had 135 and the frame 132, and the original has the frame first. What t
   integer into a float local first (`float fDivisor = (float)i;`).
 - An early `return 0` kept as its own block can come from testing the values
   through a small inline bool helper.
+
+## Lessons from the shadow volume's mesh (`ShadowVolume::FillMesh`, 0x00436f80)
+
+- A stack slot that is written once per group and read many times can be a
+  repeated expression rather than a variable. The slot at `[esp+14h]` holds
+  `usFirst + 1`. The source writes that expression at every use:
+
+  ```cpp
+  usFirst = usVertices;
+  pVertices[usVertices++] = kA;
+  pVertices[usVertices++] = kB;
+  pusIndices[usIndices++] = usFirst + 2;
+  pusIndices[usIndices++] = usFirst + 1;
+  ```
+
+  `usFirst` is a copy of `usVertices`, so VC6 sees `usFirst + 1` and the
+  first `usVertices++` as the same value. It keeps one temporary for all of
+  them, in every loop of the function.
+- With a `usSecond` variable the uses are split between the variable and
+  VC6's temporary. The code can then match instruction for instruction and
+  still have its stack slots in the wrong order, because VC6 orders the
+  slots by how often each one is used.
+- The neighbouring offsets give it away: when the function computes
+  `usFirst + 2` and `usFirst + 3` from the same base, try `usFirst + 1`
+  before adding a variable for it.

@@ -95,9 +95,9 @@ ShadowVolume::ShadowVolume(NiNode* pNode, NiAVObject* pSource, NiNode* pParent, 
     m_bOwnsBuffers = false;
     m_pNode = pNode;
     m_pShape = 0;
-    m_pcUnknown40 = 0;
+    m_pusSilhouetteEdges = 0;
     m_pUnknown4C = new IteratedList;
-    m_pUnknown50 = 0;
+    m_pucFacingTriangles = 0;
     SetSource(pSource, pParent, 0, 0);
     m_iUnknown20 = iUnknown;
     m_bMirrored = false;
@@ -108,7 +108,7 @@ ShadowVolume::~ShadowVolume() {   // 0x00436220
         m_pParent->DetachChild(m_pShape);
         m_pShape = 0;
     }
-    if (m_pUnknown50) operator delete(m_pUnknown50);
+    if (m_pucFacingTriangles) operator delete(m_pucFacingTriangles);
     if (m_pUnknown4C) {
         m_pUnknown4C->RemoveAll();
         delete m_pUnknown4C;
@@ -118,19 +118,19 @@ ShadowVolume::~ShadowVolume() {   // 0x00436220
 
 void ShadowVolume::Reset(bool bKeep) {   // 0x00436500
     m_spSource = 0;
-    m_iUnknown3C = 0;
+    m_pusSourceIndices = 0;
     if (m_bOwnsBuffers && !bKeep) {
-        delete m_pcUnknown34;
-        m_pcUnknown34 = 0;
+        delete m_pSourceVertices;
+        m_pSourceVertices = 0;
         delete m_pcUnknown48;
         m_pcUnknown48 = 0;
     } else if (!m_bOwnsBuffers) {
-        m_pcUnknown34 = 0;
+        m_pSourceVertices = 0;
         m_pcUnknown48 = 0;
     }
-    if (m_pcUnknown40 && !bKeep) {
-        delete m_pcUnknown40;
-        m_pcUnknown40 = 0;
+    if (m_pusSilhouetteEdges && !bKeep) {
+        delete m_pusSilhouetteEdges;
+        m_pusSilhouetteEdges = 0;
     }
     m_pShape = 0;
     m_pParent = 0;
