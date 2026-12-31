@@ -8,6 +8,7 @@
 #include <game/magic_instance.h>
 #include <game/mob_manager.h>
 #include <game/mobile.h>
+#include <game/menu_frame_calls.h>
 #include <game/mobile_place.h>
 #include <game/object_type.h>
 #include <game/projectile_manager.h>
@@ -107,4 +108,68 @@ void UI_PassHour(bool bUpdateWeather) {         // 0x006350b0
     } else {
         UI_StopResting();
     }
+}
+
+extern UI_ID g_idMenuTimePass;
+extern UI_ID g_idMenuTimePass_scrollbar;
+extern UI_ID g_idMenuTimePass_typerest;
+extern UI_ID g_idMenuLevelUp;
+extern int g_iUnknown7D7534;
+extern int g_iTimePassAdvanced;
+
+void UI_OpenLevelUpMenu();
+
+static inline PropertyValue TimePassFloatValue(float fValue) {
+    PropertyValue kValue;
+    kValue.m_fFloat = fValue;
+    return kValue;
+}
+
+bool UI_UpdateTimePass(Element*, int, int, int, Element*) {   // 0x00634d40
+    Element* pMenu = UI_FindMenu(g_idMenuTimePass);
+    if (!pMenu) return true;
+    {
+        Element* pBar = pMenu->Get58(g_idMenuTimePass_scrollbar);
+        PropertyKey kCurrent;
+        kCurrent.m_id = g_idPartFillbar_current;
+        float fCurrent = pBar->GetProperty(kCurrent, 2, 0, 0).m_fFloat;
+        PropertyKey kMax;
+        kMax.m_id = g_idPartFillbar_max;
+        float fMax = pBar->GetProperty(kMax, 2, 0, 0).m_fFloat;
+        const MobilePlayer& kPlayer = *g_pWorldController->GetMobilePlayer();
+        if ((kPlayer.m_iRestHoursRemaining <= 0 || fCurrent >= fMax) && g_iTimePassAdvanced) {
+            PropertyKey kType = *(PropertyKey*)&g_idMenuTimePass_typerest;
+            int iRestType = pMenu->GetProperty(kType, 1, 0, 0).m_iInteger;
+            UI_EndTimePass();
+            if (iRestType && !g_pWorldController->GetMobilePlayer()->GetActorBit(MOBILE_BIT_WEREWOLF)
+                && !g_pWorldController->GetMobilePlayer()->m_bInJail && !UI_FindMenu(g_idMenuMessage)) {
+                int iLevelProgress = g_pWorldController->GetMobilePlayer()->m_iLevelUpProgress;
+                if (iLevelProgress >= g_pWorldController->GetGameSettingValue(GMST_iLevelupTotal)) {
+                    g_pWorldController->PlayEventMusic("Data Files/Music/Special/MW_Triumph.MP3", true);
+                    UI_RequestMenuModeOn(g_idMenuLevelUp);
+                    UI_OpenLevelUpMenu();
+                }
+            }
+            g_pWorldController->RemoveExpiredCorpses(false);
+            ((HourPlayer*)g_pWorldController->GetMobilePlayer())->ClearUnknown5BA();
+            g_pWorldController->GetMobilePlayer()->m_iRestHoursRemaining = 0;
+            g_pWorldController->GetMobilePlayer()->WakeUp();
+            return true;
+        }
+
+        pMenu->TimingUpdate();
+        PropertyKey kPrevious;
+        kPrevious.m_id = g_idPartFillbar_current;
+        pBar->SetProperty((Property)(unsigned short)g_idPartFillbar_current,
+                          TimePassFloatValue(pBar->GetProperty(kPrevious, 2, 0, 0).m_fFloat + 0.5f), 2);
+        pMenu->PerformLayout(true);
+        int iPrevious = g_iUnknown7D7534;
+        int iCurrent = (int)fCurrent;
+        g_iUnknown7D7534 = iCurrent;
+        if ((!iPrevious && fCurrent == 0.0f) || iPrevious != iCurrent) {
+            UI_PassHour(true);
+            g_iTimePassAdvanced = 1;
+        }
+    }
+    return true;
 }

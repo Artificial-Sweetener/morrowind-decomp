@@ -128294,6 +128294,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00634d40",
+          "name": "?UI_UpdateTimePass@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
           "address": "0x006350b0",
           "name": "?UI_PassHour@@YAX_N@Z"
         }
