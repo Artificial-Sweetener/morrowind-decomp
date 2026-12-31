@@ -2499,7 +2499,6 @@
     "?ForgetLandQueryCell@@YAXXZ": "0x0048e400",
     "?IsLineBlockedByLand@DataHandler@@QAE_NPBUVector3@@0PAU2@M@Z": "0x0048e7a0",
     "?GetItemStacks@BaseObject@@QAEPAVIteratedList@@XZ": "0x004957e0",
-    "?DetachAffectedNodes@@YAXPAVNiLight@@@Z": "0x004d3360",
     "?SetIcon@BuiltInMisc@@QAEXPBD@Z": "0x004d3660",
     "?g_pTravelMarkerObject@@3PAVPhysicalObject@@A": "0x007ce210",
     "?g_kPlayerWeapons@@3VIteratedList@@A": "0x007d3b30",

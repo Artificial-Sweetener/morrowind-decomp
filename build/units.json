@@ -131125,6 +131125,14 @@
           "name": "?LoadKeyframeFile@Light@@QAE_NXZ"
         },
         {
+          "address": "0x004d2600",
+          "name": "?ReleaseModel@Light@@QAEXPAVReference@@@Z"
+        },
+        {
+          "address": "0x004d3360",
+          "name": "?DetachAffectedNodes@@YAXPAVNiLight@@@Z"
+        },
+        {
           "address": "0x004d33a0",
           "name": "?UpdateFlickerPulse@Light@@QAE_NPAULightAttachmentData@@H@Z"
         }
@@ -131167,6 +131175,16 @@
         {
           "address": "0x005f0da0",
           "name": "?UI_AddTravelMarkerHelp@@YAXPAVCell@@PAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_map_uncover_doors.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005ef890",
+          "name": "?UI_UncoverNearbyMapDoors@@YAXXZ"
         }
       ]
     },
