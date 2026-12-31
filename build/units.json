@@ -128803,6 +128803,10 @@
         {
           "address": "0x005dd4f0",
           "name": "?UI_LoadChosenSave@@YA_NXZ"
+        },
+        {
+          "address": "0x00611a60",
+          "name": "?UI_OverwriteChosenSave@@YA_NXZ"
         }
       ]
     },
