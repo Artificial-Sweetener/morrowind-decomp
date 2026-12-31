@@ -113,9 +113,8 @@ functions; **no game function calls zlib directly**.  The same is true of
 * The game's own C++ calls D3DX, not libjpeg or zlib.
 * `libjpeg` is linked because D3DX's generic texture loader supports JPEG.
 * `zlib` is linked because D3DX's PNG decoder (libpng) supports PNG.
-* libpng 1.0.5 is the read-only Microsoft build documented in
-  [libpng.md](libpng.md); 56 linked functions are matched, with the remaining
-  linked read-path functions listed there as unmatched.
+* The read-only Microsoft build of libpng 1.0.5 has 79 matched C functions
+  and a matched `_png_zfree` tail jump. See the [libpng match table](libpng.md).
 * **HYPOTHESIS:** Morrowind's shipped assets use TGA/BMP (plus a NetImmerse
   DDS reader) rather than JPEG/PNG; no `.jpg` or `.png` filename literals
   exist in the game's data sections.  The JPEG/PNG paths are most likely
