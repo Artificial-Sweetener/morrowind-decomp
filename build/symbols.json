@@ -2432,7 +2432,6 @@
     "?UI_RefreshMagicMenu@@YAXXZ": "0x005e1330",
     "?UI_CreateMapMenu@@YAXXZ": "0x005e97a0",
     "?UI_RefreshMapMenu@@YAXXZ": "0x005e95a0",
-    "?UI_UpdateMapMenu@@YAXXZ": "0x005e9890",
     "?g_idMenuMap@@3FA": "0x007d45f2",
     "?Terrain1000@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z": "0x0054f120",
     "?Terrain2000@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z": "0x0054f560",

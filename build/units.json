@@ -128589,6 +128589,16 @@
       ]
     },
     {
+      "source": "src/game/menu_map_pane_show.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e9890",
+          "name": "?UI_UpdateMapMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_map_frame_update.cpp",
       "module": "game",
       "functions": [
