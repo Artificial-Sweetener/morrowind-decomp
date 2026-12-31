@@ -2632,7 +2632,6 @@
     "?UpdateEnemyHealthBar@@YAXPAVStatistic@@@Z": "0x005f73d0",
     "?ForgetItemData@WorldController@@QAEXPAVItemData@@@Z": "0x00410740",
     "?UpdateElementSceneNode@Element@@QAEXXZ": "0x005871b0",
-    "?UpdateMenuFocus@@YAXXZ": "0x005958e0",
     "?UI_AddInventoryTile@@YAXPAVBaseObject@@PAVItemData@@H@Z": "0x005d1f00",
     "?g_kDefaultOrientation@@3VNiMatrix3@@A": "0x007de63c",
     "?g_asZeroDirection@@3PAFA": "0x007de70c",

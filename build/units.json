@@ -9592,6 +9592,16 @@
       ]
     },
     {
+      "source": "src/game/menu_focus_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005958e0",
+          "name": "?UpdateMenuFocus@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_manager.cpp",
       "module": "game",
       "functions": [
