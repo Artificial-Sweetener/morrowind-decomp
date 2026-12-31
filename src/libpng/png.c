@@ -1,5 +1,4 @@
 /* NOT MATCHING YET:
- *   _png_zalloc            (0x0067b568): allocator wrapper differs from stock.
  *   _png_info_init         (0x0067b617): png_info is 0x10 dwords vs 0x2e stock.
  *   _png_info_destroy      (0x0067b617): same reduced png_info.
  *   _png_create_info_struct(0x0067b625): 1 byte differs; reduced png_info.
@@ -138,6 +137,9 @@ png_zalloc(voidpf png_ptr, uInt items, uInt size)
 {
    png_uint_32 num_bytes = (png_uint_32)items * size;
    png_voidp ptr = (png_voidp)png_malloc((png_structp)png_ptr, num_bytes);
+
+   if (ptr == NULL)
+      return NULL;
 
    if (num_bytes > (png_uint_32)0x8000L)
    {

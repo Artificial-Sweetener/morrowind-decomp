@@ -118747,6 +118747,10 @@
           "name": "_png_sig_cmp"
         },
         {
+          "address": "0x0067b568",
+          "name": "_png_zalloc"
+        },
+        {
           "address": "0x0067b5c0",
           "name": "_png_reset_crc"
         },

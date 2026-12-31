@@ -2315,7 +2315,6 @@
     "_png_read_transform_info": "0x00679dc6",
     "_png_set_tRNS": "0x0067b472",
     "_png_set_read_fn": "0x0067b4e1",
-    "_png_zalloc": "0x0067b568",
     "_png_zfree": "0x0067b5bb",
     "_png_create_struct": "0x0067f722",
     "_png_read_start_row": "0x0067ff6b",
