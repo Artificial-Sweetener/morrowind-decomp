@@ -6,8 +6,28 @@
 #include <game/string_buffer.h>
 #include <game/world_controller.h>
 
-// NOT MATCHING YET (0x00410ea0): VC6 keeps the pattern in ebp and gives the
-// handle a stack slot; the original keeps both in esi (247 bytes against 249).
+static inline bool SelectTrack(char* pcPath, const char* pcPattern, int iCount) {
+    int iTrack = TES3_Rand(0) % iCount + 1;
+    WIN32_FIND_DATAA kData;
+    HANDLE hFind = FindFirstFileA(pcPattern, &kData);
+    if (hFind != INVALID_HANDLE_VALUE) {
+        while (--iTrack) {
+            if (!FindNextFileA(hFind, &kData)) goto fail;
+        }
+        FindClose(hFind);
+        strcat(pcPath, kData.cFileName);
+        return true;
+    fail:
+        FindClose(hFind);
+    }
+    return false;
+}
+
+static inline void FormatMusicPath(char* pcPath, char* pcPattern, const char* pcDirectory) {
+    sprintf(pcPath, pcDirectory);
+    sprintf(pcPattern, "%s*.mp3", pcPath);
+}
+
 bool WorldController::SelectNextMusicTrack(int iSituation) {
     char* pcPath = g_kThreadSafeStringBuffer.Get();
     char* pcPattern = g_kThreadSafeStringBuffer.GetSecondary();
@@ -15,31 +35,17 @@ bool WorldController::SelectNextMusicTrack(int iSituation) {
     switch (iSituation) {
     case 0:
         iCount = m_iCountMusicTracksExplore;
-        sprintf(pcPath, "Data Files/Music/Explore/");
+        FormatMusicPath(pcPath, pcPattern, "Data Files/Music/Explore/");
         break;
     case 1:
+        // Preserve VC6's separate battle case before it merges the shared work.
+        goto battle;
     default:
+    battle:
         iCount = m_iCountMusicTracksBattle;
-        sprintf(pcPath, "Data Files/Music/Battle/");
+        FormatMusicPath(pcPath, pcPattern, "Data Files/Music/Battle/");
         break;
     }
-    sprintf(pcPattern, "%s*.mp3", pcPath);
-    HANDLE hFind;
-    if (iCount) {
-        int iTrack = TES3_Rand(0) % iCount + 1;
-        WIN32_FIND_DATAA kData;
-        hFind = FindFirstFileA(pcPattern, &kData);
-        if (hFind != INVALID_HANDLE_VALUE) {
-            while (--iTrack) {
-                if (!FindNextFileA(hFind, &kData)) goto fail;
-            }
-            FindClose(hFind);
-            strcat(pcPath, kData.cFileName);
-            return true;
-        }
-    }
-fail:
-    // Original quirk: closes the handle even when no search was started.
-    FindClose(hFind);
+    if (iCount) return SelectTrack(pcPath, pcPattern, iCount);
     return false;
 }
