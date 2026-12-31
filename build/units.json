@@ -5254,6 +5254,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00490cb0",
+          "name": "?SetAt@?$NiTMapBase@PBDVCountedReference@@@@QAEXPBDVCountedReference@@@Z"
+        },
+        {
           "address": "0x004c9900",
           "name": "?LoadTexture@LandTexture@@QAE_NXZ"
         },
