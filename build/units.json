@@ -122063,6 +122063,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0051b880",
+          "name": "??1WaterController@@QAE@XZ"
+        },
+        {
           "address": "0x0051c480",
           "name": "??_ERipple@WaterController@@QAEPAXI@Z"
         },

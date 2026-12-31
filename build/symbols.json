@@ -2945,7 +2945,6 @@
     "?UI_RaceSexReleaseHead@@YAXXZ": "0x0060b5a0",
     "?UI_RaceSexReleaseHair@@YAXXZ": "0x0060b670",
     "??1OwnedRecord@@QAE@XZ": "0x0051b880",
-    "??1WaterController@@QAE@XZ": "0x0051b880",
     "?g_kScratchBuffers@@3UScratchBuffers@@A": "0x007cb478",
     "?Get@ScratchBuffers@@QAEPADXZ": "0x004d51b0",
     "?g_pGame@@3PAUGame@@A": "0x007c67dc",
