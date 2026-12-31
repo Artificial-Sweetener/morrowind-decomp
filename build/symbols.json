@@ -1,7 +1,6 @@
 {
   "symbols": {
     "?GetUnknown018@AudioController@@QAEEXZ": "0x00403c70",
-    "?UpdateFrustum@CameraData@@QAEXXZ": "0x00404960",
     "?SetView@ViewedCamera@@QAEXV?$NiPointer@VNiRenderer@@@@HH@Z": "0x00404a30",
     "??1LightAttachmentData@@QAE@XZ": "0x0040a880",
     "??1CountedReference@@QAE@XZ": "0x0040a880",
