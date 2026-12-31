@@ -2533,7 +2533,6 @@
     "?MarkDirty@WaterController@@QAEXXZ": "0x0051e150",
     "?AddRipple@WaterShader@@QAEXMM@Z": "0x0065c8d0",
     "?Update@WaterShader@@QAEXXZ": "0x0065d3e0",
-    "?SetTiling@WaterShader@@QAEXMM@Z": "0x0065c470",
     "??0TriShapeData@@QAE@GPAVNiPoint3@@0PAUPackedColor@@PAUTexturePoint@@GPAGH@Z": "0x006e4690",
     "??0TriShape@@QAE@PAVTriShapeData@@@Z": "0x006e4e80",
     "??0FlipController@@QAE@XZ": "0x007156e0",
@@ -2933,7 +2932,7 @@
     "??0RefBase@@QAE@XZ": "0x006fc540",
     "?LogMessage@@YAXPBDZZ": "0x00657d80",
     "??KCollisionVector@@QBE?AV0@M@Z": "0x00659de0",
-    "?ReleaseParts@WaterCoupler@@QAEXXZ": "0x0065f820",
+    "?ReleaseParts@WaterCoupler@@QAEJXZ": "0x0065f820",
     "?FreeCoupler@@YAXPAX@Z": "0x006945f0",
     "?ReturnTrueHandler@@YA_NPAVElement@@HHH0@Z": "0x00727b50",
     "?UI_MapKey@@YAXXZ": "0x00727b50",
@@ -3913,6 +3912,20 @@
     "?g_szSoulGemImage@@3PADA": "0x007b6c14",
     "?g_szZeroText@@3PADA": "0x0078637c",
     "?CaptureSaveScreenshot@@YAPAVPixelData@@PBD@Z": "0x004b4f80",
-    "?UI_SetTextWithCursor@@YAXPAVElement@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "0x0064ac70"
+    "?UI_SetTextWithCursor@@YAXPAVElement@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "0x0064ac70",
+    "?SetEnabled@WaterGeometryState@@QAEXH@Z": "0x00414cf0",
+    "?DrawGeometry@WaterShader@@QAEHPAXH@Z": "0x004f1110",
+    "?Get@WaterSimulationTextures@@QAE?AV?$NiPointer@VNiRefObject@@@@H@Z": "0x00650520",
+    "?SetPair@WaterSimulation@@QAEXHH@Z": "0x00652160",
+    "?Apply@WaterSimulation@@QAEXXZ": "0x006521d0",
+    "?GetCurrent@WaterSimulation@@QAEHXZ": "0x00653490",
+    "?Render@WaterReflection@@QAEXXZ": "0x006567c0",
+    "?FillWithFogColor@WaterReflection@@QAEXXZ": "0x00656b00",
+    "?DrawSurface@WaterShader@@QAEXXZ": "0x0065dc00",
+    "?Rebuild@WaterCouplerInit@@QAEXXZ": "0x0065fe40",
+    "?Prepare@WaterSimulationPass@@QAEXXZ": "0x00660ae0",
+    "?SetSource@WaterSimulationPass@@QAEXH@Z": "0x00660c60",
+    "?Apply@WaterInputState@@QAEXH@Z": "0x006ac9c0",
+    "?PrepareDraw@WaterShader@@QAEXXZ": "0x007147e0"
   }
 }

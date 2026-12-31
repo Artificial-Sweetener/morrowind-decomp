@@ -7,6 +7,7 @@
 #include <game/pointer_assign.h>
 #include <game/screen_polygon.h>
 #include <game/water_controller.h>
+#include <game/water_shader.h>
 #include <game/world_controller.h>
 #include <ni/NiClasses.h>
 #include <ni/NiRenderer.h>
@@ -15,15 +16,6 @@ struct WaterRendererView {
     char m_pad00[0x548];
     NiRenderState* m_pRenderState;   // +0x548
 };
-
-class WaterShaderRenderWindow : public NiRefObject {
-public:
-    WaterShaderRenderWindow(NiRenderer* pRenderer, WaterController* pWater);   // 0x00654420
-
-    char m_pad08[0x2C20 - 0x08];
-    Direct3DDevice* m_pDevice;   // +0x2C20
-};
-MW_ASSERT_SIZE(WaterShaderRenderWindow, 0x2C24);
 
 class WaterSurfaceAttributesBase {
 public:
@@ -70,25 +62,9 @@ public:
 };
 MW_ASSERT_SIZE(WaterReflectionSurface, 0x1C);
 
-void* __cdecl AllocateAligned(unsigned int uiAlignment, unsigned int uiSize, const char* pcFile, int iLine);   // 0x00694550
-void __cdecl FreeCoupler(void* pBlock);   // 0x006945f0
 // Source-location label passed to the aligned allocator.
 extern const char g_acWaterCouplerHeader[];   // 0x007be954
 
-class WaterCouplerInit {
-public:
-    WaterCouplerInit();   // 0x0065f7a0
-    static void* operator new(size_t uiSize, const char* pcFile, int iLine) {
-        return AllocateAligned(16, uiSize, pcFile, iLine);
-    }
-    static void operator delete(void* pBlock, const char*, int) {
-        FreeCoupler(pBlock);
-    }
-
-    virtual void Initialize(Direct3DDevice* pDevice, NiRenderState* pRenderState, WaterCouplerGrid* pGrid);
-
-    char m_pad04[0xE8 - 4];
-};
 MW_ASSERT_SIZE(WaterCouplerInit, 0xE8);
 
 bool __cdecl HasWaterRendererCapability();   // 0x00638330

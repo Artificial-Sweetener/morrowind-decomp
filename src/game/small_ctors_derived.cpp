@@ -94,43 +94,20 @@ RefHolder::RefHolder(NiRefObject* pObject) : m_spObject(pObject) {
     m_iField34 = 0;
 }
 
-void __cdecl LogMessage(const char* pcFormat, ...);      // 0x00657d80: working name
-void __cdecl FreeCoupler(void* pBlock);                  // 0x006945f0: working name
-
-// Named by the string its destructor logs.
-class WaterCoupler {
-public:
-    void operator delete(void* pBlock) { FreeCoupler(pBlock); }
-    virtual ~WaterCoupler();                    // 0x0065f7e0: its deleting form
-    void ReleaseParts();                        // 0x0065f820: working name
-    WaterCoupler();                             // 0x0065f7a0
-    int m_iField04;                             // +0x04
-    int m_iField08;                             // +0x08
-    int m_iField0C;                             // +0x0C
-    char m_pad10[0x28];
-    int m_iField38;                             // +0x38
-    int m_iField3C;                             // +0x3C
-    int m_iField40;                             // +0x40
-    char m_pad44[0x90];
-    int m_iFieldD4;                             // +0xD4
-    int m_iFieldD8;                             // +0xD8
-    int m_iFieldDC;                             // +0xDC
-    int m_iFieldE0;                             // +0xE0
-    int m_iFieldE4;                             // +0xE4
-};
+#include <game/water_shader.h>
 
 WaterCoupler::WaterCoupler() {
-    m_iField08 = 0;
-    m_iField0C = 0;
-    m_iField38 = 0;
-    m_iFieldD4 = 0;
-    m_iFieldD8 = 0;
-    m_iFieldDC = 0;
-    m_iFieldE0 = 0;
-    m_iField3C = 0;
-    m_iField40 = 0;
-    m_iFieldE4 = 0;
-    m_iField04 = 0;
+    m_pHeightSimulation = 0;
+    m_pNormalSimulation = 0;
+    m_pUnknown38 = 0;
+    m_apTextures[0] = 0;
+    m_apTextures[1] = 0;
+    m_apTextures[2] = 0;
+    m_apTextures[3] = 0;
+    m_ulVertexShader = 0;
+    m_ulTilingShader = 0;
+    m_iUnknownE4 = 0;
+    m_pDevice = 0;
 }
 
 WaterCoupler::~WaterCoupler() {
