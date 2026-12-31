@@ -117170,6 +117170,10 @@
           "name": "??0IteratedList@@QAE@XZ"
         },
         {
+          "address": "0x0047e360",
+          "name": "?AddTail@IteratedList@@QAEXPAX@Z"
+        },
+        {
           "address": "0x0047e6a0",
           "name": "?RemoveData@IteratedList@@QAEXPAX@Z"
         },
