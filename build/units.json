@@ -5214,6 +5214,10 @@
         {
           "address": "0x0057b740",
           "name": "?AttachChild@Element@@QAEPAPAV1@PAV1@PAPAV1@@Z"
+        },
+        {
+          "address": "0x0058c3d0",
+          "name": "?Compact@CompactingArray@@QAEXXZ"
         }
       ]
     },
