@@ -3916,6 +3916,28 @@ around them. The frame of such a function keeps a slot for every local, used or 
 and one for what each inlined getter returns, so its size tells how many getters the
 source called: too small, and a field read should go through one (`SaveRecordSpecific`
 of `NPCInstance` and `CreatureInstance`).
+## A square with one factor read as `double` (`ActorAnimationController::Jump`, 0x00541ca0)
+
+`Jump` unitizes a vector that was just set from two floats. The original keeps Y in the vector while it computes
+`sqrt(x * x + y * y)`, and squares X before Y. The obvious sources give one or the other:
+
+- **Set from a temporary** (`kMove = NiPoint3(x, y, 0.0f)`): the squares are in the right order, but Y stays in the
+  temporary, 12 bytes further on the stack.
+- **Set directly by a constructor:** Y is in the right place, but the squares are ordered differently.
+
+Setting it directly and reading one factor of Y as `double` gives both:
+
+```cpp
+FlatDirection kMove(kWalk.x, kWalk.y);
+...
+float fLength = (float)sqrt(x * x + (double)y * y);
+```
+
+The cast adds no instruction, because `sqrt` takes a `double` and the x87 computes in one precision anyway. It only
+makes the two factors of the square different expressions to the compiler. A helper that takes a `float` X and a
+`double` Y gives the same code. Casting X, or both, does not. Try this when a sum of squares has the right
+instructions in the wrong order.
+
 ## Lessons from round 244 (UI elements)
 
 - **`test eax,eax; setne cl; test cl,cl` in a condition** is a comparison with a temporary smart

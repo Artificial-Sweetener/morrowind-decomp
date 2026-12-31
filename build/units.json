@@ -175,6 +175,16 @@
       ]
     },
     {
+      "source": "src/game/actor_jump.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00541ca0",
+          "name": "?Jump@ActorAnimationController@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ai_package.cpp",
       "module": "game",
       "functions": [
