@@ -2707,7 +2707,6 @@
     "?UI_OpenGameMenu@@YAXH@Z": "0x005fc540",
     "?UI_VideoConfirmEvent@@YA_NPAVElement@@HHH0@Z": "0x006383e0",
     "?UI_DetachOptionsBackground@@YAXPAVElement@@@Z": "0x005fcb30",
-    "?UI_OptionsQuitConfirmEvent@@YA_NPAVElement@@HHH0@Z": "0x005fdfa0",
     "?UI_StartNewGameRandomCharacter@@YAXHHHHH@Z": "0x005fe0d0",
     "?UI_SetOptionsPage@@YAXH@Z": "0x005ff260",
     "?g_bMessageKeepMenuMode@@3_NA": "0x007d49e8",
