@@ -119001,6 +119001,10 @@
           "name": "_png_check_chunk_name"
         },
         {
+          "address": "0x0067fb27",
+          "name": "_png_do_read_interlace"
+        },
+        {
           "address": "0x0067fdf0",
           "name": "_png_read_filter_row"
         },
