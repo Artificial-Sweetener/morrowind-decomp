@@ -7920,6 +7920,10 @@
         {
           "address": "0x005fcda0",
           "name": "?UI_OptionsNewButtonReset@@YA_NXZ"
+        },
+        {
+          "address": "0x005fdfa0",
+          "name": "?UI_OptionsQuitConfirmEvent@@YA_NPAVElement@@HHH0@Z"
         }
       ]
     },
