@@ -6,10 +6,10 @@
 
 // Unnamed id/data globals used by the help-menu teardown (0x007D7B60..0x007D7C74).
 extern Element* g_pHelpShownFor;   // 0x007d7c74: working name; the element the help menu is about
-extern UI_ID g_idUnknown7D7B60;
-extern UI_ID g_idUnknown7D7B6C;
-extern UI_ID g_idUnknown7D7BE8;
-extern UI_ID g_idUnknown7D7C60;
+extern UI_ID g_idPartHelpMenu_main;
+extern UI_ID g_idPartHelpMenu_last_x;
+extern UI_ID g_idPartHelpMenu_last_y;
+extern UI_ID g_idPartHelpMenu_brick;
 
 
 // A zero id stands for the generic request id 0x80B4.
@@ -143,7 +143,7 @@ void UI_ClearAndHideHelpMenu() {
     }
     if (!pMenu) return;
     if (!pMenu->m_bVisibleAtLastUpdate) return;
-    Element* pChild = pMenu->FindChild(g_idUnknown7D7B60);
+    Element* pChild = pMenu->FindChild(g_idPartHelpMenu_main);
     g_pWorldController->m_pMenuController->m_pMenuInputController->m_iUnknownA8 = 0;
     if (!pChild) return;
     if (pChild->m_vChildren.begin() == pChild->m_vChildren.end()) return;
@@ -152,10 +152,10 @@ void UI_ClearAndHideHelpMenu() {
     pMenu->SetVisible(false);
     PropertyValue kValue;
     kValue.m_iInteger = 0x7FFFFFFF;
-    pMenu->SetProperty(g_idUnknown7D7B6C, kValue, 1);
+    pMenu->SetProperty(g_idPartHelpMenu_last_x, kValue, 1);
     kValue.m_iInteger = 0x7FFFFFFF;
-    pMenu->SetProperty(g_idUnknown7D7BE8, kValue, 1);
+    pMenu->SetProperty(g_idPartHelpMenu_last_y, kValue, 1);
     kValue.m_iInteger = 0;
-    pMenu->SetProperty(g_idUnknown7D7C60, kValue, 1);
+    pMenu->SetProperty(g_idPartHelpMenu_brick, kValue, 1);
     pMenu->PerformLayout(1);
 }

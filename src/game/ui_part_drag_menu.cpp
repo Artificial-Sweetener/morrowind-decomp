@@ -3,7 +3,7 @@
 #include <game/util.h>
 #include <game/world_controller.h>
 
-extern "C" UI_ID DAT_007d79a2;   // Draggable frame part ID.
+extern UI_ID g_idPartDragMenu;   // Draggable frame part ID.
 extern UI_ID g_idPartDragMenu_bottom_center_grow;
 extern UI_ID g_idPartDragMenu_bottom_frame;
 extern UI_ID g_idPartDragMenu_bottom_left_grow;
@@ -92,11 +92,11 @@ void UI_CreatePartDragMenu(Element* pElement) {   // 0x0063b5e0
     g_bUnknown7B2CB4 = false;
     g_bUnknown7B2CB5 = false;
     pElement->TimingUpdate();
-    pElement->CreateRect(DAT_007d79a2, true, false);
+    pElement->CreateRect(g_idPartDragMenu, true, false);
 
     g_bUnknown7B2CB5 = true;
     PropertyValue kPart;
-    kPart.m_eProperty = DAT_007d79a2;
+    kPart.m_eProperty = g_idPartDragMenu;
     pElement->SetProperty(UI_PROPERTY_IS_PART, kPart, 0x10);
     g_bUnknown7B2CB5 = false;
     SetFrameInt(pElement, UI_PROPERTY_MIN_WIDTH, 50);

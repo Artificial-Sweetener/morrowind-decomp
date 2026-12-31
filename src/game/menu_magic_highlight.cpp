@@ -5,8 +5,8 @@
 extern UI_ID g_idMenuMagic_spell_names;             // 0x007d4358
 extern UI_ID g_idMenuMagic_spell_costs;             // 0x007d4360
 extern UI_ID g_idMenuMagic_spell_percents;          // 0x007d4362
-extern UI_ID g_idUnknown7D4318;             // 0x007d4318
-extern UI_ID g_idUnknown7D4446;              // 0x007d4446
+extern UI_ID g_idMenuMagic_power_names;             // 0x007d4318
+extern UI_ID g_idMenuMagic_power_costs;              // 0x007d4446
 
 void __cdecl UI_SetPartSelectState1(Element*, bool);   // 0x0064caa0
 void __cdecl UI_SetPartSelectState4(Element*, bool);   // 0x0064cb20
@@ -14,8 +14,8 @@ void __cdecl TES3_ui_updateTextSelectColorForState(Element* pElement, int iPrope
 
 void __cdecl UI_HighlightMagicEntry(Element* pSelected) {   // 0x005e1ab0
     Element* pMenu = UI_FindMenu(g_idMenuMagic);
-    Element* pPowers = pMenu->FindChild(g_idUnknown7D4318);
-    pMenu->FindChild(g_idUnknown7D4446);
+    Element* pPowers = pMenu->FindChild(g_idMenuMagic_power_names);
+    pMenu->FindChild(g_idMenuMagic_power_costs);
     for (Element** ppPower = pPowers->m_vChildren.begin(); ppPower != pPowers->m_vChildren.end(); ++ppPower) {
         Element* pPower = *ppPower;
         if (pPower == pSelected) {

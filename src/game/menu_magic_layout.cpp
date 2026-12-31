@@ -15,8 +15,8 @@ extern UI_ID g_idMagicMenu_t_icon_row_1;
 extern UI_ID g_idMagicMenu_t_icon_row_2;
 extern UI_ID g_idMagicMenu_t_icon_row_3;
 extern UI_ID g_idMagicMenu_spells_list;
-extern UI_ID g_idUnknown7D4318;
-extern UI_ID g_idUnknown7D4446;
+extern UI_ID g_idMenuMagic_power_names;
+extern UI_ID g_idMenuMagic_power_costs;
 extern UI_ID g_idMenuMagic_spell_names;
 extern UI_ID g_idMenuMagic_spell_costs;
 extern UI_ID g_idMenuMagic_spell_percents;
@@ -138,13 +138,13 @@ void UI_BuildMagicMenuLayout(Element* pMenu) {   // 0x005e0aa0
     pPowers->m_fWidthProportional = 1.0f;
     pPowers->SetAutoHeight(true);
     {
-        Element* pNames = pPowers->CreateBlock(g_idUnknown7D4318, false);
+        Element* pNames = pPowers->CreateBlock(g_idMenuMagic_power_names, false);
         pNames->m_fWidthProportional = 1.0f;
         pNames->SetAutoHeight(true);
         SetFlow(pNames, UI_PROPERTY_TOP_TO_BOTTOM);
     }
     {
-        Element* pValues = pPowers->CreateBlock(g_idUnknown7D4446, false);
+        Element* pValues = pPowers->CreateBlock(g_idMenuMagic_power_costs, false);
         pValues->SetAutoWidth(true);
         pValues->SetAutoHeight(true);
         pValues->m_iBorderLeft = 4;

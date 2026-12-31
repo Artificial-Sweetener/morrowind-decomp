@@ -1,9 +1,9 @@
 // Resizes the scroll bars of the scroll panes under an element.
 #include <game/ui.h>
 
-extern UI_ID g_idUnknown7D8134;    // 0x007d8134: the three kinds of pane
-extern UI_ID g_idUnknown7D8214;    // 0x007d8214
-extern UI_ID g_idUnknown7D8228;    // 0x007d8228
+extern UI_ID g_idPartScrollPane;    // 0x007d8134: the three kinds of pane
+extern UI_ID g_idPartScrollPaneHor;    // 0x007d8214
+extern UI_ID g_idPartScrollPaneVert;    // 0x007d8228
 extern UI_ID g_idPartScrollPane_vert_scrollbar;    // 0x007d81cc
 extern UI_ID g_idPartScrollPane_hor_scrollbar;     // 0x007d815c
 
@@ -30,9 +30,9 @@ void UI_ScrollPane_UpdateScrollBars(Element* pElement) {   // 0x00649e40
     bool bFound = false;
     bool bUpdatePending = pTop->m_iUpdateReqTimestamp != 0;
     pTop->TimingUpdate();
-    UPDATE_PANE_BARS(g_idUnknown7D8134);
-    UPDATE_PANE_BARS(g_idUnknown7D8214);
-    UPDATE_PANE_BARS(g_idUnknown7D8228);
+    UPDATE_PANE_BARS(g_idPartScrollPane);
+    UPDATE_PANE_BARS(g_idPartScrollPaneHor);
+    UPDATE_PANE_BARS(g_idPartScrollPaneVert);
     if (bFound) {
         if (!bUpdatePending) pTop->PerformLayout(true);
     } else if (!bUpdatePending) {

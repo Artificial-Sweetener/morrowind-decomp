@@ -4249,3 +4249,11 @@ the menu had 135 and the frame 132, and the original has the frame first. What t
   so their entry stays as it is (`menu_open_variants.cpp`).
 - **`_$E`: `jmp F`** is what a `static B b;` with an inline constructor that only calls `F` compiles to.
 
+## Lessons from round 259
+
+- A "side or all sides" getter matches as `if (side <= 0) return all; return side;`.
+  The ternary and the `side > 0` form are a few bytes shorter.
+- `fild` followed by `fdivp` where ours has `fidiv`: the original converted the
+  integer into a float local first (`float fDivisor = (float)i;`).
+- An early `return 0` kept as its own block can come from testing the values
+  through a small inline bool helper.
