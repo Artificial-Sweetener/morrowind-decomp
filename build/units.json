@@ -123002,6 +123002,16 @@
       ]
     },
     {
+      "source": "src/game/node_effects.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0047bf50",
+          "name": "?SetNodeEffectColor@@YA_NPAVNiNode@@PBK@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/world_controller_setup.cpp",
       "module": "game",
       "functions": [

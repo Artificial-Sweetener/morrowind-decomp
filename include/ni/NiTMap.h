@@ -69,6 +69,9 @@ public:
     unsigned int m_uiCount;            // +0x04
     unsigned int m_uiHashSize;         // +0x08
     Item** m_ppkHashTable;             // +0x0C
+
+protected:
+    NiTMapBase() {}
 };
 
 #endif // NI_TMAP_H

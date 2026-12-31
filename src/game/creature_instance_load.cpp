@@ -3,6 +3,7 @@
 #include <string.h>
 #include <game/ai_config.h>
 #include <game/creature.h>
+#include <game/statistic.h>   // VC6's subrecord dispatch reload order
 #include <game/data_handler.h>
 #include <game/debug.h>
 #include <game/object_type.h>
