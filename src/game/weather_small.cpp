@@ -7,9 +7,9 @@ int WeatherController::GetNextWeatherIndex() {
     return -1;
 }
 
-void WeatherController::UpdateMoons(int iArg) {
-    m_pMoonSecunda->Update(iArg);
-    m_pMoonMasser->Update(iArg);
+void WeatherController::UpdateMoons(float fGameHour) {
+    m_pMoonSecunda->Update(fGameHour);
+    m_pMoonMasser->Update(fGameHour);
 }
 
 void WeatherRain::StopAmbientSound() {
