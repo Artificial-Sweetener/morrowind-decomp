@@ -128745,6 +128745,10 @@
           "name": "?UI_HyperTextSetColour@@YA_NPAVElement@@FFE@Z"
         },
         {
+          "address": "0x00640fb0",
+          "name": "?UI_HyperTextMouseMove@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
           "address": "0x00641250",
           "name": "?UI_HyperTextMouseEnter@@YA_NPAVElement@@HHH@Z"
         }

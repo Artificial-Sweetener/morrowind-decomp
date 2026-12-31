@@ -111,11 +111,12 @@ static inline void UI_RestoreIdleColour(Element* pLink, Element* pText) {
     }
     {
         PropertyKey kKey = *(PropertyKey*)&g_idPartHyperText_idle_blue;
-        pLink->m_fBlue = UI_GetStateValue(pText, kKey);
+        float fBlue = UI_GetStateValue(pText, kKey);
+        float& fLinkBlue = pLink->m_fBlue;
+        fLinkBlue = fBlue;
         pLink->m_bFlagColourChanged = true;
     }
-    pLink->m_fAlpha = pText->GetPropertyFloat((unsigned short)g_idPartHyperText_idle_alpha, 0);
-    pLink->m_bFlagColourChanged = true;
+    pLink->SetMenuAlpha(pText->GetPropertyFloat((unsigned short)g_idPartHyperText_idle_alpha, 0));
 }
 
 static inline void UI_ApplyOverColour(Element* pLink, Element* pText) {
@@ -142,18 +143,19 @@ static inline void UI_ApplyOverColour(Element* pLink, Element* pText) {
     }
 }
 
-// Sets an element property; used with a link element or 0.
+static inline bool UI_IsHyperTextLinkEnabled(Element* pLink) {
+    PropertyKey kDisabled = *(PropertyKey*)&g_idPartHyperText_disabled;
+    return pLink->GetProperty(kDisabled, 0x10, 0, 0).m_eProperty != (Property)0x80BD;
+}
+
+// Stores a link pointer as an element property.
 class UI_LinkHolder {
 public:
     void SetLink(UI_ID idProperty, Element* pLink);    // 0x00642400: working name
-    void ClearLink(UI_ID idProperty, int iValue);      // 0x0050fc30: working name
 };
 
-// NOT MATCHING YET (0x00640fb0): 670 bytes against 662; the original has the result flag in
-// ebx before the link comparison. Tried flag placements, null value forms and early returns.
 bool __cdecl UI_HyperTextMouseMove(Element* pElement, int iEvent, int iX, int iY, Element* pSource) {   // 0x00640fb0
-    PropertyKey kDisabled = *(PropertyKey*)&g_idPartHyperText_disabled;
-    if (pSource->GetProperty(kDisabled, 0x10, 0, 0).m_eProperty == (Property)0x80BD) return true;
+    if (!UI_IsHyperTextLinkEnabled(pSource)) return true;
     Element* pText = pElement->FindPartRootOrComponent((UI_ID)UI_PROPERTY_NULL);
     Element* pPlain = pText->Get58(g_idPartHyperText_plain_text);
     PropertyKey kLast = *(PropertyKey*)&g_idPartHyperText_last_link;
@@ -164,20 +166,20 @@ bool __cdecl UI_HyperTextMouseMove(Element* pElement, int iEvent, int iX, int iY
         if (pLast && pLast->GetProperty(UI_PROPERTY_IDLE, 0x10, 0, 0).m_eProperty != (Property)0x80B4) {
             pText->GetTopLevelParent();
             UI_RestoreIdleColour(pLast, pText);
-            ((UI_LinkHolder*)pText)->ClearLink(g_idPartHyperText_last_link, 0);
+            pText->SetPropertyInt((Property)(unsigned short)g_idPartHyperText_last_link, 0);
             pLast->UpdateSceneColour();
             pLast->UpdateSceneNodeIfShown(false);
         }
-        if (pLink && pLink->GetProperty(*(PropertyKey*)&g_idPartHyperText_disabled, 0x10, 0, 0).m_eProperty != (Property)0x80BD
+        if (pLink && UI_IsHyperTextLinkEnabled(pLink)
             && pLink->GetProperty(UI_PROPERTY_OVER, 0x10, 0, 0).m_eProperty != (Property)0x80B4) {
             pText->GetTopLevelParent();
             UI_ApplyOverColour(pLink, pText);
             ((UI_LinkHolder*)pText)->SetLink(g_idPartHyperText_last_link, pLink);
             pLink->UpdateSceneColour();
             pLink->UpdateSceneNodeIfShown(false);
+        } else {
+            pText->SetProperty((Property)(unsigned short)g_idPartHyperText_last_link, UI_NullValue(), bResult);
         }
-    } else {
-        pText->SetProperty((Property)(unsigned short)g_idPartHyperText_last_link, UI_NullValue(), bResult);
     }
     return bResult;
 }
