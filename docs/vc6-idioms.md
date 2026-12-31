@@ -4257,3 +4257,34 @@ the menu had 135 and the frame 132, and the original has the frame first. What t
   integer into a float local first (`float fDivisor = (float)i;`).
 - An early `return 0` kept as its own block can come from testing the values
   through a small inline bool helper.
+
+## Lessons from Script::FetchInstruction (0x00500510)
+
+An 8,814-byte `switch` whose cases mostly repeat the same few reads. The
+compiler folds the repeated endings together, so the emitted code shows
+neither how many copies the source has nor the order they were written in.
+
+- **Write every case out in full.** Natural repeated copies matched; `goto`s,
+  fall-throughs and invented branches that imitate the folded layout did not.
+- **The order of the source cases can differ from the emitted order.** A case
+  whose body folds away completely leaves no trace: even its jump-table entry
+  becomes that of the surviving copy. The trace is in the registers. Temporaries
+  rotate `eax`, `ecx`, `edx` in source order, and an inlined text `memcpy`
+  restarts the rotation. A case that is one step off has a vanished body ahead
+  of it. Here `Face` belongs after `CenterOnExterior` and `AITravel` after
+  `AIFollowCell`.
+- **Endings fold only above a minimum size.** Identical endings are joined when
+  their instructions, plus the weight of the exit jump, come to more than 20;
+  exactly 20 stays separate. Identical whole blocks always join. An earlier
+  fold adds weight to the exit jump, so the order of folding matters.
+- **`break` and `return` differ even when both only leave the function.** They
+  put the exit at a different place in the folding order. One group using
+  `break` among cases using `return` kept its own copy.
+- **Terminator before or after the advance.** `text[length] = 0` ahead of
+  `counter += length` in some cases and behind it in others is a real
+  difference in the source, and it stops the two families from folding.
+- **Read a global directly before testing it.** Copying
+  `g_pScriptLocalVariables` into a local let the compiler store the tested
+  zero register; reading the global gave the original `mov [x], 0`.
+- **A float returned through a local** is copied as an integer. Returned
+  directly from the member it goes through the floating-point stack.
