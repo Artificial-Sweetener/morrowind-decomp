@@ -1025,6 +1025,10 @@
           "name": "?Shutdown@CameraData@@QAEXXZ"
         },
         {
+          "address": "0x00404960",
+          "name": "?UpdateFrustum@CameraData@@QAEXXZ"
+        },
+        {
           "address": "0x00404b90",
           "name": "?ReleaseUnknown@CameraData@@QAEXXZ"
         }
