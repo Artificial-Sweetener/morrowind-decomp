@@ -77,39 +77,6 @@ void ShadowManager::Unmark() {   // 0x004350a0
     m_bRefresh = false;
 }
 
-// NOT MATCHING YET (0x00435110): Unmark is inlined as in the original, but
-// here MarkVolumes and the first release of m_spOldParent are inlined too, where
-// the original calls them (413 bytes against 386). It needs a little more inline
-// code somewhere: tried getters for the fields, deeper setters and other loops.
-void ShadowManager::Update() {   // 0x00435110
-    m_usFrames++;
-    if ((!g_pWorldController->m_bFlagMenuMode && m_usFrames >= m_usUpdateFrames) || m_bRefresh) {
-        Unmark();
-        m_usFrames -= m_usUpdateFrames;
-    }
-    g_bUnknown7C5618 = false;
-    for (IteratedList::Node* p = m_pShadows->GetFirst(); p; p = m_pShadows->GetNext()) {
-        ShadowEntry* pShadow = (ShadowEntry*)p->m_pData;
-        NiNode* pNode = pShadow->NextNode(true);
-        while (pNode) {
-            ShadowVolume* pVolume = pShadow->FindVolumeAt(pNode);
-            if (!pVolume->m_bMarked) {
-                pVolume->m_spOldParent = 0;
-                pNode = pShadow->NextNode(false);
-                continue;
-            }
-            NiNode* pParent = ParentOf(pNode);
-            if (pParent != m_pUnknown68) {
-                pVolume->m_spOldParent = pParent;
-                m_pUnknown68->AttachChild(pNode, true);
-            }
-            pNode = pShadow->NextNode(false);
-        }
-    }
-    m_pUnknown68->UpdateWorldBound();
-    g_bUnknown7C5618 = true;
-}
-
 void ShadowManager::SetUseRealtimeShadows(bool bUse) {
     if (m_pShadows) {
         if (!bUse) {
@@ -184,7 +151,8 @@ void ShadowVolume::CreateMesh(int iUnknown) {
         ZBufferProperty* pZBuffer = new ZBufferProperty;
         pZBuffer->SetTesting(true);
         pZBuffer->SetWriting(false);
-        NODE_PROPERTIES(m_pShape)->AttachProperty(pZBuffer);
+        NodeProperties* pShapeProperties = NODE_PROPERTIES(m_pShape);
+        pShapeProperties->m_kProperties.Add(pZBuffer);
         m_pShape->UpdateProperties();
     }
     FillMesh(iUnknown);
@@ -321,4 +289,43 @@ NiNode* ShadowEntry::NextNode(bool bRestart) {   // 0x00438f40
     }
     m_pNextNode = 0;
     return 0;
+}
+
+static inline void RefreshShadows(ShadowManager* pManager) {
+    pManager->Unmark();
+    pManager->m_usFrames -= pManager->m_usUpdateFrames;
+}
+
+static inline void ClearOldParent(ShadowVolume* pVolume) {
+    pVolume->m_spOldParent = 0;
+}
+
+// Keep MarkVolumes and the nested old-parent release out of line in Update.
+#pragma inline_depth(2)
+void ShadowManager::Update() {   // 0x00435110
+    m_usFrames++;
+    if ((!g_pWorldController->m_bFlagMenuMode && m_usFrames >= m_usUpdateFrames) || m_bRefresh) {
+        RefreshShadows(this);
+    }
+    g_bUnknown7C5618 = false;
+    for (IteratedList::Node* p = m_pShadows->GetFirst(); p; p = m_pShadows->GetNext()) {
+        ShadowEntry* pShadow = (ShadowEntry*)p->m_pData;
+        NiNode* pNode = pShadow->NextNode(true);
+        while (pNode) {
+            ShadowVolume* pVolume = pShadow->FindVolumeAt(pNode);
+            if (!pVolume->m_bMarked) {
+                ClearOldParent(pVolume);
+                pNode = pShadow->NextNode(false);
+                continue;
+            }
+            NiNode* pParent = ParentOf(pNode);
+            if (pParent != m_pUnknown68) {
+                pVolume->m_spOldParent = pParent;
+                m_pUnknown68->AttachChild(pNode, true);
+            }
+            pNode = pShadow->NextNode(false);
+        }
+    }
+    m_pUnknown68->UpdateWorldBound();
+    g_bUnknown7C5618 = true;
 }
