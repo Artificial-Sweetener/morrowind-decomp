@@ -1,6 +1,5 @@
 /* NOT MATCHING YET:
  *   _png_read_destroy       (0x00679858): compiled 317 bytes vs original 291; reduced png_info.
- *   _png_destroy_read_struct(0x0067997b): compiled 114 bytes vs original 129; reduced png_info.
  */
 
 /* pngread.c - read a PNG file
@@ -733,11 +732,13 @@ png_destroy_read_struct(png_structpp png_ptr_ptr, png_infopp info_ptr_ptr,
    if (end_info_ptr_ptr != NULL)
       end_info_ptr = *end_info_ptr_ptr;
 
+   if (png_ptr != NULL)
+   {
 #ifdef PNG_USER_MEM_SUPPORTED
-   free_fn = png_ptr->free_fn;
+      free_fn = png_ptr->free_fn;
 #endif
-
-   png_read_destroy(png_ptr, info_ptr, end_info_ptr);
+      png_read_destroy(png_ptr, info_ptr, end_info_ptr);
+   }
 
    if (info_ptr != NULL)
    {

@@ -118893,6 +118893,10 @@
         {
           "address": "0x0067980b",
           "name": "_png_read_image"
+        },
+        {
+          "address": "0x0067997b",
+          "name": "_png_destroy_read_struct"
         }
       ],
       "flags": [
