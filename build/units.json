@@ -6518,6 +6518,10 @@
           "name": "?UI_AudioDetailSlider@@YA_NXZ"
         },
         {
+          "address": "0x005a20e0",
+          "name": "?UI_AudioMusicSlider@@YA_NXZ"
+        },
+        {
           "address": "0x005a2170",
           "name": "?UI_Audio3DButton@@YA_NXZ"
         }
