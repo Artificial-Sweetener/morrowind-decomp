@@ -2615,7 +2615,6 @@
     "?UI_ShowVitalsHelp@@YAXH@Z": "0x00629190",
     "?UI_UpdateDetectMarkers@@YAXHPAVElement@@@Z": "0x005ecac0",
     "?UI_UpdateTimePass@@YA_NPAVElement@@HHH0@Z": "0x00634d40",
-    "?UI_BuildTopicMenu@@YAXPAVElement@@@Z": "0x00635d00",
     "?StripHyperlinkMarks@@YAXPAD@Z": "0x004b2c30",
     "?g_iTexturedObjectsToSkip@@3HA": "0x007d0670",
     "?g_kStrikeSource@@3UMagicSourceCombo@@A": "0x007d0a88",

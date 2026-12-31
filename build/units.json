@@ -7980,6 +7980,10 @@
         {
           "address": "0x005f06d0",
           "name": "?UI_BuildMapNoteEditMenu@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x00635d00",
+          "name": "?UI_BuildTopicMenu@@YAXPAVElement@@@Z"
         }
       ]
     },
