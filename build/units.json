@@ -129133,6 +129133,10 @@
         {
           "address": "0x0040b090",
           "name": "??1Font@@QAE@XZ"
+        },
+        {
+          "address": "0x0040b190",
+          "name": "?GetTextExtent@Font@@QAEXPBDPAM1HH_N@Z"
         }
       ]
     },

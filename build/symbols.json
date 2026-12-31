@@ -3648,7 +3648,6 @@
     "_?$S4@?1??FindExteriorExit@NonDynamicData@@QAEPAVCell@@PAV3@PAVNiPoint3@@@Z@4EA": "0x007ca91c",
     "?g_aucTopicSortChars@@3PAEA": "0x007933f8",
     "?g_aucFontCharMap@@3PAEA": "0x00775a3c",
-    "?GetTextExtent@Font@@QAEXPBDPAM1HH_N@Z": "0x0040b190",
     "?g_uiSubstitutedTextSize@@3IA": "0x007c656c",
     "?g_fSimulationTime@@3MA": "0x007c6708",
     "?DrawText@Font@@QAEHMMMPBDHH_N@Z": "0x0040b290",
