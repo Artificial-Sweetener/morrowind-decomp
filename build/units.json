@@ -5506,6 +5506,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00478620",
+          "name": "?Parse@InfixToPostfix@@QAEPADPBD_N@Z"
+        },
+        {
           "address": "0x00478e90",
           "name": "?ReadToken@InfixToPostfix@@QAEXPAPBDPAD_N@Z"
         },
