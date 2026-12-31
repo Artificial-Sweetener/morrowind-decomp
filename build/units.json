@@ -5358,6 +5358,10 @@
         {
           "address": "0x0058af10",
           "name": "?SetFilename@Element@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+        },
+        {
+          "address": "0x00589680",
+          "name": "?SetMenuID@Element@@QAEXF@Z"
         }
       ]
     },

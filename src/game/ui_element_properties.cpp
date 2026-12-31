@@ -107,14 +107,17 @@ void Element::SetFilename(std::string strPath) {   // 0x0058af10
     m_strFilename = strPath;
 }
 
+static inline std::string& GetElementName(Element& kElement) {
+    return *(std::string*)kElement.m_aName;
+}
+
+static inline std::string& AssignElementName(Element& kElement, const std::string& strName) {
+    GetElementName(kElement).assign(strName, 0, std::string::npos);
+    return GetElementName(kElement);
+}
+
 // Sets the id and the name that goes with it.
-//
-// NOT MATCHING YET (0x00589680): 386 bytes of 310. The original expands less of
-// string::assign, as if one more inline call came after it. With an empty one
-// there the size is 309, and only _Eos is called instead of expanded. Tried:
-// assign() in all its forms, setters of one and two levels, and a structure for
-// the id and the name with its own assignment.
 void Element::SetMenuID(UI_ID id) {   // 0x00589680
     *(int*)&m_id = id;
-    *(std::string*)m_aName = UI_GetIDNameString(id);
+    AssignElementName(*this, UI_GetIDNameString(id));
 }
