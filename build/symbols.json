@@ -3322,8 +3322,6 @@
     "?g_pDefaultLandShapeColors@@3PAUPackedColor@@A": "0x007caf50",
     "?GetOrCreatePickObjectsRoot@Cell@@QAEPAVNiNode@@XZ": "0x004e2680",
     "?GetRotationMatrix@Reference@@QAEPAVNiMatrix3@@PAV2@H@Z": "0x004e8450",
-    "?AddPlayerToSimulation@MobManager@@QAEXXZ": "0x005635d0",
-    "?AddPlayerAsCollider@MobManager@@QAEXXZ": "0x00563640",
     "?UI_ConsoleLogResult@@YAXPBD_N@Z": "0x005b2c20",
     "?SetRed@SkyVertexColor@@QAEXM@Z": "0x006eced0",
     "?SetGreen@SkyVertexColor@@QAEXM@Z": "0x006ecf20",
