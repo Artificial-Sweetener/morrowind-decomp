@@ -4257,3 +4257,22 @@ the menu had 135 and the frame 132, and the original has the frame first. What t
   integer into a float local first (`float fDivisor = (float)i;`).
 - An early `return 0` kept as its own block can come from testing the values
   through a small inline bool helper.
+
+## Lessons from `Element::GetMemberProperty` (0x005816c0)
+
+- **A flag that is stored, reloaded and returned at the end of every case is
+  set once, after the `switch`.** `mov [flag],1; mov al,[flag]; ...; ret` in
+  each of 45 cases looks like `flag = true; return flag;` repeated, or like a
+  `volatile` read. It is `break;` in the cases and `bFound = true;` after the
+  `switch`. VC6 copies that ending and the `return` into every case after it
+  has assigned the registers, too late to replace the reload with the constant.
+- **The same thing decides the registers.** Set in every case, the flag has 48
+  uses and takes `ebx`. Set after the `switch`, it has a few and stays on the
+  stack, and `ebx` goes to the parameter that the original keeps there.
+- **Which of two equal endings is kept depends on where they go next.** With one
+  `bFound = true` after three `switch`es the first copy was kept and the later
+  case jumped back to it. With one after each `switch` it is the other way
+  round, as in the original. Compare jump targets too: everything else can be
+  equal while they differ.
+- A float member that is copied with `fld`/`fstp` instead of through an integer
+  register was passed to an inline function as a `float`.
