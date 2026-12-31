@@ -9028,6 +9028,10 @@
         {
           "address": "0x005fa950",
           "name": "_$E28"
+        },
+        {
+          "address": "0x005fcb30",
+          "name": "?UI_DetachOptionsBackground@@YA_NPAVElement@@@Z"
         }
       ],
       "data": {
@@ -129394,6 +129398,10 @@
         {
           "address": "0x00641250",
           "name": "?UI_HyperTextMouseEnter@@YA_NPAVElement@@HHH@Z"
+        },
+        {
+          "address": "0x00641490",
+          "name": "?UI_HyperTextMouseOver@@YA_NPAVElement@@HHH@Z"
         }
       ]
     },
@@ -131107,6 +131115,56 @@
         {
           "address": "0x004d33a0",
           "name": "?UpdateFlickerPulse@Light@@QAE_NPAULightAttachmentData@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_credits.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005fd740",
+          "name": "?UI_PlayCredits@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_enchant_failure.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c6390",
+          "name": "?UI_EnchantingFailed@@YAXPAVBaseObject@@PAVItemData@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_fill_bar_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006262d0",
+          "name": "?UI_UpdateFillBar@@YAXFMM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_map_note_help.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f0da0",
+          "name": "?UI_AddTravelMarkerHelp@@YAXPAVCell@@PAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_quick_menu_icons.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00607830",
+          "name": "?UI_QuickMenuShowItem@@YAXPAVElement@@PAX1H@Z"
         }
       ]
     }

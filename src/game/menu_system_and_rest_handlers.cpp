@@ -45,7 +45,7 @@ bool UI_CancelSaveMenu() {                      // 0x00611c70
 
 extern bool g_bUnknown7D4194;                   // 0x007d4194
 void __cdecl UI_OpenSaveMenu();             // 0x00611540
-void __cdecl UI_DetachOptionsBackground(Element* pMenu);      // 0x005fcb30
+bool __cdecl UI_DetachOptionsBackground(Element* pMenu);      // 0x005fcb30
 
 bool UI_OptionsSaveButton() {                   // 0x005fcf90
     g_pWorldController->m_pMenuController->PlayMenuClick();
@@ -63,7 +63,7 @@ bool UI_OptionsSaveButton() {                   // 0x005fcf90
     return true;
 }
 
-void __cdecl UI_DetachOptionsBackground(Element* pMenu);      // 0x005fcb30
+bool __cdecl UI_DetachOptionsBackground(Element* pMenu);      // 0x005fcb30
 struct MenuModes {
     void LeaveMenuMode(UI_ID id);               // 0x00596680
 };
