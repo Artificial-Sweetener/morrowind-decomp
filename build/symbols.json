@@ -3675,7 +3675,6 @@
     "?_Buynode@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@IAEPAU_Node@12@PAU312@W4_Redbl@12@@Z": "0x00458030",
     "?erase@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@QAE?AViterator@12@V312@@Z": "0x00455dc0",
     "?erase@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@QAE?AViterator@12@V312@@Z": "0x00456540",
-    "?erase@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$multimap@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@QAE?AViterator@12@V312@@Z": "0x00456d10",
     "?UI_MainMenuPaneEvent@@YAXHUPropertyKey@@HHPAVElement@@@Z": "0x005f58b0",
     "?UI_MainMenuPaneEvent@@YA_NPAVElement@@HHH0@Z": "0x005f58b0",
     "?CallPreSetHandler@Element@@QAE_NFHPAE@Z": "0x00582010",
