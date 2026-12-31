@@ -33,7 +33,7 @@ Linked source modules and ranges:
 | `jdmarker.c` | `0x0067786c`-`0x00678eac` | 17/17 matched |
 | `jdinput.c` | `0x0067dc91`-`0x0067e1aa` | 8/8 matched (two via the VC6 adapter) |
 | `jdmaster.c` | `0x0067ec48`-`0x0067f242` | 7 matched; `jpeg_new_colormap` is stripped |
-| `jmemmgr.c` | `0x0067e1aa`-`0x0067ebd3` | 14/15 matched (two via the VC6 adapter) |
+| `jmemmgr.c` | `0x0067e1aa`-`0x0067ebd3` | 15/15 matched (two via the VC6 adapter) |
 | `jmemnobs.c` | `0x0068968a`-`0x006896b1` | 4 linked no-op addresses matched; four source helpers are folded |
 | `jdcoefct.c` | `0x00689cc2`-`0x0068a926` | 9 matched; `dummy_consume_data` is folded |
 | `jdmainct.c` | `0x006896b1`-`0x00689bef` | 9/9 matched |
@@ -113,20 +113,20 @@ library.
 
 `build/units.json` records the per-unit compiler and flags.
 
+`jinit_memory_mgr` returns after reporting a failed control-block allocation.
+The early return lets VC7.0 keep the successful allocation in EAX and
+eliminates the extra callee-saved register. The VC7.0 unit records local
+addresses for `request_virt_sarray` and `request_virt_barray`, whose bodies
+are verified in the VC6 adapter.
+
 ## Current status
 
-**174 of the 177 linked libjpeg addresses are registered and match
-byte-for-byte (41,214 bytes); 98.3%.**  `build_and_match.py --only
-src/libjpeg` reports `match 174` in 30 units.  The remaining three addresses
-are:
-
-1. `_jinit_memory_mgr` at `0x0067eb1f` (180 bytes): the stock C compiles to
-   182 bytes under every VC6, VC6 SP4/SP5, VC5, VC7.0 and VC7.1 recipe
-   tried; the original holds one fewer callee-saved register.  No source
-   permutation found so far reproduces the allocation.
-2. `pidct8x8aan` at `0x00692acf` (859 bytes) and `midct8x8aan` at
-   `0x00692e2a` (3,539 bytes).  These Intel/D3DX fast-IDCT bodies are not in
-   the public MS/Intel source set; they still need approved vendor assembly.
+**175 of the 177 linked libjpeg addresses are registered and match
+byte-for-byte (41,394 bytes); 98.9%.** `build_and_match.py --only
+src/libjpeg` reports `match 175` in 30 units. The remaining Intel/D3DX
+fast-IDCT bodies are `pidct8x8aan` at `0x00692acf` (859 bytes) and
+`midct8x8aan` at `0x00692e2a` (3,539 bytes). They need approved vendor
+assembly.
 
 Several source functions do not have their own linked address: the
 `jmemnobs` no-op helpers, `dummy_consume_data` and the empty
@@ -148,6 +148,6 @@ python3 tools/build_and_match.py --only src/libjpeg -j 8
 Expected line:
 
 ```
-174 functions in 30 units: match 174
-matched bytes: 41214
+175 functions in 30 units: match 175
+matched bytes: 41394
 ```
