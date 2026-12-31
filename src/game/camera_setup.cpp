@@ -16,7 +16,20 @@ public:
 };
 MW_ASSERT_SIZE(NewCamera, 0x1E0);
 
+template <class T>
+static inline void AssignPointer(NiPointer<T>& spTarget, T* pObject) {
+    if (spTarget.m_pObject != pObject) {
+        if (spTarget.m_pObject) spTarget.m_pObject->DecRefCount();
+        spTarget.m_pObject = pObject;
+        if (pObject) ++pObject->m_uiRefCount;
+    }
+}
+
 static inline void SetViewPort(NiCamera* pCamera, const ViewPort& kPort) { ((DrawingCamera*)pCamera)->m_kViewPort = kPort; }
+
+static inline void SetRenderer(NiCamera* pCamera, const NiPointer<NiRenderer>& spRenderer) {
+    AssignPointer(pCamera->m_spUnknown144, (NiRefObject*)spRenderer);
+}
 
 static inline void SetPerspective(SetupCamera* pData, float fFOVDegrees, float fNear, float fFar, int iWidth, int iHeight) {
     pData->m_fFOVDegrees = fFOVDegrees;
@@ -28,18 +41,23 @@ static inline void SetPerspective(SetupCamera* pData, float fFOVDegrees, float f
     NiFrustum kFrustum;
     kFrustum.m_fFar = fFar;
     kFrustum.m_fNear = fNear;
+    // VC6 spills the shared negation before copying it to the frustum.
+    float fLeft = -fTan;
     kFrustum.m_fLeft = -fTan;
     kFrustum.m_fRight = fTan;
-    kFrustum.m_fBottom = iHeight * kFrustum.m_fLeft / iWidth;
+    kFrustum.m_fBottom = iHeight * fLeft / iWidth;
     kFrustum.m_fTop = iHeight * fTan / iWidth;
     ((DrawingCamera*)(NiCamera*)pData->m_spCamera)->SetViewFrustum(kFrustum);
 }
 
-// NOT MATCHING YET (0x004046b0): 594 of 564 bytes. The logic is right. The
-// original has used more of its inlining budget at the end, where it calls
-// DecRefCount for spRenderer, and keeps the 1 of the exception state in ebx.
-// Tried: helpers, setters and plain stores for the renderer, the position and
-// the frustum, and if/else in place of the early return.
+static inline void SetCameraTransform(SetupCamera* pData, const ViewPort& kPort, const NiMatrix3& kRotation) {
+    SetViewPort(pData->m_spCamera, kPort);
+    ((NodeTransform*)(NiCamera*)pData->m_spCamera)->SetLocalRotation(kRotation);
+    ((NodeTransform*)(NiCamera*)pData->m_spCamera)->SetLocalPosition(NiPoint3::ZERO);
+}
+
+// Keep the nested reference releases out of line in this function.
+#pragma inline_depth(1)
 void SetupCamera::Create(NiPointer<NiCamera> spCamera, NiPointer<NiRenderer> spRenderer, int iWidth, int iHeight) {
     ViewPort kPort = { 0.0f, 1.0f, 1.0f, 0.0f };
     NiMatrix3 kRotation;                     // looks along the y axis, with z up
@@ -52,15 +70,13 @@ void SetupCamera::Create(NiPointer<NiCamera> spCamera, NiPointer<NiRenderer> spR
     kRotation.m_pEntry[2][0] = 0.0f;
     kRotation.m_pEntry[2][1] = 1.0f;
     kRotation.m_pEntry[2][2] = 0.0f;
-    if (m_spCamera) Reset();
+    if (m_spCamera.m_pObject) Reset();
     if (spCamera) {
-        m_spCamera = spCamera.m_pObject;
+        AssignPointer(m_spCamera, spCamera.m_pObject);
         return;
     }
-    m_spCamera = new NewCamera;
-    SetViewPort(m_spCamera, kPort);
-    ((NodeTransform*)(NiCamera*)m_spCamera)->SetLocalRotation(kRotation);
-    ((NodeTransform*)(NiCamera*)m_spCamera)->SetLocalPosition(NiPoint3::ZERO);
-    m_spCamera->m_spUnknown144 = spRenderer;
+    AssignPointer(m_spCamera, (NiCamera*)new NewCamera);
+    SetCameraTransform(this, kPort, kRotation);
+    SetRenderer(m_spCamera, spRenderer);
     SetPerspective(this, 75.0f, 1.0f, 7168.0f, iWidth, iHeight);
 }
