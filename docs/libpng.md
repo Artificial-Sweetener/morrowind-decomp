@@ -18,20 +18,22 @@ application/test modules are link-eliminated.
 libpng code is interleaved with libjpeg and zlib object files inside the
 D3DX block.  Its main span is **`0x006790b0`-`0x00680b1c`**, with additional
 `png.c`/`pngmem.c`/`pngrio.c` objects at `0x0067b33e`-`0x0067b625` and
-`0x0067f764`-`0x0067f7e3`.  The D3DX PNG entry point is `0x0066cfe6`; it
+`0x0067f722`-`0x0067f7e3`. The D3DX PNG entry point at `0x0066cfe6`
 calls libpng, which in turn calls zlib (see
 [third-party.md](third-party.md)).
 
 ## Matched functions
 
-**70 linked functions (13,945 bytes) are registered and match byte for byte**
-with VC7.0.  The `↳ libpng 1.0.5` row in the README is generated from these
+**All 79 identified libpng C functions (14,736 bytes) match byte for byte**
+with VC7.0. The `↳ libpng 1.0.5` row in the README is generated from these
 units.
 
 | Address | Size | Source | Function |
 |---|---:|---|---|
 | `0x006790b0` | 135 | `pngerror.c` | `_png_format_buffer` |
 | `0x00679137` | 26 | `pngerror.c` | `_png_set_error_fn` |
+| `0x00679151` | 30 | `pngerror.c` | `_png_error` |
+| `0x0067916f` | 21 | `pngerror.c` | `_png_warning` |
 | `0x00679184` | 37 | `pngerror.c` | `_png_chunk_error` |
 | `0x006791a9` | 37 | `pngerror.c` | `_png_chunk_warning` |
 | `0x006791ce` | 259 | `pngread.c` | `_png_create_read_struct` |
@@ -58,6 +60,7 @@ units.
 | `0x00679cc8` | 191 | `pngtrans.c` | `_png_do_bgr` |
 | `0x00679d87` | 54 | `pngrtran.c` | `_png_set_gamma` |
 | `0x00679dbd` | 9 | `pngrtran.c` | `_png_set_expand` (representative of the folded setter copies) |
+| `0x00679dc6` | 235 | `pngrtran.c` | `_png_read_transform_info` |
 | `0x00679eb1` | 272 | `pngrtran.c` | `_png_do_unpack` |
 | `0x00679fc1` | 375 | `pngrtran.c` | `_png_do_unshift` |
 | `0x0067a138` | 68 | `pngrtran.c` | `_png_do_chop` |
@@ -73,12 +76,17 @@ units.
 | `0x0067b359` | 161 | `pngset.c` | `_png_set_IHDR` |
 | `0x0067b3fa` | 36 | `pngset.c` | `_png_set_PLTE` |
 | `0x0067b41e` | 27 | `pngset.c` | `_png_set_sRGB` |
+| `0x0067b439` | 57 | `pngset.c` | `_png_set_sRGB_gAMA_and_cHRM` |
 | `0x0067b472` | 71 | `pngset.c` | `_png_set_tRNS` |
 | `0x0067b4b9` | 40 | `pngrio.c` | `_png_read_data` |
+| `0x0067b4e1` | 63 | `pngrio.c` | `_png_set_read_fn` |
 | `0x0067b520` | 72 | `png.c` | `_png_sig_cmp` |
 | `0x0067b568` | 83 | `png.c` | `_png_zalloc` |
 | `0x0067b5c0` | 24 | `png.c` | `_png_reset_crc` |
 | `0x0067b5d8` | 63 | `png.c` | `_png_calculate_crc` |
+| `0x0067b617` | 14 | `png.c` | `_png_info_destroy` |
+| `0x0067b625` | 38 | `png.c` | `_png_create_info_struct` |
+| `0x0067f722` | 66 | `pngmem.c` | `_png_create_struct` |
 | `0x0067f764` | 13 | `pngmem.c` | `_png_destroy_struct` |
 | `0x0067f771` | 54 | `pngmem.c` | `_png_malloc` |
 | `0x0067f7a7` | 25 | `pngmem.c` | `_png_free` |
@@ -96,28 +104,15 @@ units.
 | `0x00680193` | 502 | `pngrutil.c` | `_png_handle_IHDR` |
 | `0x00680389` | 298 | `pngrutil.c` | `_png_handle_PLTE` |
 | `0x006804b3` | 74 | `pngrutil.c` | `_png_handle_IEND` |
+| `0x006804fd` | 267 | `pngrutil.c` | `_png_handle_gAMA` |
 | `0x00680608` | 239 | `pngrutil.c` | `_png_handle_sRGB` |
 | `0x006806f7` | 439 | `pngrutil.c` | `_png_handle_tRNS` |
 | `0x006808ae` | 74 | `pngrutil.c` | `_png_handle_unknown` |
 | `0x006808f8` | 548 | `pngrutil.c` | `_png_read_finish_row` |
 
-## Unregistered linked functions
-
-These addresses are reachable libpng code in the image. Most differ from
-stock 1.0.5 because Microsoft shrank `png_info`, simplified the error path,
-or merged identical setters. Sizes are the original index sizes.
-
-| Address | Size | Likely function | Reason |
-|---|---:|---|---|
-| `0x00679151` | 30 | `_png_error` | Microsoft error reporter is 30 bytes vs 52 stock |
-| `0x0067916f` | 21 | `_png_warning` | Microsoft warning path is 21 bytes vs 40 stock |
-| `0x00679dc6` | 235 | `_png_read_transform_info` | transform-info layout differs |
-| `0x0067b4e1` | 63 | `_png_set_read_fn` | Identical with `PNG_NO_STDIO`; registration pending |
-| `0x0067b5bb` | 5 | `_png_zfree` | tail jump, already covered by the `src/asm` thunk at the same address |
-| `0x0067b617` | 14 | `_png_info_init` / `_png_info_destroy` | `png_info` is 0x10 dwords vs 0x2e stock |
-| `0x0067b625` | 38 | `_png_create_info_struct` | 1 byte differs; reduced `png_info` |
-| `0x0067b64b`-`0x0067b768` | 76-250 | `pngrtran.c` transform helpers | Microsoft read-transform patch |
-| `0x006804fd` | 267 | `_png_handle_gAMA` | stock 288 bytes; Microsoft chunk patch |
+The five-byte `_png_zfree` tail jump at `0x0067b5bb` is registered in
+`src/asm`. The second argument slot supplies the info pointer in
+`_png_info_destroy`, which clears its 16 dwords.
 
 Several other 9-byte setters (`png_set_strip_16`, `png_set_strip_alpha`,
 `png_set_gray_to_rgb`, `png_set_swap_alpha`, `png_set_invert_alpha`,
@@ -161,8 +156,7 @@ The linked objects match **Visual C++ .NET 2002 (VC7.0) 13.00.9466** with
   defaults produce 280 bytes.
 * VC7.1 13.10.3077 and VC6 were tried; they verify fewer functions (VC7.1
   loses the pngrtran bodies, VC6 loses most of pngrutil/pngrtran).
-* `/MT` is required by `pngmem.c`: `/MD` verifies 2 functions instead of 5,
-  because `png_malloc`/`png_free` call the local CRT thunks.
+* `pngmem.c` uses `/MT` so its allocation routines call the local CRT thunks.
 * The same VC7.0 `/O2 /Os /G6 /MT` recipe as libjpeg is recorded per unit in
   `build/units.json`.
 
@@ -178,6 +172,6 @@ python3 tools/build_and_match.py --only src/libpng -j 8
 Expected line:
 
 ```
-70 functions in 10 units: match 70
-matched bytes: 13945
+79 functions in 10 units: match 79
+matched bytes: 14736
 ```
