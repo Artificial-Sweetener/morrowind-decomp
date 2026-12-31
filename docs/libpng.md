@@ -24,7 +24,7 @@ calls libpng, which in turn calls zlib (see
 
 ## Matched functions
 
-**66 linked functions (12,925 bytes) are registered and match byte for byte**
+**70 linked functions (13,945 bytes) are registered and match byte for byte**
 with VC7.0.  The `↳ libpng 1.0.5` row in the README is generated from these
 units.
 
@@ -73,6 +73,7 @@ units.
 | `0x0067b359` | 161 | `pngset.c` | `_png_set_IHDR` |
 | `0x0067b3fa` | 36 | `pngset.c` | `_png_set_PLTE` |
 | `0x0067b41e` | 27 | `pngset.c` | `_png_set_sRGB` |
+| `0x0067b472` | 71 | `pngset.c` | `_png_set_tRNS` |
 | `0x0067b4b9` | 40 | `pngrio.c` | `_png_read_data` |
 | `0x0067b520` | 72 | `png.c` | `_png_sig_cmp` |
 | `0x0067b568` | 83 | `png.c` | `_png_zalloc` |
@@ -90,9 +91,12 @@ units.
 | `0x0067f911` | 534 | `pngrutil.c` | `_png_combine_row` |
 | `0x0067fb27` | 713 | `pngrutil.c` | `_png_do_read_interlace` |
 | `0x0067fdf0` | 379 | `pngrutil.c` | `_png_read_filter_row` |
+| `0x0067ff6b` | 412 | `pngrutil.c` | `_png_read_start_row` |
 | `0x00680107` | 140 | `pngrutil.c` | `_png_crc_finish` |
 | `0x00680193` | 502 | `pngrutil.c` | `_png_handle_IHDR` |
+| `0x00680389` | 298 | `pngrutil.c` | `_png_handle_PLTE` |
 | `0x006804b3` | 74 | `pngrutil.c` | `_png_handle_IEND` |
+| `0x00680608` | 239 | `pngrutil.c` | `_png_handle_sRGB` |
 | `0x006806f7` | 439 | `pngrutil.c` | `_png_handle_tRNS` |
 | `0x006808ae` | 74 | `pngrutil.c` | `_png_handle_unknown` |
 | `0x006808f8` | 548 | `pngrutil.c` | `_png_read_finish_row` |
@@ -108,16 +112,12 @@ or merged identical setters. Sizes are the original index sizes.
 | `0x00679151` | 30 | `_png_error` | Microsoft error reporter is 30 bytes vs 52 stock |
 | `0x0067916f` | 21 | `_png_warning` | Microsoft warning path is 21 bytes vs 40 stock |
 | `0x00679dc6` | 235 | `_png_read_transform_info` | transform-info layout differs |
-| `0x0067b472` | 71 | `_png_set_tRNS` | 2 bytes differ; reduced `png_info` |
 | `0x0067b4e1` | 63 | `_png_set_read_fn` | Identical with `PNG_NO_STDIO`; registration pending |
 | `0x0067b5bb` | 5 | `_png_zfree` | tail jump, already covered by the `src/asm` thunk at the same address |
 | `0x0067b617` | 14 | `_png_info_init` / `_png_info_destroy` | `png_info` is 0x10 dwords vs 0x2e stock |
 | `0x0067b625` | 38 | `_png_create_info_struct` | 1 byte differs; reduced `png_info` |
 | `0x0067b64b`-`0x0067b768` | 76-250 | `pngrtran.c` transform helpers | Microsoft read-transform patch |
-| `0x0067ff6b` | 412 | `_png_read_start_row` | stock 511 bytes; reduced row/transform state |
-| `0x00680389` | 298 | `_png_handle_PLTE` | stock 296 bytes; 1-2 byte patch |
 | `0x006804fd` | 267 | `_png_handle_gAMA` | stock 288 bytes; Microsoft chunk patch |
-| `0x00680608` | 239 | `_png_handle_sRGB` | stock 264 bytes; Microsoft chunk patch |
 
 Several other 9-byte setters (`png_set_strip_16`, `png_set_strip_alpha`,
 `png_set_gray_to_rgb`, `png_set_swap_alpha`, `png_set_invert_alpha`,
@@ -178,6 +178,6 @@ python3 tools/build_and_match.py --only src/libpng -j 8
 Expected line:
 
 ```
-66 functions in 10 units: match 66
-matched bytes: 12925
+70 functions in 10 units: match 70
+matched bytes: 13945
 ```
