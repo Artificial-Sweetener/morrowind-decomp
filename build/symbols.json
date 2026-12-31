@@ -3057,7 +3057,6 @@
     "?GetSettingText@ModeGame@@QAEPBDH@Z": "0x0040f930",
     "?GetText@TooltipElement@@QAEPBDXZ": "0x00580bb0",
     "?SetText@TooltipElement@@QAEXFPBDHH@Z": "0x00588be0",
-    "?insert@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@std@@QAE?AU?$pair@Viterator@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@_N@2@ABU?$pair@$$CBFUPropertyEntry@@@2@@Z": "0x00589090",
     "?find@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@QAE?AViterator@12@ABF@Z": "0x00589180",
     "?g_kBirthSignList@@3VIteratedList@@A": "0x007d4398",
     "??1BirthSignGroup@@QAE@XZ": "0x005e14b0",
