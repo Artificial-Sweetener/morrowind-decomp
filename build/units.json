@@ -6198,6 +6198,16 @@
       ]
     },
     {
+      "source": "src/game/ui_element_lookup.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00581440",
+          "name": "?GetProperty@Element@@QAE?ATPropertyValue@@FEPAV1@_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_element.cpp",
       "module": "game",
       "functions": [
