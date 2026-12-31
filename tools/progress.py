@@ -72,7 +72,7 @@ PUBLIC_SOURCE_KIND = {
 }
 
 
-def source_kind(address: int, src: str) -> str:
+def source_kind(address: int, src: str, name: str = "") -> str:
     """Classify one matched function by address first, source path second.
 
     Anything in a ``third_party_regions`` range from function_index.json is
@@ -92,6 +92,8 @@ def source_kind(address: int, src: str) -> str:
         return "asm-matched"
     if src in GENERATED_SOURCES or src.startswith("src/game/folded_") or src.startswith("src/d3dx/"):
         return "generated"
+    if "$eh$" in name:
+        return "eh-cleanup"
     if src.startswith("src/tu/"):
         return "initialisers"
     if src.startswith("src/ni/"):
@@ -264,6 +266,7 @@ def main() -> None:
             s["matched_bytes"] += n
     by_module = defaultdict(lambda: {"functions": 0, "bytes": 0})
     source_of = {f.address: u.source for u in units for f in u.functions}
+    name_of = {f.address: f.name for u in units for f in u.functions}
     # Hand-written vs generated: the recipe's static initialisers (src/tu/)
     # are compiler-generated boilerplate, not decompiled game logic.
     by_kind = defaultdict(lambda: {"functions": 0, "bytes": 0})
@@ -271,7 +274,7 @@ def main() -> None:
         mod = module_of.get(a, "game")
         by_module[mod]["functions"] += 1
         by_module[mod]["bytes"] += index[a]
-        kind = source_kind(a, source_of.get(a, ""))
+        kind = source_kind(a, source_of.get(a, ""), name_of.get(a, ""))
         by_kind[kind]["functions"] += 1
         by_kind[kind]["bytes"] += index[a]
 
