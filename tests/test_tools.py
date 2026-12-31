@@ -355,6 +355,7 @@ class StatusTableTests(unittest.TestCase):
         "Third-party libraries (public source)",
         "D3DX8 support code (generated/asm)",
         "Static initialisers",
+        "Exception cleanup",
         "NetImmerse hand-written",
     )
     NUMBER = re.compile(r"\*\*([\d,]+) functions, ([\d,]+) bytes")
@@ -394,6 +395,7 @@ class StatusTableTests(unittest.TestCase):
     def test_third_party_sources_are_not_hand_written(self):
         from progress import source_kind
         self.assertEqual(source_kind(0x00401000, "src/game/actor.cpp"), "hand-written")
+        self.assertEqual(source_kind(0x0072a790, "src/game/actor.cpp", "??1A@@QAE@XZ$eh$0"), "eh-cleanup")
         self.assertEqual(source_kind(0x0068f029, "src/zlib/infblock.c"), "zlib")
         self.assertEqual(source_kind(0x006772a2, "src/libjpeg/jdapimin.c"), "libjpeg")
         self.assertEqual(source_kind(0x00692417, "src/libjpeg/vendor/miint.c"), "vendor")

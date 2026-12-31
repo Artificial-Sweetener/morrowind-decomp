@@ -18,12 +18,15 @@ class WeatherController;
 
 // What the controller keeps per moon (working name).
 struct Moon {
-    void Update(int iArg);                 // 0x00444e20: picks the texture for the phase
+    void Update(float fGameHour);          // 0x00444e20
     // The TurnMoonRed and TurnMoonWhite script functions. Working names.
     void TurnRed();                        // 0x00445760
     void TurnWhite();                      // 0x00445770
     // From 0 at its rise to 1 at its set; 0 while it is down. Working name.
     float GetPathPosition(unsigned int uiDay, float fGameHour);   // 0x00446050
+    float GetDiscOpacity(unsigned int uiDay, float fPathAngle, float fGameHour);     // 0x00445780
+    float GetShadowOpacity(unsigned int uiDay, float fPathAngle, float fGameHour);   // 0x00445a70
+    float GetShadowFade(unsigned int uiDay, float fPathAngle, float fGameHour);      // 0x00445d40
     // The settings are those of the [Moons] section; iMoon is 0 for Masser
     // and 1 for Secunda.
     Moon(const char* pcTexture, float fSize, int iFadeInStart, int iFadeInFinish, int iFadeOutStart,
@@ -43,13 +46,21 @@ struct Moon {
     char m_pad18[0x3C - 0x18];
     float m_fDailyIncrement;               // +0x3C: hours it rises later each day
     float m_fSpeed;                        // +0x40
-    char m_pad44[0x4A - 0x44];
+    unsigned int m_uiDay;                  // +0x44: day in the 24-day phase cycle
+    bool m_bDayChanged;                    // +0x48
+    bool m_bReadyForNewPhase;               // +0x49: both days' moon shapes are hidden
     bool m_bRed;                           // +0x4A: Secunda is, during a blood moon; working name
     char m_pad4B;
-    int m_iPhase;                          // +0x4C: 0-7
-    char m_pad50[0x15C - 0x50];
+    int m_iPhase;                          // +0x4C: 0-7, or 8 before the first update
+    int m_iMoon;                           // +0x50: 0 for Masser, 1 for Secunda
+    char m_acTextureBase[0x104];           // +0x54
+    float m_fAxisOffset;                   // +0x158
 };
 MW_ASSERT_SIZE(Moon, 0x15C);
+MW_ASSERT_OFFSET(Moon, m_uiDay, 0x44);
+MW_ASSERT_OFFSET(Moon, m_iPhase, 0x4C);
+MW_ASSERT_OFFSET(Moon, m_acTextureBase, 0x54);
+MW_ASSERT_OFFSET(Moon, m_fAxisOffset, 0x158);
 
 // The weathers' colours: an NiColor with the arithmetic the blends need. Not
 // derived from it, which makes the compiler copy it differently.
@@ -393,7 +404,8 @@ public:
     // 0 to 4 for the phase step of a moon (0 and 1 both read Secunda's), -1 otherwise. Working name.
     int GetMoonPhaseStep(int iMoon);       // 0x00442500
     int GetNextWeatherIndex();             // 0x004424f0: -1 without a next weather
-    void UpdateMoons(int iArg);            // 0x00440920: working name
+    void UpdateMoons(float fGameHour);     // 0x00440920: working name
+    NiColor GetCurrentSkyColor() const;    // 0x00453260: working name
     // Working names.
     float GetUnderwaterFogDensity(float fGameHour);        // 0x00444250
     WeatherColor ApplyUnderwaterColor(WeatherColor kColor);   // 0x004532a0

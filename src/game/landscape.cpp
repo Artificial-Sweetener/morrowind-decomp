@@ -397,3 +397,8 @@ bool Landscape::HasData() {   // 0x004cbba0
     if (m_uiDataFlags & LAND_HAS_COLORS) return true;
     return false;
 }
+
+bool Landscape::HasShapes() {   // 0x004cbbc0
+    if (m_uiDataFlags & LAND_HAS_SHAPES) return true;
+    return false;
+}

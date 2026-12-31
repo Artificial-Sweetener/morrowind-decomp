@@ -74,27 +74,50 @@ void Enchantment::CalculateAutoCost(int iUnused) {
     }
 }
 
-// NOT MATCHING YET (0x004ab360): 131 bytes for 136; the original keeps two
-// separate "return false" tails and sets the book result straight in al.
-// Tried: combined and split conditions, break and return forms, a result
-// variable, negated tests and a break to a shared tail. (Maintenance round) also
-// tried inline helpers for the worn cast types and other forms of the book
-// result, and every pairing of those with a default case (123-163 bytes).
 bool Enchantment::CanEnchant(Object* pObject) {
+    bool bCanEnchant;
     switch (pObject->m_kObjectType.Get()) {
-    case 'KOOB':
-        if (((Book*)pObject)->m_iBookType) return m_ucCastType == 0;
+    case OBJECT_TYPE_BOOK:
+        if (static_cast<const Book*>(pObject)->m_iBookType) {
+            return m_ucCastType == ENCHANTMENT_CAST_ONCE ? true : false;
+        }
         break;
-    case 'OMRA':
-    case 'TOLC':
-        if (m_ucCastType && m_ucCastType != 1) return true;
-        return false;
-    case 'OMMA':
-    case 'PAEW':
-        if (m_ucCastType && (!pObject->IsProjectile() || m_ucCastType == 1)) return true;
-        return false;
+    default:
+        break;
+    case OBJECT_TYPE_ARMOR:
+        switch (m_ucCastType) {
+        case ENCHANTMENT_CAST_ONCE:
+            goto rejectArmor;
+        default:
+            if (m_ucCastType != ENCHANTMENT_CAST_ON_STRIKE) goto accepted;
+        rejectArmor:
+            bCanEnchant = false;
+            goto castResult;
+        }
+    case OBJECT_TYPE_CLOTHING:
+        switch (m_ucCastType) {
+        case ENCHANTMENT_CAST_ONCE:
+            goto rejectClothing;
+        default:
+            if (m_ucCastType != ENCHANTMENT_CAST_ON_STRIKE) goto accepted;
+        rejectClothing:
+            bCanEnchant = false;
+            goto castResult;
+        }
+    case OBJECT_TYPE_AMMO:
+    case OBJECT_TYPE_WEAPON:
+        if (m_ucCastType == ENCHANTMENT_CAST_ONCE) goto rejected;
+        if (pObject->IsProjectile() && m_ucCastType != ENCHANTMENT_CAST_ON_STRIKE) goto rejected;
+        goto accepted;
     }
     return false;
+rejected:
+    bCanEnchant = false;
+    goto castResult;
+accepted:
+    bCanEnchant = true;
+castResult:
+    return bCanEnchant;
 }
 
 void Enchantment::Copy(BaseObject* pFrom, int iUnused) {
