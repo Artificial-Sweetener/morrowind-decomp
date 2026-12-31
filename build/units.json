@@ -129437,6 +129437,16 @@
       ]
     },
     {
+      "source": "src/game/data_handler_land_neighbours.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0048e150",
+          "name": "?UpdateLandscapeNeighbours@DataHandler@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/data_handler_record_count.cpp",
       "module": "game",
       "functions": [

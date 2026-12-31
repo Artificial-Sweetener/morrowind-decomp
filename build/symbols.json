@@ -3747,7 +3747,6 @@
     "?GetBaseBeastSkeleton@NonDynamicData@@QAEPAVNiNode@@H@Z": "0x004c2780",
     "?CreateAnimationGroups@@YAHPAVKeyframeSequence@@PBDPAPAVAnimationGroup@@@Z": "0x004c30f0",
     "?SetNeighbours@Landscape@@QAEXPAPAV1@@Z": "0x004cbf10",
-    "?UpdateLandscapeNeighbours@DataHandler@@QAEXXZ": "0x0048e150",
     "?UpdateSounds@DataHandler@@QAEXXZ": "0x0048b000",
     "?MoveExteriorCellToBufferEnd@DataHandler@@QAEXPAVCell@@@Z": "0x0048a180",
     "?g_ucGridEdgesLoading@@3EA": "0x007c9a88",
