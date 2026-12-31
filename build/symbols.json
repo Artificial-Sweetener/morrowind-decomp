@@ -2296,7 +2296,6 @@
     "_malloc": "0x00727738",
     "_jpeg_free_large": "0x0068f921",
     "__ftol2": "0x0072769e",
-    "?CollectActiveMods2@TES3File@@QAE_NPAVStlList@@_N@Z": "0x004b5bb0",
     "?IsGood@FileStream@@QAE_NXZ": "0x00694100",
     "?Seek@FileStream@@UAEXIH@Z": "0x00694110",
     "?g_pfnCreateFileStream@@3P6APAVFileStream@@PBDHI@ZA": "0x007c29e4",

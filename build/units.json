@@ -6142,6 +6142,16 @@
       ]
     },
     {
+      "source": "src/game/tes3_file_masters.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b5bb0",
+          "name": "?CollectActiveMods2@TES3File@@QAE_NPAVStlList@@_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/tes3_file.cpp",
       "module": "game",
       "functions": [
