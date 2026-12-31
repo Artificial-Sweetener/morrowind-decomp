@@ -127293,7 +127293,11 @@
         },
         {
           "address": "0x00421f00",
-          "name": "?insert@?$vector@URecord16@@V?$allocator@URecord16@@@std@@@std@@QAEPAURecord16@@PAU3@ABU3@@Z"
+          "name": "?insert@?$vector@V?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@V?$allocator@V?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@@2@@std@@QAEPAV?$vector@URecord36@@V?$allocator@URecord36@@@std@@@2@PAV32@ABV32@@Z"
+        },
+        {
+          "address": "0x00422280",
+          "name": "?_Destroy@?$vector@V?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@V?$allocator@V?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@@2@@std@@IAEXPAV?$vector@URecord36@@V?$allocator@URecord36@@@std@@@2@0@Z"
         },
         {
           "address": "0x004222e0",
@@ -127305,11 +127309,11 @@
         },
         {
           "address": "0x00422ad0",
-          "name": "?_Ucopy@?$vector@URecord16@@V?$allocator@URecord16@@@std@@@std@@IAEPAURecord16@@PBU3@0PAU3@@Z"
+          "name": "?_Ucopy@?$vector@V?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@V?$allocator@V?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@@2@@std@@IAEPAV?$vector@URecord36@@V?$allocator@URecord36@@@std@@@2@PBV32@0PAV32@@Z"
         },
         {
           "address": "0x00422b30",
-          "name": "?_Ufill@?$vector@URecord16@@V?$allocator@URecord16@@@std@@@std@@IAEXPAURecord16@@IABU3@@Z"
+          "name": "?_Ufill@?$vector@V?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@V?$allocator@V?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@@2@@std@@IAEXPAV?$vector@URecord36@@V?$allocator@URecord36@@@std@@@2@IABV32@@Z"
         },
         {
           "address": "0x00422b80",

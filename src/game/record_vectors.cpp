@@ -1,4 +1,4 @@
-// std::vector helpers for the 0x24-byte records and 0x10-byte containers.
+// std::vector helpers for the 0x24-byte records and for whole vectors of them.
 // The names are working names. Copy construction and destruction remain
 // out of line, and std::_Construct is called rather than inlined.
 #include <vector>
@@ -61,30 +61,21 @@ struct Record36 {
 MW_ASSERT_SIZE(Record36, 0x24);
 MW_ASSERT_OFFSET(Record36, m_kValues, 0x14);
 
-struct Record16 {
-    char m_data[0x10];
-    Record16();
-    Record16(const Record16&);
-    Record16& operator=(const Record16&);
-    ~Record16();
-};
+typedef std::vector<Record36> Record36Vector;
 
 bool operator<(const Record36&, const Record36&);
 bool operator==(const Record36&, const Record36&);
-bool operator<(const Record16&, const Record16&);
-bool operator==(const Record16&, const Record16&);
 
 namespace std {
 void __cdecl _Construct(Record36* p, const Record36& v);
-void __cdecl _Construct(Record16* p, const Record16& v);
+void __cdecl _Construct(Record36Vector* p, const Record36Vector& v);
 template<> Record36* __cdecl copy_backward(Record36*, Record36*, Record36*);
 }
 
 template class std::vector<Record36>;
-template class std::vector<Record16>;
+template class std::vector<Record36Vector>;
 
 // Fill and copy ranges of whole Record36 vectors.
-typedef std::vector<Record36> Record36Vector;
 namespace std {
 template Record36Vector* __cdecl copy(Record36Vector*, Record36Vector*, Record36Vector*);
 template void __cdecl fill(Record36Vector*, Record36Vector*, const Record36Vector&);
