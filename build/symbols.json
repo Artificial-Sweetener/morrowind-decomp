@@ -3919,7 +3919,6 @@
     "?Prepare@WaterSimulationPass@@QAEXXZ": "0x00660ae0",
     "?SetSource@WaterSimulationPass@@QAEXH@Z": "0x00660c60",
     "?Apply@WaterInputState@@QAEXH@Z": "0x006ac9c0",
-    "_png_do_unpack": "0x00679eb1",
     "?PrepareDraw@WaterShader@@QAEXXZ": "0x007147e0",
     "??0LightRef@@QAE@ABV0@@Z": "0x0049bc80",
     "?GetLightData@LightEffectOwner@@QAEPAULightData@@XZ": "0x0049c0b0",

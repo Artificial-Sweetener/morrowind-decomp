@@ -24,7 +24,7 @@ calls libpng, which in turn calls zlib (see
 
 ## Matched functions
 
-**62 linked functions (11,933 bytes) are registered and match byte for byte**
+**66 linked functions (12,925 bytes) are registered and match byte for byte**
 with VC7.0.  The `↳ libpng 1.0.5` row in the README is generated from these
 units.
 
@@ -48,6 +48,7 @@ units.
 | `0x00679a6b` | 43 | `pngget.c` | `_png_get_sRGB` |
 | `0x00679a96` | 209 | `pngget.c` | `_png_get_IHDR` |
 | `0x00679b67` | 51 | `pngget.c` | `_png_get_PLTE` |
+| `0x00679b9a` | 103 | `pngget.c` | `_png_get_tRNS` |
 | `0x00679c01` | 9 | `pngtrans.c` | `_png_set_bgr` |
 | `0x00679c0a` | 18 | `pngtrans.c` | `_png_set_swap` |
 | `0x00679c1c` | 25 | `pngtrans.c` | `_png_set_packing` |
@@ -57,6 +58,7 @@ units.
 | `0x00679cc8` | 191 | `pngtrans.c` | `_png_do_bgr` |
 | `0x00679d87` | 54 | `pngrtran.c` | `_png_set_gamma` |
 | `0x00679dbd` | 9 | `pngrtran.c` | `_png_set_expand` (representative of the folded setter copies) |
+| `0x00679eb1` | 272 | `pngrtran.c` | `_png_do_unpack` |
 | `0x00679fc1` | 375 | `pngrtran.c` | `_png_do_unshift` |
 | `0x0067a138` | 68 | `pngrtran.c` | `_png_do_chop` |
 | `0x0067a17c` | 568 | `pngrtran.c` | `_png_do_read_filler` |
@@ -73,6 +75,7 @@ units.
 | `0x0067b41e` | 27 | `pngset.c` | `_png_set_sRGB` |
 | `0x0067b4b9` | 40 | `pngrio.c` | `_png_read_data` |
 | `0x0067b520` | 72 | `png.c` | `_png_sig_cmp` |
+| `0x0067b568` | 83 | `png.c` | `_png_zalloc` |
 | `0x0067b5c0` | 24 | `png.c` | `_png_reset_crc` |
 | `0x0067b5d8` | 63 | `png.c` | `_png_calculate_crc` |
 | `0x0067f764` | 13 | `pngmem.c` | `_png_destroy_struct` |
@@ -84,6 +87,7 @@ units.
 | `0x0067f837` | 26 | `pngrutil.c` | `_png_crc_read` |
 | `0x0067f851` | 94 | `pngrutil.c` | `_png_crc_error` |
 | `0x0067f8af` | 98 | `pngrutil.c` | `_png_check_chunk_name` |
+| `0x0067f911` | 534 | `pngrutil.c` | `_png_combine_row` |
 | `0x0067fb27` | 713 | `pngrutil.c` | `_png_do_read_interlace` |
 | `0x0067fdf0` | 379 | `pngrutil.c` | `_png_read_filter_row` |
 | `0x00680107` | 140 | `pngrutil.c` | `_png_crc_finish` |
@@ -103,12 +107,9 @@ or merged identical setters. Sizes are the original index sizes.
 |---|---:|---|---|
 | `0x00679151` | 30 | `_png_error` | Microsoft error reporter is 30 bytes vs 52 stock |
 | `0x0067916f` | 21 | `_png_warning` | Microsoft warning path is 21 bytes vs 40 stock |
-| `0x00679b9a` | 103 | `_png_get_tRNS` | 3 bytes differ; Microsoft `png_info` layout |
 | `0x00679dc6` | 235 | `_png_read_transform_info` | transform-info layout differs |
-| `0x00679eb1` | 272 | `_png_do_unpack` | 29 bytes differ; Microsoft unpack path |
 | `0x0067b472` | 71 | `_png_set_tRNS` | 2 bytes differ; reduced `png_info` |
 | `0x0067b4e1` | 63 | `_png_set_read_fn` | Identical with `PNG_NO_STDIO`; registration pending |
-| `0x0067b568` | 83 | `_png_zalloc` | allocator wrapper differs |
 | `0x0067b5bb` | 5 | `_png_zfree` | tail jump, already covered by the `src/asm` thunk at the same address |
 | `0x0067b617` | 14 | `_png_info_init` / `_png_info_destroy` | `png_info` is 0x10 dwords vs 0x2e stock |
 | `0x0067b625` | 38 | `_png_create_info_struct` | 1 byte differs; reduced `png_info` |
@@ -143,6 +144,8 @@ The linked objects match **Visual C++ .NET 2002 (VC7.0) 13.00.9466** with
 * `png_read_row` matches **935 bytes** with the Adam7 skip cases in descending
   pass order and with the fixed display mask for each skipped pass. Rows
   that proceed through decoding still use the pass tables.
+* `png_do_unpack` matches **272 bytes** when the 2- and 4-bit cases compute
+  the pixel position within the last source byte before the bit shift.
 * `png_build_gamma_table` matches **777 bytes** with `PNG_NO_READ_RGB_TO_GRAY`
   disabling the RGB-to-gray transform in the shared configuration.
 * `png_read_destroy` matches **291 bytes** with callback-only I/O and no
@@ -175,6 +178,6 @@ python3 tools/build_and_match.py --only src/libpng -j 8
 Expected line:
 
 ```
-62 functions in 10 units: match 62
-matched bytes: 11933
+66 functions in 10 units: match 66
+matched bytes: 12925
 ```

@@ -1,6 +1,5 @@
 /* NOT MATCHING YET:
  *   _png_read_transform_info      (0x00679dc6): transform-info layout differs from stock.
- *   _png_do_unpack                (0x00679eb1): 29 bytes differ; Microsoft unpack path.
  */
 
 /* pngrtran.c - transforms the data in a row for PNG readers
@@ -1346,9 +1345,11 @@ png_do_unpack(png_row_infop row_info, png_bytep row)
          case 2:
          {
 
-            png_bytep sp = row + (png_size_t)((row_width - 1) >> 2);
+            png_uint_32 last_pixel = row_width - 1;
+            png_bytep sp = row + (png_size_t)(last_pixel >> 2);
+            png_uint_32 pixel_in_byte = last_pixel & 3;
             png_bytep dp = row + (png_size_t)row_width - 1;
-            png_uint_32 shift = (int)((3 - ((row_width + 3) & 3)) << 1);
+            png_uint_32 shift = 6 - (pixel_in_byte << 1);
             for (i = 0; i < row_width; i++)
             {
                *dp = (png_byte)((*sp >> shift) & 0x3);
@@ -1366,9 +1367,11 @@ png_do_unpack(png_row_infop row_info, png_bytep row)
          }
          case 4:
          {
-            png_bytep sp = row + (png_size_t)((row_width - 1) >> 1);
+            png_uint_32 last_pixel = row_width - 1;
+            png_bytep sp = row + (png_size_t)(last_pixel >> 1);
+            png_uint_32 pixel_in_byte = last_pixel & 1;
             png_bytep dp = row + (png_size_t)row_width - 1;
-            png_uint_32 shift = (int)((1 - ((row_width + 1) & 1)) << 2);
+            png_uint_32 shift = 4 - (pixel_in_byte << 2);
             for (i = 0; i < row_width; i++)
             {
                *dp = (png_byte)((*sp >> shift) & 0xf);
