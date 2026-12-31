@@ -5112,6 +5112,10 @@
           "name": "?LoadSquares@Landscape@@QAE_NPAPAUShort3@@PAPAUSignedByte3@@PAPAUPackedColor@@@Z"
         },
         {
+          "address": "0x004cb5e0",
+          "name": "?SaveRecordSpecific@Landscape@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004cbba0",
           "name": "?HasData@Landscape@@QAE_NXZ"
         }
@@ -123007,6 +123011,46 @@
         {
           "address": "0x004caaf0",
           "name": "?GetVertexNormal@Landscape@@QAEXHHPAVNiPoint3@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/landscape_geometry.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ca3c0",
+          "name": "?CreateLandGeometry@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/landscape_blending.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004cbf10",
+          "name": "?SetNeighbours@Landscape@@QAEXPAPAV1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/landscape_normal_at.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ccc30",
+          "name": "?GetNormalAtPosition@Landscape@@QAE_NPBVNiPoint3@@PAV2@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/landscape_borders.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ce0e0",
+          "name": "?ShowBorders@Landscape@@QAEXE@Z"
         }
       ]
     },
