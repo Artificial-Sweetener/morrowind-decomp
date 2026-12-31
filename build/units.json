@@ -127768,6 +127768,10 @@
           "name": "?copy_backward@std@@YAPAV?$vector@URecord36@@V?$allocator@URecord36@@@std@@@1@PAV21@00@Z"
         },
         {
+          "address": "0x00423840",
+          "name": "?fill@std@@YAXPAURecord36@@0ABU2@@Z"
+        },
+        {
           "address": "0x00424080",
           "name": "?capacity@?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@QBEIXZ"
         }
