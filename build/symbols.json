@@ -2310,7 +2310,6 @@
     "?g_aiSkillNameSettings@@3PAHA": "0x00794430",
     "_png_error": "0x00679151",
     "_png_warning": "0x0067916f",
-    "_png_read_transform_info": "0x00679dc6",
     "_png_set_read_fn": "0x0067b4e1",
     "_png_zfree": "0x0067b5bb",
     "_png_info_destroy": "0x0067b617",
