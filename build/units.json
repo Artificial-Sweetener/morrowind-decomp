@@ -8812,6 +8812,16 @@
       ]
     },
     {
+      "source": "src/game/menu_window_drag.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0063d300",
+          "name": "?UI_DragWindow@@YA_NPAVElement@@HHH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_close_misc.cpp",
       "module": "game",
       "functions": [
