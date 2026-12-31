@@ -2794,7 +2794,6 @@
     "?UI_MapNoticeTimer@@YA_NPAVElement@@HHH0@Z": "0x005f56d0",
     "?UI_QuantityMenuOk@@YAXPAVElement@@HHH0@Z": "0x006037c0",
     "?UI_RaceSexSelectRace@@YAXPAVElement@@HHH0@Z": "0x0060bb60",
-    "?LoadMenuPosition@@YAXPAVElement@@H@Z": "0x005972c0",
     "?UI_BuildInputMenu@@YAXPAVElement@@@Z": "0x005c7bf0",
     "?FUN_0061f490@@YAXPAVElement@@@Z": "0x0061f490",
     "?UI_SetUpQuickMenu@@YAXPAVElement@@@Z": "0x00606600",

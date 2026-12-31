@@ -7,7 +7,6 @@ extern UI_ID g_idMenuConsole_scroll_pane;       // 0x007d2eb4
 extern UI_ID g_idMenuConsole_was_in_menu_mode;                 // 0x007d2ef0
 
 void UI_BuildConsoleMenu(Element* pMenu);       // 0x005b1f60
-void LoadMenuPosition(Element* pMenu, int iArg);    // 0x005972c0
 void UI_ScrollSetCurrent(Element* pElement, int iValue);   // 0x00649da0
 void OnConsoleMenuFocus(Element* pMenu, int iEvent, int iA, int iB, Element* pSource);   // 0x005b23e0
 

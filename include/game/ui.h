@@ -836,6 +836,7 @@ bool UI_RequestMenuModeOff(UI_ID idMenu);      // 0x00595270: the id is unused
 const char* UI_GetIDName(UI_ID id);            // 0x0057b220
 void UpdateMenuFocus();                            // 0x005958e0: working name; updates the menu focus
 void UI_SaveMenuPosition(Element* pMenu, int iUnknown);   // 0x00596fa0
+bool LoadMenuPosition(Element* pElement, UI_ID idOverride);  // 0x005972c0
 // Saves the position of the menu when there is one (UI_PROPERTY_NULL). Working names.
 void UI_SaveMenuPositionIfAny(Element* pMenu);   // 0x005b2370
 void UI_UpdateInventoryTiles();                // 0x005cc910

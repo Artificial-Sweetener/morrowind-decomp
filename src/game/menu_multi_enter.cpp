@@ -9,7 +9,6 @@ extern UI_ID g_idMenuMulti_magic_icons_box;
 extern UI_ID g_idMenuMap_panel;
 
 void UI_LayoutMultiMenu(int iUnknown);
-void LoadMenuPosition(Element* pMenu, int iArg);
 
 static inline Element* GetMultiMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuMulti);

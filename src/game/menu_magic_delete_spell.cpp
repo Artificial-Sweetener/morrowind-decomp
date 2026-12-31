@@ -14,7 +14,6 @@ extern UI_ID g_idMenuMagic_Spell;
 void UI_ClearBirthSignLists(Element* pMenu);
 void UI_BuildMagicMenu(Element* pMenu);
 void UpdateActiveMagicEffectIcons();
-void LoadMenuPosition(Element* pMenu, int iArg);
 
 // These three menu operations are inlined in the callback.
 static inline void DeselectMagic() {

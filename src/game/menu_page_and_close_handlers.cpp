@@ -31,7 +31,6 @@ extern int g_iBookPage;                         // 0x007d2b20
 extern bool g_bOptionJoystickXTurns;                 // 0x007d16dc
 void __cdecl ShowBookPage(Element* pMenu, int iPage, int iUnknown);   // 0x005ad6f0
 void __cdecl FillSkillsMenu(Element* pMenu);    // 0x0061d380
-void __cdecl LoadMenuPosition(Element* pMenu, int iUnknown);   // 0x005972c0
 
 static inline void PlayPageSound(const char* pcSoundID) {
     g_pDataHandler->AddSoundById(pcSoundID, 0, 0,
