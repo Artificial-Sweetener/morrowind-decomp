@@ -7834,6 +7834,16 @@
       ]
     },
     {
+      "source": "src/game/menu_help_width.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0063fcb0",
+          "name": "?UI_SizeHelpMenu@@YAXH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_open_statreview.cpp",
       "module": "game",
       "functions": [
