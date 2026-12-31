@@ -3043,6 +3043,10 @@
           "name": "?RemoveAllMobs@MobManager@@QAEXXZ"
         },
         {
+          "address": "0x00563cc0",
+          "name": "?GetMobilePlayer@MobManager@@QAEPAVMobilePlayer@@XZ"
+        },
+        {
           "address": "0x0056f1d0",
           "name": "?ResetConstantVelocities@ProcessManager@@QAEXXZ"
         },

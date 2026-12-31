@@ -66,7 +66,6 @@
     "?ResolveReferences@Script@@QAEXXZ": "0x004fdb00",
     "?SetVelocity@NiAVObject@@QAEXABVNiPoint3@@@Z": "0x0050e040",
     "?LoadBuffer@Sound@@QAEX_N@Z": "0x005107e0",
-    "?GetMobilePlayer@MobManager@@QAEPAVMobilePlayer@@XZ": "0x00563cc0",
     "?DeletePlayer@ResetMobs@@QAEXXZ": "0x00563cd0",
     "??1Element@@QAE@XZ": "0x00577fb0",
     "?UI_GetIDName@@YAPBDF@Z": "0x0057b220",
