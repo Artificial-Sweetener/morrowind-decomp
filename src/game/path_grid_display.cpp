@@ -6,19 +6,13 @@
 #include <game/node_transform.h>
 #include <game/texture_decals.h>
 
-// Calling through a local member pointer keeps the HasShapes call out of line in VC6.
-static inline bool HasLandscapeShapes(Landscape* pLand) {
-    bool (Landscape::*pfnHasShapes)() = &Landscape::HasShapes;
-    return (pLand->*pfnHasShapes)();
-}
-
 void PathGrid::Show() {
     m_bUnknown14 = true;
     if (m_spSceneNode) Hide();
 
     NiPointer<NiNode> spNode = new EmptyNode;
     m_spSceneNode = spNode.m_pObject;
-    if (!m_pCell->IsInterior() && !HasLandscapeShapes(m_pCell->GetOrCreateLandscape())) return;
+    if (!m_pCell->IsInterior() && !m_pCell->GetOrCreateLandscape()->HasShapes()) return;
 
     // Each texturing property owns its maps.
     TexturingProperty* pBase = new TexturingProperty;
