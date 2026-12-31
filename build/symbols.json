@@ -107,7 +107,6 @@
     "?SetAtGrow@ScreenPolygonArray@@QAEHIABV?$NiPointer@VScreenPolygon@@@@@Z": "0x00459e00",
     "??4ScreenPolygonPointer@@QAEAAU0@ABV?$NiPointer@VScreenPolygon@@@@@Z": "0x00490bf0",
     "??4CountedReference@@QAEAAV0@ABV0@@Z": "0x00490bf0",
-    "?SetAt@?$NiTMapBase@PBDVCountedReference@@@@QAEXPBDVCountedReference@@@Z": "0x00490cb0",
     "?Clear@DrawingCamera@@QAEXH@Z": "0x006cc780",
     "?Click@DrawingCamera@@QAEX_N@Z": "0x006cc7b0",
     "?WindowPointToRay@PickCamera@@QAE_NHHAAVNiPoint3@@0@Z": "0x006cda70",
