@@ -356,7 +356,7 @@ public:
     // Reattaches the dynamic lights of the loaded exterior cells.
     void UpdateAllLights();                  // 0x00485c50
     // Lights pCell's references with the lights of pFrom. Working name.
-    static void __stdcall UpdateCellLighting(Cell* pCell, Cell* pFrom);   // 0x00485a70
+    void UpdateCellLighting(Cell* pCell, Cell* pFrom);   // 0x00485a70: callers pass the handler in ECX
     // Lights pTarget with pSource's light, or with the light of a Light
     // spell effect on its mobile. Working name.
     void LightReferenceFrom(Reference* pTarget, Reference* pSource);   // 0x00485d80
