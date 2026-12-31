@@ -128105,6 +128105,10 @@
         {
           "address": "0x005f4830",
           "name": "?UI_SaveLastMenu@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x00647130",
+          "name": "?UI_ScrollBarEvent@@YA_NPAVElement@@FHE@Z"
         }
       ]
     },
