@@ -120493,6 +120493,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00469cc0",
+          "name": "?Save@VFXManager@@QAEXPAVTES3File@@@Z"
+        },
+        {
           "address": "0x00469f00",
           "name": "?Load@VFXManager@@QAEXPAVTES3File@@@Z"
         }
