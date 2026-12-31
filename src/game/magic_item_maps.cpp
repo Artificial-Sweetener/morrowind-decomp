@@ -1,6 +1,6 @@
 // The maps from item data and references to serial numbers that the magic
-// instance controller keeps. Keep the tree helpers unlocked and scope the
-// CRT lock to the iterator erase that changes the item map's links.
+// instance controller keeps. Scope the CRT lock to item iterator erase
+// and the shared sentinel reference count.
 #include <yvals.h>
 #undef _MT
 #include <game/tree_map.h>
@@ -9,6 +9,52 @@
 typedef std::map<ItemData*, unsigned int> ItemSerialMap;
 typedef std::_Tree<ItemData*, std::pair<ItemData* const, unsigned int>, ItemSerialMap::_Kfn,
                   std::less<ItemData*>, std::allocator<unsigned int> > ItemSerialTree;
+
+// Keep begin() out of line when range erase returns the reset iterator.
+#pragma inline_depth(2)
+static inline ItemSerialTree::iterator FirstAfterRangeErase(ItemSerialTree& rTree) {
+    return rTree.begin();
+}
+#pragma inline_depth(8)
+
+template<>
+inline ItemSerialTree::iterator ItemSerialTree::erase(ItemSerialTree::iterator kFirst,
+                                                     ItemSerialTree::iterator kLast) {
+    if (size() == 0 || kFirst != begin() || kLast != end()) {
+        while (kFirst != kLast) {
+            erase(kFirst++);
+        }
+        return kFirst;
+    }
+    _Erase(_Root());
+    _Root() = _Nil;
+    _Size = 0;
+    _Lmost() = _Head;
+    _Rmost() = _Head;
+    return FirstAfterRangeErase(*this);
+}
+
+template<>
+ItemSerialTree::~_Tree() {   // 0x00454130
+    erase(begin(), end());
+    _Freenode(_Head);
+    _Head = 0;
+    _Size = 0;
+
+    // Free the last shared sentinel after releasing the reference-count lock.
+    _Nodeptr pNil = 0;
+    {
+        std::_Lockit kLock;
+        if (--_Nilrefs == 0) {
+            pNil = _Nil;
+            _Nil = 0;
+        }
+    }
+
+    if (pNil) {
+        _Freenode(pNil);
+    }
+}
 
 template<>
 ItemSerialTree::iterator ItemSerialTree::erase(ItemSerialTree::iterator kPosition) {   // 0x00456540
