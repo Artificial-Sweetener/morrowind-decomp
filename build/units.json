@@ -5020,6 +5020,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0047d640",
+          "name": "?HasKeyframeFile@@YA_NPBD@Z"
+        },
+        {
           "address": "0x0047d870",
           "name": "?GetSplitModelPath@@YAXPBD0PAD_N@Z"
         }
