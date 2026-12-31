@@ -128883,6 +128883,20 @@
       ]
     },
     {
+      "source": "src/game/menu_save_list_sort.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005ddb90",
+          "name": "?UI_SortLoadList@@YAXXZ"
+        },
+        {
+          "address": "0x006120f0",
+          "name": "?UI_SortSaveList@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_sort_key_compare.cpp",
       "module": "game",
       "functions": [
