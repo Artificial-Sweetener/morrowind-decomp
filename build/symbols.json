@@ -2693,6 +2693,7 @@
     "?_Construct@std@@YAXPAUWords8@@ABU2@@Z": "0x00458370",
     "?_Ucopy@?$vector@UWords8@@V?$allocator@UWords8@@@std@@@std@@IAEPAUWords8@@PBU3@0PAU3@@Z": "0x0058c0e0",
     "?Compact@CompactingArray@@QAEXXZ": "0x0058c3d0",
+    "?_Construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@F@1@ABU21@@Z": "0x0058c4e0",
     "?_Destroy@?$vector@UWords8@@V?$allocator@UWords8@@@std@@@std@@IAEXPAUWords8@@0@Z": "0x0058d230",
     "?_Ucopy@?$vector@UWords16@@V?$allocator@UWords16@@@std@@@std@@IAEPAUWords16@@PBU3@0PAU3@@Z": "0x0065afa0",
     "?_Destroy@?$vector@UWords16@@V?$allocator@UWords16@@@std@@@std@@IAEXPAUWords16@@0@Z": "0x0058d230",
