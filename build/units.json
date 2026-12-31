@@ -118951,6 +118951,10 @@
           "name": "_png_set_expand"
         },
         {
+          "address": "0x00679eb1",
+          "name": "_png_do_unpack"
+        },
+        {
           "address": "0x00679fc1",
           "name": "_png_do_unshift"
         },
