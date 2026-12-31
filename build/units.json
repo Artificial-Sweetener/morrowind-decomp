@@ -128754,6 +128754,16 @@
       ]
     },
     {
+      "source": "src/game/ui_short_key_tree.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00577bd0",
+          "name": "??1?$_Tree@FU?$pair@$$CBFH@std@@U_Kfn@?$map@FHU?$less@F@std@@V?$allocator@H@2@@2@U?$less@F@2@V?$allocator@H@2@@std@@QAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_lookup_maps.cpp",
       "module": "game",
       "functions": [
