@@ -2319,7 +2319,6 @@
     "_png_create_struct": "0x0067f722",
     "_png_read_start_row": "0x0067ff6b",
     "_png_combine_row": "0x0067f911",
-    "_png_do_read_interlace": "0x0067fb27",
     "_png_do_read_transformations": "0x0067b186",
     "_crc32": "0x00680b1c",
     "__setjmp3": "0x00727a02",
