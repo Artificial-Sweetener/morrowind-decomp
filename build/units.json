@@ -118955,6 +118955,10 @@
           "name": "_png_set_expand"
         },
         {
+          "address": "0x00679eb1",
+          "name": "_png_do_unpack"
+        },
+        {
           "address": "0x00679fc1",
           "name": "_png_do_unshift"
         },
@@ -119096,6 +119100,10 @@
         {
           "address": "0x0067b41e",
           "name": "_png_set_sRGB"
+        },
+        {
+          "address": "0x0067b472",
+          "name": "_png_set_tRNS"
         }
       ],
       "flags": [
