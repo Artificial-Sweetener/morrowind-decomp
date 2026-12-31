@@ -127841,6 +127841,24 @@
       ]
     },
     {
+      "source": "src/game/menu_scene_shutdown.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0060b5a0",
+          "name": "?UI_RaceSexReleaseHead@@YAXXZ"
+        },
+        {
+          "address": "0x0060b670",
+          "name": "?UI_RaceSexReleaseHair@@YAXXZ"
+        }
+      ],
+      "data": {
+        "_g_spRaceSexHead": "0x007d580c",
+        "_g_spRaceSexHair": "0x007d57f8"
+      }
+    },
+    {
       "source": "src/game/menu_map_race_and_video_handlers.cpp",
       "module": "game",
       "functions": [
