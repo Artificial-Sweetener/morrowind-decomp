@@ -123114,6 +123114,10 @@
         {
           "address": "0x00410c60",
           "name": "?LoadEnchantedItemEffect@WorldController@@QAEXXZ"
+        },
+        {
+          "address": "0x0047df80",
+          "name": "??_E?$NiPointer@VSourceTexture@@@@QAEPAXI@Z"
         }
       ]
     },
