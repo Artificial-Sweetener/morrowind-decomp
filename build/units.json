@@ -120809,6 +120809,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0042fa50",
+          "name": "?DrawFogSquare@WorldControllerRenderTarget@@QAEXURenderedTexturePointer@@FFM@Z"
+        },
+        {
           "address": "0x0042fc60",
           "name": "?DrawFogOfWar@WorldControllerRenderTarget@@QAEXURenderedTexturePointer@@PBI_N@Z"
         }
