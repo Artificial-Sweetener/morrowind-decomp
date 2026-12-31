@@ -21,14 +21,14 @@ The groundwork is done: the compilers and flags are confirmed, the executable is
 | Source files found | 1,173 original `src/tu/` blocks; 2,364 units in the recipe |
 | Game code hand-written | **3,773 functions, 1,265,608 bytes (39.42%)** — hand-decompiled game C++ in `src/game/` only, up to the 34,930-byte `Script::executeScriptOpCode`; third-party libraries and NetImmerse are separate rows |
 | Generated C++ wrappers | **1,136 functions, 19,714 bytes (0.61%)** — template-generated getters/setters/constructors from the repository generators |
-| Asm-matched thunks/routines | **1,048 functions, 8,437 bytes (0.26%)** — exact naked-asm bodies for tiny wrappers and library/CRT thunks; byte-correct, but not high-level decompilation |
+| Asm-matched thunks/routines | **832 functions, 7,357 bytes (0.23%)** — exact naked-asm bodies for tiny wrappers and library/CRT thunks; byte-correct, but not high-level decompilation |
 | Vendor MMX routines | **3 functions, 3,158 bytes (0.10%)** — Intel MMX code (Microsoft D3DX build), sourced via nanoFramework (MIT); not hand-written and not counted in the library row below |
 | Third-party libraries (public source) | **272 functions, 60,528 bytes (1.89%)** — zlib 1.1.3, IJG libjpeg 6a and libpng 1.0.5 C, statically linked; detail rows below are included in this total |
 | ↳ zlib 1.1.3 | **21 functions, 7,556 bytes (0.24%)** — all 21 linked functions matched with VC7.1 `/O2 /Os /G5`; 74 other source functions were link-eliminated (see [docs/zlib.md](docs/zlib.md)) |
 | ↳ IJG libjpeg 6a (C) | **172 functions, 38,236 bytes (1.19%)** — linked C functions matched with VC7.0 except two VC6 adapters; Microsoft `jpglib6a` build (see [docs/libjpeg.md](docs/libjpeg.md)) |
 | ↳ libpng 1.0.5 | **79 functions, 14,736 bytes (0.46%)** — linked read-side functions matched with VC7.0; Microsoft `pnglib` configuration (see [docs/libpng.md](docs/libpng.md)) |
 | D3DX8 support code (generated/asm) | **124 functions, 2,699 bytes (0.08%)** — generated/asm helpers inside the statically linked D3DX8 region; not game code, not public-source code |
-| Static initialisers | **17,232 functions, 379,148 bytes (11.81%)** — the original compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate in `src/tu/` |
+| Static initialisers | **17,448 functions, 380,228 bytes (11.84%)** — the original compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate in `src/tu/` |
 | Exception cleanup | **1,017 functions, 9,962 bytes (0.31%)** — unwind funclets and frame handlers VC6 generates for matched C++ functions; not counted as hand-written |
 | NetImmerse hand-written | **82 functions, 696 bytes (0.02%)** — engine code under `src/ni/`; not counted as game code |
 | Matched in total | **24,687 functions, 1,749,950 bytes (54.5%)** in 2,364 source files |

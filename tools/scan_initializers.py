@@ -168,8 +168,16 @@ public:
 
 #define NI_DECLARE_CREATE(classname) \\
     class classname { public: static NiObject* CreateObject(); };
+// The id of a registered loader. Its empty destructor makes VC6 emit the jmp
+// that precedes each file's first registration function.
+struct NiLoaderId {
+    NiLoaderId(int iValue) : m_iValue(iValue) {}
+    ~NiLoaderId() {}
+    operator int() const { return m_iValue; }
+    int m_iValue;
+};
 #define NI_REGISTER_LOADER(classname) \\
-    static int s_i##classname##Loader = NiStream::RegisterLoader(#classname, classname::CreateObject);
+    static int s_i##classname##Loader = NiLoaderId(NiStream::RegisterLoader(#classname, classname::CreateObject));
 """]
     out += [f"NI_DECLARE_CREATE({c})" for c in classes]
     out.append("")
