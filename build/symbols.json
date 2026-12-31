@@ -3325,7 +3325,6 @@
     "?size@?$vector@URecord16@@V?$allocator@URecord16@@@std@@@std@@QBEIXZ": "0x0065a160",
     "?fill@std@@YAXPAURecord16@@0ABU2@@Z": "0x00423340",
     "?copy_backward@std@@YAPAURecord16@@PAU2@00@Z": "0x004235b0",
-    "?copy_backward@std@@YAPAURecord36@@PAU2@00@Z": "0x004239f0",
     "?g_kVfxUpAxis@@3VNiPoint3@@B": "0x007de6c0",
     "?FromAngleAxis@Quaternion@@QAEPAU1@MABVNiPoint3@@@Z": "0x006fb5d0",
     "?ToRotation@Quaternion@@QAEXAAVNiMatrix3@@@Z": "0x006fbef0",
