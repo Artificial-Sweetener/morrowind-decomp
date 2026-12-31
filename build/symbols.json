@@ -2338,7 +2338,6 @@
     "_png_set_palette_to_rgb": "0x00679dbd",
     "_png_set_gray_1_2_4_to_8": "0x00679dbd",
     "_png_set_tRNS_to_alpha": "0x00679dbd",
-    "?WriteHeader@ActiveFile@@QAEHXZ": "0x004b54a0",
     "?g_pcHyperlinkText@@3PADA": "0x007ca5ac",
     "?GetCount@ReferenceList@@QAEHXZ": "0x004ee8b0",
     "?ProcessMovedReference@Cell@@QAEXPAUCellMovedReference@@@Z": "0x004dc260",
@@ -3903,6 +3902,7 @@
     "?UI_CancelEnchantment@@YA_NH@Z": "0x005c32f0",
     "?g_szSoulGemImage@@3PADA": "0x007b6c14",
     "?g_szZeroText@@3PADA": "0x0078637c",
+    "?CaptureSaveScreenshot@@YAPAVPixelData@@PBD@Z": "0x004b4f80",
     "?UI_SetTextWithCursor@@YAXPAVElement@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "0x0064ac70"
   }
 }

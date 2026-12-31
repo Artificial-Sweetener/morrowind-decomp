@@ -130768,6 +130768,16 @@
       ]
     },
     {
+      "source": "src/game/active_file_write_header.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b54a0",
+          "name": "?WriteHeader@ActiveFile@@QAEHXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/font_text_macros.cpp",
       "module": "game",
       "functions": [
