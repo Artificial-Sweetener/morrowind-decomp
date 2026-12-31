@@ -985,6 +985,10 @@
           "name": "?Copy@Book@@UAEXPAVBaseObject@@H@Z"
         },
         {
+          "address": "0x004a2700",
+          "name": "?TeachSkill@Book@@QAEXPAVMobilePlayer@@@Z"
+        },
+        {
           "address": "0x004a2a90",
           "name": "?LoadBookText@Book@@QAEPADXZ"
         }
