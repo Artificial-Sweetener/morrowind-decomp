@@ -120539,6 +120539,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0042d410",
+          "name": "?Clear@WorldControllerRenderTarget@@QAEXXZ"
+        },
+        {
           "address": "0x0042f6f0",
           "name": "?UpdateReadback@WorldControllerRenderTarget@@QAEX_N@Z"
         },
