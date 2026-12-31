@@ -123114,6 +123114,10 @@
         {
           "address": "0x00410c60",
           "name": "?LoadEnchantedItemEffect@WorldController@@QAEXXZ"
+        },
+        {
+          "address": "0x0047df80",
+          "name": "??_E?$NiPointer@VSourceTexture@@@@QAEPAXI@Z"
         }
       ]
     },
@@ -123573,6 +123577,10 @@
       "source": "src/game/magic_instance_retire.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x004543f0",
+          "name": "??1?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$multimap@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@QAE@XZ"
+        },
         {
           "address": "0x00455070",
           "name": "?RetireMagicBySerial@MagicInstanceController@@QAEXI@Z"
@@ -127506,6 +127514,10 @@
           "name": "?erase@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@QAE?AViterator@12@V312@@Z"
         },
         {
+          "address": "0x004561c0",
+          "name": "?erase@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@QAE?AViterator@12@V312@0@Z"
+        },
+        {
           "address": "0x00457610",
           "name": "?_Lrotate@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@IAEXPAU_Node@12@@Z"
         },
@@ -127542,6 +127554,10 @@
         {
           "address": "0x00456540",
           "name": "?erase@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@QAE?AViterator@12@V312@@Z"
+        },
+        {
+          "address": "0x00456940",
+          "name": "?erase@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@QAE?AViterator@12@V312@0@Z"
         },
         {
           "address": "0x00456a80",
@@ -127606,8 +127622,16 @@
           "name": "?_Inc@const_iterator@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@QAEXXZ"
         },
         {
+          "address": "0x00589180",
+          "name": "?find@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@QAE?AViterator@12@ABF@Z"
+        },
+        {
           "address": "0x005891f0",
           "name": "??1?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@QAE@XZ"
+        },
+        {
+          "address": "0x00589f40",
+          "name": "?erase@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@QAE?AViterator@12@V312@0@Z"
         },
         {
           "address": "0x0058b440",
@@ -127632,6 +127656,10 @@
         {
           "address": "0x0058c2f0",
           "name": "?_Inc@const_iterator@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@QAEXXZ"
+        },
+        {
+          "address": "0x00598610",
+          "name": "?clear@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@QAEXXZ"
         }
       ]
     },
@@ -127697,11 +127725,15 @@
         },
         {
           "address": "0x0058d3c0",
-          "name": "?_Inc@const_iterator@?$_Tree@JU?$pair@$$CBJH@std@@U_Kfn@?$map@JHU?$less@J@std@@V?$allocator@H@2@@2@U?$less@J@2@V?$allocator@H@2@@std@@QAEXXZ"
+          "name": "?_Inc@const_iterator@?$_Tree@JU?$pair@$$CBJU?$pair@HH@std@@@std@@U_Kfn@?$map@JU?$pair@HH@std@@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@2@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@std@@QAEXXZ"
+        },
+        {
+          "address": "0x0058d410",
+          "name": "?erase@?$_Tree@JU?$pair@$$CBJU?$pair@HH@std@@@std@@U_Kfn@?$map@JU?$pair@HH@std@@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@2@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@std@@QAE?AViterator@12@V312@@Z"
         },
         {
           "address": "0x0058d810",
-          "name": "?_Erase@?$_Tree@JU?$pair@$$CBJH@std@@U_Kfn@?$map@JHU?$less@J@std@@V?$allocator@H@2@@2@U?$less@J@2@V?$allocator@H@2@@std@@IAEXPAU_Node@12@@Z"
+          "name": "?_Erase@?$_Tree@JU?$pair@$$CBJU?$pair@HH@std@@@std@@U_Kfn@?$map@JU?$pair@HH@std@@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@2@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@std@@IAEXPAU_Node@12@@Z"
         }
       ],
       "flags": [
@@ -127766,6 +127798,10 @@
         {
           "address": "0x004235b0",
           "name": "?copy_backward@std@@YAPAV?$vector@URecord36@@V?$allocator@URecord36@@@std@@@1@PAV21@00@Z"
+        },
+        {
+          "address": "0x00423840",
+          "name": "?fill@std@@YAXPAURecord36@@0ABU2@@Z"
         },
         {
           "address": "0x00424080",
@@ -128734,6 +128770,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0042aaf0",
+          "name": "?erase@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@H@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@H@2@@std@@QAE?AViterator@12@V312@@Z"
+        },
+        {
           "address": "0x0042b250",
           "name": "?_Insert@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@H@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@H@2@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@@Z"
         },
@@ -128754,9 +128794,23 @@
       ]
     },
     {
+      "source": "src/game/ui_short_key_tree.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00577bd0",
+          "name": "??1?$_Tree@FU?$pair@$$CBFH@std@@U_Kfn@?$map@FHU?$less@F@std@@V?$allocator@H@2@@2@U?$less@F@2@V?$allocator@H@2@@std@@QAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_lookup_maps.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x0058a320",
+          "name": "?erase@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@F@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@FU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@F@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@F@2@@std@@QAE?AViterator@12@V312@@Z"
+        },
         {
           "address": "0x0058a8a0",
           "name": "?_Inc@const_iterator@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@F@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@FU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@F@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@F@2@@std@@QAEXXZ"
