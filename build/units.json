@@ -130075,6 +130075,16 @@
       ]
     },
     {
+      "source": "src/game/music_select.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00410ea0",
+          "name": "?SelectNextMusicTrack@WorldController@@QAE_NH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/magic_spell_vfx.cpp",
       "module": "game",
       "functions": [
