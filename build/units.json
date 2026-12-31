@@ -118873,6 +118873,10 @@
           "name": "_png_read_update_info"
         },
         {
+          "address": "0x00679464",
+          "name": "_png_read_row"
+        },
+        {
           "address": "0x0067980b",
           "name": "_png_read_image"
         }
