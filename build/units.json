@@ -4934,6 +4934,10 @@
         {
           "address": "0x0061e9c0",
           "name": "?UI_ShowSkillServiceList@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x005bcc00",
+          "name": "?UI_FillControlsList@@YAXXZ"
         }
       ]
     },
