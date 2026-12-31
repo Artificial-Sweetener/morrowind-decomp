@@ -18,10 +18,11 @@
 #define PNGCONF_H
 
 /* MS pnglib: Microsoft's D3DX PNG decoder is a read-only 1.x build.  It
- * supplies its own memory and I/O callbacks, disables the user-transform
- * hooks, and keeps only the ancillary chunks D3DX understands (gAMA, sRGB,
- * tRNS).  These switches reproduce the linked object layout. */
+ * supplies its own memory and I/O callbacks, omits progressive decoding
+ * and user-transform hooks, and keeps only the ancillary chunks D3DX
+ * understands (gAMA, sRGB, tRNS). These switches reproduce the linked layout. */
 #define PNG_NO_USER_MEM
+#define PNG_NO_PROGRESSIVE_READ
 #define PNG_NO_READ_USER_TRANSFORM
 #define PNG_NO_WRITE_USER_TRANSFORM
 #define PNG_NO_READ_BACKGROUND

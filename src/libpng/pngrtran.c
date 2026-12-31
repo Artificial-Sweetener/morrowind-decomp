@@ -1,7 +1,6 @@
 /* NOT MATCHING YET:
  *   _png_read_transform_info      (0x00679dc6): transform-info layout differs from stock.
  *   _png_do_unpack                (0x00679eb1): 29 bytes differ; Microsoft unpack path.
- *   _png_do_read_transformations  (0x0067b186): transform dispatch differs from stock.
  */
 
 /* pngrtran.c - transforms the data in a row for PNG readers
@@ -21,10 +20,16 @@
 #define PNG_INTERNAL
 #include "png.h"
 
-/* The D3DX read transforms omit RGB-to-gray conversion. Keep the shared
- * png_struct layout from png.h while selecting the reduced transform code.
+/* Keep the shared png_struct layout from png.h while selecting the
+ * reduced set of D3DX read transforms.
  */
 #undef PNG_READ_RGB_TO_GRAY_SUPPORTED
+#undef PNG_READ_STRIP_ALPHA_SUPPORTED
+#undef PNG_READ_GRAY_TO_RGB_SUPPORTED
+#undef PNG_READ_INVERT_SUPPORTED
+#undef PNG_READ_PACKSWAP_SUPPORTED
+#undef PNG_READ_INVERT_ALPHA_SUPPORTED
+#undef PNG_READ_SWAP_ALPHA_SUPPORTED
 
 /* Set the action on getting a CRC error for an ancillary or critical chunk. */
 void
@@ -1092,17 +1097,7 @@ png_do_read_transformations(png_structp png_ptr)
    png_debug(1, "in png_do_read_transformations\n");
 #if !defined(PNG_USELESS_TESTS_SUPPORTED)
    if (png_ptr->row_buf == NULL)
-   {
-#if !defined(PNG_NO_STDIO)
-      char msg[50];
-
-      sprintf(msg, "NULL row buffer for row %ld, pass %d", png_ptr->row_number,
-         png_ptr->pass);
-      png_error(png_ptr, msg);
-#else
       png_error(png_ptr, "NULL row buffer");
-#endif
-   }
 #endif
 
 #if defined(PNG_READ_EXPAND_SUPPORTED)

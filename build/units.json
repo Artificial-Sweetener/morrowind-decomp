@@ -118969,6 +118969,10 @@
         {
           "address": "0x0067b073",
           "name": "_png_init_read_transformations"
+        },
+        {
+          "address": "0x0067b186",
+          "name": "_png_do_read_transformations"
         }
       ],
       "flags": [
