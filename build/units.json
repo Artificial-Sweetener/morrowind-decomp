@@ -5760,6 +5760,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004a8680",
+          "name": "??0Skill@@QAE@XZ"
+        },
+        {
           "address": "0x004a8730",
           "name": "?Clear@Skill@@QAEXXZ"
         },
