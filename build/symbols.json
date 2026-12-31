@@ -3701,7 +3701,6 @@
     "?UI_BuildInventorySelectMenu@@YAXPAVElement@@@Z": "0x005d3390",
     "?UI_CompareInventoryChoices@@YA_NPAVElement@@0@Z": "0x005d4420",
     "?UI_AddInventoryChoice@@YAXPAVElement@@PAVBaseObject@@PAVItemData@@H@Z": "0x005d46b0",
-    "?_Sort@std@@YAXPAPAVElement@@0P6A_NPAV2@1@Z0@Z": "0x005d4e70",
     "?_Unguarded_insert@std@@YAXPAPAVElement@@PAV2@P6A_N11@Z@Z": "0x005d4fc0",
     "?_Unguarded_partition@std@@YAPAPAVElement@@PAPAV2@0PAV2@P6A_N11@Z@Z": "0x005d5020",
     "?UI_JournalOpenTopic@@YAXPAVDialogue@@@Z": "0x005d6650",
