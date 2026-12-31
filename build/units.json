@@ -127081,6 +127081,10 @@
           "name": "?_Insert@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$map@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@QAVReference@@I@2@@Z"
         },
         {
+          "address": "0x00589800",
+          "name": "?insert@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@_N@2@ABU?$pair@$$CBFUPropertyEntry@@@2@@Z"
+        },
+        {
           "address": "0x0058b0c0",
           "name": "?lower_bound@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@QAE?AViterator@12@ABF@Z"
         },
