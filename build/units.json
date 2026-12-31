@@ -122899,6 +122899,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004046b0",
+          "name": "?Create@SetupCamera@@QAEXV?$NiPointer@VNiCamera@@@@V?$NiPointer@VNiRenderer@@@@HH@Z"
+        },
+        {
           "address": "0x00404ce0",
           "name": "?SetViewFrustum@DrawingCamera@@QAEXABVNiFrustum@@@Z"
         }
