@@ -129417,6 +129417,16 @@
       ]
     },
     {
+      "source": "src/game/data_handler_background_grid.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0048eff0",
+          "name": "?ClearBackgroundLoadGrid@DataHandler@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/data_handler_grid_search.cpp",
       "module": "game",
       "functions": [
