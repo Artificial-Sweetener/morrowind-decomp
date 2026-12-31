@@ -799,6 +799,10 @@
           "name": "?SaveRecordSpecific@Birthsign@@UAE_NPAVTES3File@@@Z"
         },
         {
+          "address": "0x00474840",
+          "name": "?LoadObjectSpecific@Birthsign@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x00474990",
           "name": "?GetDescription@Birthsign@@QAEPBDXZ"
         },
