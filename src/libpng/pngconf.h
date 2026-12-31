@@ -18,12 +18,15 @@
 #define PNGCONF_H
 
 /* MS pnglib: Microsoft's D3DX PNG decoder is a read-only 1.x build.  It
- * supplies its own memory and I/O callbacks, disables the user-transform
- * hooks, and keeps only the ancillary chunks D3DX understands (gAMA, sRGB,
- * tRNS).  These switches reproduce the linked object layout. */
+ * supplies its own memory and I/O callbacks, omits progressive decoding
+ * and user-transform hooks, and keeps only the ancillary chunks D3DX
+ * understands (gAMA, sRGB, tRNS). These switches reproduce the linked layout. */
 #define PNG_NO_USER_MEM
+#define PNG_NO_STDIO
+#define PNG_NO_PROGRESSIVE_READ
 #define PNG_NO_READ_USER_TRANSFORM
 #define PNG_NO_WRITE_USER_TRANSFORM
+#define PNG_NO_READ_RGB_TO_GRAY
 #define PNG_NO_READ_BACKGROUND
 #define PNG_NO_READ_bKGD
 #define PNG_NO_READ_cHRM
@@ -35,6 +38,7 @@
 #define PNG_NO_READ_tEXt
 #define PNG_NO_READ_tIME
 #define PNG_NO_READ_zTXt
+#define PNG_NO_WRITE_ANCILLARY_CHUNKS
 
 /* This is the size of the compression buffer, and thus the size of
  * an IDAT chunk.  Make this whatever size you feel is best for your
