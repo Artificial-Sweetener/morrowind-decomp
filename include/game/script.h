@@ -186,7 +186,7 @@ void ReportScriptError(ScriptCompiler* pCompiler, const char* pcFormat, ...);   
 // The same, from a second place in the original; working name.
 void ReportScriptSyntaxError(ScriptCompiler* pCompiler, const char* pcFormat, ...);   // 0x004fd9c0
 // Set by either of them.
-extern char DAT_007cec10;            // 0x007cec10
+extern char g_bScriptErrorReported;  // 0x007cec10
 // A script command's long and short names and its opcode.
 struct ScriptCommandName {
     const char* m_pcName;
