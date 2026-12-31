@@ -25,14 +25,6 @@ static inline bool IsInteriorCellBuffered(DataHandler* pHandler, Cell* pCell) {
     return false;
 }
 
-// NOT MATCHING YET (0x00490350): 546 bytes against 548. This shape gives the
-// original's blocks (the current-cell test jumping straight to the loaded
-// branch, the other paths joining on a bool), but VC6 keeps that bool in a
-// stack slot (the dead parameter's) where the original holds it in al and
-// reloads ebx/ebp on each path, so the frame is one slot larger. Tried: one
-// helper with returns (threads every path), a bool local with if/else, the
-// arms swapped, ?: true for ||, the current-cell test inside the buffer
-// helper, a wrapping helper, inline member helpers, counters declared first.
 void DataHandler::PrepareGridAroundCell(Cell* pCell) {
     int iFirstX = pCell->GetExteriorGridX() - 1;
     int iFirstY = pCell->GetExteriorGridY() - 1;
@@ -41,14 +33,24 @@ void DataHandler::PrepareGridAroundCell(Cell* pCell) {
         for (y = 0; y < 3; y++) {
             Cell* pGridCell = m_pNonDynamicData->GetCellByGrid(iFirstX + x, iFirstY + y);
             if (!pGridCell) continue;
-            if (!pGridCell->IsInterior()
-                    ? IsGridInMemory(this, pGridCell->GetExteriorGridX(), pGridCell->GetExteriorGridY())
-                    : m_pCurrentInteriorCell == pGridCell || IsInteriorCellBuffered(this, pGridCell)) {
-                m_apExteriorCellData[x * 3 + y]->m_iLoadingState = 1;
-                m_apExteriorCellData[x * 3 + y]->m_pCell = pGridCell;
+            bool bInMemory;
+            if (!pGridCell->IsInterior()) {
+                const bool bBuffered = IsGridInMemory(this, pGridCell->GetExteriorGridX(), pGridCell->GetExteriorGridY());
+                bInMemory = bBuffered;
             } else {
-                m_apExteriorCellData[x * 3 + y]->m_iLoadingState = 2;
-                m_apExteriorCellData[x * 3 + y]->m_pCell = pGridCell;
+                if (m_pCurrentInteriorCell == pGridCell) goto MarkLoaded;
+                const bool bBuffered = IsInteriorCellBuffered(this, pGridCell);
+                bInMemory = bBuffered;
+            }
+            if (bInMemory) {
+            MarkLoaded:
+                ExteriorCellData* pCellData = GetExteriorCellData(x, y);
+                pCellData->m_iLoadingState = 1;
+                pCellData->m_pCell = pGridCell;
+            } else {
+                ExteriorCellData* pCellData = GetExteriorCellData(x, y);
+                pCellData->m_iLoadingState = 2;
+                pCellData->m_pCell = pGridCell;
                 pGridCell->GetOrCreateStaticObjectsRoot();
             }
         }
