@@ -6,22 +6,24 @@
 #include <ni/NiCollisionGroup.h>
 #include <ni/NiNode.h>
 
-// MobManager::AddPlayerAsCollider, which the original inlines here.
-static inline void AddPlayerCollider(MobManager* pManager) {
-    if (pManager->m_pProcessManager->m_pMobilePlayer) {
-        pManager->m_kCriticalSectionMobs.Enter("MobManager::AddPlayerAsCollider");
-        if (!pManager->m_pMobCollisionGroup->ContainsCollider(pManager->m_pProcessManager->m_pMobilePlayer->m_pReference->GetSceneGraphNode())) {
-            pManager->m_pMobCollisionGroup->AddCollider(pManager->m_pProcessManager->m_pMobilePlayer->m_pReference->m_spSceneNode, -1, 1);
+// The ternary gives VC6 the original register allocation for the player lookups.
+static inline MobilePlayer* GetPlayerIfPresent(const ProcessManager& kProcess) {
+    return kProcess.m_pMobilePlayer ? kProcess.m_pMobilePlayer : 0;
+}
+
+void MobManager::AddPlayerAsCollider() {   // 0x00563640
+    if (GetPlayerIfPresent(*m_pProcessManager)) {
+        m_kCriticalSectionMobs.Enter("MobManager::AddPlayerAsCollider");
+        if (!m_pMobCollisionGroup->ContainsCollider(GetPlayerIfPresent(*m_pProcessManager)->m_pReference->GetSceneGraphNode())) {
+            m_pMobCollisionGroup->AddCollider(GetPlayerIfPresent(*m_pProcessManager)->m_pReference->m_spSceneNode, -1, 1);
         }
-        pManager->m_kCriticalSectionMobs.Leave();
+        m_kCriticalSectionMobs.Leave();
     }
 }
 
-// NOT MATCHING YET (0x005635d0): different registers for the player pointer
-// chain, as in AddPlayerAsCollider. Tried two inline accessors.
-void MobManager::AddPlayerToSimulation() {
+void MobManager::AddPlayerToSimulation() {   // 0x005635d0
     m_pProcessManager->CreatePlayer();
-    AddPlayerCollider(this);
-    m_pProcessManager->m_pMobilePlayer->Simulate();
+    AddPlayerAsCollider();
+    GetPlayerIfPresent(*m_pProcessManager)->Simulate();
     m_pProcessManager->CheckPlayerDist();
 }
