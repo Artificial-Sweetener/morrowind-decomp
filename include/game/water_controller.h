@@ -11,6 +11,9 @@
 struct WaterReflection {
     char m_pad00[0x19];
     bool m_bCleared;                           // +0x19: filled with the fog colour, as indoors
+
+    void FillWithFogColor();                   // 0x00656b00: working name
+    void Render();                             // 0x006567c0: working name
 };
 
 class WaterController;
@@ -62,6 +65,12 @@ public:
     void AddRipple(float fX, float fY);        // 0x0065c8d0: relative to the water's node
     void Update();                             // 0x0065d3e0
     void SetTiling(float fSize, float fTileSize);   // 0x0065c470
+    void UpdateReflection();                   // 0x0065d5f0: working name
+    long Render(int iArg1, int iArg2, int iArg3);   // 0x0065d640: working name
+    void DrawSurface();                        // 0x0065dc00: working name
+    // Called by the render window; both are empty in the release build.
+    void PrepareDraw();                        // 0x007147e0: working name
+    int DrawGeometry(void* pGeometry, int iArg);   // 0x004f1110: working name
 
     WaterCouplerInit* m_pCoupler;               // +0x00
     WaterReflection* m_pReflection;            // +0x04
@@ -70,7 +79,9 @@ public:
     char m_pad50[0x64 - 0x50];
     Direct3DDevice* m_pDevice;                  // +0x64
     NiPointer<NiRenderer> m_spRenderer;         // +0x68
-    char m_pad6C[0x84 - 0x6C];
+    char m_pad6C[0x80 - 0x6C];
+    bool m_bEnabled;                            // +0x80
+    char m_pad81[3];
     float m_fReflectionUpdateInterval;         // +0x84: seconds
     bool m_bUnknown88;                          // +0x88
     char m_pad89[0x90 - 0x89];
@@ -96,7 +107,8 @@ public:
     WorldController* m_pWorldController;       // +0x110
     char m_pad114[0x214 - 0x114];
     WaterShaderTimers m_kTimers;               // +0x214
-    char m_pad228[0x270 - 0x228];
+    bool m_bUnknown228;                         // +0x228
+    char m_pad229[0x270 - 0x229];
     NiRenderState* m_pRenderState;             // +0x270
     bool m_bReflectionOutdated;                // +0x274
 };
