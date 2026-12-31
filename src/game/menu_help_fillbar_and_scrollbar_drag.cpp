@@ -35,23 +35,25 @@ extern UI_ID g_idPartScrollBar_flow;            // 0x007d7ff0
 extern UI_ID g_idPartScrollBar_curr_x;          // 0x007d80f0
 extern bool g_bPointerDragging;                          // 0x007d207d
 
-// NOT MATCHING YET (0x00647230): 275 bytes for 280; the original keeps the element
-// in ebx and multiplies with fld/fimul. Tried: compound assignment, both operand
-// orders, a reference to the returned value and inline scaling helpers.
-// Retried with named PropertyKey locals: still differs.
-bool UI_DragScrollBar(Element* pElement, int iX, int iY) {   // 0x00647230
+bool UI_DragScrollBar(Element* pElement, int iEvent, int iX, int iY, Element* pSource) {   // 0x00647230
+    int iScaledX;
+    int iScaledY;
     Element* pTop = pElement->GetTopLevelParent();
     if (pTop->GetPropertyType((int)UI_PROPERTY_CURSOR_SCALE)) {
-        iX = (int)(iX * pTop->GetProperty((int)UI_PROPERTY_CURSOR_SCALE, 2, 0, 0).m_fFloat);
-        iY = (int)(iY * pTop->GetProperty((int)UI_PROPERTY_CURSOR_SCALE, 2, 0, 0).m_fFloat);
-    }
-    PropertyKey kFlow = *(PropertyKey*)&g_idPartScrollBar_flow;
-    if ((unsigned short)pElement->GetProperty(kFlow, 0x10, 0, 0).m_iInteger == 0x80CC) {
-        pElement->SetProperty((Property)(unsigned short)g_idPartScrollBar_curr_x,
-            pElement->GetProperty((int)UI_PROPERTY_ABS_Y, 1, 0, 0).m_iInteger - iY, 1);
+        iScaledX = (int)(pTop->GetProperty((int)UI_PROPERTY_CURSOR_SCALE, 2, 0, 0).m_fFloat * (double)iX);
+        iScaledY = (int)(pTop->GetProperty((int)UI_PROPERTY_CURSOR_SCALE, 2, 0, 0).m_fFloat * (double)iY);
     } else {
-        pElement->SetProperty((Property)(unsigned short)g_idPartScrollBar_curr_x,
-            iX - pElement->GetProperty((int)UI_PROPERTY_ABS_X, 1, 0, 0).m_iInteger, 1);
+        iScaledY = iY;
+        iScaledX = iX;
+    }
+    PropertyKey kFlow = *(const PropertyKey*)&g_idPartScrollBar_flow;
+    Property eFlow = pElement->GetProperty(kFlow, 0x10, 0, 0).m_eProperty;
+    if (eFlow == UI_PROPERTY_TOP_TO_BOTTOM) {
+        int iPosition = pSource->GetProperty((int)UI_PROPERTY_ABS_Y, 1, 0, 0).m_iInteger - iScaledY;
+        pElement->SetProperty(g_idPartScrollBar_curr_x, iPosition, 1);
+    } else {
+        int iPosition = iScaledX - pSource->GetProperty((int)UI_PROPERTY_ABS_X, 1, 0, 0).m_iInteger;
+        pElement->SetProperty(g_idPartScrollBar_curr_x, iPosition, 1);
     }
     g_bPointerDragging = true;
     g_pWorldController->m_pSoundMenuClick->Play(0,
