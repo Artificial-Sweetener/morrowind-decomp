@@ -5332,6 +5332,10 @@
         {
           "address": "0x00588140",
           "name": "?CreateWidget@Element@@QAEPAV1@FP6AXPAV1@@Z_N@Z"
+        },
+        {
+          "address": "0x00589090",
+          "name": "?insert@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@std@@QAE?AU?$pair@Viterator@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@_N@2@ABU?$pair@$$CBFUPropertyEntry@@@2@@Z"
         }
       ]
     },
