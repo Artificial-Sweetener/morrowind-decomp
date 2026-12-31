@@ -4,7 +4,7 @@
 #include <game/mobile.h>
 #include <game/world_controller.h>
 
-extern UI_ID g_idUnknown7D4318;          // 0x007d4318: power names
+extern UI_ID g_idMenuMagic_power_names;          // 0x007d4318: power names
 extern UI_ID g_idMenuMagic_spell_names;
 extern UI_ID g_idMenuMagic_item_names;
 extern UI_ID g_idMenuMagic_Spell;
@@ -24,7 +24,7 @@ Element* UI_FindReadiedMagicEntry(bool bFirst) {   // 0x005e16a0
 
     RowIterator it;
     if (pSpell) {
-        Element* pNames = pMenu->Get58(g_idUnknown7D4318);
+        Element* pNames = pMenu->Get58(g_idMenuMagic_power_names);
         for (it = pNames->m_vChildren.begin(); it != pNames->m_vChildren.end(); ++it) {
             Element* pRow = *it;
             PropertyKey kKey = *(PropertyKey*)&g_idMenuMagic_Spell;

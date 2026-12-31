@@ -2,10 +2,10 @@
 // to the vertical bar (negative) or the horizontal bar (positive).
 #include <game/ui.h>
 
-extern UI_ID g_idUnknown7D8134;                 // 0x007d8134
-extern UI_ID g_idUnknown7D8214;                 // 0x007d8214
-extern UI_ID g_idUnknown7D8228;                 // 0x007d8228
-extern UI_ID g_idUnknown7D81CC;                 // 0x007d81cc
+extern UI_ID g_idPartScrollPane;                 // 0x007d8134
+extern UI_ID g_idPartScrollPaneHor;                 // 0x007d8214
+extern UI_ID g_idPartScrollPaneVert;                 // 0x007d8228
+extern UI_ID g_idPartScrollPane_vert_scrollbar;                 // 0x007d81cc
 extern UI_ID g_idPartScrollPane_hor_scrollbar;  // 0x007d815c
 extern UI_ID g_idPartScrollBar_left_arrow;      // 0x007d80a0
 extern UI_ID g_idPartScrollBar_right_arrow;     // 0x007d8066
@@ -14,10 +14,10 @@ void UI_UpdateScrollBar(Element* pBar, int iEvent, int iA, int iB, Element* pArr
 
 bool UI_ScrollStepEvent(Element* pElement, int iEvent, int iA, int iB) {
     Element* pRoot = pElement->GetTopLevelParent();
-    Element* pPart = pElement->FindPartRootOrComponent(g_idUnknown7D8134);
-    if (!pPart || pPart == pRoot) pPart = pElement->FindPartRootOrComponent(g_idUnknown7D8228);
-    if (!pPart || pPart == pRoot) pPart = pElement->FindPartRootOrComponent(g_idUnknown7D8214);
-    Element* pBar = pPart->FindChild(g_idUnknown7D81CC);
+    Element* pPart = pElement->FindPartRootOrComponent(g_idPartScrollPane);
+    if (!pPart || pPart == pRoot) pPart = pElement->FindPartRootOrComponent(g_idPartScrollPaneVert);
+    if (!pPart || pPart == pRoot) pPart = pElement->FindPartRootOrComponent(g_idPartScrollPaneHor);
+    Element* pBar = pPart->FindChild(g_idPartScrollPane_vert_scrollbar);
     if (!pBar) {
         pBar = pPart->FindChild(g_idPartScrollPane_hor_scrollbar);
         if (!pBar) return true;

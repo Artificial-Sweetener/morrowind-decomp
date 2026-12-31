@@ -9,8 +9,8 @@
 #include <game/world_controller.h>
 
 extern IteratedList g_kBirthSignColumnD;   // 0x007d4328: spells collected for display
-extern UI_ID g_idUnknown7D4318;            // 0x007d4318: power names
-extern UI_ID g_idUnknown7D4446;            // 0x007d4446: power costs
+extern UI_ID g_idMenuMagic_power_names;            // 0x007d4318: power names
+extern UI_ID g_idMenuMagic_power_costs;            // 0x007d4446: power costs
 extern UI_ID g_idMenuMagic_spell_names;
 extern UI_ID g_idMenuMagic_spell_costs;
 extern UI_ID g_idMenuMagic_spell_percents;
@@ -52,8 +52,8 @@ void UI_UpdateSpellsList(Spell*) {
 
     UI_CollectPlayerSpells();
     char* pcText = g_kThreadSafeStringBuffer.Get();
-    Element* pPowerNames = pMenu->Get58(g_idUnknown7D4318);
-    Element* pPowerCosts = pMenu->Get58(g_idUnknown7D4446);
+    Element* pPowerNames = pMenu->Get58(g_idMenuMagic_power_names);
+    Element* pPowerCosts = pMenu->Get58(g_idMenuMagic_power_costs);
     Element* pNames = pMenu->Get58(g_idMenuMagic_spell_names);
     Element* pCosts = pMenu->Get58(g_idMenuMagic_spell_costs);
     Element* pPercents = pMenu->Get58(g_idMenuMagic_spell_percents);

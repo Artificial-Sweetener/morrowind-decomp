@@ -5,7 +5,7 @@
 
 extern UI_ID g_idMenuInventory_Object;          // 0x007d39c8
 extern UI_ID g_idMenuInventory_extra;           // 0x007d396c
-extern UI_ID g_idUnknown7D7C60;                 // 0x007d7c60
+extern UI_ID g_idPartHelpMenu_brick;                 // 0x007d7c60
 
 Element* CreateTooltipMenu(UI_ID id);                // 0x00595a40
 
@@ -18,7 +18,7 @@ bool UI_InventoryItemHover(int iA, int iB, int iC, int iD, Element* pSource) {
     if (pObject && !UI_FindHelpLayerMenu(UI_ID_CURSOR_ICON)) {
         Element* pHelp = CreateTooltipMenu(UI_ID_HELP_MENU);
         pHelp->SetFlag57F2(1);
-        pHelp->SetProperty(g_idUnknown7D7C60, (int)pTile, 8);
+        pHelp->SetProperty(g_idPartHelpMenu_brick, (int)pTile, 8);
         InventoryTile* pInv = g_pWorldController->m_pInventoryData->FindTileForItem((BaseObject*)pObject, (ItemData*)pExtra, 2);
         if (pInv && pInv->m_iCount > 1) {
             g_pWorldController->m_pMenuController->m_pMenuInputController->DisplayObjectTooltip(pObject, pExtra, pInv->m_iCount);

@@ -4,12 +4,12 @@
 
 extern UI_ID g_idMenuBook_PickupButton;             // 0x007d5e70
 extern UI_ID g_idMenuScroll_Close;                  // 0x007d5eb8
-extern UI_ID g_idUnknown7D5E30;                     // 0x007d5e30
-extern UI_ID g_idUnknown7D5ED0;                     // 0x007d5ed0
-extern UI_ID g_idUnknown7D5E06;                     // 0x007d5e06
-extern UI_ID g_idUnknown7D5E44;                     // 0x007d5e44
-extern UI_ID g_idUnknown7D5E20;                     // 0x007d5e20
-extern UI_ID g_idUnknown7D5E3A;                     // 0x007d5e3a
+extern UI_ID g_idMenuScroll_button_take_idle;                     // 0x007d5e30
+extern UI_ID g_idMenuScroll_button_close_idle;                     // 0x007d5ed0
+extern UI_ID g_idMenuScroll_button_take_over;                     // 0x007d5e06
+extern UI_ID g_idMenuScroll_button_close_over;                     // 0x007d5e44
+extern UI_ID g_idMenuScroll_button_take_pressed;                     // 0x007d5e20
+extern UI_ID g_idMenuScroll_button_close_pressed;                     // 0x007d5e3a
 
 bool __cdecl UI_BookButtonState(Element* pElement, unsigned short usEvent, int iData0, int iData1, Element* pSource) {   // 0x00613b40
     Element* pMenu = pSource->GetTopLevelParent();
@@ -17,9 +17,9 @@ bool __cdecl UI_BookButtonState(Element* pElement, unsigned short usEvent, int i
     UI_ID idSource = pSource->m_id;
     UI_ID aidButtons[2] = { g_idMenuBook_PickupButton, g_idMenuScroll_Close };
     UI_ID aidPictures[3][2] = {
-        { g_idUnknown7D5E30, g_idUnknown7D5ED0 },
-        { g_idUnknown7D5E06, g_idUnknown7D5E44 },
-        { g_idUnknown7D5E20, g_idUnknown7D5E3A },
+        { g_idMenuScroll_button_take_idle, g_idMenuScroll_button_close_idle },
+        { g_idMenuScroll_button_take_over, g_idMenuScroll_button_close_over },
+        { g_idMenuScroll_button_take_pressed, g_idMenuScroll_button_close_pressed },
     };
     int iState;
     if (usEvent == 0x8032) {
