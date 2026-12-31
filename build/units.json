@@ -127939,6 +127939,16 @@
       ]
     },
     {
+      "source": "src/game/menu_race_select.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0060bb60",
+          "name": "?UI_RaceSexSelectRace@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_barter_console_and_load_handlers.cpp",
       "module": "game",
       "functions": [
