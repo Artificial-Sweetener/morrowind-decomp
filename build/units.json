@@ -119061,6 +119061,10 @@
           "name": "_png_handle_IEND"
         },
         {
+          "address": "0x00680608",
+          "name": "_png_handle_sRGB"
+        },
+        {
           "address": "0x006806f7",
           "name": "_png_handle_tRNS"
         },

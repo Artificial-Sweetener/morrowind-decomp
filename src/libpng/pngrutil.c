@@ -1,6 +1,5 @@
 /* NOT MATCHING YET:
  *   _png_handle_gAMA    (0x006804fd): compiled 288 bytes vs original 267; MS chunk patch.
- *   _png_handle_sRGB    (0x00680608): compiled 264 bytes vs original 239; MS chunk patch.
  */
 
 /* pngrutil.c - utilities to read a PNG file
