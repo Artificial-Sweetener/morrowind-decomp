@@ -3873,7 +3873,6 @@
     "?g_acMissingCondition@@3QBDB": "0x00793e00",
     "?g_fOrbitAngle@@3MA": "0x007d00c8",
     "?LookAt@TrackingCamera@@QAE_NABVNiPoint3@@0@Z": "0x006cd5d0",
-    "?HasShapes@Landscape@@QAE_NXZ": "0x004cbbc0",
     "?SetAtGrow@GrowingMapArray@@QAEXIABQAVTextureMap@@@Z": "0x004cf0b0",
     "??_7VertexColorProperty@@6B@": "0x007464f8",
     "??_7TextureMap@@6B@": "0x007465e8",

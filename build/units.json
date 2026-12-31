@@ -5210,6 +5210,10 @@
         {
           "address": "0x004cbba0",
           "name": "?HasData@Landscape@@QAE_NXZ"
+        },
+        {
+          "address": "0x004cbbc0",
+          "name": "?HasShapes@Landscape@@QAE_NXZ"
         }
       ]
     },
