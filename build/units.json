@@ -130742,6 +130742,16 @@
       ]
     },
     {
+      "source": "src/game/font_text_macros.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040be50",
+          "name": "?SubstituteTextMacros@Font@@QAEXPAVActor@@PAD@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/inventory_add_items.cpp",
       "module": "game",
       "functions": [
