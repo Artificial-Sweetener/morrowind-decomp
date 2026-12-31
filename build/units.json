@@ -121667,10 +121667,6 @@
           "name": "?ReleaseKeyframes@MeshData@@QAE_NPAUKeyframeDefinition@@@Z"
         },
         {
-          "address": "0x004eef50",
-          "name": "??1PhysicalObject@@UAE@XZ"
-        },
-        {
           "address": "0x004eefc0",
           "name": "?UpdateBoundingBox@PhysicalObject@@QAEXXZ"
         },
@@ -121713,6 +121709,20 @@
         {
           "address": "0x004f1380",
           "name": "?LoadMesh@Object@@UAE_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/scene_object_dtor.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004eef50",
+          "name": "??1PhysicalObject@@UAE@XZ"
+        },
+        {
+          "address": "0x004f0140",
+          "name": "??1SceneObject@@UAE@XZ"
         }
       ]
     },
