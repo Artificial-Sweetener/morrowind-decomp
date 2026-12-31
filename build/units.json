@@ -118873,6 +118873,10 @@
           "name": "_png_read_update_info"
         },
         {
+          "address": "0x00679464",
+          "name": "_png_read_row"
+        },
+        {
           "address": "0x0067980b",
           "name": "_png_read_image"
         }
@@ -128238,6 +128242,20 @@
         {
           "address": "0x00626410",
           "name": "?UI_UpdateStatAttribute@@YAXMH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_multi_notify_timers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f55f0",
+          "name": "?UI_WeaponNoticeTimer@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x005f56d0",
+          "name": "?UI_MapNoticeTimer@@YA_NPAVElement@@HHH0@Z"
         }
       ]
     },

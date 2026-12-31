@@ -24,7 +24,7 @@ calls libpng, which in turn calls zlib (see
 
 ## Matched functions
 
-**56 linked functions (8,648 bytes) are registered and match byte for byte**
+**57 linked functions (9,583 bytes) are registered and match byte for byte**
 with VC7.0.  The `↳ libpng 1.0.5` row in the README is generated from these
 units.
 
@@ -37,6 +37,7 @@ units.
 | `0x006791ce` | 259 | `pngread.c` | `_png_create_read_struct` |
 | `0x006792d1` | 371 | `pngread.c` | `_png_read_info` |
 | `0x00679444` | 32 | `pngread.c` | `_png_read_update_info` |
+| `0x00679464` | 935 | `pngread.c` | `_png_read_row` |
 | `0x0067980b` | 77 | `pngread.c` | `_png_read_image` |
 | `0x006799fc` | 26 | `pngget.c` | `_png_get_valid` |
 | `0x00679a16` | 22 | `pngget.c` | `_png_get_rowbytes` |
@@ -98,7 +99,6 @@ error path, or merged identical setters.  Sizes are the original index sizes.
 |---|---:|---|---|
 | `0x00679151` | 30 | `_png_error` | Microsoft error reporter is 30 bytes vs 52 stock |
 | `0x0067916f` | 21 | `_png_warning` | Microsoft warning path is 21 bytes vs 40 stock |
-| `0x00679464` | 935 | `_png_read_row` | stock 968 bytes; read-row patch not reconstructed |
 | `0x00679858` | 291 | `_png_read_destroy` | stock 317 bytes; smaller `png_info` |
 | `0x0067997b` | 129 | `_png_destroy_read_struct` | stock 114 bytes; different structure layout |
 | `0x00679b9a` | 103 | `_png_get_tRNS` | 3 bytes differ; Microsoft `png_info` layout |
@@ -140,6 +140,9 @@ the single registered `_png_set_expand`.
 The linked objects match **Visual C++ .NET 2002 (VC7.0) 13.00.9466** with
 `/O2 /Os /G6 /GX /MT`.  Evidence:
 
+* `png_read_row` matches **935 bytes** with the Adam7 skip cases in descending
+  pass order and with the fixed display mask for each skipped pass. Rows
+  that proceed through decoding still use the pass tables.
 * `png_read_info` is **exactly 371 bytes** only after the Microsoft
   `pngconf.h` subset is applied; stock defaults produce 579 bytes.
 * `png_create_read_struct` is **exactly 259 bytes** only after applying the
@@ -164,6 +167,6 @@ python3 tools/build_and_match.py --only src/libpng -j 8
 Expected line:
 
 ```
-56 functions in 10 units: match 56
-matched bytes: 8648
+57 functions in 10 units: match 57
+matched bytes: 9583
 ```
