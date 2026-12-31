@@ -1,7 +1,3 @@
-/* NOT MATCHING YET:
- *   _png_read_destroy       (0x00679858): compiled 317 bytes vs original 291; reduced png_info.
- */
-
 /* pngread.c - read a PNG file
  *
  * libpng 1.0.5 - October 15, 1999

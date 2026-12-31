@@ -22,9 +22,11 @@
  * and user-transform hooks, and keeps only the ancillary chunks D3DX
  * understands (gAMA, sRGB, tRNS). These switches reproduce the linked layout. */
 #define PNG_NO_USER_MEM
+#define PNG_NO_STDIO
 #define PNG_NO_PROGRESSIVE_READ
 #define PNG_NO_READ_USER_TRANSFORM
 #define PNG_NO_WRITE_USER_TRANSFORM
+#define PNG_NO_READ_RGB_TO_GRAY
 #define PNG_NO_READ_BACKGROUND
 #define PNG_NO_READ_bKGD
 #define PNG_NO_READ_cHRM
