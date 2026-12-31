@@ -33,9 +33,10 @@ void __cdecl _Construct(Record16* p, const Record16& v);
 template class std::vector<Record36>;
 template class std::vector<Record16>;
 
-// Fill and backward-copy ranges of whole Record36 vectors.
+// Fill and copy ranges of whole Record36 vectors.
 typedef std::vector<Record36> Record36Vector;
 namespace std {
+template Record36Vector* __cdecl copy(Record36Vector*, Record36Vector*, Record36Vector*);
 template void __cdecl fill(Record36Vector*, Record36Vector*, const Record36Vector&);
 template Record36Vector* __cdecl copy_backward(Record36Vector*, Record36Vector*, Record36Vector*);
 }
