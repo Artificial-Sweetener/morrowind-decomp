@@ -3130,7 +3130,6 @@
     "__imp___stricmp": "0x007462f0",
     "?UpdateFrustum@CameraData@WorldControllerRenderCamera@@QAEXXZ": "0x00404960",
     "?g_bUnknown7D16DD@@3_NA": "0x007d16dd",
-    "?UI_ShowRestartNotice@@YAXXZ": "0x005bcc00",
     "?g_idMenuBarter_Filter2@@3FA": "0x007d26c0",
     "?g_idMenuBarter_Filter3@@3FA": "0x007d2852",
     "?g_idMenuBarter_Filter4@@3FA": "0x007d26ac",

@@ -8,7 +8,7 @@
 #include <game/world_controller.h>
 
 void DebugTrace(const char* pcFormat, ...);     // 0x006e9a00
-void __cdecl UI_ShowRestartNotice();            // 0x005bcc00
+void __cdecl UI_FillControlsList();            // 0x005bcc00
 
 bool UI_ToggleJoystick(Element* pButton) {      // 0x005bce70
     if (pButton) {
@@ -28,7 +28,7 @@ bool UI_ToggleJoystick(Element* pButton) {      // 0x005bce70
                 UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sJoystickNotFound), 0, true);
             }
         }
-        UI_ShowRestartNotice();
+        UI_FillControlsList();
         pMenu->PerformLayout(1);
     }
     return true;

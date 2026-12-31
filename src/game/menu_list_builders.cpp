@@ -49,8 +49,6 @@ void UI_ShowSkillServiceList(Element* pActorElement) {   // 0x0061e9c0
     pMenu->PerformLayout(1);
 }
 
-// NOT MATCHING YET (0x005bcc00): the original frame is 0x10 bytes and keeps zero
-// in ebx; ours is 0xc. Tried: hoisting the two property values out of the loop.
 void UI_FillControlsList() {
     Element* pMenu = UI_FindMenu(g_idMenuCtrls);
     if (pMenu) {
@@ -59,11 +57,10 @@ void UI_FillControlsList() {
             pMenu->TimingUpdate();
             Element* pContent = WidgetScrollPane_GetContentPane(pList);
             pContent->DestroyChildren();
+            int i = 0;
             PropertyValue kLeft;
             kLeft.m_fFloat = -1.0f;
-            PropertyValue kPass;
-            kPass.m_iInteger = UI_PROPERTY_INHERIT;
-            for (int i = 0; i < 0x22; i++) {
+            for (; i < 0x22; i++) {
                 Element* pLine = pContent->CreateBlock(UI_RegisterID("control line"), 0);
                 PropertyValue kWidth;
                 kWidth.m_iInteger = 0xC8;
@@ -72,9 +69,11 @@ void UI_FillControlsList() {
                 pLine->SetAutoHeight(true);
                 pLine->SetProperty(UI_PROPERTY_ALIGN_X, kLeft, 2);
                 pLine->SetProperty(UI_PROPERTY_CLICK, (int)UI_BeginRebind, 0x20);
-                Element* pLabel = pLine->CreateLabel(UI_RegisterID("label"),
-                    (const char*)g_pWorldController->GetGameSettingValue(GMST_sForward + i), 0, 0);
-                pLabel->SetProperty(UI_PROPERTY_CLICK, kPass, 0x10);
+                const char* pcAction = (const char*)g_pWorldController->GetGameSettingValue(GMST_sForward + i);
+                Element* pLabel = pLine->CreateLabel(UI_RegisterID("label"), pcAction, 0, 0);
+                PropertyValue kLabelPass;
+                kLabelPass.m_iInteger = UI_PROPERTY_INHERIT;
+                pLabel->SetProperty(UI_PROPERTY_CLICK, kLabelPass, 0x10);
                 pLabel->SetProperty((Property)(unsigned short)g_idMenuCtrls_action_number, i, 1);
                 Element* pHilite = pLine->CreateRect(UI_RegisterID("hilite"), 0, 0);
                 pHilite->SetAutoWidth(true);
@@ -82,7 +81,9 @@ void UI_FillControlsList() {
                 pHilite->SetColourFields(1.0f, 0.0f, 0.0f, 0.0f);
                 Element* pKey = pHilite->CreateLabel(g_idMenuCtrls_key,
                     g_pWorldController->m_pInputController->GetBindingName(i), 0, 0);
-                pKey->SetProperty(UI_PROPERTY_CLICK, kPass, 0x10);
+                PropertyValue kKeyPass;
+                kKeyPass.m_iInteger = UI_PROPERTY_INHERIT;
+                pKey->SetProperty(UI_PROPERTY_CLICK, kKeyPass, 0x10);
                 pKey->SetProperty((Property)(unsigned short)g_idMenuCtrls_action_number, i, 1);
                 pKey->m_iBorderRight = 6;
             }
