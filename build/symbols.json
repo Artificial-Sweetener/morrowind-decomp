@@ -65,7 +65,6 @@
     "?GetTail@ObjectList@@QAEPAVObject@@XZ": "0x004f1ac0",
     "?FUN_004fdb00@Script@@QAEXXZ": "0x004fdb00",
     "?ResolveReferences@Script@@QAEXXZ": "0x004fdb00",
-    "?ReloadMachineCode@Script@@QAE_NXZ": "0x004ff9d0",
     "?SetVelocity@NiAVObject@@QAEXABVNiPoint3@@@Z": "0x0050e040",
     "?LoadBuffer@Sound@@QAEX_N@Z": "0x005107e0",
     "?GetMobilePlayer@MobManager@@QAEPAVMobilePlayer@@XZ": "0x00563cc0",

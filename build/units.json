@@ -124703,6 +124703,16 @@
       ]
     },
     {
+      "source": "src/game/script_reload.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ff9d0",
+          "name": "?ReloadMachineCode@Script@@QAE_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_save.cpp",
       "module": "game",
       "functions": [
