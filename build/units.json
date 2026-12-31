@@ -4884,10 +4884,6 @@
       "module": "game",
       "functions": [
         {
-          "address": "0x00478600",
-          "name": "??0InfixToPostfix@@QAE@XZ"
-        },
-        {
           "address": "0x004fd360",
           "name": "??0ScriptVariables@@QAE@XZ"
         },
@@ -5625,6 +5621,10 @@
       "source": "src/game/infix_to_postfix.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00478600",
+          "name": "??0InfixToPostfix@@QAE@XZ"
+        },
         {
           "address": "0x00478620",
           "name": "?Parse@InfixToPostfix@@QAEPADPBD_N@Z"
@@ -121958,10 +121958,6 @@
           "name": "?ReleaseKeyframes@MeshData@@QAE_NPAUKeyframeDefinition@@@Z"
         },
         {
-          "address": "0x004eef50",
-          "name": "??1PhysicalObject@@UAE@XZ"
-        },
-        {
           "address": "0x004eefc0",
           "name": "?UpdateBoundingBox@PhysicalObject@@QAEXXZ"
         },
@@ -122011,6 +122007,10 @@
       "source": "src/game/scene_object_dtor.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x004eef50",
+          "name": "??1PhysicalObject@@UAE@XZ"
+        },
         {
           "address": "0x004f0140",
           "name": "??1SceneObject@@UAE@XZ"
