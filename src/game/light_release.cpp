@@ -29,16 +29,23 @@ float GetLightRadius(NiLight* pLight) {   // 0x004d1b80
     return pLight ? pLight->m_kSpecular.r : 0.0f;
 }
 
-// NOT MATCHING YET (0x004d3360): 52 bytes against 50. The original keeps the
-// list's address in edi and the light in ebx, and copies edi to eax on each
-// pass; ours addresses the list from the light. Pointers, references, list
-// members and inline tests of the list all give the same code.
-void DetachAffectedNodes(NiLight* pLight) {
-    AffectedNodeList& rNodes = ((AffectingLight*)pLight)->GetAffectedNodes();
-    while (!rNodes.IsEmpty()) {
-        NiNode* pNode = rNodes.GetHead();
-        ((AffectedLight*)pLight)->DetachAffectedNode(pNode);
-        pNode->UpdateEffects();
+static inline AffectedNodeList& GetAffectedNodeHead(NiLight* pLight) {
+    return ((AffectingLight*)pLight)->GetAffectedNodes();
+}
+
+static inline AffectedNodeList& DetachNodeAndGetHead(NiLight* pLight, AffectedNodeList& rCurrent) {
+    NiNode* pNode = rCurrent.GetHead();
+    ((AffectedLight*)pLight)->DetachAffectedNode(pNode);
+    pNode->UpdateEffects();
+    // Detaching can promote the next entry into the embedded head.
+    return GetAffectedNodeHead(pLight);
+}
+
+void DetachAffectedNodes(NiLight* pLight) {   // 0x004d3360
+    AffectedNodeList& rHead = GetAffectedNodeHead(pLight);
+    AffectedNodeList* pCurrent = &rHead;
+    while (!pCurrent->IsEmpty()) {
+        pCurrent = &DetachNodeAndGetHead(pLight, *pCurrent);
     }
 }
 
@@ -52,9 +59,7 @@ bool Light::LoadKeyframeFile() {   // 0x004d2590
     return false;
 }
 
-// NOT MATCHING YET (0x004d2600): 196 bytes against 194, from the inlined
-// DetachAffectedNodes above.
-void Light::ReleaseModel(Reference* pReference) {
+void Light::ReleaseModel(Reference* pReference) {   // 0x004d2600
     if (pReference->GetAttachedLightData()) {
         DetachAffectedNodes(pReference->GetAttachedLightData()->m_spLight);
     }

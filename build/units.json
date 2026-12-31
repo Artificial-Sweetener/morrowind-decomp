@@ -131125,6 +131125,14 @@
           "name": "?LoadKeyframeFile@Light@@QAE_NXZ"
         },
         {
+          "address": "0x004d2600",
+          "name": "?ReleaseModel@Light@@QAEXPAVReference@@@Z"
+        },
+        {
+          "address": "0x004d3360",
+          "name": "?DetachAffectedNodes@@YAXPAVNiLight@@@Z"
+        },
+        {
           "address": "0x004d33a0",
           "name": "?UpdateFlickerPulse@Light@@QAE_NPAULightAttachmentData@@H@Z"
         }
