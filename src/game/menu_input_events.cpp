@@ -8,19 +8,15 @@ void UI_ClearAndHideHelpMenu();        // 0x00595e30
 Element* UI_GetMenuOnTop();            // 0x00595290
 
 static inline bool IsShown(Element* pElement) {
-    return pElement ? pElement->m_bVisibleAtLastUpdate : false;
+    bool bShown = false;
+    if (pElement) bShown = pElement->m_bVisibleAtLastUpdate;
+    return bShown;
 }
 
 static inline void Send(const MenuInputEvent* pEvent, Element* pElement, UI_ID idEvent) {
     pElement->DispatchInputEvent(idEvent, pEvent->m_iData0, pEvent->m_iData1, pElement);
 }
 
-// NOT MATCHING YET (0x0058f060): 1289 bytes of 1289, 500 of them different. The
-// original sets each "is shown" flag to false first and has no register to spare
-// for the menu on top; here the flags are set in both branches and EBX is used for
-// it. Tried: the flags as a helper, a condition, ?: and an if, each on its own;
-// the events sent by a helper or directly; the pressed element as a variable; the
-// loop as a do loop; about 3,500 random rewrites.
 void MenuInputController::ProcessEvents() {   // 0x0058f060
     for (int i = 0; i < 2; i++) {
         MenuInputEvent* pEvent = &m_akEvents[i];
@@ -40,11 +36,11 @@ void MenuInputController::ProcessEvents() {   // 0x0058f060
         bool bPressedShown = IsShown(m_pButtonPressEventSource);
         if (pEvent->m_iType == MENU_INPUT_KEY_ENTER) {
             if (bShown) Send(pEvent, pEvent->m_pSource, UI_PROPERTY_ENTER);
-            if (pEvent->m_pSource && pEvent->m_pSource->m_bVisibleAtLastUpdate) m_pButtonPressEventSource = pEvent->m_pSource;
+            if (IsShown(pEvent->m_pSource)) m_pButtonPressEventSource = pEvent->m_pSource;
             else m_pButtonPressEventSource = 0;
         } else if (pEvent->m_iType == MENU_INPUT_KEY) {
             if (bShown) Send(pEvent, pEvent->m_pSource, UI_PROPERTY_KEY);
-            if (pEvent->m_pSource && pEvent->m_pSource->m_bVisibleAtLastUpdate) m_pButtonPressEventSource = pEvent->m_pSource;
+            if (IsShown(pEvent->m_pSource)) m_pButtonPressEventSource = pEvent->m_pSource;
             else m_pButtonPressEventSource = 0;
         } else if (pEvent->m_iType == MENU_INPUT_WHEEL_UP) {
             if (bShown) pEvent->m_pSource->GetTopLevelParent()->DispatchInputEvent(UI_PROPERTY_SCROLL_UP, pEvent->m_iData0, pEvent->m_iData1, pEvent->m_pSource->GetTopLevelParent());
@@ -58,21 +54,23 @@ void MenuInputController::ProcessEvents() {   // 0x0058f060
         } else if (pEvent->m_iType == MENU_INPUT_MOUSE_UP) {
             if (m_bIsMouseButtonHeldDown && bPressedHere && bShown && !g_bPointerDragging) {
                 Send(pEvent, pEvent->m_pSource, UI_PROPERTY_CLICK);
-                if (pEvent->m_pSource && pEvent->m_pSource->m_bVisibleAtLastUpdate) Send(pEvent, pEvent->m_pSource, UI_PROPERTY_OVER);
-            } else if (m_bIsMouseButtonHeldDown && !bPressedHere && bPressedShown) {
-                Send(pEvent, m_pButtonPressEventSource, UI_PROPERTY_RELEASE);
-                if (m_pButtonPressEventSource && m_pButtonPressEventSource->m_bVisibleAtLastUpdate) Send(pEvent, m_pButtonPressEventSource, UI_PROPERTY_IDLE);
-                if (pEvent->m_pSource && pEvent->m_pSource->m_bVisibleAtLastUpdate) Send(pEvent, pEvent->m_pSource, UI_PROPERTY_OVER);
+                if (IsShown(pEvent->m_pSource)) Send(pEvent, pEvent->m_pSource, UI_PROPERTY_OVER);
+            } else if (m_bIsMouseButtonHeldDown && !bPressedHere) {
+                if (bPressedShown) {
+                    Send(pEvent, m_pButtonPressEventSource, UI_PROPERTY_RELEASE);
+                    if (IsShown(m_pButtonPressEventSource)) Send(pEvent, m_pButtonPressEventSource, UI_PROPERTY_IDLE);
+                    if (IsShown(pEvent->m_pSource)) Send(pEvent, pEvent->m_pSource, UI_PROPERTY_OVER);
+                }
             } else if (m_bIsMouseButtonHeldDown && bPressedHere && bShown && g_bPointerDragging) {
                 Element* pUnder = FindElementUnderCursor();
                 if (m_pPointerMoveEventSource != pUnder) {
                     m_pPointerMovePreviousEventSource = m_pPointerMoveEventSource;
                     m_pPointerMoveEventSource = pUnder;
                     Send(pEvent, pEvent->m_pSource, UI_PROPERTY_RELEASE);
-                    if (pEvent->m_pSource && pEvent->m_pSource->m_bVisibleAtLastUpdate) Send(pEvent, pEvent->m_pSource, UI_PROPERTY_IDLE);
+                    if (IsShown(pEvent->m_pSource)) Send(pEvent, pEvent->m_pSource, UI_PROPERTY_IDLE);
                 } else {
                     Send(pEvent, pEvent->m_pSource, UI_PROPERTY_CLICK);
-                    if (pEvent->m_pSource && pEvent->m_pSource->m_bVisibleAtLastUpdate) Send(pEvent, pEvent->m_pSource, UI_PROPERTY_OVER);
+                    if (IsShown(pEvent->m_pSource)) Send(pEvent, pEvent->m_pSource, UI_PROPERTY_OVER);
                 }
                 g_bPointerDragging = false;
             }
