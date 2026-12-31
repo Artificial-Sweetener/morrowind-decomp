@@ -29,18 +29,17 @@ static inline PropertyValue ValueOf(float fValue) {
     return kValue;
 }
 
-// NOT MATCHING YET (0x0060c510): 533 bytes, 4 differ: after the powers loop
-// the original reloads the menu (esi) before the race (edi), ours the race first.
 char* __cdecl UI_ShowRaceDetails(UI_RaceRecord* pRecord) {   // 0x0060c510
     char* pcBuffer = g_kThreadSafeStringBuffer.Get();
     Race* pRace = (Race*)pRecord;
     if (pRace) {
+        IteratedList* pSpells = 0;
         Element* pMenu = UI_FindMenu((unsigned short)g_idMenuRaceSex);
         Element* pList = pMenu->FindChild((unsigned short)g_idMenuRaceSex_text);
         pList->DestroyChildren();
         Element* pTitle = pList->CreateLabel((UI_ID)UI_PROPERTY_NULL, (const char*)g_pWorldController->GetGameSettingValue(0x2E6), false, false);
         pTitle->SetPaletteColour((UI_ID)UI_PROPERTY_HEADER_COLOR);
-        IteratedList* pSpells = pRace->GetAbilitiesList();
+        pSpells = pRace->GetAbilitiesList();
         for (IteratedList::Node* p = pSpells->GetFirst(); p; p = pSpells->GetNext()) {
             Spell* pSpell = (Spell*)p->m_pData;
             Element* pLabel = pList->CreateLabel((UI_ID)UI_PROPERTY_NULL, pSpell->GetName(), false, false);
