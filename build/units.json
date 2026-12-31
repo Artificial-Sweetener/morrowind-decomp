@@ -131227,6 +131227,10 @@
         {
           "address": "0x004d33a0",
           "name": "?UpdateFlickerPulse@Light@@QAE_NPAULightAttachmentData@@H@Z"
+        },
+        {
+          "address": "0x004d33d0",
+          "name": "?UpdateFlicker@Light@@QAE_NVLightRef@@PAMH@Z"
         }
       ]
     },
