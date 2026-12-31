@@ -124019,6 +124019,10 @@
           "name": "?SetCentralPosition@DataHandler@@QAEXPBM_N@Z"
         },
         {
+          "address": "0x00485680",
+          "name": "?UpdateCentralPosition@DataHandler@@QAEXPBM@Z"
+        },
+        {
           "address": "0x00485820",
           "name": "?GetExteriorCell@DataHandler@@QAEPAVCell@@HH@Z"
         },

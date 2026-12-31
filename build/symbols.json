@@ -3710,7 +3710,6 @@
     "?g_bUpdatingCentralPosition@@3_NA": "0x007c9c98",
     "?UpdateCellThreadLoader@DataHandler@@QAEXPBM@Z": "0x00486620",
     "?DisplayCells@DataHandler@@QAEXM@Z": "0x00486ff0",
-    "?UpdateCentralPosition@DataHandler@@QAEXPBM@Z": "0x00485680",
     "?ShowBoundingBox@@YAXPAVNiNode@@_N@Z": "0x0048ded0",
     "?m_RTTI@RootCollisionNode@@2VNiRTTI@@B": "0x007dd7ac",
     "?g_aaiBackgroundLoadOrder@@3QAY01$$CBHA": "0x00789ff0",
