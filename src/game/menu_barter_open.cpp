@@ -1,6 +1,7 @@
 // Opening the barter menu on a merchant. Function names are working names.
 #include <game/actor.h>
 #include <game/inventory_data.h>
+#include <game/menu_position.h>
 #include <game/object.h>
 #include <game/ui.h>
 #include <game/world_controller.h>

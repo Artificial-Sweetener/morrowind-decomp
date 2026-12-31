@@ -8,6 +8,7 @@
 #include <game/data_handler.h>
 #include <game/debug.h>
 #include <game/iterated_list.h>
+#include <game/menu_position.h>
 #include <game/message_box.h>
 #include <game/object_type.h>
 #include <game/reference.h>

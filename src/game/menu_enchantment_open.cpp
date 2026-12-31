@@ -1,5 +1,6 @@
 // Opens the enchantment menu, optionally with a tile to put in it.
 #include <game/inventory_data.h>
+#include <game/menu_position.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
 

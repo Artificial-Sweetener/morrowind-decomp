@@ -7,6 +7,7 @@
 #include <game/alchemy.h>
 #include <game/magic_effect.h>
 #include <game/mobile.h>
+#include <game/mobile_active.h>   // its declarations keep the compiler's load order
 #include <game/npc.h>
 #include <game/reference.h>
 #include <game/skill.h>

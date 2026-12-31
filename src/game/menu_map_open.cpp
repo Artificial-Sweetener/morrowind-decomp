@@ -1,6 +1,7 @@
 // Creating or refreshing the map menu. Function names are working names unless
 // MWSE's.
 #include <game/menu_frame_calls.h>
+#include <game/menu_position.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
 

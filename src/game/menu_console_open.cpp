@@ -1,4 +1,5 @@
 // Opens the console menu.
+#include <game/menu_position.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
 

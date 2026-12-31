@@ -1,4 +1,5 @@
 // Opening the topic menu for an actor. Function names are working names.
+#include <game/menu_position.h>
 #include <game/ui.h>
 
 extern UI_ID g_idMenuTopic_scroll_pane;             // 0x007d75d0

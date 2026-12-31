@@ -2,6 +2,7 @@
 // are working names.
 #include <game/actor.h>
 #include <game/inventory_data.h>
+#include <game/menu_position.h>
 #include <game/mobile.h>
 #include <game/object.h>
 #include <game/ui.h>

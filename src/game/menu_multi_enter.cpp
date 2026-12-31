@@ -1,5 +1,6 @@
 // Restore the four main menu windows when entering menu mode.
 #include <game/debug.h>
+#include <game/menu_position.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
 

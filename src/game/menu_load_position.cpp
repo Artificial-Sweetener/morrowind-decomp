@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <windows.h>
+#include <game/menu_position.h>
 #include <game/mobile.h>
 #include <game/string_buffer.h>
 #include <game/ui.h>

@@ -1,5 +1,6 @@
 // Toggles the magic menu: an open one is shown again at its saved position; a closed
 // one is built (UI_OpenMagicMenu, inlined here by the original).
+#include <game/menu_position.h>
 #include <game/ui.h>
 
 void UI_BuildMagicMenu(Element* pMenu);              // 0x005dfea0

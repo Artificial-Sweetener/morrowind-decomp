@@ -10,6 +10,7 @@
 #include <game/item_data.h>
 #include <game/magic.h>
 #include <game/magic_effect.h>
+#include <game/menu_position.h>
 #include <game/mobile.h>
 #include <game/object_type.h>
 #include <game/skill.h>

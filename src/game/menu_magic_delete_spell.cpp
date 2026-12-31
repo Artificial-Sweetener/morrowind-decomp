@@ -2,6 +2,7 @@
 #include <game/actor.h>
 #include <game/debug.h>
 #include <game/magic.h>
+#include <game/menu_position.h>
 #include <game/message_box.h>
 #include <game/mobile.h>
 #include <game/spell_list.h>

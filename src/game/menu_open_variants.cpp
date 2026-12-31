@@ -1,6 +1,7 @@
 // Opening menus: find or create the menu, build it, and lay it out.
 #include <game/debug.h>
 #include <game/iterated_list.h>
+#include <game/menu_position.h>
 #include <game/ui.h>
 #include <ni/NiRefObject.h>
 
