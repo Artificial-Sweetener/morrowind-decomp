@@ -130808,6 +130808,21 @@
       ]
     },
     {
+      "source": "src/game/water_shader_initialize.cpp",
+      "module": "game",
+      "data": {
+        "??_7WaterSurfaceAttributesBase@@6B@": "0x0074b6e8",
+        "??_7WaterSurfaceAttributes@@6B@": "0x0074b6e0",
+        "?g_acWaterCouplerHeader@@3QBDB": "0x007be954"
+      },
+      "functions": [
+        {
+          "address": "0x0065bf80",
+          "name": "?Initialize@WaterShader@@QAEJPAVWaterController@@IIM@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/active_file_write_header.cpp",
       "module": "game",
       "functions": [
