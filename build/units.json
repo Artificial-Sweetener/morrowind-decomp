@@ -130935,6 +130935,70 @@
           "name": "?UI_ReferenceMatchesDetect@@YA_NPAVReference@@H@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/water_shader_methods.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00652180",
+          "name": "?SetParameter@WaterSimulation@@QAEXM@Z"
+        },
+        {
+          "address": "0x00653bd0",
+          "name": "?SetSimulationMode@WaterSimulation@@QAEXH@Z"
+        },
+        {
+          "address": "0x006567a0",
+          "name": "?GetCount@WaterMeshRef@@QAEHXZ"
+        },
+        {
+          "address": "0x0065a090",
+          "name": "?Draw@WaterGridMesh@@QAEXPAUDirect3DDevice@@@Z"
+        },
+        {
+          "address": "0x0065c470",
+          "name": "?SetTiling@WaterShader@@QAEXMM@Z"
+        },
+        {
+          "address": "0x0065d5f0",
+          "name": "?UpdateReflection@WaterShader@@QAEXXZ"
+        },
+        {
+          "address": "0x0065d640",
+          "name": "?Render@WaterShader@@QAEJHHH@Z"
+        },
+        {
+          "address": "0x006602c0",
+          "name": "?ReleaseTextures@WaterCoupler@@QAEXXZ"
+        },
+        {
+          "address": "0x00660900",
+          "name": "?GetTexture@WaterSimulationPass@@QAE?AV?$NiPointer@VNiRefObject@@@@H@Z"
+        },
+        {
+          "address": "0x00660930",
+          "name": "?Update@WaterSimulationPass@@QAEJXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/water_shader_window.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006544f0",
+          "name": "?Prepare@WaterShaderRenderWindow@@QAEJHHHHHHHH@Z"
+        },
+        {
+          "address": "0x00654540",
+          "name": "?Render@WaterShaderRenderWindow@@QAEJHHHHHHHH@Z"
+        },
+        {
+          "address": "0x006545a0",
+          "name": "?RenderGeometry@WaterShaderRenderWindow@@QAEJPAUWaterGeometryView@@HHHHHHH@Z"
+        }
+      ]
     }
   ]
 }
