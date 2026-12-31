@@ -123560,6 +123560,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004543f0",
+          "name": "??1?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$multimap@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@QAE@XZ"
+        },
+        {
           "address": "0x00455070",
           "name": "?RetireMagicBySerial@MagicInstanceController@@QAEXI@Z"
         },

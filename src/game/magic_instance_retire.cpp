@@ -137,6 +137,51 @@ CasterTree::iterator CasterTree::erase(CasterTree::iterator kPosition) {   // 0x
     return kPosition;
 }
 
+// VC6 keeps the range erase's final begin() call at this inline depth.
+#pragma inline_depth(2)
+static inline CasterTree::iterator FirstAfterRangeErase(CasterTree& rTree) {
+    return rTree.begin();
+}
+#pragma inline_depth(8)
+
+template<>
+inline CasterTree::iterator CasterTree::erase(CasterTree::iterator kFirst, CasterTree::iterator kLast) {
+    if (size() == 0 || kFirst != begin() || kLast != end()) {
+        while (kFirst != kLast) {
+            erase(kFirst++);
+        }
+        return kFirst;
+    }
+
+    _Erase(_Root());
+    _Root() = _Nil;
+    _Size = 0;
+    _Lmost() = _Head;
+    _Rmost() = _Head;
+    return FirstAfterRangeErase(*this);
+}
+
+template<>
+CasterTree::~_Tree() {
+    erase(begin(), end());
+    _Freenode(_Head);
+    _Head = 0;
+    _Size = 0;
+
+    _Nodeptr pLastSentinel = 0;
+    {
+        std::_Lockit kLock;
+        if (--_Nilrefs == 0) {
+            pLastSentinel = _Nil;
+            _Nil = 0;
+        }
+    }
+
+    if (pLastSentinel) {
+        _Freenode(pLastSentinel);
+    }
+}
+
 // Takes a cast out of the map of who cast what.
 static inline void EraseCaster(MagicInstanceController* pController, const MagicInstanceController::SerialMap::iterator& itCast) {
     MagicInstanceController::CasterMap::iterator it;
@@ -189,3 +234,6 @@ void MagicInstanceController::RetireMagicBySerial(unsigned int uiSerial) {   // 
     delete it->second;
     m_mapSerialToInstance.erase(it);
 }
+
+template class std::_Tree<Reference*, std::pair<Reference* const, unsigned int>, CasterMap::_Kfn,
+                          std::less<Reference*>, std::allocator<unsigned int> >;
