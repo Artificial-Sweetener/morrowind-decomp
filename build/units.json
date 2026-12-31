@@ -1823,6 +1823,16 @@
       ]
     },
     {
+      "source": "src/game/fader_texture.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040a3e0",
+          "name": "?SetTexture@Fader@@QAEXPBD@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/fader_fade.cpp",
       "module": "game",
       "functions": [
