@@ -128242,6 +128242,20 @@
       ]
     },
     {
+      "source": "src/game/menu_multi_notify_timers.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f55f0",
+          "name": "?UI_WeaponNoticeTimer@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x005f56d0",
+          "name": "?UI_MapNoticeTimer@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_specialization_enchant_and_notify_handlers.cpp",
       "module": "game",
       "functions": [
