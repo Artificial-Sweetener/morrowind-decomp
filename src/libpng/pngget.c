@@ -1,7 +1,3 @@
-/* NOT MATCHING YET:
- *   _png_get_tRNS (0x00679b9a): 3 bytes differ; Microsoft png_info layout.
- */
-
 /* pngget.c - retrieval of values from info struct
  *
  * libpng 1.0.5 - October 15, 1999

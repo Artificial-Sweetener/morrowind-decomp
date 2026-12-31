@@ -118747,6 +118747,10 @@
           "name": "_png_sig_cmp"
         },
         {
+          "address": "0x0067b568",
+          "name": "_png_zalloc"
+        },
+        {
           "address": "0x0067b5c0",
           "name": "_png_reset_crc"
         },
@@ -118825,6 +118829,10 @@
         {
           "address": "0x00679b67",
           "name": "_png_get_PLTE"
+        },
+        {
+          "address": "0x00679b9a",
+          "name": "_png_get_tRNS"
         }
       ],
       "flags": [
@@ -118893,6 +118901,10 @@
         {
           "address": "0x0067980b",
           "name": "_png_read_image"
+        },
+        {
+          "address": "0x00679858",
+          "name": "_png_read_destroy"
         },
         {
           "address": "0x0067997b",
@@ -119007,6 +119019,10 @@
         {
           "address": "0x0067f8af",
           "name": "_png_check_chunk_name"
+        },
+        {
+          "address": "0x0067f911",
+          "name": "_png_combine_row"
         },
         {
           "address": "0x0067fb27",

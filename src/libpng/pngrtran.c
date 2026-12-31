@@ -23,7 +23,6 @@
 /* Keep the shared png_struct layout from png.h while selecting the
  * reduced set of D3DX read transforms.
  */
-#undef PNG_READ_RGB_TO_GRAY_SUPPORTED
 #undef PNG_READ_STRIP_ALPHA_SUPPORTED
 #undef PNG_READ_GRAY_TO_RGB_SUPPORTED
 #undef PNG_READ_INVERT_SUPPORTED

@@ -24,7 +24,7 @@ calls libpng, which in turn calls zlib (see
 
 ## Matched functions
 
-**59 linked functions (11,073 bytes) are registered and match byte for byte**
+**62 linked functions (11,933 bytes) are registered and match byte for byte**
 with VC7.0.  The `↳ libpng 1.0.5` row in the README is generated from these
 units.
 
@@ -39,6 +39,8 @@ units.
 | `0x00679444` | 32 | `pngread.c` | `_png_read_update_info` |
 | `0x00679464` | 935 | `pngread.c` | `_png_read_row` |
 | `0x0067980b` | 77 | `pngread.c` | `_png_read_image` |
+| `0x00679858` | 291 | `pngread.c` | `_png_read_destroy` |
+| `0x0067997b` | 129 | `pngread.c` | `_png_destroy_read_struct` |
 | `0x006799fc` | 26 | `pngget.c` | `_png_get_valid` |
 | `0x00679a16` | 22 | `pngget.c` | `_png_get_rowbytes` |
 | `0x00679a2c` | 22 | `pngget.c` | `_png_get_channels` |
@@ -64,6 +66,7 @@ units.
 | `0x0067ac5c` | 270 | `pngrtran.c` | `_png_do_dither` |
 | `0x0067ad6a` | 777 | `pngrtran.c` | `_png_build_gamma_table` |
 | `0x0067b073` | 275 | `pngrtran.c` | `_png_init_read_transformations` |
+| `0x0067b186` | 440 | `pngrtran.c` | `_png_do_read_transformations` |
 | `0x0067b33e` | 27 | `pngset.c` | `_png_set_gAMA` |
 | `0x0067b359` | 161 | `pngset.c` | `_png_set_IHDR` |
 | `0x0067b3fa` | 36 | `pngset.c` | `_png_set_PLTE` |
@@ -90,25 +93,21 @@ units.
 | `0x006808ae` | 74 | `pngrutil.c` | `_png_handle_unknown` |
 | `0x006808f8` | 548 | `pngrutil.c` | `_png_read_finish_row` |
 
-## Linked but not matched
+## Unregistered linked functions
 
-These addresses are reachable libpng code in the image.  They are left
-unregistered with `// NOT MATCHING YET` comments and an exact reason; most
-differ from stock 1.0.5 because Microsoft shrank `png_info`, simplified the
-error path, or merged identical setters.  Sizes are the original index sizes.
+These addresses are reachable libpng code in the image. Most differ from
+stock 1.0.5 because Microsoft shrank `png_info`, simplified the error path,
+or merged identical setters. Sizes are the original index sizes.
 
 | Address | Size | Likely function | Reason |
 |---|---:|---|---|
 | `0x00679151` | 30 | `_png_error` | Microsoft error reporter is 30 bytes vs 52 stock |
 | `0x0067916f` | 21 | `_png_warning` | Microsoft warning path is 21 bytes vs 40 stock |
-| `0x00679858` | 291 | `_png_read_destroy` | stock 317 bytes; smaller `png_info` |
-| `0x0067997b` | 129 | `_png_destroy_read_struct` | stock 114 bytes; different structure layout |
 | `0x00679b9a` | 103 | `_png_get_tRNS` | 3 bytes differ; Microsoft `png_info` layout |
 | `0x00679dc6` | 235 | `_png_read_transform_info` | transform-info layout differs |
 | `0x00679eb1` | 272 | `_png_do_unpack` | 29 bytes differ; Microsoft unpack path |
-| `0x0067b186` | 440 | `_png_do_read_transformations` | transform dispatch differs |
 | `0x0067b472` | 71 | `_png_set_tRNS` | 2 bytes differ; reduced `png_info` |
-| `0x0067b4e1` | 63 | `_png_set_read_fn` | stock 76 bytes; stripped stdio path |
+| `0x0067b4e1` | 63 | `_png_set_read_fn` | Identical with `PNG_NO_STDIO`; registration pending |
 | `0x0067b568` | 83 | `_png_zalloc` | allocator wrapper differs |
 | `0x0067b5bb` | 5 | `_png_zfree` | tail jump, already covered by the `src/asm` thunk at the same address |
 | `0x0067b617` | 14 | `_png_info_init` / `_png_info_destroy` | `png_info` is 0x10 dwords vs 0x2e stock |
@@ -144,8 +143,12 @@ The linked objects match **Visual C++ .NET 2002 (VC7.0) 13.00.9466** with
 * `png_read_row` matches **935 bytes** with the Adam7 skip cases in descending
   pass order and with the fixed display mask for each skipped pass. Rows
   that proceed through decoding still use the pass tables.
-* `png_build_gamma_table` matches **777 bytes** with the RGB-to-gray
-  transform disabled after the shared structure definitions are included.
+* `png_build_gamma_table` matches **777 bytes** with `PNG_NO_READ_RGB_TO_GRAY`
+  disabling the RGB-to-gray transform in the shared configuration.
+* `png_read_destroy` matches **291 bytes** with callback-only I/O and no
+  RGB-to-gray support. `PNG_NO_STDIO` omits the RFC 1123 cache and its free call.
+  The RGB-to-gray option removes four trailing state bytes, giving the
+  `0x19c`-byte `png_struct` cleared by the destructor.
 * `png_do_read_interlace` matches **713 bytes** with the bit-order swap
   branches disabled in the Adam7 expansion code.
 * `png_read_info` is **exactly 371 bytes** only after the Microsoft
@@ -172,6 +175,6 @@ python3 tools/build_and_match.py --only src/libpng -j 8
 Expected line:
 
 ```
-59 functions in 10 units: match 59
-matched bytes: 11073
+62 functions in 10 units: match 62
+matched bytes: 11933
 ```
