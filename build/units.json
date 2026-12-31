@@ -7940,6 +7940,10 @@
         {
           "address": "0x00647970",
           "name": "?UI_HoldScrollButton@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x00647230",
+          "name": "?UI_DragScrollBar@@YA_NPAVElement@@HHH0@Z"
         }
       ]
     },
