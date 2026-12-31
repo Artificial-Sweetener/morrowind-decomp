@@ -127628,6 +127628,10 @@
           "name": "?_Insert@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@$$CBFUPropertyEntry@@@2@@Z"
         },
         {
+          "address": "0x0058b8a0",
+          "name": "?erase@?$_Tree@FU?$pair@$$CBFH@std@@U_Kfn@?$map@FHU?$less@F@std@@V?$allocator@H@2@@2@U?$less@F@2@V?$allocator@H@2@@std@@QAE?AViterator@12@V312@@Z"
+        },
+        {
           "address": "0x0058bca0",
           "name": "?_Erase@?$_Tree@FU?$pair@$$CBFH@std@@U_Kfn@?$map@FHU?$less@F@std@@V?$allocator@H@2@@2@U?$less@F@2@V?$allocator@H@2@@std@@IAEXPAU_Node@12@@Z"
         },

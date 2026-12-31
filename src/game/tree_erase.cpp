@@ -20,6 +20,14 @@ template class std::_Tree<Property, std::pair<Property const, PropertyEntry >, M
                           std::less<Property >, std::allocator<PropertyEntry > >;
 
 typedef std::map<short, int > Map4;                       // 0x0058bca0
+typedef std::_Tree<short, std::pair<const short, int>, Map4::_Kfn,
+                  std::less<short>, std::allocator<int> > ShortKeyTree;
+
+template<>
+ShortKeyTree::iterator ShortKeyTree::erase(ShortKeyTree::iterator kPosition) {   // 0x0058b8a0
+#include <game/locked_tree_erase.inl>
+}
+
 template class std::_Tree<short, std::pair<short const, int >, Map4::_Kfn,
                           std::less<short >, std::allocator<int > >;
 
