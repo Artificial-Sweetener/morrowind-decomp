@@ -127834,6 +127834,30 @@
         {
           "address": "0x0060ad80",
           "name": "?UI_ReleaseMenuScene@@YAXH@Z"
+        },
+        {
+          "address": "0x006095f0",
+          "name": "_$E5"
+        },
+        {
+          "address": "0x00609640",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00609690",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00609780",
+          "name": "_$E10"
+        },
+        {
+          "address": "0x006097d0",
+          "name": "_$E20"
+        },
+        {
+          "address": "0x00609820",
+          "name": "_$E15"
         }
       ],
       "data": {
@@ -128214,6 +128238,14 @@
         {
           "address": "0x0060b670",
           "name": "?UI_RaceSexReleaseHair@@YAXXZ"
+        },
+        {
+          "address": "0x006096e0",
+          "name": "_$E6"
+        },
+        {
+          "address": "0x00609730",
+          "name": "_$E11"
         }
       ],
       "data": {
