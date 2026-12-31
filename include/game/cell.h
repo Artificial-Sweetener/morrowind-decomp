@@ -121,7 +121,7 @@ public:
     // the file cannot be read.
     bool LoadSquares(Short3** ppVertices, SignedByte3** ppNormals, PackedColor** ppColors);   // 0x004caf40
     bool HasData();                                           // 0x004cbba0: whether the record held any land
-    bool HasShapes() { return (m_uiDataFlags >> 3) & 1; }     // 0x004cbbc0 out of line
+    bool HasShapes();                                         // 0x004cbbc0
     void ShowBorders(unsigned char ucShow);        // 0x004ce0e0: working name; shows or hides the borders
     // Takes the eight neighbouring landscapes: 0 x-1/y+1, 1 y+1, 2 x+1/y+1,
     // 3 x-1, 4 x+1, 5 x-1/y-1, 6 y-1, 7 x+1/y-1 (0 where there is none).

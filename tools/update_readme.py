@@ -53,10 +53,10 @@ def stats() -> dict:
         b = index.get(a, 0)
         by_module[module_of.get(a, "game")]["functions"] += 1
         by_module[module_of.get(a, "game")]["bytes"] += b
-        kind = source_kind(a, source_of.get(a, ""))
+        kind = source_kind(a, source_of.get(a, ""), name_of.get(a, ""))
         by_kind[kind]["functions"] += 1
         by_kind[kind]["bytes"] += b
-    hand_written = [a for a in matched if source_kind(a, source_of[a]) == "hand-written"]
+    hand_written = [a for a in matched if source_kind(a, source_of[a], name_of[a]) == "hand-written"]
     largest = max(hand_written, key=lambda a: (index.get(a, 0), -a), default=None)
     return {
         "largest_hand_written": (readable_name(name_of[largest]), index.get(largest, 0)) if largest else None,
@@ -88,6 +88,7 @@ def render() -> str:
     asm = kind["asm-matched"]
     vendor = kind["vendor"]
     initial = kind["initialisers"]
+    cleanup = kind["eh-cleanup"]
     ni = kind["netimmerse"]
     third = {name: kind[name] for name in THIRD_PARTY_PUBLIC}
     third_functions = sum(v["functions"] for v in third.values())
@@ -114,6 +115,7 @@ def render() -> str:
         *([_row("↳ libpng 1.0.5", f"**{third['libpng']['functions']:,} functions, {third['libpng']['bytes']:,} bytes ({_share(third['libpng']['bytes'], total_bytes)})** — linked read-side functions matched with VC7.0; Microsoft `pnglib` configuration (see [docs/libpng.md](docs/libpng.md))")] if third['libpng']['functions'] else []),
         _row("D3DX8 support code (generated/asm)", f"**{d3dx['functions']:,} functions, {d3dx['bytes']:,} bytes ({_share(d3dx['bytes'], total_bytes)})** — generated/asm helpers inside the statically linked D3DX8 region; not game code, not public-source code"),
         _row("Static initialisers", f"**{initial['functions']:,} functions, {initial['bytes']:,} bytes ({_share(initial['bytes'], total_bytes)})** — the original compiler-generated `NI_REGISTER_LOADER` / RTTI / `<iostream>` boilerplate in `src/tu/`"),
+        _row("Exception cleanup", f"**{cleanup['functions']:,} functions, {cleanup['bytes']:,} bytes ({_share(cleanup['bytes'], total_bytes)})** — unwind funclets and frame handlers VC6 generates for matched C++ functions; not counted as hand-written"),
         _row("NetImmerse hand-written", f"**{ni['functions']:,} functions, {ni['bytes']:,} bytes ({_share(ni['bytes'], total_bytes)})** — engine code under `src/ni/`; not counted as game code"),
         _row("Matched in total", f"**{s['matched_functions']:,} functions, {s['matched_bytes']:,} bytes ({_share(s['matched_bytes'], total_bytes, 1)})** in {s['units']:,} source files"),
     ]

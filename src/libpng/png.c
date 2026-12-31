@@ -1,9 +1,3 @@
-/* NOT MATCHING YET:
- *   _png_info_init         (0x0067b617): png_info is 0x10 dwords vs 0x2e stock.
- *   _png_info_destroy      (0x0067b617): same reduced png_info.
- *   _png_create_info_struct(0x0067b625): 1 byte differs; reduced png_info.
- */
-
 /* png.c - location for general purpose libpng functions
  *
  * libpng version 1.0.5 - October 15, 1999

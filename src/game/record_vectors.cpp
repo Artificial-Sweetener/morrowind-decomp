@@ -5,22 +5,31 @@
 #include <mw/common.h>
 #include <ni/NiRefObject.h>
 
+struct ForwardAssign {};
+struct BackwardAssign {};
+
 struct RecordValues : std::vector<unsigned int> {
-    // VC6 must evaluate the source size before the destination capacity.
-    __forceinline bool FitsIn(const RecordValues& kDestination) const {
+    // VC6 orders the two calls before simplifying the widened comparison.
+    __forceinline bool FitsIn(const RecordValues& kDestination, BackwardAssign) const {
+        return static_cast<unsigned __int64>(size()) <= kDestination.capacity();
+    }
+
+    // A named source size preserves the order in the fill loop.
+    __forceinline bool FitsIn(const RecordValues& kDestination, ForwardAssign) const {
         const size_type uiSourceSize = size();
         return uiSourceSize <= kDestination.capacity();
     }
 
-    RecordValues& operator=(const RecordValues& kSource) {
+    template<class AssignOrder>
+    inline void Assign(const RecordValues& kSource, AssignOrder kOrder) {
         if (this == &kSource) {
-            return *this;
+            return;
         }
         if (kSource.size() <= size()) {
             iterator pCopied = std::copy(kSource.begin(), kSource.end(), _First);
             _Destroy(pCopied, _Last);
             _Last = _First + kSource.size();
-        } else if (kSource.FitsIn(*this)) {
+        } else if (kSource.FitsIn(*this, kOrder)) {
             const_iterator pTail = kSource.begin() + size();
             std::copy(kSource.begin(), pTail, _First);
             _Ucopy(pTail, kSource.end(), _Last);
@@ -32,7 +41,6 @@ struct RecordValues : std::vector<unsigned int> {
             _Last = _Ucopy(kSource.begin(), kSource.end(), _First);
             _End = _Last;
         }
-        return *this;
     }
 };
 
@@ -46,6 +54,7 @@ struct Record36 {
     Record36();
     Record36(const Record36&);
     Record36& operator=(const Record36&);
+    void AssignBackward(const Record36& kOther);
     ~Record36();
 };
 
@@ -68,6 +77,7 @@ bool operator==(const Record16&, const Record16&);
 namespace std {
 void __cdecl _Construct(Record36* p, const Record36& v);
 void __cdecl _Construct(Record16* p, const Record16& v);
+template<> Record36* __cdecl copy_backward(Record36*, Record36*, Record36*);
 }
 
 template class std::vector<Record36>;
@@ -95,10 +105,28 @@ inline Record36& Record36::operator=(const Record36& kOther) {
     m_ui08 = kOther.m_ui08;
     m_ui0C = kOther.m_ui0C;
     m_ui10 = kOther.m_ui10;
-    m_kValues = kOther.m_kValues;
+    m_kValues.Assign(kOther.m_kValues, ForwardAssign());
     return *this;
 }
 
 namespace std {
 template void __cdecl fill(Record36*, Record36*, const Record36&);
+}
+
+inline void Record36::AssignBackward(const Record36& kOther) {
+    AssignReference(m_spFirst, kOther.m_spFirst);
+    AssignReference(m_spSecond, kOther.m_spSecond);
+    m_ui08 = kOther.m_ui08;
+    m_ui0C = kOther.m_ui0C;
+    m_ui10 = kOther.m_ui10;
+    m_kValues.Assign(kOther.m_kValues, BackwardAssign());
+}
+
+namespace std {
+template<> Record36* __cdecl copy_backward(Record36* pFirst, Record36* pLast, Record36* pResult) {
+    while (pFirst != pLast) {
+        (--pResult)->AssignBackward(*--pLast);
+    }
+    return pResult;
+}
 }

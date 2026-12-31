@@ -28,6 +28,9 @@ SYM_CLASS_STATIC = 3
 SYM_CLASS_LABEL = 6
 SYM_TYPE_FUNCTION = 0x20
 
+# Marks a name made up for a block of a function's exception-handling code.
+EH_SEPARATOR = "$eh$"
+
 
 @dataclass
 class Reloc:
@@ -162,7 +165,39 @@ class CoffObject:
         nxt = [s.value for s in self.symbols.values() if is_boundary(s)]
         return sym.value, min(nxt) if nxt else len(sec.data)
 
+    def eh_block(self, name: str) -> FunctionBlob | None:
+        """One block of a function's exception-handling code.
+
+        VC6 puts the unwind funclets and the frame handler of a function in
+        its own .text$x section, under labels whose numbers change with any
+        edit of the file. They are named by their parent instead:
+        "<parent symbol>$eh$<index>", in the order they are laid out."""
+        parent, _, index = name.rpartition(EH_SEPARATOR)
+        body = self.function(parent)
+        if body is None or not index.isdigit():
+            return None
+        for r in body.relocs:
+            target = self.symbols.get(r.symbol)
+            if target is None or not target.is_defined:
+                continue
+            sec = self.section(target.section)
+            if sec.name != ".text$x":
+                continue
+            starts = sorted({s.value for s in self.symbols.values()
+                             if s.section == target.section and s.name != sec.name})
+            k = int(index)
+            if k >= len(starts):
+                return None
+            start = starts[k]
+            end = starts[k + 1] if k + 1 < len(starts) else len(sec.data)
+            relocs = [Reloc(r.offset - start, r.symbol, r.type)
+                      for r in sec.relocs if start <= r.offset < end]
+            return FunctionBlob(name, sec, start, sec.data[start:end], relocs)
+        return None
+
     def function(self, name: str) -> FunctionBlob | None:
+        if EH_SEPARATOR in name:
+            return self.eh_block(name)
         sym = self.find_symbol(name)
         if sym is None or not sym.is_defined:
             return None
