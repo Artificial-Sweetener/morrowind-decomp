@@ -1269,6 +1269,10 @@
           "name": "?ResolveInternalIDs@Clothing@@UAEXPAVNonDynamicData@@@Z"
         },
         {
+          "address": "0x004a2fd0",
+          "name": "?LoadObjectSpecific@Clothing@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004a3340",
           "name": "?SaveRecordSpecific@Clothing@@UAE_NPAVTES3File@@@Z"
         },
