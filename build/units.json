@@ -129191,6 +129191,10 @@
         {
           "address": "0x005f0ab0",
           "name": "?UI_SaveMapNote@@YA_NXZ"
+        },
+        {
+          "address": "0x0063db70",
+          "name": "?UI_KeepMenuPosition@@YA_NPAVElement@@@Z"
         }
       ]
     },
