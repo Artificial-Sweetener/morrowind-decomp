@@ -2437,7 +2437,6 @@
     "?g_uiExteriorCellBufferSize@@3IA": "0x007c9b48",
     "?g_uiInteriorCellBufferSize@@3IA": "0x007c9b10",
     "?UpdateLightingInCell@Reference@@QAEXPAVCell@@@Z": "0x004eb7b0",
-    "?AttachLightToNodes@@YAXPAVNiLight@@PAVNiNode@@HEHH@Z": "0x004d2f40",
     "?g_idMagicSelectedProperty@@3FA": "0x007d4448",
     "?SetCurrentMagicFromSourceCombo@MobileActor@@QAEXPAXH@Z": "0x0052b220",
     "?UI_GetColorRed@@YAMH@Z": "0x0057f4f0",
@@ -3926,6 +3925,9 @@
     "??0LightRef@@QAE@ABV0@@Z": "0x0049bc80",
     "?GetLightData@LightEffectOwner@@QAEPAULightData@@XZ": "0x0049c0b0",
     "?UpdateFlicker@Light@@QAE_NVLightRef@@PAMH@Z": "0x004d33d0",
+    "?TestLightRange@@YA_NPAVNiAVObject@@ABVNiPoint3@@PAM@Z": "0x004d19c0",
+    "?SetFlag@LightFlags@@QAEX_NE@Z": "0x00405960",
+    "??1LightBound@@QAE@XZ": "0x006e9a00",
     "?m_RTTI@FlameController@@2VNiRTTI@@B": "0x007def64"
   }
 }

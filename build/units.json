@@ -122220,6 +122220,16 @@
       ]
     },
     {
+      "source": "src/game/attach_light_to_nodes.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d2f40",
+          "name": "?AttachLightToNodes@@YAXPAVNiLight@@PAVNiNode@@HEHH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/data_handler_copy_node.cpp",
       "module": "game",
       "functions": [
