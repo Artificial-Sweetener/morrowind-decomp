@@ -5608,6 +5608,10 @@
           "name": "?Unmark@ShadowManager@@QAEXXZ"
         },
         {
+          "address": "0x00435110",
+          "name": "?Update@ShadowManager@@QAEXXZ"
+        },
+        {
           "address": "0x004360f0",
           "name": "?SetUseRealtimeShadows@ShadowManager@@QAEX_N@Z"
         },
