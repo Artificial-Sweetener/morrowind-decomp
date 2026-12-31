@@ -64,15 +64,10 @@ bool Birthsign::SaveRecordSpecific(TES3File* pFile) {
 
 // Unless m_bIsSavingOrLoading is set, the description stays on disk and only
 // its record's offset is kept.
-// NOT MATCHING YET (0x00474840): `this` and pFile swap esi and edi. Tried:
-// declaration order and split initialisation of the tag and buffer, an
-// unsigned tag, testing the call directly, a local tag for the switch, and
-// inline helpers for the description and spell id; and (maintenance round)
-// declaring the buffer after the first-subrecord check, which gives 331 bytes
-// against 336.
-bool Birthsign::LoadObjectSpecific(TES3File* pFile) {
+bool Birthsign::LoadObjectSpecific(TES3File* pFile) {   // 0x00474840
+    unsigned int uiFormType = pFile->GetFirstSubrecord();
     char* pcBuffer = g_kThreadSafeStringBuffer.Get();
-    if (pFile->GetFirstSubrecord() != 'NGSB') return false;
+    if (uiFormType != 'NGSB') return false;
     do {
         switch ((int)pFile->GetNextSubrecord()) {
         case 'EMAN':
@@ -87,7 +82,8 @@ bool Birthsign::LoadObjectSpecific(TES3File* pFile) {
                 m_uiDescriptionFileOffset = pFile->m_uiFileOffsetNextForm;
                 m_pcDescription = 0;
             } else {
-                m_pcDescription = (char*)calloc(1, pFile->m_kCurrentChunkHeader.m_uiSize + 1);
+                unsigned int uiSize = pFile->m_kCurrentChunkHeader.m_uiSize + 1;
+                m_pcDescription = (char*)calloc(1, uiSize);
                 pFile->ReadChunkData(m_pcDescription, 0);
             }
             break;
