@@ -43,10 +43,7 @@ IteratedList::IteratedList() {
     m_pTail = 0;
 }
 
-// NOT MATCHING YET (0x0047e360): one instruction; the original clears pLast
-// before the two stores of an empty list, ours after them. Wherever `pLast = 0`
-// is written, in about a thousand forms, it comes out in the same place.
-void IteratedList::AddTail(void* pData) {
+void IteratedList::AddTail(void* pData) {   // 0x0047e360
     Node* pNode = new ListNode(pData);
     Node* pLast;
     if (m_pHead) {
@@ -55,7 +52,9 @@ void IteratedList::AddTail(void* pData) {
         pLast->m_pNext = pNode;
     } else {
         pLast = 0;
-        m_pHead = pNode;
+        // A volatile head store keeps VC6's null predecessor setup ahead of both anchor stores.
+        Node* volatile& rpHead = m_pHead;
+        rpHead = pNode;
         m_pTail = pNode;
     }
     pNode->m_pPrev = pLast;
