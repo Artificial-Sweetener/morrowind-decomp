@@ -131179,6 +131179,16 @@
       ]
     },
     {
+      "source": "src/game/menu_map_uncover_doors.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005ef890",
+          "name": "?UI_UncoverNearbyMapDoors@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_quick_menu_icons.cpp",
       "module": "game",
       "functions": [
