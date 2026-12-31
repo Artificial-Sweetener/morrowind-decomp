@@ -2967,7 +2967,6 @@
     "?CopyGeometryData@@YAXPAVNiAVObject@@@Z": "0x0048e960",
     "?Init@LoadedFile@@QAEXPBD@Z": "0x00427800",
     "?Load@LoadedFile@@QAE_NXZ": "0x004278c0",
-    "?Clear@WorldControllerRenderTarget@@QAEXXZ": "0x0042d410",
     "?Get@ObjectTag@@QAEHXZ": "0x004ee8b0",
     "?FindActor@ContainerObject@@QAEPAXXZ": "0x004e50c0",
     "?AttachBodyPartManager@Reference@@QAEXPAVBodyPartManager@@@Z": "0x004e50e0",
