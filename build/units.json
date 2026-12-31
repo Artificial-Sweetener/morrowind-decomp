@@ -118893,6 +118893,10 @@
         {
           "address": "0x0067980b",
           "name": "_png_read_image"
+        },
+        {
+          "address": "0x0067997b",
+          "name": "_png_destroy_read_struct"
         }
       ],
       "flags": [
@@ -118969,6 +118973,10 @@
         {
           "address": "0x0067b073",
           "name": "_png_init_read_transformations"
+        },
+        {
+          "address": "0x0067b186",
+          "name": "_png_do_read_transformations"
         }
       ],
       "flags": [
@@ -122212,6 +122220,16 @@
         {
           "address": "0x004d32f0",
           "name": "?AttachLightToReference@@YAXPAVNiLight@@PAVReference@@HEH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/attach_light_to_nodes.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d2f40",
+          "name": "?AttachLightToNodes@@YAXPAVNiLight@@PAVNiNode@@HEHH@Z"
         }
       ]
     },
@@ -131007,6 +131025,10 @@
         {
           "address": "0x0065d640",
           "name": "?Render@WaterShader@@QAEJHHH@Z"
+        },
+        {
+          "address": "0x0065f820",
+          "name": "?ReleaseParts@WaterCoupler@@QAEJXZ"
         },
         {
           "address": "0x006602c0",

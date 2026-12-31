@@ -116,10 +116,6 @@ long WaterShader::Render(int, int, int) {   // 0x0065d640
     return 0x7cc00000;
 }
 
-// NOT MATCHING YET (0x0065f820): same size, registers swapped. The original
-// loads the first simulation into ebx and then zeroes edi; ours does the
-// reverse, and stores m_iUnknownE4 after `pop edi`. Local pointers, explicit
-// destructor calls, a freeing helper and result variables do not move it.
 long WaterCoupler::ReleaseParts() {
     if (m_pHeightSimulation) {
         delete m_pHeightSimulation;
@@ -137,12 +133,12 @@ long WaterCoupler::ReleaseParts() {
     if (m_pDevice) {
         m_pDevice->DeleteVertexShader(m_ulVertexShader);
         m_pDevice->DeleteVertexShader(m_ulTilingShader);
-    }
-    m_ulVertexShader = 0;
-    m_ulTilingShader = 0;
-    if (m_pDevice) {
-        m_pDevice->Release();
-        m_pDevice = 0;
+        m_ulVertexShader = 0;
+        m_ulTilingShader = 0;
+        if (m_pDevice) {
+            m_pDevice->Release();
+            m_pDevice = 0;
+        }
     }
     m_iUnknownE4 = 0;
     return 0;
