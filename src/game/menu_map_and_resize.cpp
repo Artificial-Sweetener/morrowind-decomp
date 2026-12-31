@@ -40,8 +40,17 @@ bool UI_SaveMapNote() {   // 0x005f0ab0
     return true;
 }
 
-// NOT MATCHING YET (0x0063db70): 4 bytes short; the original keeps the pending flag and
-// the property temporaries in other slots. Tried PropertyValue locals.
+// Only the position-change flag is conditional. The cached offsets and
+// coordinates are written for both axes even when their values stay the same.
+static inline void RestoreMenuPosition(Element* pMenu, int iX, int iY) {
+    if (pMenu->m_iPositionX != iX) pMenu->m_bFlagPosChanged = true;
+    pMenu->m_iCachedOffsetX += iX - pMenu->m_iPositionX;
+    pMenu->m_iPositionX = iX;
+    if (pMenu->m_iPositionY != iY) pMenu->m_bFlagPosChanged = true;
+    pMenu->m_iCachedOffsetY += iY - pMenu->m_iPositionY;
+    pMenu->m_iPositionY = iY;
+}
+
 bool __cdecl UI_KeepMenuPosition(Element* pElement) {   // 0x0063db70
     Element* pMenu = pElement->GetTopLevelParent();
     Element* pHud = UI_FindMenu(g_idMenuMulti);
@@ -58,7 +67,7 @@ bool __cdecl UI_KeepMenuPosition(Element* pElement) {   // 0x0063db70
         int iY = pMenu->GetProperty((int)UI_PROPERTY_MOVED_Y, 1, 0, 0).m_iInteger;
         pMenu->SetWidth(iWidth);
         pMenu->SetHeight(iHeight);
-        pMenu->SetPosition(iX, iY);
+        RestoreMenuPosition(pMenu, iX, iY);
         pMenu->SetVisible(true);
         if (!bPending) pMenu->PerformLayout(1);
     }
