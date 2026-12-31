@@ -5922,6 +5922,14 @@
           "name": "?Save@SpellList@@QAEXPAVTES3File@@@Z"
         },
         {
+          "address": "0x004ac980",
+          "name": "?ResolveIDs@SpellList@@QAEXPAVNonDynamicData@@H@Z"
+        },
+        {
+          "address": "0x004aca60",
+          "name": "?CopyFrom@SpellList@@QAEXPAV1@@Z"
+        },
+        {
           "address": "0x004acb50",
           "name": "?ContainsObject@SpellList@@QAE_NPAVSpell@@@Z"
         },

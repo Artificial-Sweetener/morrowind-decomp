@@ -85,13 +85,9 @@ void SpellList::Save(TES3File* pFile) {
 }
 
 // After loading, the list holds spell ids; replace each with its spell.
-// NOT MATCHING YET (0x004ac980): the original stores m_bHasSpells before
-// loading the count; ours loads first (9 bytes). Tried: count in a local, early
-// return, reference and pointer forms, joining the store to the condition and a
-// volatile store.
 void SpellList::ResolveIDs(NonDynamicData* pData, int iUnused) {
     m_bHasSpells = true;
-    if (m_kList.m_uiCount) {
+    if (m_kList.GetCount()) {
         IteratedList* pIDs = new IteratedList();
         pIDs->AddList(&m_kList);
         g_pcAnimGroupListName = "spellList object List";
@@ -121,7 +117,7 @@ SpellList::~SpellList() {
 void SpellList::RemoveAll() {
     while (m_kList.m_uiCount) {
         if (m_bHasSpells) {
-            m_kList.RemoveData(m_kList.GetFirst()->m_pData);
+            m_kList.RemoveData(m_kList.GetFirst()->GetData());
         } else {
             void* pcID = m_kList.GetFirst()->m_pData;
             m_kList.RemoveData(pcID);
@@ -134,10 +130,6 @@ struct SpellListID {
     char m_szID[32];
 };
 
-// NOT MATCHING YET (0x004aca60): same size, 9 bytes of register choice (the
-// original keeps eax and cl where we get ecx and dl). Tried: a local for this
-// list, the source list declared after RemoveAll or not at all (215 bytes), copying
-// the id inline, the branches swapped, and one local for the node's data.
 void SpellList::CopyFrom(SpellList* pFrom) {
     IteratedList* pList = &pFrom->m_kList;
     RemoveAll();
