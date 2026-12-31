@@ -123136,6 +123136,10 @@
         {
           "address": "0x005d3e70",
           "name": "?UI_FillInventorySelectMenu@@YAHXZ"
+        },
+        {
+          "address": "0x005d4e70",
+          "name": "?_Sort@std@@YAXPAPAVElement@@0P6A_NPAV2@1@Z0@Z"
         }
       ]
     },
