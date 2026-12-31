@@ -477,7 +477,9 @@ public:
     // Follows a position across the exterior grid: a step to a neighbouring
     // cell goes to the cell loader, a jump recentres the grid. Working name.
     void UpdateCentralPosition(const float* pfPosition);   // 0x00485680
-    void UpdateCellThreadLoader(const float* pfPosition);  // 0x00486620 (MWSE name)
+    // Loads the cells beyond the grid ahead of time, and moves the grid once the
+    // position is far enough into the next cell. Returns whether it moved.
+    int UpdateCellThreadLoader(const float* pfPosition);   // 0x00486620 (MWSE name)
     // For the temple and divine markers: finds the nearest marker to the player (or to the last exterior cell when inside). Working name.
     // The nearest temple or divine marker to the player (from the last
     // exterior cell when inside); 0 for any other marker.
@@ -548,11 +550,11 @@ public:
     volatile bool m_bBackgroundLoadCancelled;              // +0xB518: working name; cleared when the thread resumes
     char m_acUnknownB519[3];                               // +0xB519
     int m_iThreadSleepTime;                                // +0xB51C
-    int m_iUnknownB520;                                    // +0xB520
+    int m_iCellChangeTime;                                 // +0xB520: how long the last one took, in milliseconds
     char m_acUnknownB524[4];                               // +0xB524
-    float m_fUnknownB528;                                  // +0xB528
-    float m_fUnknownB52C;                                  // +0xB52C
-    char m_acUnknownB530[4];                               // +0xB530
+    float m_fDistanceToCellChangeX;                        // +0xB528: working names
+    float m_fDistanceToCellChangeY;                        // +0xB52C
+    bool m_abCellLoaderReady[4];                           // +0xB530: [0] is set by the first cell change; working name
     CriticalSection* m_pCriticalSectionAudioEvents;        // +0xB534
     CriticalSection* m_pCriticalSection;                   // +0xB538
     bool m_bUseCellTransitionFader;                        // +0xB53C
