@@ -131255,6 +131255,86 @@
           "name": "?UI_ToggleMenuMode@@YAX_N@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_birthsign_finish.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a9150",
+          "name": "?UI_FinishBirthSignMenu@@YA_NHHHHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_console_event.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0058f790",
+          "name": "?UI_IsConsoleEvent@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_current_magic_help.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f6ee0",
+          "name": "?UI_CurrentMagicHelpEvent@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_enchant_cast_type.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005c6050",
+          "name": "?UI_CycleEnchantCastTypeEvent@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_magic_remove_spell.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e3bd0",
+          "name": "?UI_RemoveSpellFromGUIList@@YA_NPAVSpell@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_scroll_bar_parts.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00645d00",
+          "name": "?UI_AttachScrollBarParts@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_scroll_pane_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00649e40",
+          "name": "?UI_ScrollPane_UpdateScrollBars@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_video_confirm.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x006383e0",
+          "name": "?UI_VideoConfirmEvent@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
     }
   ]
 }

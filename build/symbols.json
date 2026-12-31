@@ -83,7 +83,6 @@
     "?UI_ShowMessageBox@@YAPAVElement@@PBD0_N@Z": "0x005f90c0",
     "?UI_UpdateStatsPane@@YAXXZ": "0x006266d0",
     "?AddStackTile@InventoryData@@QAEPAVInventoryTile@@PAUItemStack@@HPAVInventory@@HHPAV2@@Z": "0x00632500",
-    "?UI_ScrollPane_UpdateScrollBars@@YAXPAVElement@@@Z": "0x00649e40",
     "_DirectSoundCreate@12": "0x00667356",
     "?Enter@CriticalSection@@QAEXPBD@Z": "0x00693f00",
     "?CreateDefaultFileStream@@YAPAVFileStream@@PBDHI@Z": "0x00693f80",
@@ -2468,7 +2467,6 @@
     "?g_akLandShapeVertices@@3PAULandShapeVertex@@A": "0x007cabd8",
     "?g_apusLandSquareVertices@@3PAPAGA": "0x007cae30",
     "?UI_SetCurrentMagicIcon@@YAXPAUEquipmentStack@@@Z": "0x005f48a0",
-    "?UI_CurrentMagicHelpEvent@@YA_NPAVElement@@HHH0@Z": "0x005f6ee0",
     "?UI_BuildStatReviewMenu@@YAXPAVElement@@@Z": "0x0062af20",
     "?g_akQuickKeys@@3PAUQuickKeySlot@@A": "0x007d56a0",
     "?GetNameOrEmpty@Cell@@QAEPBDXZ": "0x004b3120",
@@ -2698,7 +2696,6 @@
     "?UI_CtrlsConfirmEvent@@YA_NPAVElement@@HHH0@Z": "0x005bc620",
     "?UI_BindControlKey@@YA_NPAVElement@@HHH0@Z": "0x005bc900",
     "?UI_OpenGameMenu@@YAXH@Z": "0x005fc540",
-    "?UI_VideoConfirmEvent@@YA_NPAVElement@@HHH0@Z": "0x006383e0",
     "?UI_StartNewGameRandomCharacter@@YAXHHHHH@Z": "0x005fe0d0",
     "?UI_SetOptionsPage@@YAXH@Z": "0x005ff260",
     "?g_bMessageKeepMenuMode@@3_NA": "0x007d49e8",
@@ -3922,6 +3919,15 @@
     "?g_bOptionsSavedWBuffer@@3_NA": "0x007d4fe4",
     "?g_bOptionsHidMenus@@3_NA": "0x007d5004",
     "?g_bCreditsReturnToMainMenu@@3_NA": "0x007d5005",
-    "?g_idMenuQuick_count@@3FA": "0x007d55ec"
+    "?g_idMenuQuick_count@@3FA": "0x007d55ec",
+    "??0Vector3@@QAE@ABU0@@Z": "0x0040a7e0",
+    "?ChangeResolution@VideoGame@@QAEXHHH@Z": "0x0041a700",
+    "?UI_EnchantAskForConstant@@YAXPAVElement@@HHH0@Z": "0x005c4de0",
+    "?UI_CreateScrollBarParts@@YAXPAVElement@@@Z": "0x00645eb0",
+    "?UI_UpdateVerticalScrollBar@@YA_NPAVElement@@HHH0@Z": "0x00649870",
+    "?UI_UpdateHorizontalScrollBar@@YA_NPAVElement@@HHH0@Z": "0x00649a20",
+    "?UI_SetPartSelectState1@@YAXPAVElement@@H@Z": "0x0064caa0",
+    "?UI_SetPartSelectState4@@YAXPAVElement@@H@Z": "0x0064cb20",
+    "?g_pVideoModeSelected@@3PAVElement@@A": "0x007d7778"
   }
 }
