@@ -6026,6 +6026,10 @@
           "name": "?Delete@TES3File@@QAE_NXZ"
         },
         {
+          "address": "0x004b4940",
+          "name": "?ReadHeader@TES3File@@QAEHXZ"
+        },
+        {
           "address": "0x004b5440",
           "name": "?WriteRecordCount@TES3File@@QAEHXZ"
         },

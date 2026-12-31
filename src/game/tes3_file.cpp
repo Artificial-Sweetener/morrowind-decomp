@@ -20,40 +20,37 @@ bool TES3File::Delete() {
     return DeleteFileA(szPath) ? true : false;
 }
 
+// Passing the member pointer by reference preserves its reloads between calls.
+static inline void ClearMasterList(StlList*& pList) {
+    for (StlList::Node* pNode = pList->GetHead(); pNode; pNode = pList->GetNextNode(pNode)) {
+        if (pNode->m_pData) {
+            operator delete(pNode->m_pData);
+            pNode->m_pData = 0;
+        }
+    }
+    pList->RemoveAll();
+}
+
+static inline void RewindForRead(TES3File* pFile) {
+    pFile->m_pIOObject->Seek(0, g_aiFileSeekOrigins[0]);
+    pFile->m_uiFileOffsetNextForm = 0;
+    pFile->m_uiCountFormBytesRead = 0;
+    pFile->m_uiChunkBytesRead = 0;
+    memset(&pFile->m_kCurrentFormHeader, 0, sizeof(pFile->m_kCurrentFormHeader));
+    pFile->GetFirstSubrecord();
+}
+
 // Reads the TES3 record at the start of the file: the header, the masters
 // and, in a save, the save header. Returns 0, 2 (cannot open) or 11 (not a
 // TES file).
-// NOT MATCHING YET (0x004b4940): the original leaves the GetNextSubrecord
-// inside the first record read as a call, yet inlines the one in the loop; ours
-// inlines both (719 bytes vs 696). Tried: a signed switch (needed), definition
-// order, writing the read out, SetFilePointer(0), an inline rewind helper, and
-// that helper under #pragma inline_depth(2) and (3), which changed nothing.
 int TES3File::ReadHeader() {
-    StlList::Node* pNode;
-    for (pNode = m_pMasterNames->GetHead(); pNode; pNode = m_pMasterNames->GetNextNode(pNode)) {
-        if (pNode->m_pData) {
-            operator delete(pNode->m_pData);
-            pNode->m_pData = 0;
-        }
-    }
-    m_pMasterNames->RemoveAll();
-    for (pNode = m_pMasterFileSizes->GetHead(); pNode; pNode = m_pMasterFileSizes->GetNextNode(pNode)) {
-        if (pNode->m_pData) {
-            operator delete(pNode->m_pData);
-            pNode->m_pData = 0;
-        }
-    }
-    m_pMasterFileSizes->RemoveAll();
+    ClearMasterList(m_pMasterNames);
+    ClearMasterList(m_pMasterFileSizes);
 
     if (!m_pIOObject) {
         if (!Reopen(0, false)) return 2;
     } else {
-        m_pIOObject->Seek(0, g_aiFileSeekOrigins[0]);
-        m_uiFileOffsetNextForm = 0;
-        m_uiCountFormBytesRead = 0;
-        m_uiChunkBytesRead = 0;
-        memset(&m_kCurrentFormHeader, 0, sizeof(m_kCurrentFormHeader));
-        GetFirstSubrecord();
+        RewindForRead(this);
     }
     m_uiFileSize = m_pIOObject->GetFileSize();
     if (m_kCurrentFormHeader.m_uiTag != '3SET') return 11;
@@ -62,7 +59,7 @@ int TES3File::ReadHeader() {
         switch ((int)m_kCurrentChunkHeader.m_uiTag) {
         case 'RDEH':
             memset(&m_fVersion, 0, 300);
-            if (m_kCurrentChunkHeader.m_uiSize != 300 && m_kCurrentChunkHeader.m_uiSize != 296) return 11;
+            if (GetChunkSize() != 300 && GetChunkSize() != 296) return 11;
             ReadChunkData(&m_fVersion, 0);
             break;
         case 'ATAD': {
@@ -75,7 +72,7 @@ int TES3File::ReadHeader() {
             ReadChunkData(m_aSaveHeader, sizeof(m_aSaveHeader));
             break;
         case 'TSAM': {
-            char* pcName = new char[m_kCurrentChunkHeader.m_uiSize];
+            char* pcName = new char[GetChunkSize()];
             ReadChunkData(pcName, 0);
             m_pMasterNames->AddTail(pcName);
             break;
