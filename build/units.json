@@ -5862,6 +5862,10 @@
         {
           "address": "0x00511500",
           "name": "?SaveRecordSpecific@SoundGenerator@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x005115f0",
+          "name": "?LoadObjectSpecific@SoundGenerator@@UAE_NPAVTES3File@@@Z"
         }
       ]
     },
