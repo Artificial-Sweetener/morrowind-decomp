@@ -2437,7 +2437,6 @@
     "?g_uiExteriorCellBufferSize@@3IA": "0x007c9b48",
     "?g_uiInteriorCellBufferSize@@3IA": "0x007c9b10",
     "?UpdateLightingInCell@Reference@@QAEXPAVCell@@@Z": "0x004eb7b0",
-    "?GetLightRadius@@YAMPAVNiLight@@@Z": "0x004d1b80",
     "?AttachLightToNodes@@YAXPAVNiLight@@PAVNiNode@@HEHH@Z": "0x004d2f40",
     "?g_idMagicSelectedProperty@@3FA": "0x007d4448",
     "?SetCurrentMagicFromSourceCombo@MobileActor@@QAEXPAXH@Z": "0x0052b220",
@@ -2642,7 +2641,6 @@
     "?g_kDefaultOrientation@@3VNiMatrix3@@A": "0x007de63c",
     "?g_asZeroDirection@@3PAFA": "0x007de70c",
     "?GetFriendlyActorList@MobileActor@@QAEPAVIteratedList@@XZ": "0x00521b50",
-    "?UpdateFlickerPulse@Light@@QAE_NPAULightAttachmentData@@H@Z": "0x004d33a0",
     "?UpdateInternalLightFlicker@Inventory@@QAEXPAVMobileActor@@@Z": "0x0049b720",
     "?RemoveAt@?$NiTMapBase@PAVBaseObject@@N@@QAE_NPAVBaseObject@@@Z": "0x0052e200",
     "?SetHoldBreathTime@MobileActor@@QAEXM@Z": "0x005299e0",
@@ -3865,7 +3863,6 @@
     "?UI_FinishBirthSignMenu@@YAXHHHHH@Z": "0x005a9150",
     "?UI_EnchantItemClick@@YAXHHHHPAVElement@@@Z": "0x005c5490",
     "?UI_ShowTimePassMenu@@YAXH@Z": "0x00634b90",
-    "?ExtinguishLightModel@@YAXPAVNiNode@@@Z": "0x004d26d0",
     "?AttachLightToModel@Light@@QAEXPAVReference@@PAVNiNode@@@Z": "0x004d27e0",
     "?g_kFloorPick@@3UNiPick@@A": "0x007cfbf0",
     "?g_fLastCrimeTimestamp@@3MA": "0x007cfda8",
@@ -3925,6 +3922,10 @@
     "?SetSource@WaterSimulationPass@@QAEXH@Z": "0x00660c60",
     "?Apply@WaterInputState@@QAEXH@Z": "0x006ac9c0",
     "_png_do_unpack": "0x00679eb1",
-    "?PrepareDraw@WaterShader@@QAEXXZ": "0x007147e0"
+    "?PrepareDraw@WaterShader@@QAEXXZ": "0x007147e0",
+    "??0LightRef@@QAE@ABV0@@Z": "0x0049bc80",
+    "?GetLightData@LightEffectOwner@@QAEPAULightData@@XZ": "0x0049c0b0",
+    "?UpdateFlicker@Light@@QAE_NVLightRef@@PAMH@Z": "0x004d33d0",
+    "?m_RTTI@FlameController@@2VNiRTTI@@B": "0x007def64"
   }
 }

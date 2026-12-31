@@ -1,8 +1,27 @@
 // The light an actor gives off from what it carries.
 #include <game/actor.h>
 #include <game/light.h>
+#include <game/light_flicker.h>
 #include <game/mobile.h>
 #include <ni/NiPointLight.h>
+
+// The actor's light effect data, which the original reads through a function here.
+struct LightEffectOwner : public MobileActor {
+    LightData* GetLightData();            // 0x0049c0b0
+};
+
+// Declared here: one more name in actor.h shifts DataLoader::LoadSaveGameRecords.
+struct FlickeringInventory : public Inventory {
+    void UpdateLightFlicker(MobileActor* pMobile);
+};
+
+void FlickeringInventory::UpdateLightFlicker(MobileActor* pMobile) {   // 0x0049b720
+    if (m_pInternalLight && pMobile && pMobile->m_pLightMagicEffectData) {
+        LightEffectOwner* pOwner = (LightEffectOwner*)pMobile;
+        ((Light*)m_pInternalLight)->UpdateFlicker(*(const LightRef*)&pOwner->GetLightData()->m_spLight,
+                                                  &pOwner->GetLightData()->m_fDimmer, 0);
+    }
+}
 
 void Inventory::UpdateInternalLight(MobileActor* pMobile) {
     if (pMobile) {
