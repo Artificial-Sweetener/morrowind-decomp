@@ -124172,6 +124172,10 @@
           "name": "?UnloadCells@DataHandler@@QAEX_N@Z"
         },
         {
+          "address": "0x0048a180",
+          "name": "?MoveExteriorCellToBufferEnd@DataHandler@@QAEXPAVCell@@@Z"
+        },
+        {
           "address": "0x0048a1f0",
           "name": "?ReleaseBufferedExteriorCells@DataHandler@@QAEX_N@Z"
         }
