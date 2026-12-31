@@ -26,7 +26,6 @@
 #include <game/static.h>
 #include <game/string_buffer.h>
 #include <game/texture_effect.h>
-#include <game/util.h>
 #include <game/world_controller.h>
 #include <ni/NiCollisionGroup.h>
 #include <ni/NiNode.h>
@@ -97,24 +96,6 @@ void SceneObject::ReleaseModelAnimation() {   // 0x004f02c0
     MeshData* pMeshData = g_pDataHandler->m_pNonDynamicData->m_pMeshData;
     pMeshData->ReleaseKeyframes(m_pKeyframes);
     m_pKeyframes = 0;
-}
-
-PhysicalObject::~PhysicalObject() {
-    TES3_SetStringSlot(&m_pcObjectID, 0);
-    if (m_pBoundingBox) {
-        delete m_pBoundingBox;
-        m_pBoundingBox = 0;
-    }
-}
-
-// NOT MATCHING YET (0x004f0140): the original inlines the map's RemoveAt but calls
-// ~KeyframeDefinition, and keeps the keyframes in a register instead of the hash
-// index. Tried: the release written out here in 380 forms, every order of the
-// functions above, and more or fewer calls to use up the inlining budget. Closest:
-// ReleaseKeyframes calling RemoveAt itself and ~KeyframeDefinition in another file
-// (357 of 369 bytes), but LoadMesh and ReleaseModelAnimation need them as they are.
-SceneObject::~SceneObject() {
-    ReleaseModelAnimation();
 }
 
 bool Object::LoadMesh() {   // 0x004f1380

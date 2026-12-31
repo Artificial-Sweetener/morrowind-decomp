@@ -58,7 +58,6 @@
     "?GetFirstExtraData@ExtraDataObject@@QAEPAUTextKeyData@@XZ": "0x004eee40",
     "?GetObjectID@PhysicalObject@@UAEPBDXZ": "0x004ef8c0",
     "??0SceneObject@@QAE@XZ": "0x004f0070",
-    "??1SceneObject@@UAE@XZ": "0x004f0140",
     "??_GKeyframeSequence@@QAEPAXI@Z": "0x004f05e0",
     "??1Object@@UAE@XZ": "0x004f0ca0",
     "?GetOwningCollection@Object@@QAEPAVReferenceList@@XZ": "0x004f0fb0",

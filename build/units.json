@@ -121853,6 +121853,16 @@
       ]
     },
     {
+      "source": "src/game/scene_object_dtor.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f0140",
+          "name": "??1SceneObject@@UAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/npc_constructor.cpp",
       "module": "game",
       "functions": [
