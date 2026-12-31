@@ -3748,7 +3748,6 @@
     "?MoveExteriorCellToBufferEnd@DataHandler@@QAEXPAVCell@@@Z": "0x0048a180",
     "?g_ucGridEdgesLoading@@3EA": "0x007c9a88",
     "?g_cGridEdgesKept@@3DA": "0x007c9c90",
-    "?ReleaseOldestExteriorCell@DataHandler@@QAE_N_N@Z": "0x0048fa00",
     "?Unknown402eb0@Light@@QAEXPAVNiPoint3@@@Z": "0x00402eb0",
     "?PrepareGridAroundCell@DataHandler@@QAEXPAVCell@@@Z": "0x00490350",
     "??4ObjectPointer@@QAEAAV0@ABV0@@Z": "0x00490bf0",
