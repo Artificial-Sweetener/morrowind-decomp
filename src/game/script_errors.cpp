@@ -15,7 +15,7 @@ void ReportScriptError(ScriptCompiler* pCompiler, const char* pcFormat, ...) {
     } else {
         ReportWarning(acBuffer);
     }
-    DAT_007cec10 = 1;
+    g_bScriptErrorReported = 1;
 }
 
 void ReportScriptSyntaxError(ScriptCompiler* pCompiler, const char* pcFormat, ...) {
@@ -29,5 +29,5 @@ void ReportScriptSyntaxError(ScriptCompiler* pCompiler, const char* pcFormat, ..
         ReportWarning(acBuffer);
     }
     pCompiler->m_kScriptHeader.m_uiLocalVarNameSize = 0;
-    DAT_007cec10 = 1;
+    g_bScriptErrorReported = 1;
 }

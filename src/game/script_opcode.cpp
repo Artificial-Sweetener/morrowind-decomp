@@ -82,8 +82,8 @@ extern Weapon* g_pScriptParamRefObject;      // 0x007ce6ff: working name
 // sound commands the volume (x) and the pitch (y).
 extern NiPoint3 g_kScriptParamPosition;      // 0x007cea48: working name
 extern NiPoint3 g_kScriptParamOrientation;   // 0x007ceb08: working name
-extern int DAT_007cebb8;                     // 0x007cebb8: grid x operand
-extern int DAT_007cebbc;                     // 0x007cebbc: grid y operand
+extern int g_iScriptParamInt;                // 0x007cebb8: a command's first whole-number operand
+extern int g_iScriptParamInt2;               // 0x007cebbc: the second (the y of a cell grid)
 // The animation group operand of PlayGroup and LoopGroup, their start flag
 // and the loop count. Working names.
 extern unsigned char g_ucScriptParamAnimGroup;   // 0x007a91c0
@@ -469,7 +469,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x112A: {   // 0x005064f9
         // CenterOnExterior
         NonDynamicData* pNonDynamicData = g_pDataHandler->GetNonDynamicData();
-        CenterOnCell(g_acScriptParamText, pNonDynamicData->GetCellByGrid(DAT_007cebb8, DAT_007cebbc));
+        CenterOnCell(g_acScriptParamText, pNonDynamicData->GetCellByGrid(g_iScriptParamInt, g_iScriptParamInt2));
         break;
     }
     case 0x1006: {   // 0x00506526
@@ -1413,7 +1413,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         Faction* pFaction;
         if (pObjectParam) {
             pFaction = (Faction*)pObjectParam;
-        } else if (DAT_007cebb8) {
+        } else if (g_iScriptParamInt) {
             pFaction = (Faction*)g_pScriptParamObject;
         } else {
             if (!g_pScriptBaseObject) break;
@@ -1507,7 +1507,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         Faction* pFaction;
         if (pObjectParam) {
             pFaction = (Faction*)pObjectParam;
-        } else if (DAT_007cebb8) {
+        } else if (g_iScriptParamInt) {
             pFaction = (Faction*)g_pScriptParamObject;
         } else {
             if (!g_pScriptBaseObject) break;
@@ -1524,7 +1524,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         Faction* pFaction;
         if (pObjectParam) {
             pFaction = (Faction*)pObjectParam;
-        } else if (DAT_007cebb8) {
+        } else if (g_iScriptParamInt) {
             pFaction = (Faction*)g_pScriptParamObject;
         } else {
             if (!g_pScriptBaseObject) break;
@@ -1540,7 +1540,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         Faction* pFaction;
         if (pObjectParam) {
             pFaction = (Faction*)pObjectParam;
-        } else if (DAT_007cebb8) {
+        } else if (g_iScriptParamInt) {
             pFaction = (Faction*)g_pScriptParamObject;
         } else {
             if (!g_pScriptBaseObject) break;
@@ -1556,7 +1556,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         Faction* pFaction;
         if (pObjectParam) {
             pFaction = (Faction*)pObjectParam;
-        } else if (DAT_007cebb8) {
+        } else if (g_iScriptParamInt) {
             pFaction = (Faction*)g_pScriptParamObject;
         } else {
             if (!g_pScriptBaseObject) break;
@@ -1634,7 +1634,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x10D7: {   // 0x00508edc
         // GetPCFacRep
         Faction* pFaction;
-        if (DAT_007cebb8) {
+        if (g_iScriptParamInt) {
             pFaction = (Faction*)g_pScriptParamObject;
         } else {
             if (!pMobileNPC) break;
@@ -1650,7 +1650,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x10D8: {   // 0x00508f47
         // SetPCFacRep
         Faction* pFaction;
-        if (DAT_007cebb8) {
+        if (g_iScriptParamInt) {
             pFaction = (Faction*)g_pScriptParamObject;
         } else {
             if (!pMobileNPC) break;
@@ -1663,7 +1663,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x10D9: {   // 0x00508f99
         // ModPCFacRep
         Faction* pFaction;
-        if (DAT_007cebb8) {
+        if (g_iScriptParamInt) {
             pFaction = (Faction*)g_pScriptParamObject;
         } else {
             if (!pMobileNPC) break;
@@ -2606,7 +2606,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
         // GetPCRank
         Faction* pFaction = (Faction*)pObjectParam;
         if (!pFaction) {
-            if (DAT_007cebb8) {
+            if (g_iScriptParamInt) {
                 pFaction = (Faction*)g_pScriptParamObject;
             } else {
                 if (!pMobileNPC) break;
@@ -2623,7 +2623,7 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     case 0x113B: {   // 0x0050b30b
         // PCJoinFaction
         Faction* pFaction;
-        if (DAT_007cebb8) {
+        if (g_iScriptParamInt) {
             pFaction = (Faction*)g_pScriptParamObject;
         } else {
             if (!pMobileNPC) break;
@@ -3119,8 +3119,8 @@ float Script::executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseOb
     }
     case 0x1145: {   // 0x0050c4c8
         // FadeTo
-        DebugTrace("SCRIPT %s calls FadeTo %d over %f seconds", GetObjectID(), DAT_007cebb8, (double)g_fScriptParamValue);
-        g_pWorldController->GetTransitionFader()->StartFade(DAT_007cebb8 * 0.01f, g_fScriptParamValue, 0);
+        DebugTrace("SCRIPT %s calls FadeTo %d over %f seconds", GetObjectID(), g_iScriptParamInt, (double)g_fScriptParamValue);
+        g_pWorldController->GetTransitionFader()->StartFade(g_iScriptParamInt * 0.01f, g_fScriptParamValue, 0);
         break;
     }
     case 0x11AB: {   // 0x0050c521

@@ -4230,3 +4230,22 @@ the menu had 135 and the frame 132, and the original has the frame first. What t
   `push` ends up in the shared part, and that also changes which of the two gets `ebp`.
 - **Two neighbouring instructions change places after a tidy-up that removes a declaration**: try it without
   the headers that the file does not use, before keeping a declaration that nothing needs.
+
+## Lessons from rounds 252 to 256
+
+- **A call written in both branches of an `if` is merged**, which changes registers. An early `break` in
+  place of `else if` changes which tails are merged.
+- **`setne cl; test cl, cl` when an array item is compared**: the other side is a temporary null pointer
+  object (`a[i] != Pointer(0)`).
+- **A member that a busy header only declares, expanded in one file**: define it `inline` in an in-header
+  form in that file instead of editing the header.
+- **A `jmp` out of one branch into the tail of the other** means the original runs those statements in both.
+  Write them in both, even when it looks like a slip in the game (`UI_QuickMenuShowItem`, 0x00607830: the
+  magic barter icon also gets the selected icon's height).
+- **A constant argument `push` comes before an inner call here and after it in the original**: split
+  `CreateLabel(...)->SetPaletteColour(x)` into a local and a second statement.
+- **A new header or template instantiation renumbers a file's `_$E` initialiser names.** When that line in
+  `build/units.json` is another contributor's, declare a small local view instead of including the header,
+  so their entry stays as it is (`menu_open_variants.cpp`).
+- **`_$E`: `jmp F`** is what a `static B b;` with an inline constructor that only calls `F` compiles to.
+
