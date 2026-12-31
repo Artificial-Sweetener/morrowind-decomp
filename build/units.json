@@ -127166,6 +127166,10 @@
           "name": "?erase@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@QAE?AViterator@12@V312@0@Z"
         },
         {
+          "address": "0x0058b140",
+          "name": "?_Init@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@IAEXXZ"
+        },
+        {
           "address": "0x0058b440",
           "name": "?_Lrotate@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@IAEXPAU_Node@12@@Z"
         },

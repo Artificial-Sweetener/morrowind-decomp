@@ -2,6 +2,31 @@
 #include <game/ui_property_tree.h>
 
 template<>
+void PropertyTree::_Init() {
+    _Nodeptr pSentinel = _Buynode(0, _Black);
+    _Nodeptr pSpare = pSentinel;
+    {
+        std::_Lockit kLock;
+        if (_Nil == 0) {
+            _Nil = pSentinel;
+            pSpare = 0;
+            _Left(pSentinel) = 0;
+            _Right(_Nil) = 0;
+        }
+        ++_Nilrefs;
+    }
+
+    if (pSpare) {
+        _Freenode(pSpare);
+    }
+
+    _Head = _Buynode(_Nil, _Red);
+    _Size = 0;
+    _Lmost() = _Head;
+    _Rmost() = _Head;
+}
+
+template<>
 PropertyTree::~_Tree() {
     erase(begin(), end());
     _Freenode(_Head);
