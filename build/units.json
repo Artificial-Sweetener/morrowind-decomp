@@ -119037,6 +119037,10 @@
           "name": "_png_read_filter_row"
         },
         {
+          "address": "0x0067ff6b",
+          "name": "_png_read_start_row"
+        },
+        {
           "address": "0x00680107",
           "name": "_png_crc_finish"
         },
