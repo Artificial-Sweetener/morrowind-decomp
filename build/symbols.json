@@ -3911,6 +3911,7 @@
     "?g_szSoulGemImage@@3PADA": "0x007b6c14",
     "?g_szZeroText@@3PADA": "0x0078637c",
     "?CaptureSaveScreenshot@@YAPAVPixelData@@PBD@Z": "0x004b4f80",
+    "?_Construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@F@1@ABU21@@Z": "0x0058c4e0",
     "?UI_SetTextWithCursor@@YAXPAVElement@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "0x0064ac70"
   }
 }
