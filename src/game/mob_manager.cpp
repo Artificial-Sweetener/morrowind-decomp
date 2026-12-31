@@ -9,8 +9,9 @@
 #include <ni/NiNode.h>
 
 MobilePlayer* MobManager::GetMobilePlayer() {
-    ProcessManager& kProcessManager = *m_pProcessManager;
-    return kProcessManager.m_pMobilePlayer;
+    // Keep the process-manager pointer in ECX until VC6 reads the player.
+    ProcessManager* pManager = static_cast<ProcessManager* const volatile&>(m_pProcessManager);
+    return pManager->m_pMobilePlayer;
 }
 
 void ProcessManager::Lock(const char* pcOwner) {
