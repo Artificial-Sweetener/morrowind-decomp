@@ -1061,6 +1061,7 @@ jinit_memory_mgr (j_common_ptr cinfo)
   if (mem == NULL) {
     jpeg_mem_term(cinfo);	/* system-dependent cleanup */
     ERREXIT1(cinfo, JERR_OUT_OF_MEMORY, 0);
+    return;
   }
 
   /* OK, fill in the method pointers */
@@ -1113,7 +1114,3 @@ jinit_memory_mgr (j_common_ptr cinfo)
 #endif
 
 }
-
-/* NOT MATCHING YET: _request_virt_sarray, _request_virt_barray, _realize_virt_arrays, _access_virt_sarray, _access_virt_barray, _free_pool, _jinit_memory_mgr.
-   compiler scheduling/zero-store difference (VC6/VC7 codegen tried).
-   See docs/libjpeg.md; do not register without build_and_match OK. */

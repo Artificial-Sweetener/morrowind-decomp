@@ -2284,7 +2284,6 @@
     "_calloc": "0x00727744",
     "_free": "0x00727732",
     "_IsMMX": "0x0067dc5f",
-    "_jinit_memory_mgr": "0x0067eb1f",
     "_jpeg_get_large": "0x0068968a",
     "_pidct8x8aan": "0x00692acf",
     "_midct8x8aan": "0x00692e2a",

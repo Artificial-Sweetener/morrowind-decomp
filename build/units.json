@@ -118289,6 +118289,10 @@
         {
           "address": "0x0067eaef",
           "name": "_self_destruct"
+        },
+        {
+          "address": "0x0067eb1f",
+          "name": "_jinit_memory_mgr"
         }
       ],
       "flags": [
@@ -118300,7 +118304,9 @@
       ],
       "compiler": "vc70",
       "data": {
-        "_free_pool": "0x0067ea0e"
+        "_free_pool": "0x0067ea0e",
+        "_request_virt_sarray": "0x0067e479",
+        "_request_virt_barray": "0x0067e4da"
       }
     },
     {
