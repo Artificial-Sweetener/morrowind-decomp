@@ -1491,6 +1491,9 @@ png_check_chunk_name(png_structp png_ptr, png_bytep chunk_name)
    }
 }
 
+/* The D3DX row combiner and interlace expander use standard packed-bit order. */
+#undef PNG_READ_PACKSWAP_SUPPORTED
+
 /* Combines the row recently read in with the existing pixels in the
    row.  This routine takes care of alpha and transparency if requested.
    This routine also handles the two methods of progressive display
@@ -1707,9 +1710,6 @@ png_combine_row
       }
    }
 }
-
-/* The D3DX interlace expander uses the standard packed-bit order. */
-#undef PNG_READ_PACKSWAP_SUPPORTED
 
 #if defined(PNG_READ_INTERLACING_SUPPORTED)
 void
