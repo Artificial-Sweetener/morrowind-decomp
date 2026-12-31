@@ -63,6 +63,93 @@ void UI_TraceInventoryMenu(Element* pMenu) {
 // destructor for this file-local pointer (0x005fa950).
 static NiPointer<NiRefObject> g_spOptionsBackground;    // 0x007d4f48
 
+extern "C" int g_g007c6cb0;                              // the renderer
+extern UI_ID g_idMenuOptions;                            // 0x007d4f10
+extern UI_ID g_idMenuOptions_was_in_menu_mode;           // 0x007d4fb4
+extern UI_ID g_idMenuSwimFillBar;                        // 0x007d71d0
+extern bool g_bOptionsSavedWBuffer;                      // 0x007d4fe4: working name
+extern bool g_bOptionsHidMenus;                          // 0x007d5004: working name
+
+// The renderer as far as it is used here: slot 20 is NiRenderer's
+// SetUseWBuffer, and slot 38 shows a picture behind the scene and returns the
+// one shown before. NiRenderer.h would renumber g_spOptionsBackground's
+// initializer.
+class BackgroundRenderer {
+public:
+    virtual void VirtualSlot00();
+    virtual void VirtualSlot04();
+    virtual void VirtualSlot08();
+    virtual void VirtualSlot0C();
+    virtual void VirtualSlot10();
+    virtual void VirtualSlot14();
+    virtual void VirtualSlot18();
+    virtual void VirtualSlot1C();
+    virtual void VirtualSlot20();
+    virtual void VirtualSlot24();
+    virtual void VirtualSlot28();
+    virtual void VirtualSlot2C();
+    virtual void VirtualSlot30();
+    virtual void VirtualSlot34();
+    virtual void VirtualSlot38();
+    virtual void VirtualSlot3C();
+    virtual void VirtualSlot40();
+    virtual void VirtualSlot44();
+    virtual void VirtualSlot48();
+    virtual void VirtualSlot4C();
+    virtual void SetUseWBuffer(bool bUse);                                  // 0x50
+    virtual void VirtualSlot54();
+    virtual void VirtualSlot58();
+    virtual void VirtualSlot5C();
+    virtual void VirtualSlot60();
+    virtual void VirtualSlot64();
+    virtual void VirtualSlot68();
+    virtual void VirtualSlot6C();
+    virtual void VirtualSlot70();
+    virtual void VirtualSlot74();
+    virtual void VirtualSlot78();
+    virtual void VirtualSlot7C();
+    virtual void VirtualSlot80();
+    virtual void VirtualSlot84();
+    virtual void VirtualSlot88();
+    virtual void VirtualSlot8C();
+    virtual void VirtualSlot90();
+    virtual void VirtualSlot94();
+    virtual NiPointer<NiRefObject> SetBackground(NiRefObject* pTexture);    // 0x98: working name
+};
+
+class MenuModes {
+public:
+    void LeaveMenuMode(UI_ID id);    // 0x00596680
+};
+
+// Only the menu controller is needed here; world_controller.h would renumber
+// the initializer of g_spOptionsBackground.
+struct OptionsGame {
+    char m_pad000[0x2E4];
+    MenuModes* m_pMenuController;    // +0x2E4
+};
+extern OptionsGame* g_pOptionsGame;    // 0x007c67dc
+
+bool __cdecl UI_DetachOptionsBackground(Element* pMenu) {   // 0x005fcb30
+    if (g_spOptionsBackground) {
+        ((BackgroundRenderer*)g_g007c6cb0)->SetBackground(g_spOptionsBackground);
+        ((BackgroundRenderer*)g_g007c6cb0)->SetUseWBuffer(g_bOptionsSavedWBuffer);
+        g_spOptionsBackground = 0;
+    }
+    if (pMenu) {
+        PropertyKey kKey = *(PropertyKey*)&g_idMenuOptions_was_in_menu_mode;
+        if (pMenu->GetProperty(kKey, 0x10, 0, 0).m_eProperty != (Property)0x80BD)
+            UI_RequestMenuModeOff((unsigned short)g_idMenuOptions);
+        if (g_bOptionsHidMenus) {
+            g_pOptionsGame->m_pMenuController->LeaveMenuMode(g_idMenuOptions);
+            g_bOptionsHidMenus = false;
+        }
+        Element* pHelp = UI_FindHelpLayerMenu((unsigned short)g_idMenuSwimFillBar);
+        if (pHelp) pHelp->ShowWithEvent(true);
+    }
+    return true;
+}
+
 // NOT MATCHING YET (0x006095f0, 0x00609640, 0x00609690, 0x006096e0,
 // 0x00609730, 0x00609780, 0x006097d0, 0x00609820): each drops a reference on a
 // global NiRefObject, but the original decrements through a separate load and

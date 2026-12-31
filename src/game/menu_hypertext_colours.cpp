@@ -214,3 +214,27 @@ bool __cdecl UI_HyperTextMouseEnter(Element* pElement, int iEvent, int iX, int i
     }
     return bResult;
 }
+
+bool __cdecl UI_HyperTextMouseOver(Element* pElement, int iEvent, int iX, int iY) {   // 0x00641490
+    Element* pText = pElement->FindPartRootOrComponent((UI_ID)UI_PROPERTY_NULL);
+    Element* pPlain = pText->FindChild(g_idPartHyperText_plain_text);
+    PropertyKey kDisabled = *(PropertyKey*)&g_idPartHyperText_disabled;
+    if (pPlain->GetProperty(kDisabled, 0x10, 0, 0).m_eProperty == (Property)0x80BD) return true;
+    FrameCall kCall;
+    kCall.m_pElement = pText;
+    kCall.m_pfnHandler = UI_HyperTextMouseMove;
+    g_pWorldController->m_pMenuController->m_pMenuInputController->RemoveFrameCall(kCall);
+    g_pWorldController->m_pMenuController->m_pMenuInputController->AddFrameCall(kCall);
+    Element* pLink = pPlain->FindLinkAt(iX, iY);
+    bool bResult = true;
+    if (pLink) {
+        pText->GetTopLevelParent();
+        UI_ApplyOverColour(pLink, pText);
+        PropertyValue kValue;
+        kValue.m_pPointer = pLink;
+        pText->SetProperty((Property)(unsigned short)g_idPartHyperText_last_link, kValue, 8);
+        pLink->UpdateSceneColour();
+        pLink->UpdateSceneNodeIfShown(false);
+    }
+    return bResult;
+}
