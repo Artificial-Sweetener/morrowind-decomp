@@ -57,7 +57,6 @@
     "?GetFirstExtraData@ExtraDataOwner@@QAEPAVReferenceExtraData@@XZ": "0x004eee40",
     "?GetFirstExtraData@NamedNode@@QAEPAUStringExtraData@@XZ": "0x004eee40",
     "?GetFirstExtraData@ExtraDataObject@@QAEPAUTextKeyData@@XZ": "0x004eee40",
-    "??0PhysicalObject@@QAE@XZ": "0x004eee80",
     "?GetObjectID@PhysicalObject@@UAEPBDXZ": "0x004ef8c0",
     "??0SceneObject@@QAE@XZ": "0x004f0070",
     "??1SceneObject@@UAE@XZ": "0x004f0140",

@@ -62,27 +62,34 @@ BaseObject::BaseObject() {
     m_pSourceMod = 0;
 }
 
+static inline void ClearSceneRoot(NiPointer<NiNode>& spScene) {
+    if (spScene.m_pObject) {
+        NiRefObject* pRef = spScene.m_pObject;
+        pRef->m_uiRefCount--;
+        if (pRef->m_uiRefCount == 0) delete pRef;
+        spScene.m_pObject = 0;
+    }
+}
+
 Object::Object() {
     m_pPreviousInCollection = 0;
     m_pNextInCollection = 0;
     m_kObjectType.m_iType = 0;
-    m_spSceneNode = 0;
+    ClearSceneRoot(m_spSceneNode);
     m_pOwningCollection = 0;
     m_pReferenceToThis = 0;
     m_spSceneCollisionRoot = 0;
 }
 
-// NOT MATCHING YET (0x004eee80): 13 bytes long. The original runs out of inline
-// budget inside the inlined Object constructor: m_spSceneCollisionRoot = 0
-// becomes a call to the folded NiPointer operator= (0x00471b00), while ours
-// inlines it. Routing a store through the inlined SetOwningCollection or a
-// fresh ObjectTypeTag tips the budget too far (Object() is then not inlined).
-// One to three extra inline steps in any of the three constructors make NiPointer's
-// DecRefCount the call instead.
+static inline char** GetObjectIDSlot(PhysicalObject* pObject) {
+    return &pObject->m_pcObjectID;
+}
+
+// The two slot accesses keep the collision-root assignment out of line here.
 PhysicalObject::PhysicalObject() {
     m_pBoundingBox = 0;
-    m_pcObjectID = 0;
-    TES3_SetStringSlot(&m_pcObjectID, 0);
+    *GetObjectIDSlot(this) = 0;
+    TES3_SetStringSlot(GetObjectIDSlot(this), 0);
 }
 
 bool BaseObject::IsEditorMarker() {
