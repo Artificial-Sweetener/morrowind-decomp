@@ -131087,6 +131087,10 @@
           "name": "?SetParameter@WaterSimulation@@QAEXM@Z"
         },
         {
+          "address": "0x006523a0",
+          "name": "?QueueRipple@WaterSimulation@@QAEXMMM@Z"
+        },
+        {
           "address": "0x00653bd0",
           "name": "?SetSimulationMode@WaterSimulation@@QAEXH@Z"
         },
