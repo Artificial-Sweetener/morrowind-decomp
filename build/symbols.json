@@ -2867,7 +2867,6 @@
     "?CreateTooltipMenu@@YAPAVElement@@F@Z": "0x00595a40",
     "?Forward@C0058e9e0@@QAEXH@Z": "0x0058e9e0",
     "?FUN_00640eb0@@YAXPAVElement@@HHH0@Z": "0x00640eb0",
-    "?UI_GetCharacterImageItem@@YAPAXXZ": "0x005cdd70",
     "?NewGame@@YAXXZ": "0x005faea0",
     "?UI_BuildMapMenu@@YAXPAVElement@@@Z": "0x005e8de0",
     "?FUN_005e9830@@YAXXZ": "0x005e9830",
@@ -3246,7 +3245,6 @@
     "?IsInventoryMenuUsable@UI_MenuState@@QAE_NXZ": "0x00596810",
     "?Restock@UI_CloneHolder@@QAEXXZ": "0x004957e0",
     "?AddEquippedTiles@InventoryData@@QAEHPAVActor@@H@Z": "0x006337c0",
-    "?UI_UpdateInventoryPaperDoll@@YAXXZ": "0x005cab40",
     "?Play@UI_SoundPlayer@@QAEXPAVBaseObject@@HH@Z": "0x00411050",
     "?UI_GetTextWithoutCursor@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PAVElement@@@Z": "0x0064aac0",
     "?UI_RemoveSpellFromList@@YAXPAVSpell@@@Z": "0x005e3d10",
@@ -3674,8 +3672,6 @@
     "?size@?$vector@PAVInventoryTile@@V?$allocator@PAVInventoryTile@@@std@@@std@@QBEIXZ": "0x00661120",
     "?UI_ContentsOnUpdate@@YA_NPAVElement@@HHH0@Z": "0x005b4790",
     "?UI_BuildInventorySelectMenu@@YAXPAVElement@@@Z": "0x005d3390",
-    "?UI_CompareInventoryChoices@@YA_NPAVElement@@0@Z": "0x005d4420",
-    "?UI_AddInventoryChoice@@YAXPAVElement@@PAVBaseObject@@PAVItemData@@H@Z": "0x005d46b0",
     "?_Unguarded_insert@std@@YAXPAPAVElement@@PAV2@P6A_N11@Z@Z": "0x005d4fc0",
     "?_Unguarded_partition@std@@YAPAPAVElement@@PAPAV2@0PAV2@P6A_N11@Z@Z": "0x005d5020",
     "?UI_JournalOpenTopic@@YAXPAVDialogue@@@Z": "0x005d6650",
@@ -3936,6 +3932,9 @@
     "?UI_UpdateHorizontalScrollBar@@YA_NPAVElement@@HHH0@Z": "0x00649a20",
     "?UI_SetPartSelectState1@@YAXPAVElement@@H@Z": "0x0064caa0",
     "?UI_SetPartSelectState4@@YAXPAVElement@@H@Z": "0x0064cb20",
-    "?g_pVideoModeSelected@@3PAVElement@@A": "0x007d7778"
+    "?g_pVideoModeSelected@@3PAVElement@@A": "0x007d7778",
+    "?UI_InventorySelectClicked@@YA_NPAVElement@@HHH0@Z": "0x005d38a0",
+    "?UI_InventorySelectEvent@@YAXXZ": "0x005d4b00",
+    "?g_idMenuInventorySelect_equipped@@3FA": "0x007d3b78"
   }
 }

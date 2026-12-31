@@ -411,6 +411,7 @@ struct FrameCall {
 class MenuInputController : public NiPick {
 public:
     MenuInputController(MenuController* pController);   // 0x0058e040
+    ~MenuInputController();                               // 0x0058e0b0
     // Once a frame: the input, the frame calls and the updates of the menus. Working name.
     void Update(bool bSkipFrameCalls);      // 0x0058e190
     // Sends the waiting events to their elements. Working name.
