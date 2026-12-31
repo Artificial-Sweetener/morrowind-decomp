@@ -114,25 +114,24 @@ void ClearDialogueEntries() {
     }
 }
 
-// NOT MATCHING YET (0x004b2c30): right size; the mark count and first loop
-// index are swapped between esi and edi. Tried: declaration order, a function
-// scope index, a switch, reusing or dropping the new-length local, and inline
-// helpers for the mark test and the count.
 void StripHyperlinkMarks(char* pcText) {
     int iLength = strlen(pcText);
     int iMarks = 0;
-    for (int i = 0; i < iLength; i++) {
-        if (pcText[i] == '@' || pcText[i] == '#') iMarks++;
+    for (int i = 0; i < iLength; ++i) {
+        if (pcText[i] == '@' || pcText[i] == '#') ++iMarks;
     }
-    if (iMarks) {
-        int iNewLength = iLength - iMarks;
+    if (iMarks == 0) return;
+
+    int iWrite = 0;
+    // Testing the copy index before the loop gives VC6 the original register allocation.
+    if (iWrite < iLength - iMarks) {
         char* pcSource = pcText;
-        for (int j = 0; j < iNewLength; j++) {
-            while (*pcSource == '@' || *pcSource == '#') pcSource++;
-            pcText[j] = *pcSource++;
+        for (; iWrite < iLength - iMarks; ++iWrite, ++pcSource) {
+            while (*pcSource == '@' || *pcSource == '#') ++pcSource;
+            pcText[iWrite] = *pcSource;
         }
-        pcText[iNewLength] = 0;
     }
+    pcText[iLength - iMarks] = 0;
 }
 
 // Fills the list with the topics the player knows that the actor has an answer to.
