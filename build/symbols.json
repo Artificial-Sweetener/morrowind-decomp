@@ -1879,6 +1879,8 @@
     "_dtor005df8b0": "0x005df8b0",
     "?Ctor@I00609850@@QAEXXZ": "0x004044d0",
     "??0CameraData@WorldControllerRenderCamera@@QAE@XZ": "0x004044d0",
+    "?g_kMenuCameraData@@3UUI_SceneEntries@@A": "0x007d5838",
+    "?Shutdown@UI_SceneEntries@@QAEXXZ": "0x004048f0",
     "_dtor00609870": "0x00609870",
     "?UI_UpdateRaceSexPreview@@YAXXZ": "0x0060a4a0",
     "_FUN_0067236e": "0x0067236e",

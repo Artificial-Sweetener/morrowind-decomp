@@ -127255,6 +127255,24 @@
       ]
     },
     {
+      "source": "src/game/menu_save_scene_release.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0060ad80",
+          "name": "?UI_ReleaseMenuScene@@YAXH@Z"
+        }
+      ],
+      "data": {
+        "_g_spMenuSceneRoot": "0x007d5854",
+        "_g_spUnknown7D5860": "0x007d5860",
+        "_g_spUnknown7D57A0": "0x007d57a0",
+        "_g_spUnknown7D5800": "0x007d5800",
+        "_g_spUnknown7D57D0": "0x007d57d0",
+        "_g_spUnknown7D58F4": "0x007d58f4"
+      }
+    },
+    {
       "source": "src/game/cleanup_helpers.cpp",
       "module": "game",
       "functions": [
