@@ -123921,6 +123921,16 @@
       ]
     },
     {
+      "source": "src/game/menu_hud_magic_text.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f4e70",
+          "name": "?UI_SetHudMagicText@@YAXPBD0H@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_current_magic_icon.cpp",
       "module": "game",
       "functions": [
