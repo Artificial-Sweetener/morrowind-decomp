@@ -2337,7 +2337,6 @@
     "??_7FogOfWar@@6B@": "0x0074a11c",
     "??_7InteriorFogOfWar@@6B@": "0x0074a138",
     "?IsProjectile@Object@@QAE_NXZ": "0x004f2480",
-    "?CanEnchant@Enchantment@@QAE_NPAVObject@@@Z": "0x004ab360",
     "?Set@ObjectTypeTag@@QAEXH@Z": "0x004ee8c0",
     "?SetFlag400@BaseObject@@QAEX_N@Z": "0x004eed10",
     "??_C@_00A@?$AA@": "0x007c6180",
