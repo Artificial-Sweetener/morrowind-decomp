@@ -28,34 +28,31 @@ Font::~Font() {
     delete m_pcName;
 }
 
-// NOT MATCHING YET (0x0040b190): 258 bytes against 256, same instructions in
-// the same order. The original keeps pfWidth/pfHeight in esi/edi and the text
-// and line count in edx/ebp, pushing ebx/ebp only after the height setup; ours
-// loads pfWidth into edx first and the rest shifts. Tried: the rotated loop
-// (this form), a local text pointer, a reference for each output, the stores
-// and the widest-line local in other orders, += for the right kerning, and the
-// late character read that fixed WrapTextInPlace.
 void Font::GetTextExtent(const char* pcText, float* pfWidth, float* pfHeight, int iMaxLines, int iUnused, bool bUseFontSize) {
     *pfWidth = 0;
     *pfHeight = 0;
     if (bUseFontSize) *pfHeight = m_fLineHeight - m_pData->m_fFontSize;
     float fWidest = 0.0f;
-    {
-        while (*pcText && iMaxLines != 0) {
-            if (iMaxLines > 0) iMaxLines--;
-            unsigned char c = *pcText;
-            if (c >= 0x80) c = g_aucFontCharMap[c];
-            FontGlyph* pGlyph = &m_pData->m_aGlyphs[c];
-            float fLine = pGlyph->m_fKerningLeft + pGlyph->m_fWidth + *pfWidth;
-            *pfWidth = fLine;
-            if (pcText[1] || *pcText == ' ') *pfWidth = fLine + pGlyph->m_fKerningRight;
-            pcText++;
-            if (*pcText == '\n') {
-                if (fWidest < *pfWidth) fWidest = *pfWidth;
-                *pfHeight += bUseFontSize ? m_pData->m_fFontSize : m_fLineHeight;
-                if (iMaxLines == -2) break;
-                *pfWidth = 0;
+    const char* pcCursor = pcText;
+    while (*pcCursor && iMaxLines != 0) {
+        if (iMaxLines > 0) iMaxLines--;
+        unsigned char c = *pcCursor;
+        if (c >= 0x80) c = g_aucFontCharMap[c];
+        FontGlyph* pGlyph = &m_pData->m_aGlyphs[c];
+        float fLine = pGlyph->m_fKerningLeft + pGlyph->m_fWidth + *pfWidth;
+        *pfWidth = fLine;
+        if (pcCursor[1] || *pcCursor == ' ') *pfWidth = fLine + pGlyph->m_fKerningRight;
+        pcCursor++;
+        if (*pcCursor == '\n') {
+            if (fWidest < *pfWidth) fWidest = *pfWidth;
+            // Separate updates give the height pointer the original EDI allocation.
+            if (bUseFontSize) {
+                *pfHeight += m_pData->m_fFontSize;
+            } else {
+                *pfHeight += m_fLineHeight;
             }
+            if (iMaxLines == -2) break;
+            *pfWidth = 0;
         }
     }
     if (fWidest > *pfWidth) *pfWidth = fWidest;
