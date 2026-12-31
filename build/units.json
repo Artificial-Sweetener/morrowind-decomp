@@ -4530,6 +4530,10 @@
           "name": "?SetAttachedItemData@Reference@@QAEPAUAttachment@@PAVItemData@@@Z"
         },
         {
+          "address": "0x004e5410",
+          "name": "?ScalarDelete@ItemData@@QAEPAV1@I@Z"
+        },
+        {
           "address": "0x004e5460",
           "name": "?GetAttachedItemData@Reference@@QAEPAVItemData@@XZ"
         },
