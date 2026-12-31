@@ -122118,6 +122118,16 @@
       ]
     },
     {
+      "source": "src/game/path_grid_node_show.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f32b0",
+          "name": "?Show@PathGridNode@@QAEXPAVNiNode@@_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/non_dynamic_data_moved_reference.cpp",
       "module": "game",
       "functions": [
