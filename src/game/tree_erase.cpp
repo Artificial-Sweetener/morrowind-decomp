@@ -1,11 +1,7 @@
-// The recursive node delete (_Erase) of six of the game's maps. These have no
-// unwind frame, so this file is built without /GX. The tree takes no lock, so
-// _MT is undefined first. The last map's types are not known; long and int
-// stand in.
-#undef _MT
-#include <map>
+// Recursive node deletion (_Erase) for six maps, compiled without exception unwinding.
+// The last map uses long and int as stand-ins for the original types.
+#include <game/ui_property_tree.h>
 #include <game/magic_instance.h>
-#include <game/ui.h>
 
 typedef std::map<unsigned int, MagicSourceInstance* > Map0;                       // 0x00457320
 template class std::_Tree<unsigned int, std::pair<unsigned int const, MagicSourceInstance* >, Map0::_Kfn,

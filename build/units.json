@@ -6420,6 +6420,10 @@
           "name": "?RemoveProperty@Element@@QAEXF@Z"
         },
         {
+          "address": "0x00589a50",
+          "name": "?erase@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@QAE?AViterator@12@V312@@Z"
+        },
+        {
           "address": "0x00582ad0",
           "name": "?GetPropertyType@Element@@QAEFF@Z"
         },
