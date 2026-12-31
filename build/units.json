@@ -4690,6 +4690,10 @@
         {
           "address": "0x004e8450",
           "name": "?GetRotationMatrix@Reference@@QAE?AVNiMatrix3@@_N@Z"
+        },
+        {
+          "address": "0x004e86b0",
+          "name": "?GetAdjustedRotation@Reference@@QAE?AVNiMatrix3@@ABV2@_N@Z"
         }
       ]
     },

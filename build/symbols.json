@@ -2458,7 +2458,6 @@
     "?UI_UpdateAlchemyMenu@@YAXXZ": "0x0059d730",
     "?Assign@NiMatrix3@@QAEXABV1@@Z": "0x006e93d0",
     "??0NiRefObject@@QAE@XZ": "0x006e98a0",
-    "?GetAdjustedRotation@Reference@@QAE?AVNiMatrix3@@ABV2@_N@Z": "0x004e86b0",
     "?UseLockTool@Reference@@QAEXPAVMobileActor@@PAVBaseObject@@PAVItemData@@@Z": "0x004eb160",
     "?g_aiMagicEffectNameSettings@@3PAHA": "0x0079454c",
     "?g_aiEffectRangeNameSettings@@3PAHA": "0x007947c8",

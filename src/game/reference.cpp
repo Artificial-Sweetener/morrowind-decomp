@@ -929,28 +929,22 @@ NiMatrix3 Reference::GetRotationMatrix(bool bReverse) {
     return kResult;
 }
 
-// NOT MATCHING YET (0x004e86b0): same instructions, but the original keeps this
-// in esi (reused for iFemale) and the race in edi; ours swaps the two, and the
-// height's fstp lands before the first argument push. Tried: ternaries on
-// bInverse, float locals, the locals declared first (either order), a nested
-// if with an early return, GetBaseObject(), and a base-object local (right
-// registers, but it caches the base pointer the original reloads). Parentheses
-// around the inner assignment, which GetRotationMatrix needed, fix the height's
-// store here too; the registers stay swapped.
-NiMatrix3 Reference::GetAdjustedRotation(const NiMatrix3& kRotation, bool bInverse) {
+NiMatrix3 Reference::GetAdjustedRotation(const NiMatrix3& kRotation, bool bInverse) {   // 0x004e86b0
     NiMatrix3 kResult(kRotation);
-    if (m_pBaseObject->m_kObjectType.Get() == OBJECT_TYPE_NPC
+    ObjectTypeTag& kType = m_pBaseObject->m_kObjectType;
+    if (kType.Get() == OBJECT_TYPE_NPC
         && (!g_pWorldController->GetMobilePlayer() || this != g_pWorldController->GetMobilePlayer()->m_pFirstPersonReference)) {
         NiMatrix3 kScale(g_kDefaultOrientation);
         Race* pRace = m_pBaseObject->GetRace();
         int iFemale = m_pBaseObject->IsFemale();
         float fHeight;
+        // Both float casts keep VC6's height store within the multiply's argument setup.
         if (bInverse) {
             kScale.m_pEntry[1][1] = kScale.m_pEntry[0][0] = 1.0f / pRace->GetWeightScale(iFemale);
-            fHeight = 1.0f / pRace->GetHeight(iFemale);
+            fHeight = (float)(1.0f / pRace->GetHeight(iFemale));
         } else {
             kScale.m_pEntry[1][1] = (kScale.m_pEntry[0][0] = pRace->GetWeightScale(iFemale));
-            fHeight = pRace->GetHeight(iFemale);
+            fHeight = (float)(pRace->GetHeight(iFemale));
         }
         kScale.m_pEntry[2][2] = fHeight;
         kResult = kResult * kScale;
