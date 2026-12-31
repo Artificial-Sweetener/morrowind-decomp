@@ -126901,6 +126901,10 @@
           "name": "?erase@?$vector@UWords12@@V?$allocator@UWords12@@@std@@@std@@QAEPAUWords12@@PAU3@0@Z"
         },
         {
+          "address": "0x0065a3f0",
+          "name": "?_Xran@?$vector@UPathGridPoint@@V?$allocator@UPathGridPoint@@@std@@@std@@IBEXXZ"
+        },
+        {
           "address": "0x0065a4e0",
           "name": "?insert@?$vector@UWords16@@V?$allocator@UWords16@@@std@@@std@@QAEPAUWords16@@PAU3@ABU3@@Z"
         },
