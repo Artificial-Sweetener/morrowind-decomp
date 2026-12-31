@@ -4,15 +4,9 @@
 #include <string.h>
 #include <game/cell.h>
 #include <game/data_loader.h>
-#include <game/texture.h>
+#include <game/source_texture.h>
 #include <game/world_controller.h>
 #include <game/world_map_image.h>
-
-// The name that data_handler.h has for it.
-class NiSourceTexture : public SourceTexture {
-public:
-    bool m_bStatic;     // +0x38: the pixels will not change
-};
 
 // NiSourceTexture's: whether a new texture goes to the renderer at once, and
 // whether its pixels are let go of after that. This version never reads the

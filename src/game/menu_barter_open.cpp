@@ -1,6 +1,7 @@
 // Opening the barter menu on a merchant. Function names are working names.
 #include <game/actor.h>
 #include <game/inventory_data.h>
+#include <game/menu_position.h>
 #include <game/object.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
@@ -14,7 +15,6 @@ extern void* g_pUnknown7D2894;                      // 0x007d2894
 
 Element* __cdecl CreateSkillsMenu(UI_ID id);        // 0x00595400: creates a menu; working name
 void UI_SetupBarterMenu(Element* pMenu);            // 0x005a2de0
-void __cdecl LoadMenuPosition(Element* pMenu, int iArg);   // 0x005972c0
 void UI_UpdateBarterTotals();                       // 0x005a5620: working name
 
 class UI_CloneHolder {

@@ -19,7 +19,9 @@ struct NodeEffects {
     DynamicEffectLink m_kEffects;      // +0xA8
 };
 
-void SetNodeEffectColor(NiNode* pNode, const unsigned long* puiColor);   // 0x0047bf50
+bool SetNodeEffectColor(NiNode* pNode, const unsigned long* puiColor);   // 0x0047bf50
+// Glow clearing calls the same entry through a void signature.
+void SetNodeEffectColorVoid(NiNode* pNode, const unsigned long* puiColor);   // 0x0047bf50
 extern const unsigned long g_uiNoGlow;                                   // 0x007de814: black
 
 static inline DynamicEffectLink* FindEffect(DynamicEffectLink* pLink, NiDynamicEffect* pEffect) {
@@ -31,7 +33,7 @@ static inline DynamicEffectLink* FindEffect(DynamicEffectLink* pLink, NiDynamicE
 
 static inline void ClearGlowColor(NiNode* pNode) {
     unsigned long uiColor = g_uiNoGlow;
-    SetNodeEffectColor(pNode, &uiColor);
+    SetNodeEffectColorVoid(pNode, &uiColor);
 }
 
 #endif // GAME_NODE_EFFECTS_H

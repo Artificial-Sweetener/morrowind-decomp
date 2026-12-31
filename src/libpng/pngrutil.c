@@ -1708,6 +1708,9 @@ png_combine_row
    }
 }
 
+/* The D3DX interlace expander uses the standard packed-bit order. */
+#undef PNG_READ_PACKSWAP_SUPPORTED
+
 #if defined(PNG_READ_INTERLACING_SUPPORTED)
 void
 #ifdef PNG_HAVE_ASSEMBLER_READ_INTERLACE

@@ -1,10 +1,10 @@
 // Toggles the stat menu: an open one is shown again at its saved position; a closed
 // one is built (UI_OpenStatMenu, inlined here by the original).
+#include <game/menu_position.h>
 #include <game/ui.h>
 
 void UI_BuildStatMenu(Element* pMenu);              // 0x006241c0
 void UI_LayoutStatMenu();                            // 0x00628de0
-void LoadMenuPosition(Element* pMenu, int iArg);    // 0x005972c0
 
 void UI_ToggleStatMenu() {
     Element* pMenu = UI_FindMenu(g_idMenuStat);

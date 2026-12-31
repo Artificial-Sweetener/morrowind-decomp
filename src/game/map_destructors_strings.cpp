@@ -2,7 +2,7 @@
 // their copied keys first. The key and value types of the maps other than
 // the object map are working names: only their sizes show.
 #include <new>   // operator delete as throw(): no unwind frame in the string maps
-#include <ni/NiTMap.h>
+#include <ni/NiTMapPointer.h>
 
 class BaseObject;
 
@@ -27,10 +27,7 @@ NiTMapBase<unsigned int, void*>::~NiTMapBase() {         // 0x00476930: its dele
     delete[] m_ppkHashTable;
 }
 
-NiTMapBase<void*, void*>::~NiTMapBase() {                // 0x0047c4d0: its deleting form
-    RemoveAll();
-    delete[] m_ppkHashTable;
-}
+template class NiTMapBase<void*, void*>;                // 0x0047c4d0: its deleting form
 
 NiTMapBase<unsigned int, unsigned int>::~NiTMapBase() {  // 0x004f1c60: its deleting form
     RemoveAll();

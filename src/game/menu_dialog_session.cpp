@@ -5,6 +5,7 @@
 #include <string>
 #include <game/debug.h>
 #include <game/menu_dialog.h>
+#include <game/menu_position.h>
 #include <game/string_buffer.h>
 
 void UI_HideWindows();                              // 0x005964b0

@@ -62,7 +62,7 @@ static inline void ShowMenuParts(int iPart) {
     }
 }
 
-bool UI_DockMenu(Element* pSource) {   // 0x005f6080
+bool UI_DockMenu(Element* pSource, int, int, int, Element*) {   // 0x005f6080
     Element* pMenu = pSource->GetTopLevelParent();
     bool bPending = pMenu->m_iUpdateReqTimestamp != 0;
     pMenu->TimingUpdate();
