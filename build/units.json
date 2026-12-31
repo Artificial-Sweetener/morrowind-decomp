@@ -122917,6 +122917,10 @@
           "name": "??0WorldControllerRenderCamera@@QAE@XZ"
         },
         {
+          "address": "0x00432f10",
+          "name": "??1WorldControllerRenderCamera@@UAE@XZ"
+        },
+        {
           "address": "0x00433030",
           "name": "?Initialize@WorldControllerRenderCamera@@UAEXPBURenderView@@@Z"
         },
