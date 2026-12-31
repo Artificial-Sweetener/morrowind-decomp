@@ -2085,7 +2085,7 @@
     "?Dtor@I00429b60@@QAEXXZ": "0x00429b80",
     "?Dtor@I0042d280@@QAEXXZ": "0x0042d2a0",
     "?Dtor@I0042dba0@@QAEXXZ": "0x0042eea0",
-    "?DrawFogSquare@WorldControllerRenderTarget@@QAEXURenderedTexturePointer@@FFM@Z": "0x0042fa50",
+    "?AddFirstEmpty@ScreenPolygonList@@QAEXABUScreenPolygonPointer@@@Z": "0x00430fb0",
     "?SetPickAlpha@WorldControllerRenderTarget@@QAEXPAVNiAVObject@@M@Z": "0x00430220",
     "?RestoreProperties@WorldControllerRenderTarget@@QAEXPAVNiAVObject@@@Z": "0x00430640",
     "?Dtor@I0042dbe0@@QAEXXZ": "0x0042dbc0",
