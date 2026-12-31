@@ -130734,6 +130734,16 @@
       ]
     },
     {
+      "source": "src/game/inventory_add_items.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00633510",
+          "name": "?AddInventoryItems@InventoryData@@QAEHPAVInventory@@H@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/reference_search_filter.cpp",
       "module": "game",
       "functions": [
