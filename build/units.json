@@ -5212,6 +5212,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00586c80",
+          "name": "?UpdateClipRect@Element@@QAEXXZ"
+        },
+        {
           "address": "0x00587730",
           "name": "?CheckMouseEventInElement@Element@@QAE_NHH@Z"
         }

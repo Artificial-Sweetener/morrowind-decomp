@@ -3979,6 +3979,16 @@ of `NPCInstance` and `CreatureInstance`).
 - **A class whose first fields are a pick's settings** is one: `MenuInputController` derives from
   `NiPick`, and its constructor calls `NiPick`'s.
 
+## Lessons from the clipping rectangle (`Element::UpdateClipRect`, 0x00586c80)
+
+- **A member read before a call that comes later in the same expression** was read through an inline getter.
+  In `m_iMaxY - m_iMinY >= GetHeight()` VC6 does the call first and reads the members after it; in
+  `GetMaxY(this) - GetMinY(this) >= GetHeight()` both values are taken before the call and subtracted after it
+  (`mov edi,[esi+134h] / mov ebp,[esi+130h] / call / sub edi,ebp`). They need registers that survive the call, so
+  the difference shows in the registers of the whole function.
+- **The size can be right and hide this.** Compare the order of loads and calls at the end of the function before
+  trying other declarations or other clamps at the top.
+
 ## Lessons from AnimationData::Update (0x0046c860)
 
 - **Inside `if (i == 0)` VC6 folds `a[i]` to `a[0]` late**: the address is the same, but stores keep
