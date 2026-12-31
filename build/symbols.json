@@ -3605,7 +3605,6 @@
     "?SetWeaponReady@MobilePlayer@@QAEXXZ": "0x0056a100",
     "?ReloadModel@BaseObject@@QAE_NXZ": "0x004efd50",
     "?UI_UpdateSoulGemTile@@YAXPAVBaseObject@@PAVItemData@@@Z": "0x005d23b0",
-    "?UpdateAllLights@DataHandler@@QAEXXZ": "0x00485c50",
     "??0RenderedTexturePointer@@QAE@ABU0@@Z": "0x0049bc80",
     "?CreateMagicProjectile@@YAXPAVMagicSourceInstance@@HHH@Z": "0x005165b0",
     "?_Buynode@?$list@UActiveMagicEffect@@V?$allocator@UActiveMagicEffect@@@std@@@std@@IAEPAU_Node@12@PAU312@0@Z": "0x00519de0",

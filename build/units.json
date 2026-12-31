@@ -123885,6 +123885,10 @@
           "name": "?UpdateAllIdles@DataHandler@@QAEXXZ"
         },
         {
+          "address": "0x00485c50",
+          "name": "?UpdateAllLights@DataHandler@@QAEXXZ"
+        },
+        {
           "address": "0x00485e40",
           "name": "?UpdateLightingForReference@DataHandler@@QAEXPAVReference@@@Z"
         }
@@ -123906,7 +123910,7 @@
       "functions": [
         {
           "address": "0x00485a70",
-          "name": "?UpdateCellLighting@DataHandler@@SGXPAVCell@@0@Z"
+          "name": "?UpdateCellLighting@DataHandler@@QAEXPAVCell@@0@Z"
         }
       ]
     },
