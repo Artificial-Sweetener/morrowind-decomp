@@ -131413,6 +131413,66 @@
           "name": "?UI_VideoConfirmEvent@@YA_NPAVElement@@HHH0@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_input_destroy.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0058e0b0",
+          "name": "??1MenuInputController@@QAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_inventory_compare.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d4420",
+          "name": "?UI_CompareInventoryChoices@@YA_NPAVElement@@0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_inventory_min_size.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005cab40",
+          "name": "?UI_UpdateInventoryPaperDoll@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_inventory_picture.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005cdd70",
+          "name": "?UI_GetCharacterImageItem@@YAPAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_inventory_select_add.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005d46b0",
+          "name": "?UI_AddInventoryChoice@@YAXPAVElement@@PAVBaseObject@@PAVItemData@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_notify_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f8eb0",
+          "name": "?UI_BuildNotifyMenu@@YAXPAVElement@@@Z"
+        }
+      ]
     }
   ]
 }
