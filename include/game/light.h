@@ -6,6 +6,7 @@
 #include <game/object.h>
 
 class Cell;
+class LightRef;
 class MobileActor;
 class NiLight;
 struct LightAttachmentData;
@@ -14,6 +15,13 @@ class Light : public SceneObject {
 public:
     void SetupInternalLight(MobileActor* pMobile);   // 0x004d3580 (MWSE name)
     bool UpdateFlickerPulse(LightAttachmentData* pData, int iInternal);   // 0x004d33a0
+    // Moves the light's flicker or pulse on by a frame. Working name.
+    bool UpdateFlicker(LightRef spLight, float* pfPhase, int iInternal);   // 0x004d33d0
+    // Loads the "Special Anim" keyframes if the model has them. Working name.
+    bool LoadKeyframeFile();                             // 0x004d2590
+    // Takes the light off what it lights, and gives the model back once no
+    // reference shows it. Working name.
+    void ReleaseModel(Reference* pReference);            // 0x004d2600
     // Lights the cell with this record's radius and flags. Working name.
     void AttachToCell(NiLight* pLight, Cell* pCell, int iUnknown);   // 0x004d2bf0
     virtual void Copy(BaseObject* pFrom, int iUnused);        // 0x24 (override): 0x004d2120
