@@ -6392,6 +6392,16 @@
       ]
     },
     {
+      "source": "src/game/ui_element_reinitialize.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005780f0",
+          "name": "?Reinitialize@Element@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_element.cpp",
       "module": "game",
       "functions": [
