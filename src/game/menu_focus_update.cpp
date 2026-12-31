@@ -2,7 +2,8 @@
 #include <game/ui.h>
 #include <game/world_controller.h>
 
-void __cdecl UI_ClearHelpMenu();                    // 0x00595e30: working name
+void UI_ClearAndHideHelpMenu();                    // 0x00595e30
+
 static inline void UI_SendMenuEvent(Element* pMenu, Property eEvent) {
     typedef void (__cdecl* Handler)(Element*, Property, int, int, Element*);
     Handler pfnHandler = (Handler)pMenu->GetProperty(eEvent, 0x20, 0, 0).m_pPointer;
@@ -11,27 +12,29 @@ static inline void UI_SendMenuEvent(Element* pMenu, Property eEvent) {
     }
 }
 
-// NOT MATCHING YET (0x005958e0): the original keeps the root in edx and the world
-// controller in ebx and saves the menu controller to the stack before the loop (299
-// bytes against about 265). Declaration orders and loop helpers did not change it.
-void UpdateMenuFocus() {   // 0x005958e0
+static inline Element* FindTopVisibleMenu() {
     Element* pRoot = g_pUIMainRoot;
-    MenuController* pController = g_pWorldController->m_pMenuController;
-    Element* pFront = pController->m_pMenuAtFront;
     Element* pTop = 0;
-    if (g_pWorldController->m_bFlagMenuMode) {
-        for (Element** it = pRoot->m_vChildren.end(); it != pRoot->m_vChildren.begin(); --it) {
-            if (it[-1]->m_bVisible) {
-                pTop = it[-1];
-                break;
-            }
+    for (Element** it = pRoot->m_vChildren.end(); it != pRoot->m_vChildren.begin(); --it) {
+        if (it[-1]->m_bVisible) {
+            pTop = it[-1];
+            break;
         }
     }
-    if (pFront != pRoot) {
-        if (pFront == pTop) {
-            g_pWorldController->m_pMenuController->m_pMenuAtFront = pTop;
-            return;
-        }
+    return pTop;
+}
+
+void UpdateMenuFocus() {   // 0x005958e0
+    WorldController* pWorld = g_pWorldController;
+    MenuController* pController = pWorld->m_pMenuController;
+    const bool bMenuMode = pWorld->m_bFlagMenuMode;
+    Element* pFront = pController->m_pMenuAtFront;
+    Element* pTop = 0;
+    if (bMenuMode) {
+        pTop = FindTopVisibleMenu();
+    }
+    if (pFront != g_pUIMainRoot) {
+        if (pFront == pTop) goto update_menu;
         if (pFront) {
             MenuInputController* pInput = pController->m_pMenuInputController;
             if (pInput->m_pPointerMoveEventSource) {
@@ -42,10 +45,12 @@ void UpdateMenuFocus() {   // 0x005958e0
         }
     }
     if (pTop) {
-        UI_ClearHelpMenu();
+        UI_ClearAndHideHelpMenu();
         UI_SendMenuEvent(pTop, UI_PROPERTY_BECOME_FRONT);
-        g_pWorldController->m_pMenuController->m_pMenuAtFront = pTop;
     } else {
-        g_pWorldController->m_pMenuController->m_pMenuAtFront = 0;
+        // VC6 emits a separate zero register for the no-menu exit.
+        pTop = 0;
     }
+update_menu:
+    g_pWorldController->m_pMenuController->m_pMenuAtFront = pTop;
 }
