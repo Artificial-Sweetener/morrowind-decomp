@@ -4160,6 +4160,10 @@
         {
           "address": "0x004f0be0",
           "name": "??0Object@@QAE@XZ"
+        },
+        {
+          "address": "0x004eee80",
+          "name": "??0PhysicalObject@@QAE@XZ"
         }
       ]
     },
