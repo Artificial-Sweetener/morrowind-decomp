@@ -1,5 +1,4 @@
 /* NOT MATCHING YET:
- *   _png_read_start_row (0x0067ff6b): compiled 511 bytes vs original 412; reduced row state.
  *   _png_handle_PLTE    (0x00680389): compiled 296 bytes vs original 298; MS chunk patch.
  *   _png_handle_gAMA    (0x006804fd): compiled 288 bytes vs original 267; MS chunk patch.
  *   _png_handle_sRGB    (0x00680608): compiled 264 bytes vs original 239; MS chunk patch.
@@ -2159,6 +2158,9 @@ png_read_finish_row(png_structp png_ptr)
    png_ptr->mode |= PNG_AFTER_IDAT;
 }
 
+/* The D3DX decoder omits the gray-to-RGB transform. */
+#undef PNG_READ_GRAY_TO_RGB_SUPPORTED
+
 void
 png_read_start_row(png_structp png_ptr)
 {
@@ -2170,9 +2172,9 @@ png_read_start_row(png_structp png_ptr)
    png_init_read_transformations(png_ptr);
    if (png_ptr->interlaced)
    {
+      /* Adam7 pass 0 starts at row 0 and samples every eighth row. */
       if (!(png_ptr->transformations & PNG_INTERLACE))
-         png_ptr->num_rows = (png_ptr->height + png_pass_yinc[0] - 1 -
-            png_pass_ystart[0]) / png_pass_yinc[0];
+         png_ptr->num_rows = (png_ptr->height + 7) >> 3;
       else
          png_ptr->num_rows = png_ptr->height;
 
