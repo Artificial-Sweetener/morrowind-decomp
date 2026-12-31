@@ -2491,7 +2491,6 @@
     "?UI_CurrentMagicHelpEvent@@YA_NPAVElement@@HHH0@Z": "0x005f6ee0",
     "?SetMenuID@Element@@QAEXF@Z": "0x00589680",
     "?insert@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@_N@2@ABU?$pair@$$CBFUPropertyEntry@@@2@@Z": "0x00589800",
-    "?erase@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@QAE?AViterator@12@V312@@Z": "0x00589a50",
     "?UI_BuildStatReviewMenu@@YAXPAVElement@@@Z": "0x0062af20",
     "?g_akQuickKeys@@3PAUQuickKeySlot@@A": "0x007d56a0",
     "?UI_QuickMenuShowSpell@@YAXPAVElement@@PAX@Z": "0x00607a40",
