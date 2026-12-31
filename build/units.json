@@ -130828,6 +130828,16 @@
       ]
     },
     {
+      "source": "src/game/ui_part_drag_menu.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0063b5e0",
+          "name": "?UI_CreatePartDragMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/water_shader_initialize.cpp",
       "module": "game",
       "data": {
