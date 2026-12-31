@@ -1047,6 +1047,10 @@
           "name": "??0Cell@@QAE@XZ"
         },
         {
+          "address": "0x004db660",
+          "name": "??1Cell@@UAE@XZ"
+        },
+        {
           "address": "0x004db9d0",
           "name": "?GetExteriorGridX@Cell@@QAEHXZ"
         },
