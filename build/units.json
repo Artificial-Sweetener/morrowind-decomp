@@ -118895,6 +118895,10 @@
           "name": "_png_read_image"
         },
         {
+          "address": "0x00679858",
+          "name": "_png_read_destroy"
+        },
+        {
           "address": "0x0067997b",
           "name": "_png_destroy_read_struct"
         }
