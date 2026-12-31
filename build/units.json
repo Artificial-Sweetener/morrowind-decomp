@@ -127518,6 +127518,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00454130",
+          "name": "??1?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@QAE@XZ"
+        },
+        {
           "address": "0x00456540",
           "name": "?erase@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@QAE?AViterator@12@V312@@Z"
         },
