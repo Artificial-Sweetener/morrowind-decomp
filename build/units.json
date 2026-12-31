@@ -125104,6 +125104,10 @@
         {
           "address": "0x0049b670",
           "name": "?UpdateInternalLight@Inventory@@QAEXPAVMobileActor@@@Z"
+        },
+        {
+          "address": "0x0049b720",
+          "name": "?UpdateLightFlicker@FlickeringInventory@@QAEXPAVMobileActor@@@Z"
         }
       ]
     },
@@ -131033,6 +131037,34 @@
         {
           "address": "0x006545a0",
           "name": "?RenderGeometry@WaterShaderRenderWindow@@QAEJPAUWaterGeometryView@@HHHHHHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/light_extinguish.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d26d0",
+          "name": "?ExtinguishLightModel@@YAXPAVNiNode@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/light_release.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004d1b80",
+          "name": "?GetLightRadius@@YAMPAVNiLight@@@Z"
+        },
+        {
+          "address": "0x004d2590",
+          "name": "?LoadKeyframeFile@Light@@QAE_NXZ"
+        },
+        {
+          "address": "0x004d33a0",
+          "name": "?UpdateFlickerPulse@Light@@QAE_NPAULightAttachmentData@@H@Z"
         }
       ]
     }
