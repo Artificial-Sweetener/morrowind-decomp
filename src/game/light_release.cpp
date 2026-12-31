@@ -1,5 +1,9 @@
 // Lights: the radius, the flicker, the animation, and letting a light go.
 #include <string.h>
+#include <math.h>
+#include <game/item_data.h>
+#include <game/util.h>
+#include <game/world_controller.h>
 #include <game/affected_light.h>
 #include <game/data_handler.h>
 #include <game/light.h>
@@ -72,4 +76,50 @@ void Light::ReleaseModel(Reference* pReference) {   // 0x004d2600
 
 bool Light::UpdateFlickerPulse(LightAttachmentData* pData, int iInternal) {   // 0x004d33a0
     return UpdateFlicker(*(const LightRef*)&pData->m_spLight, &pData->m_fFlickerPhase, iInternal);
+}
+
+enum LightAnimationFlag {
+    LIGHT_FLICKER = 0x08,
+    LIGHT_FLICKER_SLOW = 0x40,
+    LIGHT_PULSE = 0x80,
+    LIGHT_PULSE_SLOW = 0x100
+};
+
+static inline bool IsLightTimeZero(float fTime) {
+    if (fTime > 0.0f) return fTime < 0.001f;
+    return -fTime < 0.001f;
+}
+
+bool Light::UpdateFlicker(LightRef spLight, float* pfPhase, int iInternal) {   // 0x004d33d0
+    const ItemData* pItemData = reinterpret_cast<const ItemData*>(iInternal);
+    NiLight* pLight = spLight.m_pLight;
+    bool bBurnedOut = false;
+    if ((m_uiFlags & (LIGHT_FLICKER | LIGHT_FLICKER_SLOW | LIGHT_PULSE)) || (m_uiFlags & LIGHT_PULSE_SLOW) ||
+        (pItemData && IsLightTimeZero(pItemData->m_fTimeLeft))) {
+        float fStep = 0.1f;
+        float fDimmer = pLight->m_fDimmer;
+        if ((m_uiFlags & LIGHT_FLICKER_SLOW) || (m_uiFlags & LIGHT_PULSE_SLOW)) fStep = 0.05f;
+
+        if (fDimmer < *pfPhase) {
+            fDimmer += g_pWorldController->GetLightFlickerSimTicks() * fStep;
+        } else {
+            fDimmer -= g_pWorldController->GetLightFlickerSimTicks() * fStep;
+        }
+        pLight->m_fDimmer = fDimmer;
+        ++pLight->m_uiRevisionID;
+
+        if (fabs(fDimmer - *pfPhase) < fStep) {
+            if (pItemData && IsLightTimeZero(pItemData->m_fTimeLeft)) {
+                bBurnedOut = true;
+            } else if (!(m_uiFlags & (LIGHT_FLICKER | LIGHT_FLICKER_SLOW))) {
+                if ((m_uiFlags & LIGHT_PULSE) || (m_uiFlags & LIGHT_PULSE_SLOW)) {
+                    if (*pfPhase > 0.5f) *pfPhase = 0.25f;
+                    else *pfPhase = 1.0f;
+                }
+            } else {
+                *pfPhase = (TES3_Rand(0) % 75) * 0.01f + 0.25f;
+            }
+        }
+    }
+    return bBurnedOut;
 }

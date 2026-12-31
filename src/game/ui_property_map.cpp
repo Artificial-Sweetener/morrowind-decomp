@@ -1,6 +1,27 @@
 // Explicit instantiations for the UI property and element layout maps.
 #include <game/ui_property_tree.h>
 
+template<>
+PropertyTree::~_Tree() {
+    erase(begin(), end());
+    _Freenode(_Head);
+    _Head = 0;
+    _Size = 0;
+
+    _Nodeptr pLastSentinel = 0;
+    {
+        std::_Lockit kLock;
+        if (--_Nilrefs == 0) {
+            pLastSentinel = _Nil;
+            _Nil = 0;
+        }
+    }
+
+    if (pLastSentinel) {
+        _Freenode(pLastSentinel);
+    }
+}
+
 template class std::_Tree<Property, std::pair<const Property, PropertyEntry>, PropertyMap::_Kfn,
                           std::less<Property>, std::allocator<PropertyEntry> >;
 template class std::map<Property, PropertyEntry>;

@@ -3043,6 +3043,10 @@
           "name": "?RemoveAllMobs@MobManager@@QAEXXZ"
         },
         {
+          "address": "0x00563cc0",
+          "name": "?GetMobilePlayer@MobManager@@QAEPAVMobilePlayer@@XZ"
+        },
+        {
           "address": "0x0056f1d0",
           "name": "?ResetConstantVelocities@ProcessManager@@QAEXXZ"
         },
@@ -5712,6 +5716,16 @@
         {
           "address": "0x004fc900",
           "name": "?ParseVariableReference@ScriptCompiler@@QAEDPAHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/script_line.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004fce50",
+          "name": "?ReadLine@ScriptCompiler@@QAE_NXZ"
         }
       ]
     },
@@ -127484,6 +127498,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00454040",
+          "name": "??1?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@QAE@XZ"
+        },
+        {
           "address": "0x00455dc0",
           "name": "?erase@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@QAE?AViterator@12@V312@@Z"
         },
@@ -127517,6 +127535,10 @@
       "source": "src/game/magic_item_maps.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00454130",
+          "name": "??1?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@QAE@XZ"
+        },
         {
           "address": "0x00456540",
           "name": "?erase@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@QAE?AViterator@12@V312@@Z"
@@ -127582,6 +127604,10 @@
         {
           "address": "0x0042b600",
           "name": "?_Inc@const_iterator@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@QAEXXZ"
+        },
+        {
+          "address": "0x005891f0",
+          "name": "??1?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@QAE@XZ"
         },
         {
           "address": "0x0058b440",
@@ -127658,6 +127684,10 @@
           "name": "?_Insert@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@$$CBFUPropertyEntry@@@2@@Z"
         },
         {
+          "address": "0x0058b8a0",
+          "name": "?erase@?$_Tree@FU?$pair@$$CBFH@std@@U_Kfn@?$map@FHU?$less@F@std@@V?$allocator@H@2@@2@U?$less@F@2@V?$allocator@H@2@@std@@QAE?AViterator@12@V312@@Z"
+        },
+        {
           "address": "0x0058bca0",
           "name": "?_Erase@?$_Tree@FU?$pair@$$CBFH@std@@U_Kfn@?$map@FHU?$less@F@std@@V?$allocator@H@2@@2@U?$less@F@2@V?$allocator@H@2@@std@@IAEXPAU_Node@12@@Z"
         },
@@ -127724,6 +127754,10 @@
         {
           "address": "0x00422bf0",
           "name": "?_Ufill@?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@IAEXPAURecord36@@IABU3@@Z"
+        },
+        {
+          "address": "0x00422ee0",
+          "name": "?copy@std@@YAPAV?$vector@URecord36@@V?$allocator@URecord36@@@std@@@1@PAV21@00@Z"
         },
         {
           "address": "0x00423340",
@@ -127834,6 +127868,30 @@
         {
           "address": "0x0060ad80",
           "name": "?UI_ReleaseMenuScene@@YAXH@Z"
+        },
+        {
+          "address": "0x006095f0",
+          "name": "_$E5"
+        },
+        {
+          "address": "0x00609640",
+          "name": "_$E25"
+        },
+        {
+          "address": "0x00609690",
+          "name": "_$E30"
+        },
+        {
+          "address": "0x00609780",
+          "name": "_$E10"
+        },
+        {
+          "address": "0x006097d0",
+          "name": "_$E20"
+        },
+        {
+          "address": "0x00609820",
+          "name": "_$E15"
         }
       ],
       "data": {
@@ -128214,6 +128272,14 @@
         {
           "address": "0x0060b670",
           "name": "?UI_RaceSexReleaseHair@@YAXXZ"
+        },
+        {
+          "address": "0x006096e0",
+          "name": "_$E6"
+        },
+        {
+          "address": "0x00609730",
+          "name": "_$E11"
         }
       ],
       "data": {
@@ -128667,6 +128733,10 @@
       "source": "src/game/ui_name_map_insert.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x0042b250",
+          "name": "?_Insert@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@H@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@H@2@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@2@@Z"
+        },
         {
           "address": "0x0058b570",
           "name": "?_Insert@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@F@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@FU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@F@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@F@2@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@F@2@@Z"
@@ -131087,6 +131157,10 @@
           "name": "?SetParameter@WaterSimulation@@QAEXM@Z"
         },
         {
+          "address": "0x006523a0",
+          "name": "?QueueRipple@WaterSimulation@@QAEXMMM@Z"
+        },
+        {
           "address": "0x00653bd0",
           "name": "?SetSimulationMode@WaterSimulation@@QAEXH@Z"
         },
@@ -131179,6 +131253,10 @@
         {
           "address": "0x004d33a0",
           "name": "?UpdateFlickerPulse@Light@@QAE_NPAULightAttachmentData@@H@Z"
+        },
+        {
+          "address": "0x004d33d0",
+          "name": "?UpdateFlicker@Light@@QAE_NVLightRef@@PAMH@Z"
         }
       ]
     },
