@@ -2304,7 +2304,6 @@
     "?g_aiSkillNameSettings@@3PAHA": "0x00794430",
     "_png_set_sRGB_gAMA_and_cHRM": "0x0067b439",
     "_png_set_read_fn": "0x0067b4e1",
-    "_png_zfree": "0x0067b5bb",
     "_png_info_destroy": "0x0067b617",
     "_png_create_struct": "0x0067f722",
     "_crc32": "0x00680b1c",
@@ -3927,6 +3926,7 @@
     "?g_pVideoModeSelected@@3PAVElement@@A": "0x007d7778",
     "?UI_InventorySelectClicked@@YA_NPAVElement@@HHH0@Z": "0x005d38a0",
     "?UI_InventorySelectEvent@@YAXXZ": "0x005d4b00",
-    "?g_idMenuInventorySelect_equipped@@3FA": "0x007d3b78"
+    "?g_idMenuInventorySelect_equipped@@3FA": "0x007d3b78",
+    "?CopyMembers@NiGeometry@@QAEXPAVNiObject@@@Z": "0x006f45c0"
   }
 }

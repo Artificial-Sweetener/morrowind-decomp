@@ -45,7 +45,6 @@ extern "C" void __cdecl FUN_006ea770();
 extern "C" void __cdecl FUN_006ea180();
 extern "C" void __cdecl FUN_006ea710();
 extern "C" void __cdecl FUN_006f3eb0();
-extern "C" void __cdecl FUN_006f45c0();
 extern "C" void __cdecl FUN_006f4780();
 extern "C" void __cdecl FUN_006f47d0();
 extern "C" void __cdecl FUN_006f4870();
@@ -564,10 +563,6 @@ extern "C" __declspec(naked) void __cdecl F_006ec810()
 // 0x006eff80
 extern "C" __declspec(naked) void __cdecl F_006eff80()
 { __asm jmp FUN_006f3eb0 }
-
-// 0x006f15b0
-extern "C" __declspec(naked) void __cdecl F_006f15b0()
-{ __asm jmp FUN_006f45c0 }
 
 // 0x006f15c0
 extern "C" __declspec(naked) void __cdecl F_006f15c0()
