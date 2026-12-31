@@ -7,10 +7,6 @@
    "kind": "jmp",
    "entries": [
     {
-     "address": "0x0067b5bb",
-     "target": "0x0067f7a7"
-    },
-    {
      "address": "0x00694850",
      "target": "0x00694870"
     },
@@ -177,10 +173,6 @@
     {
      "address": "0x006cf960",
      "target": "0x006cf570"
-    },
-    {
-     "address": "0x006d2b30",
-     "target": "0x006f15b0"
     }
    ]
   },
@@ -363,10 +355,6 @@
     {
      "address": "0x006eff80",
      "target": "0x006f3eb0"
-    },
-    {
-     "address": "0x006f15b0",
-     "target": "0x006f45c0"
     },
     {
      "address": "0x006f15c0",

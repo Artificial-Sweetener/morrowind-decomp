@@ -2302,7 +2302,6 @@
     "?g_uiFileStreamBufferSize@@3IA": "0x00793eb8",
     "?g_aiAttributeNameSettings@@3PAHA": "0x00794410",
     "?g_aiSkillNameSettings@@3PAHA": "0x00794430",
-    "_png_zfree": "0x0067b5bb",
     "_crc32": "0x00680b1c",
     "_longjmp": "0x007279fc",
     "__setjmp3": "0x00727a02",
@@ -3960,6 +3959,7 @@
     "??1ReferenceList@@QAE@XZ": "0x004f1a60",
     "??1FileStream@@UAE@XZ": "0x00694090",
     "??1EmptyNode@@UAE@XZ": "0x006c82c0",
-    "___CxxFrameHandler": "0x00727698"
+    "___CxxFrameHandler": "0x00727698",
+    "?CopyMembers@NiGeometry@@QAEXPAVNiObject@@@Z": "0x006f45c0"
   }
 }

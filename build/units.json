@@ -110285,10 +110285,6 @@
       "module": "library",
       "functions": [
         {
-          "address": "0x0067b5bb",
-          "name": "_F_0067b5bb"
-        },
-        {
           "address": "0x00694850",
           "name": "_F_00694850"
         },
@@ -110455,10 +110451,6 @@
         {
           "address": "0x006cf960",
           "name": "_F_006cf960"
-        },
-        {
-          "address": "0x006d2b30",
-          "name": "_F_006d2b30"
         }
       ]
     },
@@ -110641,10 +110633,6 @@
         {
           "address": "0x006eff80",
           "name": "_F_006eff80"
-        },
-        {
-          "address": "0x006f15b0",
-          "name": "_F_006f15b0"
         },
         {
           "address": "0x006f15c0",
@@ -116221,6 +116209,10 @@
         {
           "address": "0x0067b625",
           "name": "_png_create_info_struct"
+        },
+        {
+          "address": "0x0067b5bb",
+          "name": "_png_zfree"
         }
       ],
       "flags": [
@@ -131599,6 +131591,42 @@
         {
           "address": "0x005f8eb0",
           "name": "?UI_BuildNotifyMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/ni/ni_particles_copy.cpp",
+      "module": "ni",
+      "compiler": "vc70",
+      "flags": [
+        "/O2",
+        "/Ob2",
+        "/G6",
+        "/GX",
+        "/MD"
+      ],
+      "functions": [
+        {
+          "address": "0x006d2b30",
+          "name": "?CopyMembers@NiParticles@@QAEXPAVNiObject@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/ni/ni_tri_based_geom_copy.cpp",
+      "module": "ni",
+      "compiler": "vc70",
+      "flags": [
+        "/O2",
+        "/Ob2",
+        "/G6",
+        "/GX",
+        "/MD"
+      ],
+      "functions": [
+        {
+          "address": "0x006f15b0",
+          "name": "?CopyMembers@NiTriBasedGeom@@QAEXPAVNiObject@@@Z"
         }
       ]
     }
