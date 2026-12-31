@@ -32,3 +32,9 @@ void __cdecl _Construct(Record16* p, const Record16& v);
 
 template class std::vector<Record36>;
 template class std::vector<Record16>;
+
+// Backward copy of whole Record36 vectors during an outer vector insertion.
+typedef std::vector<Record36> Record36Vector;
+namespace std {
+template Record36Vector* __cdecl copy_backward(Record36Vector*, Record36Vector*, Record36Vector*);
+}

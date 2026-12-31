@@ -2945,6 +2945,8 @@
     "?g_fMenuTheftValue@@3MA": "0x007d2078",
     "?g_bMenuTheft@@3_NA": "0x007d207c",
     "??1Record36@@QAE@XZ": "0x0041f280",
+    "??4Record36@@QAEAAU0@ABU0@@Z": "0x00423e30",
+    "??_GRecord36@@QAEPAXI@Z": "0x00423fe0",
     "?_Construct@std@@YAXPAURecord16@@ABU2@@Z": "0x00423bb0",
     "?_Construct@std@@YAXPAURecord36@@ABU2@@Z": "0x00423d20",
     "?Apply@FourSetter@@QAEXXZ": "0x00429870",
