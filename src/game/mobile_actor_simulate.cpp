@@ -148,11 +148,11 @@ void MobileActor::Simulate() {   // 0x00524070
 
     // Advance the iterator before removing a power whose 24 hours have elapsed.
     PowerMap* pPowers = GetPowers(this);
-    PowerMap::Item* pItem = pPowers->GetFirstItem();
+    PowerMap::Item* pItem = GetFirstMapItem(*pPowers);
     while (pItem) {
         BaseObject* pPower;
         double dLastUsed;
-        pPowers->GetNextItem(pItem, pPower, dLastUsed);
+        GetNextMapItem(*pPowers, pItem, pPower, dLastUsed);
         if (g_pWorldController->GetSimulationTimestamp() > dLastUsed + 24.0) pPowers->RemoveAt(pPower);
     }
 }

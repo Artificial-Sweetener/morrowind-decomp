@@ -122892,6 +122892,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004edd20",
+          "name": "??0MeshData@@QAE@XZ"
+        },
+        {
           "address": "0x004ede40",
           "name": "??1MeshData@@QAE@XZ"
         },
