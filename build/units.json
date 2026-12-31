@@ -1489,6 +1489,10 @@
           "name": "?GetDialogue@@YAPAVDialogue@@HH@Z"
         },
         {
+          "address": "0x004b2c30",
+          "name": "?StripHyperlinkMarks@@YAXPAD@Z"
+        },
+        {
           "address": "0x004b2c90",
           "name": "?SortDialoguesByNameLength@@YAXXZ"
         },
