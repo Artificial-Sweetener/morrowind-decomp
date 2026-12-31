@@ -3301,7 +3301,6 @@
     "?GetSettingText@QuizSettings@@QAEPBDH@Z": "0x0040f930",
     "?UI_ShowClassImage@@YAXPAD@Z": "0x005b1530",
     "?GetGameLanguage@@YAHXZ": "0x004678f0",
-    "?Save@VFXManager@@QAEXPAVTES3File@@@Z": "0x00469cc0",
     "?g_akCharacterTables@@3PAUCharacterTable@@A": "0x00775148",
     "?g_apcHatDirectionNames@@3PAPBDA": "0x00775748",
     "?g_apcActionNames@@3PAPBDA": "0x00775768",
