@@ -2843,7 +2843,7 @@
     "?g_iNewestSplitTime@@3HA": "0x007c9390",
     "?UI_ShowRepairMenu@@YAXPAVInventoryTile@@@Z": "0x0060d580",
     "?g_bDeletingPendingEffect@@3_NA": "0x007d5764",
-    "?TeachSkill@Book@@QAEXPAVMobilePlayer@@@Z": "0x004a2700",
+    "?UI_ShowScrollMenu@@YAXPBD@Z": "0x006138a0",
     "?UI_EatIngredient@@YAXPAVBaseObject@@PAVItemData@@H@Z": "0x005d1b40",
     "?g_pEnchantTile@@3PAVInventoryTile@@A": "0x007d3b68",
     "?g_bEnchantingService@@3_NA": "0x007d36f0",
