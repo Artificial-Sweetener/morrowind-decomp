@@ -149,13 +149,3 @@ bool __cdecl UI_DetachOptionsBackground(Element* pMenu) {   // 0x005fcb30
     }
     return true;
 }
-
-// NOT MATCHING YET (0x006095f0, 0x00609640, 0x00609690, 0x006096e0,
-// 0x00609730, 0x00609780, 0x006097d0, 0x00609820): each drops a reference on a
-// global NiRefObject, but the original decrements through a separate load and
-// store (`mov edx,[eax+4]; dec edx; mov [eax+4],edx`) and re-tests the pointer
-// before the virtual delete (35 bytes against 26 with DecRefCount, a local
-// pointer, an address-of-count local or `NiPointer`).
-// Retried: a free inline taking the count by reference or pointer emits
-// `dec [ecx+4]`; a member doing the decrement through a reference, a pointer
-// or a separate value is 26 to 30 bytes.
