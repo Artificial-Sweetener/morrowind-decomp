@@ -1731,6 +1731,10 @@
           "name": "?CalculateAutoCost@Enchantment@@QAEXH@Z"
         },
         {
+          "address": "0x004ab360",
+          "name": "?CanEnchant@Enchantment@@QAE_NPAVObject@@@Z"
+        },
+        {
           "address": "0x004ab530",
           "name": "?Copy@Enchantment@@UAEXPAVBaseObject@@H@Z"
         }
