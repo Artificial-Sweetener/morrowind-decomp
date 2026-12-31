@@ -24,7 +24,7 @@ calls libpng, which in turn calls zlib (see
 
 ## Matched functions
 
-**57 linked functions (9,583 bytes) are registered and match byte for byte**
+**59 linked functions (11,073 bytes) are registered and match byte for byte**
 with VC7.0.  The `↳ libpng 1.0.5` row in the README is generated from these
 units.
 
@@ -62,6 +62,7 @@ units.
 | `0x0067a702` | 520 | `pngrtran.c` | `_png_do_expand_palette` |
 | `0x0067a90a` | 850 | `pngrtran.c` | `_png_do_expand` |
 | `0x0067ac5c` | 270 | `pngrtran.c` | `_png_do_dither` |
+| `0x0067ad6a` | 777 | `pngrtran.c` | `_png_build_gamma_table` |
 | `0x0067b073` | 275 | `pngrtran.c` | `_png_init_read_transformations` |
 | `0x0067b33e` | 27 | `pngset.c` | `_png_set_gAMA` |
 | `0x0067b359` | 161 | `pngset.c` | `_png_set_IHDR` |
@@ -80,6 +81,7 @@ units.
 | `0x0067f837` | 26 | `pngrutil.c` | `_png_crc_read` |
 | `0x0067f851` | 94 | `pngrutil.c` | `_png_crc_error` |
 | `0x0067f8af` | 98 | `pngrutil.c` | `_png_check_chunk_name` |
+| `0x0067fb27` | 713 | `pngrutil.c` | `_png_do_read_interlace` |
 | `0x0067fdf0` | 379 | `pngrutil.c` | `_png_read_filter_row` |
 | `0x00680107` | 140 | `pngrutil.c` | `_png_crc_finish` |
 | `0x00680193` | 502 | `pngrutil.c` | `_png_handle_IHDR` |
@@ -104,7 +106,6 @@ error path, or merged identical setters.  Sizes are the original index sizes.
 | `0x00679b9a` | 103 | `_png_get_tRNS` | 3 bytes differ; Microsoft `png_info` layout |
 | `0x00679dc6` | 235 | `_png_read_transform_info` | transform-info layout differs |
 | `0x00679eb1` | 272 | `_png_do_unpack` | 29 bytes differ; Microsoft unpack path |
-| `0x0067ad6a` | 777 | `_png_build_gamma_table` | gamma-table patch not reconstructed |
 | `0x0067b186` | 440 | `_png_do_read_transformations` | transform dispatch differs |
 | `0x0067b472` | 71 | `_png_set_tRNS` | 2 bytes differ; reduced `png_info` |
 | `0x0067b4e1` | 63 | `_png_set_read_fn` | stock 76 bytes; stripped stdio path |
@@ -143,6 +144,10 @@ The linked objects match **Visual C++ .NET 2002 (VC7.0) 13.00.9466** with
 * `png_read_row` matches **935 bytes** with the Adam7 skip cases in descending
   pass order and with the fixed display mask for each skipped pass. Rows
   that proceed through decoding still use the pass tables.
+* `png_build_gamma_table` matches **777 bytes** with the RGB-to-gray
+  transform disabled after the shared structure definitions are included.
+* `png_do_read_interlace` matches **713 bytes** with the bit-order swap
+  branches disabled in the Adam7 expansion code.
 * `png_read_info` is **exactly 371 bytes** only after the Microsoft
   `pngconf.h` subset is applied; stock defaults produce 579 bytes.
 * `png_create_read_struct` is **exactly 259 bytes** only after applying the
@@ -167,6 +172,6 @@ python3 tools/build_and_match.py --only src/libpng -j 8
 Expected line:
 
 ```
-57 functions in 10 units: match 57
-matched bytes: 9583
+59 functions in 10 units: match 59
+matched bytes: 11073
 ```

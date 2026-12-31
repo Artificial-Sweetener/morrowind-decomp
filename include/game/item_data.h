@@ -8,6 +8,7 @@ class ItemData {
 public:
     ItemData();
     ~ItemData();
+    ItemData* ScalarDelete(unsigned int uiFlags);
 
     int m_iCount;                    // +0x00
     void* m_pOwner;                  // +0x04

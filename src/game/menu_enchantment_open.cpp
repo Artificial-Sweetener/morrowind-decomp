@@ -1,10 +1,10 @@
 // Opens the enchantment menu, optionally with a tile to put in it.
 #include <game/inventory_data.h>
+#include <game/menu_position.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
 
 void UI_BuildEnchantmentMenu(Element* pMenu);   // 0x005c18d0
-void LoadMenuPosition(Element* pMenu, int iUnknown);
 void UI_SelectInventoryTile(InventoryTile* pTile, int iA, Element* pElement);   // 0x005cbae0
 void UI_UpdateEnchantmentMenu(int iA, int iB, int iC, int iD, int iE);            // 0x005c5bc0
 

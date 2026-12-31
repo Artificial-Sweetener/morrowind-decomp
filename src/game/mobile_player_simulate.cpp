@@ -13,9 +13,9 @@
 #include <game/mob_manager.h>
 #include <game/mobile_active.h>
 #include <game/point_argument.h>
+#include <game/power_map.h>
 #include <game/skill.h>
 #include <game/string_buffer.h>
-#include <game/string_map.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
 #include <ni/NiTMapRemove.h>
@@ -37,8 +37,6 @@ void UI_UpdateSwimFill(float fCurrent);           // 0x006300e0
 void CellChange(PointArgument kPosition, PointArgument kOrientation, Cell* pCell, int iUnknown);   // 0x0045cef0
 
 const int GMST_fSneakUseDelay = 0x4AC;
-
-typedef GameMapBase<BaseObject*, double> PlayerPowerMap;
 
 static inline bool SameTime(float fValue, float fLimit) {
     if (fValue > fLimit) return fValue - fLimit < 0.001f;
@@ -156,12 +154,12 @@ void MobilePlayer::Simulate() {
     }
 
     // Advance the iterator before removing an expired power.
-    PlayerPowerMap* pPowers = (PlayerPowerMap*)m_aPowers;
-    PlayerPowerMap::Item* pItem = pPowers->GetFirstItem();
+    PowerMap* pPowers = GetPowers(this);
+    PowerMap::Item* pItem = GetFirstMapItem(*pPowers);
     while (pItem) {
         BaseObject* pPower;
         double dLastUsed;
-        pPowers->GetNextItem(pItem, pPower, dLastUsed);
+        GetNextMapItem(*pPowers, pItem, pPower, dLastUsed);
         if (g_pWorldController->GetSimulationTimestamp() > dLastUsed + 24.0) pPowers->RemoveAt(pPower);
     }
     Inventory* pInventory = GetActorBase()->GetInventory();

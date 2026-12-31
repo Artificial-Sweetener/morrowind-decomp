@@ -1,6 +1,7 @@
 // Creating or refreshing the map menu. Function names are working names unless
 // MWSE's.
 #include <game/menu_frame_calls.h>
+#include <game/menu_position.h>
 #include <game/ui.h>
 #include <game/world_controller.h>
 
@@ -11,7 +12,6 @@ extern UI_ID g_idPartDragMenu_on_resizing;          // 0x007d7992
 
 
 void __cdecl UI_BuildMapMenu(Element* pMenu);          // 0x005e8de0
-void __cdecl LoadMenuPosition(Element* pMenu, int iArg);   // 0x005972c0
 void __cdecl UI_MapHoverWorld(Element* pElement, int iProperty, int iData0, int iData1, Element* pSource);   // 0x005ed310
 void __cdecl UI_MapHoverLocal(Element*, int, int, int, Element*);   // 0x005ed850
 bool __cdecl UI_MapUpdateCells(Element*);   // 0x005ec250

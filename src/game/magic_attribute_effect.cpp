@@ -7,6 +7,7 @@
 #include <game/alchemy.h>
 #include <game/magic_effect.h>
 #include <game/mobile.h>
+#include <game/mobile_active.h>   // its declarations keep the compiler's load order
 #include <game/npc.h>
 #include <game/reference.h>
 #include <game/skill.h>
@@ -55,7 +56,8 @@ bool AttributeSpellEffect(MagicSourceInstance* pSource, bool bIncreases, void* p
         if (!IsAboutZero(pInstance->m_fCumulativeMagnitude)) fDelta = -(fSign * pInstance->m_fCumulativeMagnitude);
         bCapHigh = true;
     }
-    switch (pEffects[iEffectIndex].m_sEffectID) {
+    const Effect& kEffect = pEffects[iEffectIndex];
+    switch (kEffect.m_sEffectID) {
     case EFFECT_ID_DRAIN_ATTRIBUTE:
     case EFFECT_ID_DRAIN_HEALTH:
     case EFFECT_ID_DRAIN_MAGICKA:
@@ -69,7 +71,7 @@ bool AttributeSpellEffect(MagicSourceInstance* pSource, bool bIncreases, void* p
         bCapHigh = true;
         bModBase = false;
     }
-    if (g_auiEffectFlags[pEffects[iEffectIndex].m_sEffectID] & EFFECT_FLAG_NO_MAGNITUDE) fDelta = fSign;
+    if (g_auiEffectFlags[kEffect.m_sEffectID] & EFFECT_FLAG_NO_MAGNITUDE) fDelta = fSign;
     if (SHOWS_MAGIC_STATS()) {
         if (pSource->m_kSourceCombo.m_ucSourceType == MAGIC_SOURCE_SPELL) {
             Spell* pSpell = pSource->m_kSourceCombo.m_pSpell;

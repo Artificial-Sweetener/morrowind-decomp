@@ -10,6 +10,7 @@
 #include <game/item_data.h>
 #include <game/magic.h>
 #include <game/magic_effect.h>
+#include <game/menu_position.h>
 #include <game/mobile.h>
 #include <game/object_type.h>
 #include <game/skill.h>
@@ -50,7 +51,6 @@ void UI_FillEnchantmentMenu(Element* pMenu);
 void UI_EnchantmentMenuUpdate();
 bool UI_IsNotEnchantmentOrIsInventory(Element*, int, int, int, Element*);
 bool UI_DialogKeyHandler(Element*, int, int, int, Element*);
-void LoadMenuPosition(Element* pMenu, int iArg);
 
 static inline Element* GetElementProperty(Element* pMenu, PropertyKey kKey) {
     return (Element*)pMenu->GetProperty(*(int*)&kKey, 8, 0, 0).m_pPointer;

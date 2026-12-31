@@ -4530,6 +4530,10 @@
           "name": "?SetAttachedItemData@Reference@@QAEPAUAttachment@@PAVItemData@@@Z"
         },
         {
+          "address": "0x004e5410",
+          "name": "?ScalarDelete@ItemData@@QAEPAV1@I@Z"
+        },
+        {
           "address": "0x004e5460",
           "name": "?GetAttachedItemData@Reference@@QAEPAVItemData@@XZ"
         },
@@ -118997,6 +119001,10 @@
           "name": "_png_check_chunk_name"
         },
         {
+          "address": "0x0067fb27",
+          "name": "_png_do_read_interlace"
+        },
+        {
           "address": "0x0067fdf0",
           "name": "_png_read_filter_row"
         },
@@ -122792,6 +122800,16 @@
       ]
     },
     {
+      "source": "src/game/menu_load_position.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005972c0",
+          "name": "?LoadMenuPosition@@YA_NPAVElement@@F@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_dialog_services.cpp",
       "module": "game",
       "functions": [
@@ -122891,6 +122909,10 @@
       "source": "src/game/mesh_data_cache.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x004edd20",
+          "name": "??0MeshData@@QAE@XZ"
+        },
         {
           "address": "0x004ede40",
           "name": "??1MeshData@@QAE@XZ"
@@ -122994,6 +123016,16 @@
         {
           "address": "0x00410c60",
           "name": "?LoadEnchantedItemEffect@WorldController@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/node_effects.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0047bf50",
+          "name": "?SetNodeEffectColor@@YA_NPAVNiNode@@PBK@Z"
         }
       ]
     },
@@ -124180,6 +124212,10 @@
         {
           "address": "0x00487070",
           "name": "?UnloadCells@DataHandler@@QAEX_N@Z"
+        },
+        {
+          "address": "0x0048a180",
+          "name": "?MoveExteriorCellToBufferEnd@DataHandler@@QAEXPAVCell@@@Z"
         },
         {
           "address": "0x0048a1f0",
@@ -130781,7 +130817,7 @@
       "functions": [
         {
           "address": "0x005f6080",
-          "name": "?UI_DockMenu@@YA_NPAVElement@@@Z"
+          "name": "?UI_DockMenu@@YA_NPAVElement@@HHH0@Z"
         }
       ]
     },

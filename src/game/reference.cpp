@@ -83,6 +83,12 @@ ItemData::~ItemData() {
     if (g_pWorldController) g_pWorldController->ForgetItemData(this);
 }
 
+ItemData* ItemData::ScalarDelete(unsigned int uiFlags) {
+    this->~ItemData();
+    if (uiFlags & 1) operator delete(this);
+    return this;
+}
+
 void Reference::AppendAttachment(Attachment* pAttachment) {
     Attachment* pLast = m_pAttachments;
     if (pLast) {
@@ -1048,13 +1054,6 @@ void Reference::Delete() {
     ResetVisualNode(0);
     ClearAttachedItemData();
 }
-
-// NOT MATCHING YET (0x004e5410): the scalar deleting destructor of ItemData
-// (frees the script variables, forgets the item data, deletes this when bit 0
-// of the flags is set). Everything matches except that ours keeps `this` in
-// esi and the variables pointer in edi, the original the other way round.
-// Tried: calling ~ItemData(), spelling its body out, and copying `this` into a
-// local first.
 
 // Sets the record, orientation and position from a placement (or clears the
 // record when none is given), telling the old and new record about it.

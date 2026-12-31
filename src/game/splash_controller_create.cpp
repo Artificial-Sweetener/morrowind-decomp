@@ -7,8 +7,8 @@
 #include <game/mesh_data.h>
 #include <game/node_properties.h>
 #include <game/node_queries.h>
-#include <game/render_properties.h>
 #include <game/splash_controller.h>
+#include <game/render_properties.h>
 #include <game/string_buffer.h>
 
 extern char g_szEmptyString[];       // 0x007c6180

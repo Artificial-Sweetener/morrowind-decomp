@@ -1,6 +1,7 @@
 // Opening menus: find or create the menu, build it, and lay it out.
 #include <game/debug.h>
 #include <game/iterated_list.h>
+#include <game/menu_position.h>
 #include <game/ui.h>
 #include <ni/NiRefObject.h>
 
@@ -9,7 +10,6 @@ extern UI_ID g_idMenuInput;                     // 0x007d37e0
 
 void UI_BuildStatMenu(Element* pMenu);              // 0x006241c0
 void UI_LayoutStatMenu();                            // 0x00628de0
-void LoadMenuPosition(Element* pMenu, int iArg);    // 0x005972c0
 void UI_BuildInputMenu(Element* pMenu);              // 0x005c7bf0
 void __cdecl UI_BuildSpecializationMenu(Element*);   // 0x0061f490
 void UI_BuildMagicMenu(Element* pMenu);              // 0x005dfea0
