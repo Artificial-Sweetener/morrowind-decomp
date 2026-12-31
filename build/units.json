@@ -5222,6 +5222,16 @@
       ]
     },
     {
+      "source": "src/game/ui_element_links.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00587e20",
+          "name": "?FindLinkAt@Element@@QAEPAV1@HH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_element_children.cpp",
       "module": "game",
       "functions": [

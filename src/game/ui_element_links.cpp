@@ -15,7 +15,7 @@ extern UI_ID g_idPartHyperText_disabled;   // 0x007d7cf4
 static inline int Round(float f) { return (int)floor(f + 0.5f); }
 
 // A screen coordinate moved by a shape's own.
-static inline int AddRound(int i, float f) { return i + Round(f); }
+static inline int AddRound(int i, const float& f) { return i + (int)floor(f + 0.5f); }
 
 static inline TriShape* AsTriShape(NiAVObject* pObject) {
     if (pObject) return (TriShape*)(IsKindOf(pObject, &NiTriShape::m_RTTI) ? pObject : 0);
@@ -24,14 +24,8 @@ static inline TriShape* AsTriShape(NiAVObject* pObject) {
 
 // The child of a text whose letters are nearest to the point, unless they are all
 // further away than half a line; null if this is not (part of) a text with links.
-//
-// NOT MATCHING YET (0x00587e20): 758 bytes of 758, 69 of them different. ESI and
-// EDI are exchanged for "this" and the loop counters, and one spill of the shape's
-// position comes two instructions early. Tried: the position copied whole, by member
-// in five orders and through a reference; the distance from named differences, from
-// a helper and written out (this one is the closest); eight forms of AddRound; a
-// for loop with continue; about 1,000 random rewrites.
 Element* Element::FindLinkAt(int iX, int iY) {   // 0x00587e20
+    Element** pp = 0;
     Element* pText = this;
     if (m_iContentType != UI_PROPERTY_TEXT) return 0;
     if (m_pParent->m_iContentType == UI_PROPERTY_TEXT) pText = m_pParent;
@@ -39,7 +33,7 @@ Element* Element::FindLinkAt(int iX, int iY) {   // 0x00587e20
     int iReach = (int)floor(((Font*)g_pWorldController->m_apFonts[(int)pText->m_pUnknown15C])->m_fLineHeight * 0.5f + 1.5f);
     int iNearest = INT_MAX;
     Element* pNearest = 0;
-    Element** pp = pText->m_vChildren.begin();
+    pp = pText->m_vChildren.begin();
     while (pp != pText->m_vChildren.end()) {
         Element* pLink = *pp;
         PropertyKey kDisabled;
@@ -54,16 +48,16 @@ Element* Element::FindLinkAt(int iX, int iY) {   // 0x00587e20
         for (unsigned int i = 0; i < NODE_CHILDREN(pNode)->GetSize(); i++) {
             TriShape* pShape = AsTriShape(NODE_CHILDREN(pNode)->GetAt(i));
             if (!pShape) continue;
-            NiPoint3* pVertex = pShape->m_pData->m_pVertices;
+            NiPoint3* pVertices = pShape->m_pData->m_pVertices;
             NiPoint3 kPosition;
             kPosition.x = NODE_TRANSFORM(pShape)->m_kLocalPosition.x;
             kPosition.y = NODE_TRANSFORM(pShape)->m_kLocalPosition.y;
             kPosition.z = NODE_TRANSFORM(pShape)->m_kLocalPosition.z;
             int iShapeX = AddRound(pText->m_iAbsoluteX, kPosition.x);
             int iShapeY = AddRound(pText->m_iAbsoluteY, kPosition.z);
-            for (int j = 0; j < pShape->m_pData->m_usVertices; j++, pVertex++, iVertices++) {
-                int iPointX = Round(pVertex->x + iShapeX);
-                int iPointY = Round(pVertex->z + iShapeY);
+            for (int j = 0; j < pShape->m_pData->m_usVertices; j++, iVertices++) {
+                int iPointX = Round(pVertices[j].x + iShapeX);
+                int iPointY = Round(pVertices[j].z + iShapeY);
                 int iLength = (int)floor(sqrt((double)((iPointX - iX) * (iPointX - iX) + (iPointY - iY) * (iPointY - iY))) + 0.5);
                 if (iDistance >= iLength) iDistance = iLength;
             }
