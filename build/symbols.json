@@ -3920,7 +3920,7 @@
     "?SetFlag@LightFlags@@QAEX_NE@Z": "0x00405960",
     "??1LightBound@@QAE@XZ": "0x006e9a00",
     "?m_RTTI@FlameController@@2VNiRTTI@@B": "0x007def64",
-    "?UI_ShowRaceDetails@@YAPADPAUUI_RaceRecord@@@Z": "0x0060c510",
+    "?UI_RaceSexPowerHelp@@YA_NHHHHPAVElement@@@Z": "0x0060bd90",
     "?g_pOptionsGame@@3PAUOptionsGame@@A": "0x007c67dc",
     "?g_bOptionsSavedWBuffer@@3_NA": "0x007d4fe4",
     "?g_bOptionsHidMenus@@3_NA": "0x007d5004",
