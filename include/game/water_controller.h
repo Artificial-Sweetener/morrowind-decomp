@@ -13,30 +13,96 @@ struct WaterReflection {
     bool m_bCleared;                           // +0x19: filled with the fog colour, as indoors
 };
 
-// The water drawn with a pixel shader. Working names.
 class WaterController;
+class WaterCouplerInit;
+class WaterShaderRenderWindow;
+class DataHandler;
+class WorldController;
+class NiRenderer;
+struct Direct3DDevice;
+struct NiRenderState;
 
+struct WaterCouplerGrid {
+    int m_iResolution[4];
+    float m_fTileStepX;
+    float m_fTileStepY;
+    int m_iTileCountX;
+    int m_iTileCountY;
+    int m_iStartTileX;
+    int m_iStartTileY;
+};
+MW_ASSERT_SIZE(WaterCouplerGrid, 0x28);
+
+struct WaterShaderSettings {
+    char m_pad00[0x18];
+    int m_iTileCount;
+    int m_iResolution;
+};
+MW_ASSERT_SIZE(WaterShaderSettings, 0x20);
+
+struct WaterShaderTimers {
+    unsigned int m_uiLastSurfaceUpdate;
+    unsigned int m_uiLastReflectionUpdate;
+    unsigned int m_uiLastRainRipple;
+    unsigned int m_uiRainRemainder;
+    unsigned int m_uiUnknown10;
+};
+MW_ASSERT_SIZE(WaterShaderTimers, 0x14);
+
+// The water drawn with a pixel shader. Working names.
 class WaterShader {
 public:
     WaterShader();    // 0x0065bc30
     ~WaterShader();   // 0x0065bdf0
-    void Initialize(WaterController* pWater, unsigned int uiTiles, unsigned int uiTextureDivisor, float fSize);   // 0x0065bf80
+    long Initialize(WaterController* pWater, unsigned int uiTiles, unsigned int uiTextureDivisor, float fSize);   // 0x0065bf80
+    void Release();                          // 0x0065be80
+    void ReadSettings(WaterShaderSettings* pSettings);   // 0x0065c7c0
+    void PrepareTextures();                  // 0x0065c4c0
+    void SetSimulationParameter(int iParameter, float fValue);   // 0x0065e490
     void AddRipple(float fX, float fY);        // 0x0065c8d0: relative to the water's node
     void Update();                             // 0x0065d3e0
     void SetTiling(float fSize, float fTileSize);   // 0x0065c470
 
-    void* m_pUnknown00;                        // +0x00
+    WaterCouplerInit* m_pCoupler;               // +0x00
     WaterReflection* m_pReflection;            // +0x04
-    char m_pad08[0x90 - 0x08];
+    WaterCouplerGrid m_kGrid;                   // +0x08
+    WaterShaderSettings m_kSettings;            // +0x30
+    char m_pad50[0x64 - 0x50];
+    Direct3DDevice* m_pDevice;                  // +0x64
+    NiPointer<NiRenderer> m_spRenderer;         // +0x68
+    char m_pad6C[0x84 - 0x6C];
+    float m_fReflectionUpdateInterval;         // +0x84: seconds
+    bool m_bUnknown88;                          // +0x88
+    char m_pad89[0x90 - 0x89];
     float m_fTileOriginX;                      // +0x90: the corner of the surface
     float m_fTileOriginY;                      // +0x94
     bool m_bRaining;                           // +0x98
     float m_fRainRippleSize;                   // +0x9C
     float m_fRainRipplesPerSecond;             // +0xA0
     int m_iMaxRainRipplesPerFrame;             // +0xA4
-    char m_padA8[0x274 - 0xA8];
+    char m_padA8[0xDC - 0xA8];
+    float m_fUnknownDC;                        // +0xDC
+    float m_fUnknownE0;                        // +0xE0
+    char m_padE4[0xF0 - 0xE4];
+    NiPointer<NiProperty> m_spSurfaceProperty;  // +0xF0
+    WaterShaderRenderWindow* m_pRenderWindow;  // +0xF4: owned by the surface property
+    char m_padF8[4];
+    unsigned int m_uiUnknownColorFC;           // +0xFC
+    unsigned int m_uiUnknownColor100;          // +0x100
+    unsigned int m_uiUnknownColor104;          // +0x104
+    bool m_bRendererCapability;               // +0x108
+    char m_pad109[3];
+    DataHandler* m_pDataHandler;               // +0x10C
+    WorldController* m_pWorldController;       // +0x110
+    char m_pad114[0x214 - 0x114];
+    WaterShaderTimers m_kTimers;               // +0x214
+    char m_pad228[0x270 - 0x228];
+    NiRenderState* m_pRenderState;             // +0x270
     bool m_bReflectionOutdated;                // +0x274
 };
+MW_ASSERT_OFFSET(WaterShader, m_kSettings, 0x30);
+MW_ASSERT_OFFSET(WaterShader, m_kTimers, 0x214);
+MW_ASSERT_OFFSET(WaterShader, m_pRenderState, 0x270);
 MW_ASSERT_SIZE(WaterShader, 0x278);
 
 class WaterController {
