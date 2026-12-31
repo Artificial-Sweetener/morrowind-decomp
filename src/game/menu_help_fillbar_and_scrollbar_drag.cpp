@@ -10,25 +10,30 @@
 
 extern UI_ID g_idPartHelpMenu_fillbar;          // 0x007d7c52
 
-// NOT MATCHING YET (0x00592e10): 150 bytes for 165; the original pushes ebx after
-// the early test and copies the charge through the FPU. Tried: a ternary, split
-// branches, nested and early-return guards.
-void __stdcall UI_UpdateHelpCharge(Object* pItem, ItemData* pData, int iUnused) {   // 0x00592e10
+// Form the by-value property separately in each charge path for VC6.
+static inline PropertyValue ChargeValue(float fCharge) {
+    PropertyValue kCharge;
+    kCharge.m_fFloat = fCharge;
+    return kCharge;
+}
+
+void __stdcall UI_UpdateHelpCharge(Object* pItem, ItemData* pData, int iUnused) {
     Element* pMenu = UI_FindHelpLayerMenu((UI_ID)UI_ID_HELP_MENU);
-    if (pMenu) {
-        if (pItem->GetEnchantment()) {
-            Enchantment* pEnchantment = pItem->GetEnchantment();
-            Element* pBar = pMenu->Get58(g_idPartHelpMenu_fillbar);
-            pMenu->TimingUpdate();
-            if (pBar) {
-                float fCharge = pData ? pData->m_fCharge : (float)pEnchantment->m_usMaxCharge;
-                PropertyValue kCharge;
-                kCharge.m_fFloat = fCharge;
-                pBar->SetProperty((Property)(unsigned short)g_idPartFillbar_current, kCharge, 2);
-                pMenu->PerformLayout(1);
-            }
+    if (!pMenu) return;
+    if (!pItem->GetEnchantment()) return;
+    Enchantment* pEnchantment = pItem->GetEnchantment();
+    Element* pBar = pMenu->Get58(g_idPartHelpMenu_fillbar);
+    pMenu->TimingUpdate();
+    if (pBar) {
+        if (pData) {
+            pBar->SetProperty((Property)(unsigned short)g_idPartFillbar_current,
+                              ChargeValue(pData->m_fCharge), 2);
+        } else {
+            pBar->SetProperty((Property)(unsigned short)g_idPartFillbar_current,
+                              ChargeValue((float)pEnchantment->m_usMaxCharge), 2);
         }
     }
+    pMenu->PerformLayout(1);
 }
 
 extern UI_ID g_idPartScrollBar_flow;            // 0x007d7ff0
