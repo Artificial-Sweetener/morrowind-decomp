@@ -122491,6 +122491,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x005be3d0",
+          "name": "?UI_OpenDialogueMenu@@YAXPAVMobileActor@@@Z"
+        },
+        {
           "address": "0x005bf7c0",
           "name": "?UI_DialogueByeClick@@YA_NPAVElement@@HHH0@Z"
         },

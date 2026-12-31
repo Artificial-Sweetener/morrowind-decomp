@@ -3941,6 +3941,43 @@ of `NPCInstance` and `CreatureInstance`).
   inline call later in the function. An empty one shows how many; look for the real one, and leave
   the function unmatched if nothing points to it (`SetMenuID`, 0x00589680).
 
+## How VC6 decides which variable gets a register first (`UI_OpenDialogueMenu`, 0x005be3d0)
+
+When every instruction is right and only `esi`, `edi`, `ebx` or `ebp` are exchanged, two variables were given their
+registers in the wrong order. The order can be worked out by hand. It comes from tracing the compiler (`C2.DLL`).
+
+VC6 scores each variable, and the highest score takes a register first. The score is a sum over the blocks of the
+function, where a block is a piece of code without jumps or labels inside it (a call does not end a block):
+
+- **Active variables of a block:** the variables used in it, plus the constants used in it. A constant such as 0 or 1
+  counts as one variable if the function uses it more than once. The number is doubled for each loop around the block.
+- **A block that uses the variable** adds 2 x its uses x the active variables.
+- **A block the variable only passes through** subtracts the active variables once.
+
+So a use in a long block with many variables weighs far more than one in a short block. In `UI_OpenDialogueMenu`
+the menu had 135 and the frame 132, and the original has the frame first. What to change follows from the sum:
+
+- **Fewer uses in the heaviest block.** Here the menu had six uses in a block with seven active variables, 84 of its
+  135. The original calls `TimingUpdate` in both branches of `if (!pMenu)`:
+
+  ```cpp
+  if (!pMenu) {
+      pMenu = UI_CreateMenu(g_idMenuDialog);
+      UI_SetupDialogMenu(pMenu);
+      pMenu->TimingUpdate();
+  } else {
+      pMenu->TimingUpdate();
+  }
+  ```
+
+  VC6 merges the two equal branch ends into one call, but only after it has chosen the registers. The machine code is
+  the same as with one call after the `if`. The use has moved out of the long block, and the menu drops below the
+  frame.
+- **One named value fewer in the block.** A value passed through an inline helper's parameter is a variable of its
+  own; an argument written directly in the call is not.
+- **Changes that leave the score alone.** Types of parameters, inline getters, `do { } while (0)`, conditions that are
+  always true, repeated null tests and unused variables made no difference to either score.
+
 ## Lessons from round 245 (UI elements)
 
 - **A value that goes through a helper as a `PropertyValue`** counts differently from an `int`: each

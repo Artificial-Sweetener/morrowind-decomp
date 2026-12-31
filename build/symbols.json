@@ -3763,7 +3763,6 @@
     "?CreateLabel@Element@@QAEPAV1@FPBDHH@Z": "0x00588be0",
     "?CreateNif@Element@@QAEPAV1@FPBDH@Z": "0x00588830",
     "?CreateImage@Element@@QAEPAV1@FPBDH@Z": "0x00588630",
-    "?UI_OpenDialogueMenu@@YAXPAVMobileActor@@@Z": "0x005be3d0",
     "?ActorHitObjectSwimming@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z": "0x005511b0",
     "?ActorHitObject1000@CollisionResolver@@QAE_NPAVMobileObject@@PAUCollision@@@Z": "0x00551150",
     "??1UnknownActorRecord@@QAE@XZ": "0x005449f0",
