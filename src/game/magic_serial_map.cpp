@@ -136,6 +136,51 @@ SerialTree::iterator SerialTree::erase(SerialTree::iterator kPosition) {   // 0x
     return kPosition;
 }
 
+// VC6 keeps the range erase's final begin() call at this inline depth.
+#pragma inline_depth(2)
+static inline SerialTree::iterator FirstAfterRangeErase(SerialTree& rTree) {
+    return rTree.begin();
+}
+#pragma inline_depth(8)
+
+template<>
+inline SerialTree::iterator SerialTree::erase(SerialTree::iterator kFirst, SerialTree::iterator kLast) {
+    if (size() == 0 || kFirst != begin() || kLast != end()) {
+        while (kFirst != kLast) {
+            erase(kFirst++);
+        }
+        return kFirst;
+    }
+
+    _Erase(_Root());
+    _Root() = _Nil;
+    _Size = 0;
+    _Lmost() = _Head;
+    _Rmost() = _Head;
+    return FirstAfterRangeErase(*this);
+}
+
+template<>
+SerialTree::~_Tree() {
+    erase(begin(), end());
+    _Freenode(_Head);
+    _Head = 0;
+    _Size = 0;
+
+    _Nodeptr pLastSentinel = 0;
+    {
+        std::_Lockit kLock;
+        if (--_Nilrefs == 0) {
+            pLastSentinel = _Nil;
+            _Nil = 0;
+        }
+    }
+
+    if (pLastSentinel) {
+        _Freenode(pLastSentinel);
+    }
+}
+
 template class std::_Tree<unsigned int, std::pair<const unsigned int, MagicSourceInstance*>, SerialMap::_Kfn,
                           std::less<unsigned int>, std::allocator<MagicSourceInstance*> >;
 template class std::map<unsigned int, MagicSourceInstance*>;

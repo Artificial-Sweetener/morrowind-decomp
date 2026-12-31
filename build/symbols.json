@@ -2684,6 +2684,8 @@
     "?size@?$vector@UWords12@@V?$allocator@UWords12@@@std@@@std@@QBEIXZ": "0x00653d70",
     "?_Ufill@?$vector@UWords12@@V?$allocator@UWords12@@@std@@@std@@IAEXPAUWords12@@IABU3@@Z": "0x0058c080",
     "?_Ufill@?$vector@UFrameCall@@V?$allocator@UFrameCall@@@std@@@std@@IAEXPAUFrameCall@@IABU3@@Z": "0x0058c080",
+    "?begin@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@QAE?AViterator@12@XZ": "0x0058d240",
+    "?_Nilrefs@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@1IA": "0x007c7c88",
     "?_Nil@?$_Tree@IU?$pair@$$CBIPAVMagicSourceInstance@@@std@@U_Kfn@?$map@IPAVMagicSourceInstance@@U?$less@I@std@@V?$allocator@PAVMagicSourceInstance@@@3@@2@U?$less@I@2@V?$allocator@PAVMagicSourceInstance@@@2@@std@@1PAU_Node@12@A": "0x007c7c8c",
     "?_Nilrefs@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@1IA": "0x007c7c80",
     "?_Nil@?$_Tree@PAVItemData@@U?$pair@QAVItemData@@I@std@@U_Kfn@?$map@PAVItemData@@IU?$less@PAVItemData@@@std@@V?$allocator@I@3@@3@U?$less@PAVItemData@@@3@V?$allocator@I@3@@std@@1PAU_Node@12@A": "0x007c7c84",
