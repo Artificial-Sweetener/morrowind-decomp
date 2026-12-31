@@ -5716,6 +5716,16 @@
       ]
     },
     {
+      "source": "src/game/script_line.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004fce50",
+          "name": "?ReadLine@ScriptCompiler@@QAE_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_parser.cpp",
       "module": "game",
       "functions": [
