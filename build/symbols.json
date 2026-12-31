@@ -2317,7 +2317,6 @@
     "_png_zfree": "0x0067b5bb",
     "_png_info_destroy": "0x0067b617",
     "_png_create_struct": "0x0067f722",
-    "_png_read_start_row": "0x0067ff6b",
     "_crc32": "0x00680b1c",
     "__setjmp3": "0x00727a02",
     "_png_IHDR": "0x0074d7ac",
