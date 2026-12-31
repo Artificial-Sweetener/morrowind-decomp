@@ -2333,7 +2333,6 @@
     "_png_handle_gAMA": "0x006804fd",
     "_png_handle_sRGB": "0x00680608",
     "_png_read_row": "0x00679464",
-    "_png_build_gamma_table": "0x0067ad6a",
     "_png_pass_start": "0x0074dff0",
     "_png_pass_inc": "0x0074e00c",
     "_png_pass_ystart": "0x0074e028",

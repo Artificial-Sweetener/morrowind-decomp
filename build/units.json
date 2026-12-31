@@ -118945,6 +118945,10 @@
           "name": "_png_do_dither"
         },
         {
+          "address": "0x0067ad6a",
+          "name": "_png_build_gamma_table"
+        },
+        {
           "address": "0x0067b073",
           "name": "_png_init_read_transformations"
         }
