@@ -1992,7 +1992,6 @@
     "_TriggerSpellSummonEvent": "0x00466950",
     "_UpdateSpellsList": "0x005e3d10",
     "?UI_SelectMagicItem@@YAXPAVBaseObject@@PAVItemData@@@Z": "0x005e4300",
-    "?UI_SizeHelpMenu@@YAXH@Z": "0x0063fcb0",
     "?g_aiSchoolNameSettings@@3PAHA": "0x00794788",
     "?UI_CreatePartButton@@YAXPAVElement@@@Z": "0x00639420",
     "?UI_CreatePartDragMenu@@YAXPAVElement@@@Z": "0x0063b5e0",
