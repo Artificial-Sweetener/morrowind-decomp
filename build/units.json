@@ -119088,6 +119088,10 @@
         {
           "address": "0x0067b41e",
           "name": "_png_set_sRGB"
+        },
+        {
+          "address": "0x0067b472",
+          "name": "_png_set_tRNS"
         }
       ],
       "flags": [

@@ -1,7 +1,3 @@
-/* NOT MATCHING YET:
- *   _png_set_tRNS (0x0067b472): 2 bytes differ; Microsoft png_info layout.
- */
-
 /* pngset.c - storage of image information into info struct
  *
  * libpng 1.0.5 - October 15, 1999
