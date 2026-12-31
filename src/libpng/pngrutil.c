@@ -1,5 +1,4 @@
 /* NOT MATCHING YET:
- *   _png_handle_PLTE    (0x00680389): compiled 296 bytes vs original 298; MS chunk patch.
  *   _png_handle_gAMA    (0x006804fd): compiled 288 bytes vs original 267; MS chunk patch.
  *   _png_handle_sRGB    (0x00680608): compiled 264 bytes vs original 239; MS chunk patch.
  */
@@ -251,11 +250,7 @@ png_handle_PLTE(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
    if (!(png_ptr->mode & PNG_HAVE_IHDR))
       png_error(png_ptr, "Missing IHDR before PLTE");
    else if (png_ptr->mode & PNG_HAVE_IDAT)
-   {
-      png_warning(png_ptr, "Invalid PLTE after IDAT");
-      png_crc_finish(png_ptr, length);
-      return;
-   }
+      goto after_idat;
    else if (png_ptr->mode & PNG_HAVE_PLTE)
       png_error(png_ptr, "Duplicate PLTE chunk");
 
@@ -353,6 +348,11 @@ png_handle_PLTE(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
    }
 #endif
 
+   return;
+
+after_idat:
+   png_warning(png_ptr, "Invalid PLTE after IDAT");
+   png_crc_finish(png_ptr, length);
 }
 
 void

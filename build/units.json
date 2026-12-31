@@ -119049,6 +119049,10 @@
           "name": "_png_handle_IHDR"
         },
         {
+          "address": "0x00680389",
+          "name": "_png_handle_PLTE"
+        },
+        {
           "address": "0x006804b3",
           "name": "_png_handle_IEND"
         },

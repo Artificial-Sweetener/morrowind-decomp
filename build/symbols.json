@@ -2326,7 +2326,6 @@
     "_png_sRGB": "0x0074d7d4",
     "_png_tRNS": "0x0074d7dc",
     "_png_sig": "0x0074daac",
-    "_png_handle_PLTE": "0x00680389",
     "_png_handle_gAMA": "0x006804fd",
     "_png_handle_sRGB": "0x00680608",
     "_png_pass_start": "0x0074dff0",
