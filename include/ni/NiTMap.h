@@ -15,6 +15,8 @@ template <class TKEY, class TVAL> class NiTMapBase {
 public:
     typedef NiTMapItem<TKEY, TVAL> Item;
 
+    explicit NiTMapBase(unsigned int uiHashSize);
+
     virtual ~NiTMapBase();                                    // 0x00
     virtual unsigned int KeyToHashIndex(TKEY key);            // 0x04
     virtual bool IsKeysEqual(TKEY key1, TKEY key2);           // 0x08
