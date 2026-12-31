@@ -129427,6 +129427,16 @@
       ]
     },
     {
+      "source": "src/game/data_handler_grid_prepare.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00490350",
+          "name": "?PrepareGridAroundCell@DataHandler@@QAEXPAVCell@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/data_handler_grid_shift.cpp",
       "module": "game",
       "functions": [
