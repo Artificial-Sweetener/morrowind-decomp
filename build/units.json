@@ -118825,6 +118825,10 @@
         {
           "address": "0x00679b67",
           "name": "_png_get_PLTE"
+        },
+        {
+          "address": "0x00679b9a",
+          "name": "_png_get_tRNS"
         }
       ],
       "flags": [
