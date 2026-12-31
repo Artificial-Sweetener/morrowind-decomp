@@ -1,8 +1,3 @@
-/* NOT MATCHING YET:
- *   _png_error   (0x00679151): Microsoft error reporter is 30 bytes vs 52 stock.
- *   _png_warning (0x0067916f): Microsoft warning path is 21 bytes vs 40 stock.
- */
-
 /* pngerror.c - stub functions for i/o and memory allocation
  *
  * libpng 1.0.5 - October 15, 1999

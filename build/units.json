@@ -5254,6 +5254,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00490cb0",
+          "name": "?SetAt@?$NiTMapBase@PBDVCountedReference@@@@QAEXPBDVCountedReference@@@Z"
+        },
+        {
           "address": "0x004c9900",
           "name": "?LoadTexture@LandTexture@@QAE_NXZ"
         },
@@ -6384,6 +6388,16 @@
         {
           "address": "0x00581440",
           "name": "?GetProperty@Element@@QAE?ATPropertyValue@@FEPAV1@_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_element_reinitialize.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005780f0",
+          "name": "?Reinitialize@Element@@QAEXXZ"
         }
       ]
     },
@@ -118785,6 +118799,14 @@
           "name": "_png_set_error_fn"
         },
         {
+          "address": "0x00679151",
+          "name": "_png_error"
+        },
+        {
+          "address": "0x0067916f",
+          "name": "_png_warning"
+        },
+        {
           "address": "0x00679184",
           "name": "_png_chunk_error"
         },
@@ -118955,6 +118977,10 @@
           "name": "_png_set_expand"
         },
         {
+          "address": "0x00679dc6",
+          "name": "_png_read_transform_info"
+        },
+        {
           "address": "0x00679eb1",
           "name": "_png_do_unpack"
         },
@@ -119059,6 +119085,10 @@
         {
           "address": "0x006804b3",
           "name": "_png_handle_IEND"
+        },
+        {
+          "address": "0x00680608",
+          "name": "_png_handle_sRGB"
         },
         {
           "address": "0x006806f7",
@@ -127696,6 +127726,10 @@
           "name": "?_Ufill@?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@IAEXPAURecord36@@IABU3@@Z"
         },
         {
+          "address": "0x00423340",
+          "name": "?fill@std@@YAXPAV?$vector@URecord36@@V?$allocator@URecord36@@@std@@@1@0ABV21@@Z"
+        },
+        {
           "address": "0x004235b0",
           "name": "?copy_backward@std@@YAPAV?$vector@URecord36@@V?$allocator@URecord36@@@std@@@1@PAV21@00@Z"
         },
@@ -131205,6 +131239,10 @@
         {
           "address": "0x00607830",
           "name": "?UI_QuickMenuShowItem@@YAXPAVElement@@PAX1H@Z"
+        },
+        {
+          "address": "0x00607a40",
+          "name": "?UI_QuickMenuShowSpell@@YAXPAVElement@@PAX@Z"
         }
       ]
     },

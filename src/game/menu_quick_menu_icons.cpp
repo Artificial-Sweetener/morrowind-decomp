@@ -15,9 +15,9 @@ extern UI_ID g_idMenuQuick_count;    // 0x007d55ec: working name
 // The large icon's name has "B_" after the folder.
 static inline void BuildLargeIconName(const char* pcIcon, char* pcName) {
     sprintf(pcName, ".");
+    int i = 0;
     int iFolderEnd = 0;
-    int i;
-    for (i = 0; pcIcon[i]; ++i) {
+    for (; pcIcon[i]; ++i) {
         if (pcIcon[i] == '\\') iFolderEnd = i;
     }
     i = 0;
@@ -32,8 +32,6 @@ static inline void BuildLargeIconName(const char* pcIcon, char* pcName) {
     pcName[iOut] = 0;
 }
 
-// NOT MATCHING YET (0x00607a40): 369 bytes, 2 differ: the folder-end counter
-// is zeroed one instruction before `add esp,8` after sprintf, not after it.
 void UI_QuickMenuShowSpell(Element* pIcon, void* pSpell) {   // 0x00607a40
     if (pSpell) {
         pIcon->DestroyChildren();

@@ -1,7 +1,3 @@
-/* NOT MATCHING YET:
- *   _png_read_transform_info      (0x00679dc6): transform-info layout differs from stock.
- */
-
 /* pngrtran.c - transforms the data in a row for PNG readers
  *
  * libpng 1.0.5 - October 15, 1999
