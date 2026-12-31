@@ -121455,8 +121455,16 @@
           "name": "?GetPlacePositionNear@@YAPAVNiPoint3@@PAV1@PAVMobileObject@@PAVPhysicalObject@@MH@Z"
         },
         {
+          "address": "0x0045d7a0",
+          "name": "?GetPlaceOnSideOfMobile@@YA_NPAVMobileObject@@PAUNiPick@@MMHPAVNiPoint3@@@Z"
+        },
+        {
           "address": "0x0045d960",
           "name": "?GetPlacePosition@@YAPAVNiPoint3@@PAV1@PAVReference@@PAVPhysicalObject@@MH@Z"
+        },
+        {
+          "address": "0x0045dc60",
+          "name": "?GetPlaceOnSideOfReference@@YA_NPAVReference@@PAUNiPick@@MMHPAVNiPoint3@@@Z"
         }
       ]
     },

@@ -74,10 +74,19 @@ static inline bool IsLandNear(const NiPoint3& kPlace, float fHeight, float fMaxF
     return !g_pDataHandler->GetLandHeightAtPosition(&kPlace, &fLand) || !(fLand < fHeight) || fHeight - fLand < fMaxFall;
 }
 
-static inline bool HasFloor(NiPick* pPick, const NiPoint3& kPlace, float fMaxFall) {
-    NiPoint3 kDown(0.0f, 0.0f, -1.0f);
-    pPick->PickObjects(kPlace, kDown, false, fMaxFall);
+static inline bool HasFloor(NiPick* pPick, const NiPoint3& kPlace, float fMaxFall, NiPoint3& kDirection) {
+    kDirection.x = 0.0f;
+    kDirection.y = 0.0f;
+    kDirection.z = -1.0f;
+    pPick->PickObjects(kPlace, kDirection, false, fMaxFall);
     return pPick->m_kResults.m_uiESize != 0;
+}
+
+// VC6 merges the two success paths' result stores after assigning stack slots.
+static inline void SetPlacementResult(NiPoint3* pResult, const NiPoint3& kEyes, const NiPoint3& kPosition) {
+    pResult->x = kEyes.x;
+    pResult->y = kEyes.y;
+    pResult->z = kPosition.z;
 }
 
 NiPoint3* GetPlacePositionNear(NiPoint3* pResult, MobileObject* pMobile, PhysicalObject* pObject, float fDistance,
@@ -104,10 +113,6 @@ NiPoint3* GetPlacePositionNear(NiPoint3* pResult, MobileObject* pMobile, Physica
 
 // Nothing may be in the way at eye height, and the ground there may not be too
 // far below.
-// NOT MATCHING YET (0x0045d7a0): 10 bytes. The original points kDirection down
-// for the floor check, where HasFloor has its own vector. Doing that here moves
-// kDirection to the first stack slot, as one use too many is counted for it;
-// about 3,000 forms of the copies, sums and tests did not change that.
 bool GetPlaceOnSideOfMobile(MobileObject* pMobile, NiPick* pPick, float fDistance, float fWidth, int iSide, NiPoint3* pResult) {   // 0x0045d7a0
     bool bFound = false;
     NiPoint3 kEyes, kPosition;
@@ -121,11 +126,11 @@ bool GetPlaceOnSideOfMobile(MobileObject* pMobile, NiPick* pPick, float fDistanc
         NiPoint3 kOffset(kDirection.x * fDistance, kDirection.y * fDistance, kDirection.z * fDistance);
         NiPoint3 kPlace(kPosition.x + kOffset.x, kPosition.y + kOffset.y, kPosition.z + kOffset.z);
         RaiseToEyes(kEyes, kPlace);
-        if ((!g_pDataHandler->m_pCurrentInteriorCell && IsLandNear(kEyes, kPosition.z, fMaxFall))
-            || HasFloor(pPick, kEyes, fMaxFall)) {
-            pResult->x = kEyes.x;
-            pResult->y = kEyes.y;
-            pResult->z = kPosition.z;
+        if (!g_pDataHandler->m_pCurrentInteriorCell && IsLandNear(kEyes, kPosition.z, fMaxFall)) {
+            SetPlacementResult(pResult, kEyes, kPosition);
+            bFound = true;
+        } else if (HasFloor(pPick, kEyes, fMaxFall, kDirection)) {
+            SetPlacementResult(pResult, kEyes, kPosition);
             bFound = true;
         }
     }
@@ -154,13 +159,13 @@ NiPoint3* GetPlacePosition(NiPoint3* pResult, Reference* pReference, PhysicalObj
     return pResult;
 }
 
-// NOT MATCHING YET (0x0045dc60): 37 bytes, for the same reason; the eye height
-// is also stored later than here.
 bool GetPlaceOnSideOfReference(Reference* pReference, NiPick* pPick, float fDistance, float fWidth, int iSide, NiPoint3* pResult) {   // 0x0045dc60
     bool bFound = false;
     NiPoint3 kEyes, kPosition;
     kPosition = pReference->m_kPosition;
-    RaiseToEyes(kEyes, kPosition);
+    kEyes = kPosition;
+    double fEyeZ = kEyes.z;
+    kEyes.z = fEyeZ + g_fPlayerEyeHeight;
     float fAngle = s_afSideAngles[iSide] * DEG_TO_RAD + pReference->m_kOrientation.z;
     NiPoint3 kDirection((float)sin(fAngle), (float)cos(fAngle), 0.0f);
     pPick->PickObjects(kEyes, kDirection, false, fWidth + fDistance);
@@ -169,11 +174,11 @@ bool GetPlaceOnSideOfReference(Reference* pReference, NiPick* pPick, float fDist
         NiPoint3 kOffset(kDirection.x * fDistance, kDirection.y * fDistance, kDirection.z * fDistance);
         NiPoint3 kPlace(kPosition.x + kOffset.x, kPosition.y + kOffset.y, kPosition.z + kOffset.z);
         RaiseToEyes(kEyes, kPlace);
-        if ((!g_pDataHandler->m_pCurrentInteriorCell && IsLandNear(kEyes, kPosition.z, fMaxFall))
-            || HasFloor(pPick, kEyes, fMaxFall)) {
-            pResult->x = kEyes.x;
-            pResult->y = kEyes.y;
-            pResult->z = kPosition.z;
+        if (!g_pDataHandler->m_pCurrentInteriorCell && IsLandNear(kEyes, kPosition.z, fMaxFall)) {
+            SetPlacementResult(pResult, kEyes, kPosition);
+            bFound = true;
+        } else if (HasFloor(pPick, kEyes, fMaxFall, kDirection)) {
+            SetPlacementResult(pResult, kEyes, kPosition);
             bFound = true;
         }
     }
