@@ -118785,6 +118785,14 @@
           "name": "_png_set_error_fn"
         },
         {
+          "address": "0x00679151",
+          "name": "_png_error"
+        },
+        {
+          "address": "0x0067916f",
+          "name": "_png_warning"
+        },
+        {
           "address": "0x00679184",
           "name": "_png_chunk_error"
         },
