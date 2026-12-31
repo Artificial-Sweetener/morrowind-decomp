@@ -1,5 +1,5 @@
 // Recursive node deletion (_Erase) for six maps, compiled without exception unwinding.
-// The last map uses long and int as stand-ins for the original types.
+// The last map uses stand-in types for its twelve-byte node payload.
 #include <game/ui_property_tree.h>
 #include <game/magic_instance.h>
 
@@ -31,6 +31,15 @@ ShortKeyTree::iterator ShortKeyTree::erase(ShortKeyTree::iterator kPosition) {  
 template class std::_Tree<short, std::pair<short const, int >, Map4::_Kfn,
                           std::less<short >, std::allocator<int > >;
 
-typedef std::map<long, int > Map5;                       // 0x0058d810
-template class std::_Tree<long, std::pair<long const, int >, Map5::_Kfn,
-                          std::less<long >, std::allocator<int > >;
+typedef std::pair<int, int> Map5Value;
+typedef std::map<long, Map5Value> Map5;                   // 0x0058d810
+typedef std::_Tree<long, std::pair<const long, Map5Value>, Map5::_Kfn,
+                  std::less<long>, std::allocator<Map5Value> > LongKeyTree;
+
+template<>
+LongKeyTree::iterator LongKeyTree::erase(LongKeyTree::iterator kPosition) {
+#include <game/locked_tree_erase.inl>
+}
+
+template class std::_Tree<long, std::pair<const long, Map5Value>, Map5::_Kfn,
+                          std::less<long>, std::allocator<Map5Value> >;

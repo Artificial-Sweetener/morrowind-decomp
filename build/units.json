@@ -127697,11 +127697,15 @@
         },
         {
           "address": "0x0058d3c0",
-          "name": "?_Inc@const_iterator@?$_Tree@JU?$pair@$$CBJH@std@@U_Kfn@?$map@JHU?$less@J@std@@V?$allocator@H@2@@2@U?$less@J@2@V?$allocator@H@2@@std@@QAEXXZ"
+          "name": "?_Inc@const_iterator@?$_Tree@JU?$pair@$$CBJU?$pair@HH@std@@@std@@U_Kfn@?$map@JU?$pair@HH@std@@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@2@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@std@@QAEXXZ"
+        },
+        {
+          "address": "0x0058d410",
+          "name": "?erase@?$_Tree@JU?$pair@$$CBJU?$pair@HH@std@@@std@@U_Kfn@?$map@JU?$pair@HH@std@@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@2@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@std@@QAE?AViterator@12@V312@@Z"
         },
         {
           "address": "0x0058d810",
-          "name": "?_Erase@?$_Tree@JU?$pair@$$CBJH@std@@U_Kfn@?$map@JHU?$less@J@std@@V?$allocator@H@2@@2@U?$less@J@2@V?$allocator@H@2@@std@@IAEXPAU_Node@12@@Z"
+          "name": "?_Erase@?$_Tree@JU?$pair@$$CBJU?$pair@HH@std@@@std@@U_Kfn@?$map@JU?$pair@HH@std@@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@2@U?$less@J@2@V?$allocator@U?$pair@HH@std@@@2@@std@@IAEXPAU_Node@12@@Z"
         }
       ],
       "flags": [
