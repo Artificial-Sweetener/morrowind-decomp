@@ -128214,6 +128214,16 @@
       ]
     },
     {
+      "source": "src/game/menu_race_details.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0060c510",
+          "name": "?UI_ShowRaceDetails@@YAPADPAUUI_RaceRecord@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_race_select.cpp",
       "module": "game",
       "functions": [
@@ -131195,6 +131205,16 @@
         {
           "address": "0x00607830",
           "name": "?UI_QuickMenuShowItem@@YAXPAVElement@@PAX1H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_toggle_menu_mode.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00594c10",
+          "name": "?UI_ToggleMenuMode@@YAX_N@Z"
         }
       ]
     }
