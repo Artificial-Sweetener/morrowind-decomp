@@ -4071,3 +4071,13 @@ of `NPCInstance` and `CreatureInstance`).
   (`MenuInputController::KeyboardInput`, 0x0058e8a0).
 - **A `push` of an argument one instruction early**: a value read before the call sits in a local of its own
   (`float fDelta = ...; m_fTimer += fDelta;`, same function).
+
+## Lessons from DataLoader::LoadSaveGameRecords (0x004c54c0)
+
+- **`this` and the constant 0 in each other's registers through a whole function, with one `push` shared too
+  late between merged calls**: look in the inline helpers, not in the function. In `MoveLoadingBar` only
+  `SetSplashImage` had to be called on `g_pGame->GetLoadScreenManager()`; `PickSplash`, the line before it,
+  needs the plain member. An object from a getter is evaluated before the arguments are pushed, so the
+  `push` ends up in the shared part, and that also changes which of the two gets `ebp`.
+- **Two neighbouring instructions change places after a tidy-up that removes a declaration**: try it without
+  the headers that the file does not use, before keeping a declaration that nothing needs.

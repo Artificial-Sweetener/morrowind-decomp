@@ -10,7 +10,7 @@ class Reference;
 
 class Game {
 public:
-    LoadScreenManager* GetLoadScreenManager();   // 0x0050f8d0: m_pLoadScreenManager
+    LoadScreenManager* GetLoadScreenManager() { return m_pLoadScreenManager; }   // 0x0050f8d0 out of line
     void RenderNextFrame(int iRenderType);   // 0x0041be90
     void ClearTarget();                      // 0x0041cd00
     // Writes the options (volumes, difficulty, sensitivity, screen size...) to the registry. Working name.

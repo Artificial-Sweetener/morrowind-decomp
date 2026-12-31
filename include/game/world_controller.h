@@ -156,6 +156,7 @@ public:
     void InitializeAudio();                        // 0x0040e6d0
     // Creates the data handler, and what needs it. The nodes go to its constructor.
     void InitDataHandler(NiNode* pA, NiNode* pB, NiNode* pC, NiNode* pD, NiNode* pE);   // 0x0040e790 (MWSE)
+    void InitGlobals();                            // 0x0040e920 (MWSE)
     // Tells the cameras and menus how large the view is.
     void SetViewWidth(int iViewWidth);             // 0x0040f2a0
     // Detaches everything below a node, leaves first.
