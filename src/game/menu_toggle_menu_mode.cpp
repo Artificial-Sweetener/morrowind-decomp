@@ -45,8 +45,6 @@ static inline bool SendUnfocus(Element* pMenu) {
     return true;
 }
 
-// NOT MATCHING YET (0x00594c10): 361 bytes, ours 362: after m_bOpenedByKey the
-// original reloads the menu controller into edx, ours into eax.
 void __cdecl UI_ToggleMenuMode(bool bKeyboard) {   // 0x00594c10
     if (g_pWorldController->GetMobilePlayer()->m_bControlsDisabled) return;
     if (g_pWorldController->m_bFlagMenuMode) {
@@ -67,8 +65,8 @@ void __cdecl UI_ToggleMenuMode(bool bKeyboard) {   // 0x00594c10
     } else {
         if (bKeyboard) {
             ((MenuKeyState*)g_pWorldController->m_pMenuController)->m_bOpenedByKey = true;
-            g_pWorldController->m_pMenuController->m_idMenuModeRequest = (UI_ID)0x80B4;
         }
+        g_pWorldController->m_pMenuController->m_idMenuModeRequest = (UI_ID)0x80B4;
         if (!g_pWorldController->m_bFlagMenuMode) g_pWorldController->m_bFlagEventMenuModeOn = true;
     }
 }
