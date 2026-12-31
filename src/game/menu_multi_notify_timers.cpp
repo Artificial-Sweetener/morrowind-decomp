@@ -15,8 +15,6 @@ static inline void UI_SetFloat(Element* pElement, const UI_ID& id, float fValue)
     pElement->SetProperty((Property)(unsigned short)id, kValue, 2);
 }
 
-// Both match (224 bytes each), but are not registered: build/function_index.json has
-// the two as one function of 448 bytes.
 #define NOTICE_TIMER(Name, timer, notify) \
 bool Name(Element* pElement, int iEvent, int iData0, int iData1, Element* pSource) { \
     Element* pTop = pElement->GetTopLevelParent(); \

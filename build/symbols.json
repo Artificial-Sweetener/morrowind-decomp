@@ -2791,7 +2791,6 @@
     "?g_iHudCompactHeight@@3HA": "0x007d4b70",
     "?g_iHudCompactX@@3HA": "0x007d4b74",
     "?g_iHudCompactY@@3HA": "0x007d4b78",
-    "?UI_MapNoticeTimer@@YA_NPAVElement@@HHH0@Z": "0x005f56d0",
     "?UI_QuantityMenuOk@@YAXPAVElement@@HHH0@Z": "0x006037c0",
     "?UI_RaceSexSelectRace@@YAXPAVElement@@HHH0@Z": "0x0060bb60",
     "?LoadMenuPosition@@YAXPAVElement@@H@Z": "0x005972c0",
