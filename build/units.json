@@ -2873,6 +2873,16 @@
       ]
     },
     {
+      "source": "src/game/menu_rest_refresh.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00610290",
+          "name": "?UI_RefreshRestMenu@@YAX_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_rest_wait.cpp",
       "module": "game",
       "functions": [

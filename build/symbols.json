@@ -3464,7 +3464,6 @@
     "?GetBaseNPC@NPCInstance@@QAEPAVNPC@@XZ": "0x004daec0",
     "?GetCount@IteratedList@@QAEIXZ": "0x0050fba0",
     "?GetProcessManager@MobManager@@QAEPAVProcessManager@@XZ": "0x0050f920",
-    "?UI_RefreshRestMenu@@YAX_N@Z": "0x00610290",
     "?push_back@CrimeEventList@@QAEXABVCrimeEvent@@@Z": "0x0050f4b0",
     "??0NiMatrix3@@QAE@XZ": "0x0050f440",
     "??0PositionKey@@QAE@XZ": "0x0050f440",
