@@ -129507,6 +129507,16 @@
       ]
     },
     {
+      "source": "src/game/data_handler_cell_release.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0048fa00",
+          "name": "?ReleaseOldestExteriorCell@DataHandler@@QAE_N_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/data_handler_region_sounds.cpp",
       "module": "game",
       "functions": [

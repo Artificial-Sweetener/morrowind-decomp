@@ -16,12 +16,6 @@ static inline int GetGridEdge(int iX, int iY) {
     return iY == 4 ? 2 : 0;
 }
 
-// NOT MATCHING YET (0x0048fa00): 653 bytes against 642. The original reloads
-// this (spilled) on the loop's back edge just before jumping to the top and
-// keeps the cell's first null test in eax; ours reloads it at the top of the
-// loop and moves the cell into ecx. Tried a combined condition, separate
-// breaks, a single exit with continue, the second null test through the
-// array element (which keeps it, as in the original), and coordinate locals.
 bool DataHandler::ReleaseOldestExteriorCell(bool bOnlyWhenFull) {
     unsigned int i;
     int x, y;
@@ -31,28 +25,31 @@ bool DataHandler::ReleaseOldestExteriorCell(bool bOnlyWhenFull) {
         }
     }
     int iFound = -1;
-    for (i = 9; i < g_uiExteriorCellBufferSize; i++) {
-        Cell* pCell = m_ppExteriorCellBuffer[i];
-        if (!pCell) continue;
-        for (x = 0; x < 5; x++) {
-            for (y = 0; y < 5; y++) {
-                if (m_apBackgroundLoadExteriorCellData[x * 5 + y]->m_pCell == pCell) goto Found;
+    i = 9;
+    if (i < g_uiExteriorCellBufferSize) {
+        do {
+            Cell* pCell = m_ppExteriorCellBuffer[i];
+            if (!pCell) continue;
+            for (x = 0; x < 5; x++) {
+                for (y = 0; y < 5; y++) {
+                    if (m_apBackgroundLoadExteriorCellData[x * 5 + y]->m_pCell == pCell) goto Found;
+                }
             }
-        }
-        continue;
-    Found:
-        ExteriorCellData* pData = m_apBackgroundLoadExteriorCellData[x * 5 + y];
-        if (!pData || !pData->m_pCell) continue;
-        if (!(GetGridEdge(x, y) & g_cGridEdgesKept) || !m_apBackgroundLoadExteriorCellData[x * 5 + y]->m_pCell) {
-            iFound = i;
-            break;
-        }
-        int iGridX = pData->m_pCell->GetExteriorGridX() + (2 - m_iCentralGridX);
-        int iGridY = pData->m_pCell->GetExteriorGridY() + (2 - m_iCentralGridY);
-        if (iGridX != x || iGridY != y) {
-            iFound = i;
-            break;
-        }
+            continue;
+        Found:
+            ExteriorCellData* pData = m_apBackgroundLoadExteriorCellData[x * 5 + y];
+            if (!pData || !m_apBackgroundLoadExteriorCellData[x * 5 + y]->m_pCell) continue;
+            if (!(GetGridEdge(x, y) & g_cGridEdgesKept) || !pData->m_pCell) {
+                iFound = i;
+                break;
+            }
+            int iGridX = pData->m_pCell->GetExteriorGridX() + (2 - m_iCentralGridX);
+            int iGridY = pData->m_pCell->GetExteriorGridY() + (2 - m_iCentralGridY);
+            if (iGridX != x || iGridY != y) {
+                iFound = i;
+                break;
+            }
+        } while (++i < g_uiExteriorCellBufferSize);
     }
     if (iFound == -1) return false;
     m_pNonDynamicData->ReleaseCell(m_ppExteriorCellBuffer[iFound]);
