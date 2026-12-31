@@ -3916,6 +3916,28 @@ around them. The frame of such a function keeps a slot for every local, used or 
 and one for what each inlined getter returns, so its size tells how many getters the
 source called: too small, and a field read should go through one (`SaveRecordSpecific`
 of `NPCInstance` and `CreatureInstance`).
+## A square with one factor read as `double` (`ActorAnimationController::Jump`, 0x00541ca0)
+
+`Jump` unitizes a vector that was just set from two floats. The original keeps Y in the vector while it computes
+`sqrt(x * x + y * y)`, and squares X before Y. The obvious sources give one or the other:
+
+- **Set from a temporary** (`kMove = NiPoint3(x, y, 0.0f)`): the squares are in the right order, but Y stays in the
+  temporary, 12 bytes further on the stack.
+- **Set directly by a constructor:** Y is in the right place, but the squares are ordered differently.
+
+Setting it directly and reading one factor of Y as `double` gives both:
+
+```cpp
+FlatDirection kMove(kWalk.x, kWalk.y);
+...
+float fLength = (float)sqrt(x * x + (double)y * y);
+```
+
+The cast adds no instruction, because `sqrt` takes a `double` and the x87 computes in one precision anyway. It only
+makes the two factors of the square different expressions to the compiler. A helper that takes a `float` X and a
+`double` Y gives the same code. Casting X, or both, does not. Try this when a sum of squares has the right
+instructions in the wrong order.
+
 ## Lessons from round 244 (UI elements)
 
 - **`test eax,eax; setne cl; test cl,cl` in a condition** is a comparison with a temporary smart
@@ -3941,6 +3963,43 @@ of `NPCInstance` and `CreatureInstance`).
   inline call later in the function. An empty one shows how many; look for the real one, and leave
   the function unmatched if nothing points to it (`SetMenuID`, 0x00589680).
 
+## How VC6 decides which variable gets a register first (`UI_OpenDialogueMenu`, 0x005be3d0)
+
+When every instruction is right and only `esi`, `edi`, `ebx` or `ebp` are exchanged, two variables were given their
+registers in the wrong order. The order can be worked out by hand. It comes from tracing the compiler (`C2.DLL`).
+
+VC6 scores each variable, and the highest score takes a register first. The score is a sum over the blocks of the
+function, where a block is a piece of code without jumps or labels inside it (a call does not end a block):
+
+- **Active variables of a block:** the variables used in it, plus the constants used in it. A constant such as 0 or 1
+  counts as one variable if the function uses it more than once. The number is doubled for each loop around the block.
+- **A block that uses the variable** adds 2 x its uses x the active variables.
+- **A block the variable only passes through** subtracts the active variables once.
+
+So a use in a long block with many variables weighs far more than one in a short block. In `UI_OpenDialogueMenu`
+the menu had 135 and the frame 132, and the original has the frame first. What to change follows from the sum:
+
+- **Fewer uses in the heaviest block.** Here the menu had six uses in a block with seven active variables, 84 of its
+  135. The original calls `TimingUpdate` in both branches of `if (!pMenu)`:
+
+  ```cpp
+  if (!pMenu) {
+      pMenu = UI_CreateMenu(g_idMenuDialog);
+      UI_SetupDialogMenu(pMenu);
+      pMenu->TimingUpdate();
+  } else {
+      pMenu->TimingUpdate();
+  }
+  ```
+
+  VC6 merges the two equal branch ends into one call, but only after it has chosen the registers. The machine code is
+  the same as with one call after the `if`. The use has moved out of the long block, and the menu drops below the
+  frame.
+- **One named value fewer in the block.** A value passed through an inline helper's parameter is a variable of its
+  own; an argument written directly in the call is not.
+- **Changes that leave the score alone.** Types of parameters, inline getters, `do { } while (0)`, conditions that are
+  always true, repeated null tests and unused variables made no difference to either score.
+
 ## Lessons from round 245 (UI elements)
 
 - **A value that goes through a helper as a `PropertyValue`** counts differently from an `int`: each
@@ -3963,6 +4022,20 @@ of `NPCInstance` and `CreatureInstance`).
 - **`mov eax,ds:20h`** is a member read through a pointer known to be null: an original mistake that
   the source has to repeat (`MoveToParent`, 0x00583300).
 
+## Lessons from the link under the mouse (`Element::FindLinkAt`, 0x00587e20)
+
+- **An indexed array and a stepped pointer give the same loop but different registers around it.** For
+  `pVertices[j].x` VC6 makes its own pointer (`add esi,0Ch`), so the loop looks like `pVertex++`. The array
+  variable then ends where the loop starts and is given a register on its own. A pointer stepped by hand is one
+  variable from its load to the end of the loop, and here that exchanged `esi` and `edi` in the enclosing loops
+  while the inner loop was already right. When only the outer registers are exchanged, change how the inner loop
+  walks its array.
+- **`int iShapeX = i + (int)floor(f + 0.5f)` with `f` taken by `const float&`** loads the float after the integer's
+  owner. By value it is copied first.
+- **Two reloads after a loop in the wrong order** followed the order of declaration. `Element** pp = 0;` at the top
+  of the function, with the real value assigned later, puts the reload of `pp` after that of `pLink`. The zero is
+  removed, but without it the order is wrong.
+
 ## Lessons from round 246 (menu input)
 
 - **`vector::erase` called where yours is expanded** needs 13 to 16 more inline calls after it. In
@@ -3978,6 +4051,16 @@ of `NPCInstance` and `CreatureInstance`).
   (`FindElementUnderCursor` in menu_input_inlines.h).
 - **A class whose first fields are a pick's settings** is one: `MenuInputController` derives from
   `NiPick`, and its constructor calls `NiPick`'s.
+
+## Lessons from the clipping rectangle (`Element::UpdateClipRect`, 0x00586c80)
+
+- **A member read before a call that comes later in the same expression** was read through an inline getter.
+  In `m_iMaxY - m_iMinY >= GetHeight()` VC6 does the call first and reads the members after it; in
+  `GetMaxY(this) - GetMinY(this) >= GetHeight()` both values are taken before the call and subtracted after it
+  (`mov edi,[esi+134h] / mov ebp,[esi+130h] / call / sub edi,ebp`). They need registers that survive the call, so
+  the difference shows in the registers of the whole function.
+- **The size can be right and hide this.** Compare the order of loads and calls at the end of the function before
+  trying other declarations or other clamps at the top.
 
 ## Lessons from AnimationData::Update (0x0046c860)
 
@@ -4001,6 +4084,18 @@ of `NPCInstance` and `CreatureInstance`).
   passed by value. The notice timers (0x005f55f0, 0x005f56d0) had it set to a made-up value; with the
   real `FrameCall`, whose last member the callers leave unset, they match.
 
+## Lessons from the waiting menu events (`MenuInputController::ProcessEvents`, 0x0058f060)
+
+- **`else if (a && !b && c)` and `else if (a && !b) { if (c) ... }` are not the same** when a later `else if`
+  tests `a` again. With the `&&`, `a` stays alive while `c` is tested, so `c` can't be loaded into its register.
+  The original loading `c` into the register that held `a` (`mov al,[c]` after `test al,al`) means the nested form.
+  Here that one test changed 133 of 445 instructions, up to a register for the constant 0 at the top.
+- **`xor bl,bl / test eax,eax / je / mov bl,[eax+76h]`**: the flag is false first and then set,
+  `bool b = false; if (p) b = p->m_b; return b;`. `p ? p->m_b : false` clears it in a branch of its own.
+- **To find which test keeps a constant 0 in a register**, change the zeros of the source one at a time
+  (`== 0` to `== 1`, `= false` to `= true`) and count the differences again. The build no longer does the right
+  thing, but the one place that puts everything else right is where the source is wrong.
+
 ## Lessons from round 248 (AnimationData and the mirrored body parts)
 
 - **`fld [field]; fmul st,st(1)` ... `fstp st(0)` where yours multiplies by the member in memory**: the
@@ -4021,6 +4116,26 @@ of `NPCInstance` and `CreatureInstance`).
   written out and as a helper, before changing the helper itself.
 - **A getter for a pointer that is read again and again** (`GetParent()`) gives the operators in the same
   expression a smaller share of the budget: they become calls (`MirroredNode::UpdateWorldData`, 0x004762e0).
+
+## Lessons from `InfixToPostfix::Parse` (0x00478620)
+
+- **VC6 joins two equal block endings only when they are more than 20 bytes long** (two blocks that both
+  jump to the same place, `/O2`). It adds up the sizes from the first equal instruction on and stops
+  at 20 or more; the endings are joined when that sum is above 20, so a sum of exactly 20 is refused. Of two
+  blocks where one falls through into the common code, any equal ending is joined.
+- **In the first function of a file those sizes are too small.** A variable on the stack counts 3 bytes there
+  (as if addressed through `ebp`), and 4 in every later function (`esp`). So when the text of two blocks is right
+  but the original shares their ending and ours has it twice, put the function in front of it that the
+  original has there. Here that is the class's constructor, 24 bytes before `Parse`; even an empty function
+  does it. This is also the reason to keep small constructors in the file of their class.
+- **Two loads in the wrong order** (`mov edx,[a] / mov esi,[b]`, nothing else different) can depend on the number of
+  declarations before the function. Here it flips every 32 or so, whatever they declare. Try 0 to 64 extra
+  `extern int`s first; if one band matches, include a header that lands in the middle of it, not at its edge.
+- **An object cleared through a small inline function** (`ClearStack(m_kOperators);`) is stored in another order than
+  the plain member (`m_kOperators.m_iTop = -1;`), here around the pushes at the top of the function.
+- **A second error block that does nothing new can still be there.** VC6 joins equal blocks, but it hands out
+  `eax`, `ecx` and `edx` before that. When the last block has the wrong one of the three, look for an
+  `else` whose error block is the same as an earlier one (`if (pcInfix) { ... } else { out of memory }`).
 
 ## Lessons from round 249 (error messages and formulas)
 
@@ -4043,6 +4158,16 @@ of `NPCInstance` and `CreatureInstance`).
 - **One smart pointer whose destructor is called and others written out in the same function**: the called
   one sits in a small helper that returns the plain pointer.
 
+## Lessons from CreateAnimationGroups (0x004c30f0)
+
+- **Every instruction right, but spilled variables have each other's stack slots**: the slots go by how often a
+  variable is used, and VC6 counts before it merges the equal ends of branches. Look for a block that was
+  written twice. The volume in a note is cut off in both arms of `if (pcSeparator) {...} else {...}`, one for
+  the comma and one for the space, as the pitch is after it. `if (!p) p = strchr(...)` gives the same code
+  with one use less.
+- **A null test of a pointer that cannot be null** (`lea esi,[eax+1]`; `test esi,esi`) hints at the same: the
+  test stands after the `if` and also covers the path where nothing was found.
+
 ## Lessons from round 250 (path search and MobileActor)
 
 - **`cmp al,bl` (a register that holds 0) after each of several virtual calls**: an inline helper with a
@@ -4062,6 +4187,30 @@ of `NPCInstance` and `CreatureInstance`).
 - **The same pointer field loaded once per component** (`GetReference()->m_kPosition.x`, then `.y`) is a
   getter used for each component; the plain member is loaded once (`MobileActor::PhysicsC`, 0x00523da0).
 
+## Lessons from the parked Landscape functions
+
+- **Outer loop counters in the wrong stack slot**: write a product of the outer counter inside the inner loop
+  (`pPoint->m_fV = iRow * TEXTURE_PER_FIELD;`), not in a local before it. VC6 moves it out of the loop by
+  itself, but its own temporary is numbered after the counters (`CreateLandGeometry`, 0x004ca3c0).
+- **The first `fmul` of a converted vector one instruction early**: convert the three components into `float`
+  locals first and multiply them after (`Landscape::SaveRecordSpecific`, 0x004cb5e0).
+- **`esi` and `edi` swapped in a nested loop with a moving output pointer**: the original keeps a row pointer
+  that is copied from the inner one after each row. The copy leaves no instruction, but it counts as a use in
+  the outer loop and changes which pointer gets `esi` (same function).
+- **A cast whose null test uses `test reg,reg` although a zero register is there**: write it as nested `?:`
+  (`p ? (p->IsKindOf(...) ? p : 0) : 0`). VC6 then knows that the pointer is set and drops the test after a
+  test of the same pointer (`Landscape::ShowBorders`, 0x004ce0e0).
+- **Two points that share a stack slot** are declared in different scopes. Order of declaration in one scope
+  does not matter. The second side of the triangle in `Landscape::GetNormalAtPosition` (0x004ccc30) and
+  everything that uses it needed a block of their own.
+- **Which operand of an `fadd` or an `fmul` is loaded first, when both are locals in memory**, does not follow
+  the order in the source. It follows how VC6 numbers the variables, so change the route to them: a sum in a
+  `float` local of its own (`float fX = kPosition.x + kCorner.x; kPosition.x = fX;`) against `+=`, or a
+  reference to the point passed to the same inline helper. It can be chosen for each component
+  (`Landscape::SetNeighbours`, 0x004cbf10, and `GetNormalAtPosition`).
+- **Read the `literal-bad` lines first.** A wrong constant leaves every instruction the same, so it is easy to
+  miss among differing registers. In `SetNeighbours` the distance to the neighbouring cell is 2.0, not 256.0.
+
 ## Lessons from round 251 (maintenance)
 
 - **`return false` as `mov al,bl`, with `xor ebx,ebx` before the first call, while every success exit is
@@ -4071,3 +4220,13 @@ of `NPCInstance` and `CreatureInstance`).
   (`MenuInputController::KeyboardInput`, 0x0058e8a0).
 - **A `push` of an argument one instruction early**: a value read before the call sits in a local of its own
   (`float fDelta = ...; m_fTimer += fDelta;`, same function).
+
+## Lessons from DataLoader::LoadSaveGameRecords (0x004c54c0)
+
+- **`this` and the constant 0 in each other's registers through a whole function, with one `push` shared too
+  late between merged calls**: look in the inline helpers, not in the function. In `MoveLoadingBar` only
+  `SetSplashImage` had to be called on `g_pGame->GetLoadScreenManager()`; `PickSplash`, the line before it,
+  needs the plain member. An object from a getter is evaluated before the arguments are pushed, so the
+  `push` ends up in the shared part, and that also changes which of the two gets `ebp`.
+- **Two neighbouring instructions change places after a tidy-up that removes a declaration**: try it without
+  the headers that the file does not use, before keeping a declaration that nothing needs.

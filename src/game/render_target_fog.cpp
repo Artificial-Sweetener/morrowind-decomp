@@ -33,14 +33,13 @@ static inline void UnlockMovie() {
     if (g_pGame->m_pLoadScreenManager) g_pGame->m_pLoadScreenManager->UnlockMovie();
 }
 
+static inline void DrawFogCamera(WorldControllerRenderCamera::CameraData& kCameraData) {
+    ((DrawingCamera*)(NiCamera*)kCameraData.GetCamera())->Click(false);
+}
+
 #define CAMERA ((DrawingCamera*)(NiCamera*)m_kCameraData.GetCamera())
 
 // A place is a sixteenth of the texture.
-//
-// NOT MATCHING YET (0x0042fa50): 518 bytes against 514. The original releases
-// the temporary for the added polygon with a call, ours inline, and it stores
-// fSize before it reads m_spFogSquare, not after. Tried: helpers for the
-// camera, polygon and movie lock, and every mix of forms for the four corners.
 void WorldControllerRenderTarget::DrawFogSquare(RenderedTexturePointer spTexture, short sX, short sY, float fSize) {
     if (g_pGame->m_pLoadScreenManager) g_pGame->m_pLoadScreenManager->LockMovie();
     m_pRenderer->SetRenderTarget((RenderedTexture*)spTexture);
@@ -51,15 +50,17 @@ void WorldControllerRenderTarget::DrawFogSquare(RenderedTexturePointer spTexture
     fSize *= 1.0f / 16.0f;
     float fHalf = fSize * 0.5f;
     NiPoint3* pVertices = m_spFogSquare.m_pObject->m_pVertices;
-    float fX = sX * (1.0f / 16.0f) - fHalf;
-    float fY = sY * (1.0f / 16.0f) - fHalf;
+    float fX = sX * (1.0f / 16.0f);
+    fX -= fHalf;
+    float fY = sY * (1.0f / 16.0f);
+    fY -= fHalf;
     pVertices[0] = NiPoint3(fX, fY, 0.5f);
     pVertices[1] = NiPoint3(fX + fSize, fY, 0.5f);
     pVertices[2] = NiPoint3(fX + fSize, fY + fSize, 0.5f);
     kCorner = NiPoint3(fX, fY + fSize, 0.5f);
     pVertices[3] = kCorner;
 
-    CAMERA->Click(false);
+    DrawFogCamera(m_kCameraData);
     ScreenPolygon* pDrawn = m_spFogSquare.m_pObject;
     CAMERA->RemoveScreenPolygon(pDrawn);
     m_pRenderer->SetRenderTarget(0);

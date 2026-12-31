@@ -1,10 +1,13 @@
 // The formulas of the scripts: from the text the compiler reads to postfix, and
 // from postfix to a number. infix_to_postfix.h describes the tokens.
+// Parse needs the constructor ahead of it and the declarations of object_type.h: both
+// decide how VC6 compiles it (docs/vc6-idioms.md, "Lessons from InfixToPostfix::Parse").
 #include <stdlib.h>
 #include <string.h>
 #include <game/debug.h>
 #include <game/global_variable.h>
 #include <game/infix_to_postfix.h>
+#include <game/object_type.h>
 #include <game/reference.h>
 #include <game/script.h>
 #include <game/script_opcodes.h>
@@ -30,19 +33,22 @@ static inline bool IsFunctionOpcode(short sOpcode) {
     return sOpcode >= SCRIPT_OP_FIRST_FUNCTION && sOpcode < SCRIPT_OP_END_OF_FUNCTIONS;
 }
 
+template <class T, int SIZE> static inline void ClearStack(ExpressionStack<T, SIZE>& rkStack) {
+    rkStack.m_iTop = -1;
+}
+
 #define SET_ERROR(iCode) \
     m_iError = iCode; \
     DebugTrace("%s", g_apcExpressionErrors[iCode]);
 
-// NOT MATCHING YET (0x00478620): 2161 bytes against 2149. The original keeps pcInfix on
-// the stack beside pcPostfix ([esp+18h] and [esp+1ch]) and reads it from there; here the
-// compiler works it out from this again (this + 4), which moves the registers of all three
-// passes. Reading some places through m_acInfix gives the stack slot back, but then
-// pcInfix takes ebx from cLast in the first pass. The order of the blocks agrees.
+InfixToPostfix::InfixToPostfix() {   // 0x00478600
+    m_iError = 0;
+}
+
 char* InfixToPostfix::Parse(const char* pcExpression, bool bCompiled) {   // 0x00478620
     m_iError = EXPRESSION_NO_ERROR;
-    m_kOperators.m_iTop = -1;
-    m_kValues.m_iTop = -1;
+    ClearStack(m_kOperators);
+    ClearStack(m_kValues);
 
     // The length with the binary tokens as they are, and room for more minus signs.
     char* pc = (char*)pcExpression;
@@ -109,201 +115,193 @@ char* InfixToPostfix::Parse(const char* pcExpression, bool bCompiled) {   // 0x0
     }
     if (iLength) {
         char* pcInfix = m_acInfix;
-        char* pcPostfix = pcInfix ? m_acPostfix : 0;
-        if (!pcPostfix) {
-            SET_ERROR(EXPRESSION_OUT_OF_MEMORY)
-            return 0;
-        }
+        if (pcInfix) {
+            char* pcPostfix = m_acPostfix;
+            if (!pcPostfix) {
+                SET_ERROR(EXPRESSION_OUT_OF_MEMORY)
+                return 0;
+            }
 
-        // First pass: puts the formula in parentheses, cuts the binary tokens down to
-        // their pointers, and makes a minus sign a "#" where it does not subtract.
-        pc = pcInfix;
-        char cLast = '(';
-        *pc = cLast;
-        pc++;
-        const char* pcFrom = pcExpression;
-        while (*pcFrom) {
-            if (bCompiled &&
-                (*pcFrom == 'S' || *pcFrom == 'L' || *pcFrom == 'F' || *pcFrom == 'R' || *pcFrom == 'O' || *pcFrom == 'T' ||
-                 *pcFrom == 'A' || *pcFrom == 'B' || *pcFrom == 'D' || *pcFrom == 'M') && pcFrom[1] < 0x20) {
-                int iNameLength = pcFrom[1];
-                memcpy(pc, pcFrom, 6);
-                pc[1] = 4;
-                pc += 6;
-                pcFrom += iNameLength + 2;
-            } else if (bCompiled && *pcFrom == 'C' && pcFrom[1] < 0x40) {
-                int iNameLength = pcFrom[1];
-                memcpy(pc, pcFrom, 6);
-                pc[1] = 4;
-                pc += 6;
-                pcFrom += iNameLength + 2;
-            } else {
-                if (*pcFrom == '-' && (cLast == '(' || GetPrecedence(cLast) > 0)) {
+            // First pass: puts the formula in parentheses, cuts the binary tokens down to
+            // their pointers, and makes a minus sign a "#" where it does not subtract.
+            pc = m_acInfix;
+            char cLast = '(';
+            *pc = cLast;
+            pc++;
+            const char* pcFrom = pcExpression;
+            while (*pcFrom) {
+                if (bCompiled &&
+                    (*pcFrom == 'S' || *pcFrom == 'L' || *pcFrom == 'F' || *pcFrom == 'R' || *pcFrom == 'O' || *pcFrom == 'T' ||
+                     *pcFrom == 'A' || *pcFrom == 'B' || *pcFrom == 'D' || *pcFrom == 'M') && pcFrom[1] < 0x20) {
+                    int iTokenSize = pcFrom[1] + 2;
+                    memcpy(pc, pcFrom, 6);
+                    pc[1] = 4;
+                    pc += 6;
+                    pcFrom += iTokenSize;
+                } else if (bCompiled && *pcFrom == 'C' && pcFrom[1] < 0x40) {
+                    int iTokenSize = pcFrom[1] + 2;
+                    memcpy(pc, pcFrom, 6);
+                    pc[1] = 4;
+                    pc += 6;
+                    pcFrom += iTokenSize;
+                } else if (*pcFrom == '-' && (cLast == '(' || GetPrecedence(cLast) > 0)) {
                     if (cLast == '(') {
                         strcpy(pc, " # * ");
                         pc += 5;
                         cLast = '*';
                     } else {
                         cLast = '#';
-                        *pc = cLast;
-                        pc++;
+                        *pc++ = cLast;
                     }
+                    pcFrom++;
                 } else if (bCompiled && *pcFrom == 'X' && IsFunctionOpcode(*(short*)(pcFrom + 1))) {
-                    *pc = *pcFrom;
-                    pc++;
-                    pcFrom++;
-                    *pc = *pcFrom;
-                    pc++;
-                    pcFrom++;
-                    *pc = *pcFrom;
-                    pc++;
+                    *pc++ = *pcFrom++;
+                    *pc++ = *pcFrom++;
+                    *pc++ = *pcFrom++;
                 } else if (bCompiled && (*pcFrom == 's' || *pcFrom == 'l' || *pcFrom == 'f') && pcFrom[1] != '"' && pcFrom[2] < 0x20) {
-                    *pc = *pcFrom;
-                    pc++;
-                    pcFrom++;
-                    *pc = *pcFrom;
-                    pc++;
-                    pcFrom++;
-                    *pc = *pcFrom;
-                    pc++;
+                    *pc++ = *pcFrom++;
+                    *pc++ = *pcFrom++;
+                    *pc++ = *pcFrom++;
                 } else {
                     if (*pcFrom > ' ') cLast = *pcFrom;
-                    *pc = *pcFrom;
-                    pc++;
+                    *pc++ = *pcFrom++;
                 }
-                pcFrom++;
             }
-        }
-        strcpy(pc, " )");
+            strcpy(pc, " )");
 
-        // Second pass: "#( ... )" becomes "( # * ( ... ))".
-        for (int i = 0; pcInfix[i]; i++) {
-            if (bCompiled &&
-                (pcInfix[i] == 'S' || pcInfix[i] == 'L' || pcInfix[i] == 'F' || pcInfix[i] == 'R' || pcInfix[i] == 'O' || pcInfix[i] == 'T' ||
-                 pcInfix[i] == 'A' || pcInfix[i] == 'B' || pcInfix[i] == 'D' || pcInfix[i] == 'C' || pcInfix[i] == 'M') && pcInfix[i + 1] == 4) {
-                i += 5;
-            } else if (bCompiled && pcInfix[i] == 'X' && IsFunctionOpcode(*(short*)(pcInfix + i + 1))) {
-                i += 2;
-            } else if (bCompiled && (pcInfix[i] == 's' || pcInfix[i] == 'l' || pcInfix[i] == 'f') && pcInfix[i + 1] != '"' && pcInfix[i + 2] < 0x20) {
-                i += 2;
-            } else if (pcInfix[i] == '#') {
-                int j = i + 1;
-                while (pcInfix[j] && pcInfix[j] < 0x21) j++;
-                if (pcInfix[j] == '(') {
-                    strcpy(pcPostfix, pcInfix + j);
-                    strcpy(pcInfix + i, "( # * ");
+            // Second pass: "#( ... )" becomes "( # * ( ... ))".
+            for (int i = 0; m_acInfix[i]; i++) {
+                if (bCompiled &&
+                    (m_acInfix[i] == 'S' || m_acInfix[i] == 'L' || m_acInfix[i] == 'F' || m_acInfix[i] == 'R' || m_acInfix[i] == 'O' || m_acInfix[i] == 'T' ||
+                     m_acInfix[i] == 'A' || m_acInfix[i] == 'B' || m_acInfix[i] == 'D' || m_acInfix[i] == 'C' || m_acInfix[i] == 'M') && m_acInfix[i + 1] == 4) {
                     i += 5;
-                    j = i + 1;
-                    int iDepth = 0;
-                    char* pcRest = pcPostfix;
-                    do {
-                        if (*pcRest == '(') iDepth++;
-                        else if (*pcRest == ')') iDepth--;
-                        pcInfix[j++] = *pcRest++;
-                    } while (iDepth && *pcRest);
-                    pcInfix[j] = ')';
-                    strcpy(pcInfix + j + 1, pcRest);
+                } else if (bCompiled && m_acInfix[i] == 'X' && IsFunctionOpcode(*(short*)(m_acInfix + i + 1))) {
+                    i += 2;
+                } else if (bCompiled && (m_acInfix[i] == 's' || m_acInfix[i] == 'l' || m_acInfix[i] == 'f') && m_acInfix[i + 1] != '"' && m_acInfix[i + 2] < 0x20) {
+                    i += 2;
+                } else if (m_acInfix[i] == '#') {
+                    int j = i + 1;
+                    while (m_acInfix[j] && m_acInfix[j] < 0x21) j++;
+                    if (m_acInfix[j] == '(') {
+                        strcpy(pcPostfix, m_acInfix + j);
+                        strcpy(m_acInfix + i, "( # * ");
+                        i += 5;
+                        char* pcRest = pcPostfix;
+                        j = i + 1;
+                        int iDepth = 0;
+                        do {
+                            if (*pcRest == '(') iDepth++;
+                            else if (*pcRest == ')') iDepth--;
+                            m_acInfix[j++] = *pcRest++;
+                        } while (iDepth && *pcRest);
+                        m_acInfix[j] = ')';
+                        strcpy(m_acInfix + j + 1, pcRest);
+                    }
                 }
             }
-        }
 
-        // Third pass: the operators wait on the stack for what they work on.
-        pc = pcInfix;
-        char* pcTo = pcPostfix;
-        *pcTo = 0;
-        while (*pc) {
-            char acToken[MAX_TOKEN];
-            ReadToken((const char**)&pc, acToken, bCompiled);
-            if (strlen(acToken)) {
-                switch (acToken[0]) {
-                case '(':
-                    if (m_kOperators.IsFull()) {
-                        SET_ERROR(EXPRESSION_STACK_OVERFLOW)
-                        return 0;
-                    }
-                    m_kOperators.Push(acToken[0]);
-                    break;
-                case ')': {
-                    if (m_kOperators.IsEmpty()) {
-                        SET_ERROR(EXPRESSION_SYNTAX)
-                        return 0;
-                    }
-                    char cOperator;
-                    while ((cOperator = m_kOperators.Pop()) != '(') {
-                        *pcTo++ = ' ';
-                        *pcTo++ = cOperator;
-                    }
-                    break;
-                }
-                case '-':
-                    if (strlen(acToken) > 1) goto number;
-                case '*':
-                case '+':
-                case '/':
-                    while (!m_kOperators.IsEmpty()) {
-                        char cOperator = m_kOperators.Pop();
-                        if (GetPrecedence(cOperator) >= GetPrecedence(acToken[0])) {
+            // Third pass: the operators wait on the stack for what they work on.
+            pc = m_acInfix;
+            char* pcTo = m_acPostfix;
+            *pcTo = 0;
+            while (*pc) {
+                char acToken[MAX_TOKEN];
+                ReadToken((const char**)&pc, acToken, bCompiled);
+                if (strlen(acToken)) {
+                    switch (acToken[0]) {
+                    case '(':
+                        if (m_kOperators.IsFull()) {
+                            SET_ERROR(EXPRESSION_STACK_OVERFLOW)
+                            return 0;
+                        }
+                        m_kOperators.Push(acToken[0]);
+                        break;
+                    case ')': {
+                        if (m_kOperators.IsEmpty()) {
+                            SET_ERROR(EXPRESSION_SYNTAX)
+                            return 0;
+                        }
+                        char cOperator;
+                        while ((cOperator = m_kOperators.Pop()) != '(') {
                             *pcTo++ = ' ';
                             *pcTo++ = cOperator;
-                        } else {
-                            m_kOperators.Push(cOperator);
-                            break;
                         }
+                        break;
                     }
-                    if (m_kOperators.IsFull()) {
-                        SET_ERROR(EXPRESSION_STACK_OVERFLOW)
-                        return 0;
+                    case '-':
+                        if (strlen(acToken) > 1) goto number;
+                    case '*':
+                    case '+':
+                    case '/':
+                        while (!m_kOperators.IsEmpty()) {
+                            char cOperator = m_kOperators.Pop();
+                            if (GetPrecedence(cOperator) >= GetPrecedence(acToken[0])) {
+                                *pcTo++ = ' ';
+                                *pcTo++ = cOperator;
+                            } else {
+                                m_kOperators.Push(cOperator);
+                                break;
+                            }
+                        }
+                        if (m_kOperators.IsFull()) {
+                            SET_ERROR(EXPRESSION_STACK_OVERFLOW)
+                            return 0;
+                        }
+                        m_kOperators.Push(acToken[0]);
+                        break;
+                    case 'S':
+                    case 'L':
+                    case 'F':
+                    case 'R':
+                    case 'O':
+                    case 'T':
+                    case 'A':
+                    case 'B':
+                    case 'C':
+                    case 'D':
+                    case 'M':
+                    case 'G':
+                        if (!bCompiled || acToken[1] != 4) goto number;
+                        *pcTo++ = ' ';
+                        memcpy(pcTo, acToken, 6);
+                        pcTo += 6;
+                        break;
+                    case 's':
+                    case 'l':
+                    case 'f':
+                        if (!bCompiled || acToken[1] == '"' || acToken[2] >= 0x20) goto number;
+                        memcpy(pcTo, acToken, 3);
+                        pcTo += 3;
+                        break;
+                    case '#':
+                        if (strlen(acToken) != 1) goto number;
+                        strcpy(pcTo, " -1");
+                        pcTo += 3;
+                        break;
+                    default:
+                    number:
+                        if (acToken[0] != '.') *pcTo++ = ' ';
+                        strcpy(pcTo, acToken);
+                        if (*pcTo == '#') *pcTo = '-';
+                        pcTo += strlen(acToken);
+                        break;
                     }
-                    m_kOperators.Push(acToken[0]);
-                    break;
-                case 'S':
-                case 'L':
-                case 'F':
-                case 'R':
-                case 'O':
-                case 'T':
-                case 'A':
-                case 'B':
-                case 'C':
-                case 'D':
-                case 'M':
-                case 'G':
-                    if (!bCompiled || acToken[1] != 4) goto number;
-                    *pcTo++ = ' ';
-                    memcpy(pcTo, acToken, 6);
-                    pcTo += 6;
-                    break;
-                case 's':
-                case 'l':
-                case 'f':
-                    if (!bCompiled || acToken[1] == '"' || acToken[2] >= 0x20) goto number;
-                    memcpy(pcTo, acToken, 3);
-                    pcTo += 3;
-                    break;
-                case '#':
-                    if (strlen(acToken) != 1) goto number;
-                    strcpy(pcTo, " -1");
-                    pcTo += 3;
-                    break;
-                default:
-                number:
-                    if (acToken[0] != '.') *pcTo++ = ' ';
-                    strcpy(pcTo, acToken);
-                    if (*pcTo == '#') *pcTo = '-';
-                    pcTo += strlen(acToken);
-                    break;
                 }
             }
-        }
-        *pcTo = 0;
-        if (!m_kOperators.IsEmpty()) {
-            SET_ERROR(EXPRESSION_SYNTAX)
+            *pcTo = 0;
+            if (!m_kOperators.IsEmpty()) {
+                SET_ERROR(EXPRESSION_SYNTAX)
+                return 0;
+            }
+            return pcPostfix;
+        } else {
+            SET_ERROR(EXPRESSION_OUT_OF_MEMORY)
             return 0;
         }
-        return pcPostfix;
+    } else {
+        SET_ERROR(EXPRESSION_SYNTAX)
+        return 0;
     }
-    SET_ERROR(EXPRESSION_SYNTAX)
-    return 0;
 }
 
 void InfixToPostfix::ReadToken(const char** ppcText, char* pcToken, bool bCompiled) {   // 0x00478e90

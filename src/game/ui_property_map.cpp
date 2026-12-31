@@ -1,10 +1,6 @@
-// The property map every UI element carries. The game's tree functions take
-// no lock, so _MT is undefined first.
-#undef _MT
-#include <map>
-#include <game/ui.h>
+// Explicit instantiations for the UI property and element layout maps.
+#include <game/ui_property_tree.h>
 
-typedef std::map<Property, PropertyEntry> PropertyMap;
 template class std::_Tree<Property, std::pair<const Property, PropertyEntry>, PropertyMap::_Kfn,
                           std::less<Property>, std::allocator<PropertyEntry> >;
 template class std::map<Property, PropertyEntry>;

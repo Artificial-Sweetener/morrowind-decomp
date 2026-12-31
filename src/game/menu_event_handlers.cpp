@@ -25,26 +25,25 @@ extern bool g_bMessageKeepMenuMode;                 // 0x007d49e8
 
 void __cdecl UI_SetDialogueActor(void* pActor);     // 0x005ffcf0: working name
 
-// NOT MATCHING YET (0x00647130): 133 bytes against 138; the original masks the
-// event into bl before reading the property. Tried: a local, masking the
-// parameter and an inline helper.
-// Releasing the mouse (event 2) on a horizontal bar reports the change.
-static inline void CheckScrollRelease(Element* pElement, int iType) {
+// Setting the alignment reports a change if the scroll bar was current.
+bool __cdecl UI_ScrollBarEvent(Element* pElement, UI_ID idProperty, int, unsigned char ucType) {   // 0x00647130
     PropertyKey kFlow = *(PropertyKey*)&g_idPartScrollBar_flow;
-    PropertyValue kValue = pElement->GetProperty(kFlow, 0x10, 0, 0);
-    if (iType == 2 && (short)kValue.m_eProperty == g_idPartScrollBar_align) {
+    // Grouping the callback fields keeps the type in BL across GetProperty.
+    struct ScrollPropertyUpdate {
+        unsigned char m_ucType;
+        UI_ID m_idProperty;
+    };
+    ScrollPropertyUpdate kUpdate = { static_cast<unsigned char>(ucType & 0x7F), idProperty };
+    pElement->GetProperty(kFlow, 0x10, 0, 0);
+    if (kUpdate.m_ucType == 2 && kUpdate.m_idProperty == g_idPartScrollBar_align) {
         PropertyKey kLast = *(PropertyKey*)&g_idPartScrollBar_last_current;
-        if ((short)pElement->GetProperty(kLast, 0x10, 0, 0).m_eProperty == UI_PROPERTY_TRUE) {
+        if (pElement->GetProperty(kLast, 0x10, 0, 0).m_eProperty == UI_PROPERTY_TRUE) {
             PropertyValue kFalse;
             kFalse.m_iInteger = UI_PROPERTY_FALSE;
             pElement->SetProperty((Property)(unsigned short)g_idPartScrollBar_last_current, kFalse, 0x10);
             pElement->DispatchInputEvent(g_idPartScrollBar_changed, 0, 0, pElement);
         }
     }
-}
-
-bool __cdecl UI_ScrollBarEvent(Element* pElement, int iA, int iB, unsigned char ucEvent) {   // 0x00647130
-    CheckScrollRelease(pElement, ucEvent & 0x7F);
     return true;
 }
 

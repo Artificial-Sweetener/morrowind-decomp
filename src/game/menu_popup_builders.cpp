@@ -38,7 +38,7 @@ void __cdecl UI_IsConsoleEvent();                   // 0x0058f790
 bool __cdecl UI_RepairClearEvent();   // 0x0060efa0
 bool __cdecl UI_RepairSelectItem();   // 0x0060e110
 bool __cdecl UI_SaveMapNote();   // 0x005f0ab0
-void __cdecl UI_TopicMenuUnfocus();                        // 0x00636210
+bool __cdecl UI_TopicMenuUnfocus(Element* pMenu, int iA, int iB, int iC, Element* pSource); // 0x00636210
 bool __cdecl UI_CloseTopicMenuReset();   // 0x00636160
 
 void UI_BuildMessageMenu(Element* pMenu) {   // 0x005f18c0
@@ -242,10 +242,7 @@ void UI_BuildMapNoteEditMenu(Element* pMenu) {   // 0x005f06d0
     pOk->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sOK));
 }
 
-// NOT MATCHING YET (0x00635d00): 12 bytes differ, all in the order of the
-// instructions around the close button's CreateWidget call. Tried: reusing the
-// element variables, the id in a local and moving the padding local.
-void UI_BuildTopicMenu(Element* pMenu) {
+void UI_BuildTopicMenu(Element* pMenu) {   // 0x00635d00
     g_bUnknown7B2CB4 = true;
     g_bUnknown7B2CB5 = true;
     Element* pParent = pMenu->m_pParent;
@@ -272,11 +269,16 @@ void UI_BuildTopicMenu(Element* pMenu) {
     PropertyValue kMinHeight;
     kMinHeight.m_iInteger = 0x82;
     pMenu->SetProperty(UI_PROPERTY_MIN_HEIGHT, kMinHeight, 1);
+    // Separate float locals preserve VC6's scheduling of the close button call.
+    const float fViewWidth = static_cast<float>(g_pWorldController->m_iViewWidth);
+    const float fMaxWidth = fViewWidth * 0.85f;
     PropertyValue kMaxWidth;
-    kMaxWidth.m_fFloat = g_pWorldController->m_iViewWidth * 0.85f;
+    kMaxWidth.m_fFloat = fMaxWidth;
     pMenu->SetProperty(UI_PROPERTY_MAX_WIDTH, kMaxWidth, 2);
+    const float fViewHeight = static_cast<float>(g_pWorldController->m_iViewHeight);
+    const float fMaxHeight = fViewHeight * 0.85f;
     PropertyValue kMaxHeight;
-    kMaxHeight.m_fFloat = g_pWorldController->m_iViewHeight * 0.85f;
+    kMaxHeight.m_fFloat = fMaxHeight;
     pMenu->SetProperty(UI_PROPERTY_MAX_HEIGHT, kMaxHeight, 2);
     pMenu->SetProperty(UI_PROPERTY_UNFOCUS, (int)UI_TopicMenuUnfocus, 0x20);
     pMenu->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sTopics));

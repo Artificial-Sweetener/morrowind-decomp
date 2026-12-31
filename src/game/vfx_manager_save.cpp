@@ -15,12 +15,6 @@
 static const unsigned int TAG_VFXM = 'MXFV';
 static const unsigned int TAG_VNAM = 'MANV';
 
-// NOT MATCHING YET (0x00469cc0): 566 of 566 bytes, 9 different. The original
-// copies the node's scale through the x87 stack (fld/fstp), ours through EAX,
-// which also changes the register of the serial after it. Tried: a getter, a
-// setter and a helper that takes the float by value, a conditional expression
-// (then both branches use fld), a local, and conversions to double and back.
-//
 // Effects on a scene object, expired ones and textures are not saved. The
 // target is known by its id if it is an actor, else by its source id and cell.
 void VFXManager::Save(TES3File* pFile) {   // 0x00469cc0
@@ -40,13 +34,14 @@ void VFXManager::Save(TES3File* pFile) {   // 0x00469cc0
             kSaved.m_fEndKeyTime = pEffect->m_fEndKeyTime;
             kSaved.m_fKeyTime = pEffect->m_fKeyTime;
             if (pEffect->m_spNode) {
-                kSaved.m_fScale = NODE_TRANSFORM(pEffect->m_spNode)->m_fLocalScale;
+                // Casting the parenthesized scale expression makes VC6 copy it via x87.
+                kSaved.m_fScale = (float)(NODE_TRANSFORM(pEffect->m_spNode)->m_fLocalScale);
             } else {
                 kSaved.m_fScale = 1.0f;
             }
             kSaved.m_uiSourceSerial = pEffect->m_uiSourceSerial;
-            kSaved.m_uiSerial = pEffect->m_uiSerial;
             kSaved.m_fVerticalOffset = pEffect->m_fVerticalOffset;
+            kSaved.m_uiSerial = pEffect->m_uiSerial;
             strcpy(kSaved.m_acEffectObjectID, pEffect->m_pEffectObject->GetObjectID());
             if (pEffect->m_pTarget) {
                 BaseObject* pBase = pEffect->m_pTarget->m_pBaseObject;
@@ -55,7 +50,7 @@ void VFXManager::Save(TES3File* pFile) {   // 0x00469cc0
                 } else {
                     Cell* pCell = pEffect->m_pTarget->GetCell();
                     if (pCell) {
-                        kSaved.m_uiTargetSourceID = pEffect->m_pTarget->m_uiSourceID;
+                        kSaved.m_uiTargetSourceID = pEffect->m_pTarget->GetSourceID();
                         if (pCell->IsInterior()) {
                             strcpy(kSaved.m_acTargetCellID, pEffect->m_pTarget->GetCell()->GetObjectID());
                         }

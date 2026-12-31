@@ -12,8 +12,12 @@ extern UI_ID g_idMenuRestWait_label_text;           // 0x007d5a9c
 
 int __cdecl UI_HoursUntilHealed();                  // 0x0060f900: working name
 
-// NOT MATCHING YET (0x00610290): the original keeps one stack local where ours keeps two,
-// and allocates the four element pointers differently. Tried named, reused and inline keys.
+static inline void SetRestButtonVisible(Element* pButton, bool bVisible) {
+    PropertyValue kVisible;
+    kVisible.m_iInteger = bVisible ? UI_PROPERTY_TRUE : UI_PROPERTY_FALSE;
+    pButton->SetProperty(UI_PROPERTY_Y_VISIBLE, kVisible, 0x10);
+}
+
 void __cdecl UI_RefreshRestMenu(bool bRest) {   // 0x00610290
     Element* pMenu = UI_FindMenu(g_idMenuRestWait);
     pMenu->TimingUpdate();
@@ -32,10 +36,13 @@ void __cdecl UI_RefreshRestMenu(bool bRest) {   // 0x00610290
     kKey = *(PropertyKey*)&g_idMenuRestWait_label_text;
     Element* pLabel = (Element*)pMenu->GetProperty(kKey, 8, 0, 0).m_pPointer;
     pHealed->SetProperty(UI_PROPERTY_Y_VISIBLE, bRest && UI_HoursUntilHealed() >= 1 ? (int)UI_PROPERTY_TRUE : (int)UI_PROPERTY_FALSE, 0x10);
-    pRest->SetProperty(UI_PROPERTY_Y_VISIBLE, bRest ? (int)UI_PROPERTY_TRUE : (int)UI_PROPERTY_FALSE, 0x10);
-    pWait->SetProperty(UI_PROPERTY_Y_VISIBLE, bRest ? (int)UI_PROPERTY_FALSE : (int)UI_PROPERTY_TRUE, 0x10);
-    pLabel->SetText((const char*)g_pWorldController->GetGameSettingValue(bRest ? 0x2E9 : 0x39));
-    if (g_pWorldController->GetMobilePlayer()->m_uiActorFlags >> 10 & 1) {
+    SetRestButtonVisible(pRest, bRest);
+    SetRestButtonVisible(pWait, !bRest);
+    const char* pcLabel;
+    if (bRest) pcLabel = (const char*)g_pWorldController->GetGameSettingValue(GMST_sRestMenu3);
+    else pcLabel = (const char*)g_pWorldController->GetGameSettingValue(GMST_sRestIllegal);
+    pLabel->SetText(pcLabel);
+    if (g_pWorldController->GetMobilePlayer()->GetActorBit(MOBILE_BIT_WEREWOLF)) {
         pLabel->SetText((const char*)g_pWorldController->GetGameSettingValue(GMST_sWerewolfRestMessage));
     }
     pMenu->PerformLayout(1);

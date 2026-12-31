@@ -8,18 +8,25 @@
 extern UI_ID g_idMenuMulti_help_box;                // 0x007d4a60
 extern UI_ID g_idPartHelpMenu_main;                 // 0x007d7b60
 
-static inline int UI_InnerWidth(Element* p, int iWidth) {
-    int iLeft = p->m_iPaddingLeft;
-    if (iLeft <= 0) iLeft = p->m_iPaddingAllSides;
-    int iRight = p->m_iPaddingRight;
-    if (iRight <= 0) iRight = p->m_iPaddingAllSides;
+static inline int GetLeftPadding(const Element* pElement) {
+    return pElement->m_iPaddingLeft <= 0 ? pElement->m_iPaddingAllSides : pElement->m_iPaddingLeft;
+}
+
+static inline int GetRightPadding(const Element* pElement) {
+    if (pElement->m_iPaddingRight <= 0) return pElement->m_iPaddingAllSides;
+    return pElement->m_iPaddingRight;
+}
+
+static inline int UI_InnerWidth(Element* pElement, int iWidth) {
+    int iLeft = GetLeftPadding(pElement);
+    int iRight = GetRightPadding(pElement);
     return iWidth - iRight - iLeft;
 }
 static inline void UI_SetMaximumWidth(Element* p, int iWidth) {
     if (p->m_iMaxWidth != iWidth) {
         p->m_bFlagSizeChanged = true;
-        p->m_iMaxWidth = iWidth;
     }
+    p->m_iMaxWidth = iWidth;
 }
 
 static inline void UI_SetPropertyOf(Element* p, int iProperty, int iValue) {
@@ -28,8 +35,6 @@ static inline void UI_SetPropertyOf(Element* p, int iProperty, int iValue) {
     p->SetProperty((Property)iProperty, kValue, 0x10);
 }
 
-// NOT MATCHING YET (0x0063fcb0): the padding getters come out 2 bytes long (ternary)
-// or 6 short (if form); the original mixes the two register patterns.
 void __cdecl UI_SizeHelpMenu(int iWidth) {   // 0x0063fcb0
     Element* pHelp = UI_FindHelpLayerMenu((UI_ID)UI_ID_HELP_MENU);
     if (!pHelp) {

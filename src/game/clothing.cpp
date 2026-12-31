@@ -147,10 +147,6 @@ struct OldClothingData {
     int m_iEnchantCapacity;
 };
 
-// NOT MATCHING YET (0x004a2fd0): 4 bytes: at the top of the loop the original
-// reloads the text buffer before the part pointer, ours the other way round.
-// Armor's loader, written the same way, matches. Tried: moving szID, the old
-// data struct and the pointer's initialiser.
 bool Clothing::LoadObjectSpecific(TES3File* pFile) {
     int iRecordTag = pFile->GetFirstSubrecord();
     char* pcBuffer = g_kThreadSafeStringBuffer.Get();
@@ -161,7 +157,7 @@ bool Clothing::LoadObjectSpecific(TES3File* pFile) {
     int iTag = pFile->GetNextSubrecord();
     // Each INDX chunk starts the next part.
     if (iTag) {
-        WearablePart* pPart = m_akParts - 1;
+        int iCurrentPart = -1;
         do {
             switch (iTag) {
             case 'EMAN':
@@ -191,7 +187,7 @@ bool Clothing::LoadObjectSpecific(TES3File* pFile) {
                     char* pcText = (char*)malloc(uiSize + 1);
                     pcText[uiSize] = 0;
                     pFile->ReadChunkData(pcText, 0);
-                    pPart->m_pMale = (BodyPart*)pcText;
+                    m_akParts[iCurrentPart].m_pMale = (BodyPart*)pcText;
                 }
                 break;
             }
@@ -205,7 +201,7 @@ bool Clothing::LoadObjectSpecific(TES3File* pFile) {
                     char* pcText = (char*)malloc(uiSize + 1);
                     pcText[uiSize] = 0;
                     pFile->ReadChunkData(pcText, 0);
-                    pPart->m_pFemale = (BodyPart*)pcText;
+                    m_akParts[iCurrentPart].m_pFemale = (BodyPart*)pcText;
                 }
                 break;
             }
@@ -244,7 +240,7 @@ bool Clothing::LoadObjectSpecific(TES3File* pFile) {
                 break;
             case 'XDNI': {
                 unsigned int uiSize = pFile->m_kCurrentChunkHeader.m_uiSize;
-                pPart++;
+                ++iCurrentPart;
                 switch (uiSize) {
                 default:
                     ReportWarning("Unrecognized TES3ObjectCLOT INDX_ID data struct in file '%s'!\r\n", pFile->m_szFileName);
@@ -252,11 +248,11 @@ bool Clothing::LoadObjectSpecific(TES3File* pFile) {
                 case 4: {
                     int iPart;
                     pFile->ReadChunkData(&iPart, sizeof(iPart));
-                    pPart->m_cPart = iPart;
+                    m_akParts[iCurrentPart].m_cPart = iPart;
                     break;
                 }
                 case 1:
-                    pFile->ReadChunkData(&pPart->m_cPart, 0);
+                    pFile->ReadChunkData(&m_akParts[iCurrentPart].m_cPart, 0);
                     break;
                 }
                 break;

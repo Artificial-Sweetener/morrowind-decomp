@@ -21,14 +21,6 @@ extern UI_ID g_idMenuSave;                          // 0x007d5c20
 extern UI_ID g_idMenuSave_savegame;                 // 0x007d5d94
 extern char g_acUnknown7D5C44[];                    // 0x007d5c44
 
-struct SaveFileEntry {
-    bool Close();                                   // 0x004b47c0
-    ~SaveFileEntry();                               // 0x004b4140
-    char m_acHeader[0xC];
-    char m_szFileName[260];                         // +0x0C
-};
-
-
 bool UI_LoadChosenSave() {   // 0x005dd4f0
     if (!UI_GetMessageBoxButton()) {
         Element* pMenu = UI_FindMenu(g_idMenuLoad);
@@ -37,7 +29,7 @@ bool UI_LoadChosenSave() {   // 0x005dd4f0
             Element* pSave = (Element*)pMenu->GetProperty(kSave, 8, 0, 0).m_pPointer;
             if (pSave) {
                 PropertyKey kFile = *(PropertyKey*)&g_idMenuLoad_file;
-                SaveFileEntry* pFile = (SaveFileEntry*)pSave->GetProperty(kFile, 8, 0, 0).m_pPointer;
+                TES3File* pFile = (TES3File*)pSave->GetProperty(kFile, 8, 0, 0).m_pPointer;
                 Element* pLoad = UI_FindMenu(g_idMenuLoad);
                 pLoad->TimingUpdate();
                 pLoad->HideWithEvent(true);
@@ -52,7 +44,7 @@ bool UI_LoadChosenSave() {   // 0x005dd4f0
                              it != pPane->m_vChildren.end(); ++it) {
                             Element* pRow = *it;
                             PropertyKey kKey = *(PropertyKey*)&g_idMenuLoad_file;
-                            SaveFileEntry* pEntry = (SaveFileEntry*)pRow->GetProperty(kKey, 8, 0, 0).m_pPointer;
+                            TES3File* pEntry = (TES3File*)pRow->GetProperty(kKey, 8, 0, 0).m_pPointer;
                             if (pEntry) delete pEntry;
                         }
                         pList->RemoveProperty(UI_PROPERTY_DESTROY);
@@ -74,8 +66,6 @@ bool UI_LoadChosenSave() {   // 0x005dd4f0
     return true;
 }
 
-// NOT MATCHING YET (0x00611a60): same size; the original stores the save name
-// after loading the file property id, ours before.
 bool UI_OverwriteChosenSave() {   // 0x00611a60
     Element* pMenu = UI_FindMenu(g_idMenuSave);
     if (!UI_GetMessageBoxButton()) {
@@ -83,9 +73,13 @@ bool UI_OverwriteChosenSave() {   // 0x00611a60
         PropertyKey kSave = *(PropertyKey*)&g_idMenuSave_savegame;
         Element* pSave = (Element*)pMenu->GetProperty(kSave, 8, 0, 0).m_pPointer;
         const char* pcName = pSave->GetText();
-        PropertyKey kFile;
-        kFile.m_id = g_idMenuSave_file;
-        SaveFileEntry* pFile = (SaveFileEntry*)pSave->GetProperty(kFile, 8, 0, 0).m_pPointer;
+        // GetProperty takes the file key as a raw 32-bit value here.
+        union {
+            PropertyKey kKey;
+            int iProperty;
+        } kFile;
+        kFile.kKey.m_id = g_idMenuSave_file;
+        TES3File* pFile = (TES3File*)pSave->GetProperty(kFile.iProperty, 8, 0, 0).m_pPointer;
         char* pcPath = g_kThreadSafeStringBuffer.Get();
         strcpy(pcPath, pFile->m_szFileName);
         if (pFile) {
@@ -111,7 +105,7 @@ bool UI_OverwriteChosenSave() {   // 0x00611a60
                     Element* pRow = *it;
                     PropertyKey kKey;
                     kKey.m_id = g_idMenuSave_file;
-                    SaveFileEntry* pEntry = (SaveFileEntry*)pRow->GetProperty(kKey, 8, 0, 0).m_pPointer;
+                    TES3File* pEntry = (TES3File*)pRow->GetProperty(kKey, 8, 0, 0).m_pPointer;
                     if (pEntry) delete pEntry;
                 }
                 pList->RemoveProperty(UI_PROPERTY_DESTROY);

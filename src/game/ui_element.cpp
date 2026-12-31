@@ -1,10 +1,9 @@
-#undef _MT   // the game's std::map code takes no lock (docs/vc6-idioms.md)
+#include <game/ui_property_tree.h>
 // UI elements (0x00578820-0x00587050): children (a std::vector), properties
 // (a std::map keyed by property id), reattaching, automatic sizing, lookup and
 // scene-graph updates.
 #include <time.h>
 #include <game/debug.h>
-#include <game/ui.h>
 
 void Element::DestroyChildren() {
     std::vector<Element*>::iterator it = m_vChildren.begin();

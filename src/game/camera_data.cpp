@@ -2,10 +2,8 @@
 // frustum settings. Code 0x004044d0-0x00404bda.
 #include <mw/common.h>
 #include <ni/NiCamera.h>
+#include <game/screen_polygon.h>
 #include <math.h>
-
-extern float g_fMinNearPlane;      // 0x007c47f8: smallest near plane distance. Working name
-extern float g_fMaxFarNearRatio;   // 0x007c47fc: working name
 
 #define DEG_TO_RAD 0.017453292f
 
@@ -57,23 +55,19 @@ void CameraData::Shutdown() {
     }
 }
 
-// NOT MATCHING YET (0x00404960, 200 bytes; this version is 178). The logic is
-// right; the original spills the field of view and -tan to the stack and
-// computes bottom before top, which this source does not reproduce yet.
 void CameraData::UpdateFrustum() {
-    float fFov = m_fFov * DEG_TO_RAD;
+    // Store the radians as a float before halving the angle.
+    const float& fFovRadians = m_fFov * DEG_TO_RAD;
     NiFrustum kFrustum;
     kFrustum.m_fFar = m_fFar;
     kFrustum.m_fNear = m_fNear;
-    float fTan = (float)tan(fFov * 0.5f);
-    kFrustum.m_fLeft = -fTan;
-    kFrustum.m_fRight = fTan;
-    kFrustum.m_fBottom = m_iHeight * kFrustum.m_fLeft / m_iWidth;
-    kFrustum.m_fTop = m_iHeight * fTan / m_iWidth;
-    float fMinNear = kFrustum.m_fFar / g_fMaxFarNearRatio;
-    if (kFrustum.m_fNear < fMinNear) kFrustum.m_fNear = fMinNear;
-    if (kFrustum.m_fNear < g_fMinNearPlane) kFrustum.m_fNear = g_fMinNearPlane;
-    m_spCamera->SetViewFrustum(kFrustum);
+    double dTan = tan(fFovRadians * 0.5f);
+    float fLeft = (float)-dTan;
+    kFrustum.m_fLeft = fLeft;
+    kFrustum.m_fRight = (float)dTan;
+    kFrustum.m_fBottom = m_iHeight * (float)-dTan / m_iWidth;
+    kFrustum.m_fTop = m_iHeight * (float)dTan / m_iWidth;
+    ((DrawingCamera*)(NiCamera*)m_spCamera)->SetViewFrustum(kFrustum);
 }
 
 void CameraData::ReleaseUnknown() {

@@ -9,6 +9,7 @@ enum GameSettingID {
     GMST_sClose = 0x01B,
     GMST_sNext = 0x01D,
     GMST_sCancel = 0x034,
+    GMST_sRestIllegal = 0x039,
     GMST_sGold = 0x03A,
     GMST_sTo = 0x03C,
     GMST_sActorInCombat = 0x03D,                // "This character is in combat."
@@ -116,6 +117,7 @@ enum GameSettingID {
     GMST_sJoystickShort = 0x2DA,
     GMST_sJoystickHatShort = 0x2DB,
     GMST_sNoName = 0x2DE,
+    GMST_sRestMenu3 = 0x2E9,
     GMST_fRestMagicMult = 0x2EB,
     GMST_sSaveMenu1 = 0x2EC,
     GMST_sServiceRepairTitle = 0x2ED,

@@ -21,7 +21,7 @@ static inline bool MoveLoadingBar(float fPercent) {
             if (g_fSplashTimer > 5.0f) {
                 char* pcPath = g_kThreadSafeStringBuffer.Get();
                 g_pGame->m_pLoadScreenManager->PickSplash(pcPath, SPLASH_KIND_FLAG_ANY);
-                g_pGame->m_pLoadScreenManager->SetSplashImage(pcPath);
+                g_pGame->GetLoadScreenManager()->SetSplashImage(pcPath);
                 g_fSplashTimer = 0.0f;
             }
         }

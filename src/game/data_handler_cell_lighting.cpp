@@ -18,7 +18,7 @@ static inline void ClearActorFlag(MobileObject* pMobile, unsigned int uiFlag) {
     pMobile->m_uiActorFlags &= ~uiFlag;
 }
 
-void __stdcall DataHandler::UpdateCellLighting(Cell* pCell, Cell* pFrom) {
+void DataHandler::UpdateCellLighting(Cell* pCell, Cell* pFrom) {
     for (int i = 0; i < 3; i++) {
         ReferenceList* pList = GetReferenceList(pCell, i);
         if (pList) {

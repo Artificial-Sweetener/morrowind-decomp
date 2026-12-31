@@ -9,11 +9,6 @@
 #define TEXTURE_PER_FIELD 0.25f
 
 // Every other field is split along the other diagonal.
-//
-// NOT MATCHING YET (0x004ca3c0): 24 of 1531 bytes, all stack slots. The outer
-// counters use [ebp-0x14] in the original. With iColumn in place of iShape only
-// the ones of the two index loops are left (4 bytes). Tried: every way to share
-// the outer counters, the inner ones and iNext between the loops.
 void CreateLandGeometry() {   // 0x004ca3c0
     int iRow;
     int iColumn;
@@ -67,21 +62,19 @@ void CreateLandGeometry() {   // 0x004ca3c0
     g_pLandSquareTexture = new TexturePoint[LAND_SQUARE_VERTICES];
     iNext = 0;
     for (iRow = 0; iRow < LAND_SQUARE_SIDE; iRow++) {
-        float fV = iRow * TEXTURE_PER_FIELD;
         for (iColumn = 0; iColumn < LAND_SQUARE_SIDE; iColumn++) {
             TexturePoint* pPoint = &g_pLandSquareTexture[iNext++];
             pPoint->m_fU = iColumn * TEXTURE_PER_FIELD;
-            pPoint->m_fV = fV;
+            pPoint->m_fV = iRow * TEXTURE_PER_FIELD;
         }
     }
     g_pLandShapeTexture = new TexturePoint[LAND_SHAPE_VERTICES];
     iNext = 0;
     for (iRow = 0; iRow < LAND_SHAPE_SIDE; iRow++) {
-        float fV = iRow * TEXTURE_PER_FIELD;
         for (iColumn = 0; iColumn < LAND_SHAPE_SIDE; iColumn++) {
             TexturePoint* pPoint = &g_pLandShapeTexture[iNext++];
             pPoint->m_fU = iColumn * TEXTURE_PER_FIELD;
-            pPoint->m_fV = fV;
+            pPoint->m_fV = iRow * TEXTURE_PER_FIELD;
         }
     }
 
@@ -98,11 +91,10 @@ void CreateLandGeometry() {   // 0x004ca3c0
     g_pDefaultLandVertices = new NiPoint3[LAND_SQUARE_VERTICES];
     iNext = 0;
     for (iRow = 0; iRow < LAND_SQUARE_SIDE; iRow++) {
-        float fY = iRow * FIELD_SIZE - HALF_SQUARE_SIZE;
         for (iColumn = 0; iColumn < LAND_SQUARE_SIDE; iColumn++) {
             NiPoint3* pVertex = &g_pDefaultLandVertices[iNext++];
             pVertex->x = iColumn * FIELD_SIZE - HALF_SQUARE_SIZE;
-            pVertex->y = fY;
+            pVertex->y = iRow * FIELD_SIZE - HALF_SQUARE_SIZE;
             pVertex->z = SEA_FLOOR;
         }
     }

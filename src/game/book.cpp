@@ -1,4 +1,5 @@
-// TES3::Book: construction and destruction.
+// TES3::Book: records, skill training and reading.
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <game/book.h>
@@ -12,6 +13,17 @@
 #include <game/record_links.h>
 #include <game/data_handler.h>
 #include <game/object_type.h>
+#include <game/audio_controller.h>
+#include <game/class.h>
+#include <game/mobile.h>
+#include <game/ui.h>
+#include <game/world_controller.h>
+
+void UI_ShowBookMenu(const char* pcText);                 // 0x005ac2a0
+void UI_ShowScrollMenu(const char* pcText);               // 0x006138a0
+void UI_ShowSkillIncrease(int iSkill, char* pcMessage);   // 0x00629fc0
+
+static const int GMST_sBookSkillMessage = 0x252;
 
 Book::Book() {
     m_pcModel = 0;
@@ -146,6 +158,67 @@ void Book::Copy(BaseObject* pFrom, int iUnused) {
         CopyScriptSlot((char*&)m_pScript, this, pFrom);
         CopyEnchantmentSlot(m_pEnchantment, this, pFrom);
         SetSharedStrings(pFrom->GetSharedStrings());
+    }
+}
+
+void Book::TeachSkill(MobilePlayer* pPlayer) {   // 0x004a2700
+    if (m_iSkillToRaise != -1) {
+        pPlayer->GetSkillStatistic(m_iSkillToRaise)->ModBaseAndCurrentCapped(1.0f, true, true);
+        int* piClassSkills = g_pWorldController->GetMobilePlayer()->GetNPCInstance()->GetClass()->m_aiSkills;
+        Skill* pSkill = g_pDataHandler->GetNonDynamicData()->GetSkill(m_iSkillToRaise);
+        int iAttribute = pSkill->m_iGoverningAttribute;
+        if (pPlayer == g_pWorldController->GetMobilePlayer()) {
+            for (int i = 0; i < 5; i++, piClassSkills += 2) {
+                if (pSkill->m_iSkill == piClassSkills[0]) {
+                    int iIncrease = g_pWorldController->GetGameSettingValue(GMST_iLevelupMajorMult);
+                    MobilePlayer* pMainPlayer = g_pWorldController->GetMobilePlayer();
+                    pMainPlayer->m_iLevelUpProgress += iIncrease;
+                    g_pWorldController->GetMobilePlayer()->m_aiLevelupPerAttributeCount[iAttribute] +=
+                        g_pWorldController->GetGameSettingValue(GMST_iLevelupMajorMult);
+                    goto notify;
+                }
+                if (pSkill->m_iSkill == piClassSkills[1]) {
+                    int iIncrease = g_pWorldController->GetGameSettingValue(GMST_iLevelupMinorMult);
+                    MobilePlayer* pMainPlayer = g_pWorldController->GetMobilePlayer();
+                    pMainPlayer->m_iLevelUpProgress += iIncrease;
+                    g_pWorldController->GetMobilePlayer()->m_aiLevelupPerAttributeCount[iAttribute] +=
+                        g_pWorldController->GetGameSettingValue(GMST_iLevelupMinorMult);
+                    goto notify;
+                }
+            }
+            g_pWorldController->GetMobilePlayer()->m_aiLevelupPerAttributeCount[iAttribute] +=
+                g_pWorldController->GetGameSettingValue(GMST_iLevelupMiscMultAttriubte);
+        notify:
+            char* pcMessage = g_kThreadSafeStringBuffer.Get();
+            char* pcSkill = g_kThreadSafeStringBuffer.GetSecondary();
+            float fSkill = g_pWorldController->GetMobilePlayer()->GetSkillValue(m_iSkillToRaise);
+            sprintf(pcMessage, (const char*)g_pWorldController->GetGameSettingValue(GMST_sBookSkillMessage));
+            sprintf(pcSkill, (const char*)g_pWorldController->GetGameSettingValue(GMST_sNotifyMessage39),
+                (const char*)g_pWorldController->GetGameSettingValue(GMST_sSkillBlock + m_iSkillToRaise), (int)fSkill);
+            strcat(pcMessage, pcSkill);
+            AudioController* pAudio = g_pWorldController->m_pAudioController;
+            // The aggregate keeps the receiver load in the scaled-volume calculation.
+            struct BookSkillSound {
+                int m_iVolume;
+                DataHandler* m_pData;
+            };
+            BookSkillSound kSound = { pAudio->m_ucVolumeEffects * pAudio->m_ucVolumeMaster / 250, g_pDataHandler };
+            kSound.m_pData->AddTemporarySound("Fx\\inter\\levelUp.wav", 0, 0, kSound.m_iVolume, 1.0f, false, 0);
+            UI_ShowSkillIncrease(pSkill->m_iSkill, pcMessage);
+            UI_UpdateStatsPane();
+        }
+        m_iSkillToRaise = -1;
+        SetObjectModified(true);
+        int iProgress = g_pWorldController->GetMobilePlayer()->m_iLevelUpProgress;
+        if (iProgress >= g_pWorldController->GetGameSettingValue(GMST_iLevelupTotal)) {
+            UI_ShowMessageBox((const char*)g_pWorldController->GetGameSettingValue(GMST_sLevelUpMsg), 0, true);
+        }
+    }
+    if (m_iBookType) {
+        if (GetEnchantment() && !m_uiTextFileOffset) UI_ShowScrollMenu(GetEnchantment()->DescribeEffects());
+        else UI_ShowScrollMenu(LoadBookText());
+    } else {
+        UI_ShowBookMenu(LoadBookText());
     }
 }
 

@@ -14,11 +14,6 @@ extern int g_iNewestSplitTime;       // 0x007c9390: split files older than this 
 // Writes the split files of a model. Working name.
 bool SplitModel(const char* pcModelPath, bool bUnknown);   // 0x0047d0c0
 
-// NOT MATCHING YET (0x0047d640): all but one block is known. With one shared
-// "split:" return that every "make the files" case goes to, everything is exact
-// except the case of a missing file: the original has a copy of the return there
-// (jne over it), ours jumps to the shared one. Tried: the flag set there instead,
-// the return written there, switch and nested forms, the label in that block.
 bool HasKeyframeFile(const char* pcModelPath) {   // 0x0047d640
     if (!pcModelPath || !strlen(pcModelPath)) return false;
     char* pcFullPath = g_kThreadSafeStringBuffer.Get();
@@ -46,21 +41,27 @@ bool HasKeyframeFile(const char* pcModelPath) {   // 0x0047d640
     if (iPlace == ASSET_IN_ARCHIVE) {
         bSplit = g_bAlwaysSplitModels;
     } else if (iPlace == ASSET_NOT_FOUND) {
-        return SplitModel(pcModelPath, true);
+        // This exit reloads the original path into EAX without advancing
+        // the scratch register rotation for the file checks below.
+        const char* pcMissingModel = static_cast<const char* const volatile&>(pcModelPath);
+        return SplitModel(pcMissingModel, true);
     } else if (iPlace == ASSET_IN_FOLDER) {
-        if (_stat(pcKeyframePath, &kKeyframes) == -1) return iPlace != ASSET_NOT_FOUND;
-        if (iModelPlace == ASSET_IN_FOLDER && _stat(pcFullPath, &kModel) != -1) {
-            if (kModel.st_mtime > kKeyframes.st_mtime) return SplitModel(pcModelPath, true);
-        } else if (kKeyframes.st_mtime <= g_iNewestSplitTime) {
-            return SplitModel(pcModelPath, true);
+        if (_stat(pcKeyframePath, &kKeyframes) == -1) goto haveKeyframes;
+        if (iModelPlace == iPlace && _stat(pcFullPath, &kModel) != -1) {
+            if (kModel.st_mtime <= kKeyframes.st_mtime) goto haveKeyframes;
+            goto split;
+        } else {
+            if (kKeyframes.st_mtime > g_iNewestSplitTime) goto haveKeyframes;
+            goto split;
         }
-        return iPlace != ASSET_NOT_FOUND;
     }
     // The archive has the split file, but a loose model replaces the archive's.
     if ((iPlace == ASSET_IN_ARCHIVE && g_bAlwaysSplitModels) ||
         (iModelPlace == ASSET_IN_FOLDER && _stat(pcFullPath, &kModel) != -1) || bSplit) {
+split:
         return SplitModel(pcModelPath, true);
     }
+haveKeyframes:
     return iPlace != ASSET_NOT_FOUND;
 }
 

@@ -240,26 +240,28 @@ bool Landscape::LoadSquares(Short3** ppVertices, SignedByte3** ppNormals, Packed
 }
 
 static inline NiPoint3 UnpackNormal(SignedByte3 kPacked) {
-    return NiPoint3(kPacked.x * (1.0f / 127.0f), kPacked.y * (1.0f / 127.0f), kPacked.z * (1.0f / 127.0f));
+    float fX = kPacked.x;
+    float fY = kPacked.y;
+    float fZ = kPacked.z;
+    return NiPoint3(fX * (1.0f / 127.0f), fY * (1.0f / 127.0f), fZ * (1.0f / 127.0f));
 }
 
 // A vertex on the far edge of a square is the first of the next square, and
 // saved with that one.
 static inline void MakeMapHeights(signed char* pcMapHeights, const int* piHeights) {
     if (!pcMapHeights || !piHeights) return;
-    signed char* pcHeight = pcMapHeights;
+    signed char* pcRow = pcMapHeights;
     for (int y = 0; y < LAND_MAP_SIDE; y++) {
+        signed char* pcHeight = pcRow;
         for (int x = 0; x < LAND_MAP_SIDE; x++) {
             int iHeight = piHeights[y * 7 * LAND_CELL_SIDE + x * 7] >> 1;
             if (iHeight > 0) iHeight >>= 3;
             *pcHeight++ = ClampInt(iHeight, -128, 127);
         }
+        pcRow = pcHeight;
     }
 }
 
-// NOT MATCHING YET (0x004cb5e0): 15 of 1398 bytes. The first product of UnpackNormal
-// is made one instruction later in the original, and esi and edi are swapped in the
-// loop of MakeMapHeights.
 bool Landscape::SaveRecordSpecific(TES3File* pFile) {   // 0x004cb5e0
     if (!(m_uiDataFlags & (LAND_HAS_HEIGHTS | LAND_HAS_COLORS | LAND_HAS_TEXTURES))) return false;
     WriteFileHeader(pFile);

@@ -27,8 +27,6 @@ extern char g_acErrorSaveName[100];             // 0x007c8b14: the game saved wh
 extern bool g_bErrorSaveNameRead;               // 0x007c8f70: working name
 extern bool g_bIgnoreAllWarnings;               // 0x007c8f72: "Yes to All" was chosen; working name
 
-inline LoadScreenManager* Game::GetLoadScreenManager() { return m_pLoadScreenManager; }   // 0x0050f8d0 is the copy that is called
-
 // Adds a message to the end of Warnings.txt.
 static inline void AppendToWarningsFile(const char* pcText) {
     DWORD dwWritten;

@@ -19,11 +19,9 @@ void __cdecl UI_SetPartSelectState4(Element*, bool);   // 0x0064cb20
 void __cdecl TES3_ui_updateTextSelectColorForState(Element* pElement, int iProperty, int iA, int iB, Element* pSource);   // 0x0064cb60
 void __cdecl UI_ShowRaceDetails(UI_RaceRecord* pRace);        // 0x0060c510: working name
 void RefreshSwitches();                                       // 0x0060aeb0
-bool __cdecl UI_RaceSexRefresh(Element* pElement, int iEvent, int iData0, int iData1, Element* pSource);   // 0x0060c900: working name
+// Event-call signature for UI_RotateRaceSexHead.
+bool __cdecl UI_RotateRaceSexHead(Element* pElement, int iEvent, int iData0, int iData1, Element* pSource);   // 0x0060c900
 
-// NOT MATCHING YET (0x0060bb60): the original keeps the race in ebx and the
-// previous selection in ebp; ours swaps them. Declaration order and the
-// pointer types did not change it.
 bool __cdecl UI_RaceSexSelectRace(Element* pElement, int iEvent, int iData0, int iData1, Element* pSource) {   // 0x0060bb60
     Element* pMenu = UI_FindMenu(g_idMenuRaceSex);
     if (pMenu && pSource) {
@@ -40,15 +38,17 @@ bool __cdecl UI_RaceSexSelectRace(Element* pElement, int iEvent, int iData0, int
         TES3_ui_updateTextSelectColorForState(pSource, 0, 0, 0, pSource);
         pMenu->SetProperty((Property)(unsigned short)g_idMenuRaceSex_SelectedText, (int)pSource, 8);
         UI_ShowRaceDetails(pRace);
-        if (pRace && (UI_RaceRecord*)((NPCInstance*)g_pWorldController->GetMobilePlayer()->m_pNPCInstance)->m_pNPC->GetRace() != pRace) {
+        if (pRace && pRace != (UI_RaceRecord*)((NPCInstance*)g_pWorldController->GetMobilePlayer()->m_pNPCInstance)->m_pNPC->GetRace()) {
+            NPC* pPlayerNPC = ((NPCInstance*)g_pWorldController->GetMobilePlayer()->m_pNPCInstance)->m_pNPC;
             const char* pcID = pRace->m_szID;
-            ((NPCInstance*)g_pWorldController->GetMobilePlayer()->m_pNPCInstance)->m_pNPC->SetRaceID(pcID);
-            ((NPC*)g_pWorldController->GetMobilePlayer()->m_pFirstPerson)->SetRaceID(pcID);
-            RefreshSwitches();
+            pPlayerNPC->SetRaceID(pcID);
+            MobilePlayer* pPlayer = g_pWorldController->GetMobilePlayer();
+            ((NPC*)pPlayer->m_pFirstPerson)->SetRaceID(pcID);
         }
+        RefreshSwitches();
         pMenu->PerformLayout(1);
         UI_ScrollPane_UpdateScrollBars(pMenu);
-        UI_RaceSexRefresh(pElement, iEvent, iData0, iData1, pSource);
+        UI_RotateRaceSexHead(pElement, iEvent, iData0, iData1, pSource);
     }
     return true;
 }

@@ -97,16 +97,13 @@ bool UI_AudioDetailSlider() {
     return true;
 }
 
-// NOT MATCHING YET (0x005a20e0): the original keeps a second stack slot (the
-// multiply is emitted after the audio controller is loaded and the call
-// pushes through `push ecx` after `sub esp,8`); ours is 132 bytes against 136.
-// Tried: a float local, a cast of the product to float, the plain expression.
-// Also tried: a PropertyValue local for the GetProperty result (with and without
-// the int copy), a float volume local, an AudioController* local. The original
-// has one more 4-byte stack slot than any of these produce.
-// Retried with the inline-conversion idiom: passing the int to an inline helper
-// does give the second slot, but the multiply then comes before the audio
-// controller is loaded (9 bytes differ), with or without the controller passed in.
+// Passing the property value by value keeps the integer conversion separate
+// from the scaling and preserves the audio controller load order in VC6.
+static inline void SetMusicVolumeFromSlider(PropertyValue kSliderValue) {
+    float fPercent = (float)(kSliderValue.m_iInteger);
+    g_pWorldController->m_pAudioController->SetMusicVolume(fPercent * 0.01f);
+}
+
 bool UI_AudioMusicSlider() {
     Element* pMenu = UI_FindMenu(g_idMenuAudio);
     if (pMenu) {
@@ -114,8 +111,7 @@ bool UI_AudioMusicSlider() {
         Element* pSlider = pMenu->FindChild(g_idMenuAudio_MusicSlider);
         PropertyKey kKey;
         kKey.m_id = g_idPartScrollBar_current;
-        int iValue = pSlider->GetProperty(kKey, 1, 0, 0).m_iInteger;
-        g_pWorldController->m_pAudioController->SetMusicVolume((float)(iValue * 0.01f));
+        SetMusicVolumeFromSlider(pSlider->GetProperty(kKey, 1, 0, 0));
         pMenu->PerformLayout(1);
     }
     return true;

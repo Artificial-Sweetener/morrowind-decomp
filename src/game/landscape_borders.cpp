@@ -27,12 +27,9 @@ public:
 MW_ASSERT_SIZE(LineShape, 0xAC);
 
 static inline NiNode* ToNode(NiAVObject* pObject) {
-    return (NiNode*)(((KindOfObject*)pObject)->IsKindOf(&NiNode::m_RTTI) ? pObject : 0);
+    return (NiNode*)(pObject ? (((KindOfObject*)pObject)->IsKindOf(&NiNode::m_RTTI) ? pObject : 0) : 0);
 }
 
-// NOT MATCHING YET (0x004ce0e0): 30 of 1211 bytes. The original tests the scene
-// node with test ebx, ebx where this compares it with the zero in esi, and it uses
-// other stack slots for the arrays and the outer counter.
 void Landscape::ShowBorders(unsigned char ucShow) {   // 0x004ce0e0
     int iVertex = 0;
     if (!m_spSceneNode) return;

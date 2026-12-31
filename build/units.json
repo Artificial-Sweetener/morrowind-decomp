@@ -175,6 +175,16 @@
       ]
     },
     {
+      "source": "src/game/actor_jump.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00541ca0",
+          "name": "?Jump@ActorAnimationController@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ai_package.cpp",
       "module": "game",
       "functions": [
@@ -789,6 +799,10 @@
           "name": "?SaveRecordSpecific@Birthsign@@UAE_NPAVTES3File@@@Z"
         },
         {
+          "address": "0x00474840",
+          "name": "?LoadObjectSpecific@Birthsign@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x00474990",
           "name": "?GetDescription@Birthsign@@QAEPBDXZ"
         },
@@ -985,6 +999,10 @@
           "name": "?Copy@Book@@UAEXPAVBaseObject@@H@Z"
         },
         {
+          "address": "0x004a2700",
+          "name": "?TeachSkill@Book@@QAEXPAVMobilePlayer@@@Z"
+        },
+        {
           "address": "0x004a2a90",
           "name": "?LoadBookText@Book@@QAEPADXZ"
         }
@@ -1015,6 +1033,10 @@
           "name": "?Shutdown@CameraData@@QAEXXZ"
         },
         {
+          "address": "0x00404960",
+          "name": "?UpdateFrustum@CameraData@@QAEXXZ"
+        },
+        {
           "address": "0x00404b90",
           "name": "?ReleaseUnknown@CameraData@@QAEXXZ"
         }
@@ -1035,6 +1057,10 @@
         {
           "address": "0x004db500",
           "name": "??0Cell@@QAE@XZ"
+        },
+        {
+          "address": "0x004db660",
+          "name": "??1Cell@@UAE@XZ"
         },
         {
           "address": "0x004db9d0",
@@ -1269,6 +1295,10 @@
           "name": "?ResolveInternalIDs@Clothing@@UAEXPAVNonDynamicData@@@Z"
         },
         {
+          "address": "0x004a2fd0",
+          "name": "?LoadObjectSpecific@Clothing@@UAE_NPAVTES3File@@@Z"
+        },
+        {
           "address": "0x004a3340",
           "name": "?SaveRecordSpecific@Clothing@@UAE_NPAVTES3File@@@Z"
         },
@@ -1461,6 +1491,10 @@
         {
           "address": "0x004b2c00",
           "name": "?GetDialogue@@YAPAVDialogue@@HH@Z"
+        },
+        {
+          "address": "0x004b2c30",
+          "name": "?StripHyperlinkMarks@@YAXPAD@Z"
         },
         {
           "address": "0x004b2c90",
@@ -1819,6 +1853,16 @@
         {
           "address": "0x0040a180",
           "name": "?AddToQueue@Fader@@QAEXMMP6AXXZ@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/fader_texture.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040a3e0",
+          "name": "?SetTexture@Fader@@QAEXPBD@Z"
         }
       ]
     },
@@ -2873,6 +2917,16 @@
       ]
     },
     {
+      "source": "src/game/menu_rest_refresh.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00610290",
+          "name": "?UI_RefreshRestMenu@@YAX_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_rest_wait.cpp",
       "module": "game",
       "functions": [
@@ -3039,6 +3093,20 @@
         {
           "address": "0x00571180",
           "name": "?Unlock@ProcessManager@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/mob_manager_player.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005635d0",
+          "name": "?AddPlayerToSimulation@MobManager@@QAEXXZ"
+        },
+        {
+          "address": "0x00563640",
+          "name": "?AddPlayerAsCollider@MobManager@@QAEXXZ"
         }
       ]
     },
@@ -4160,6 +4228,10 @@
         {
           "address": "0x004f0be0",
           "name": "??0Object@@QAE@XZ"
+        },
+        {
+          "address": "0x004eee80",
+          "name": "??0PhysicalObject@@QAE@XZ"
         }
       ]
     },
@@ -4668,6 +4740,10 @@
         {
           "address": "0x004e8450",
           "name": "?GetRotationMatrix@Reference@@QAE?AVNiMatrix3@@_N@Z"
+        },
+        {
+          "address": "0x004e86b0",
+          "name": "?GetAdjustedRotation@Reference@@QAE?AVNiMatrix3@@ABV2@_N@Z"
         }
       ]
     },
@@ -4808,10 +4884,6 @@
       "module": "game",
       "functions": [
         {
-          "address": "0x00478600",
-          "name": "??0InfixToPostfix@@QAE@XZ"
-        },
-        {
           "address": "0x004fd360",
           "name": "??0ScriptVariables@@QAE@XZ"
         },
@@ -4934,6 +5006,10 @@
         {
           "address": "0x0061e9c0",
           "name": "?UI_ShowSkillServiceList@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x005bcc00",
+          "name": "?UI_FillControlsList@@YAXXZ"
         }
       ]
     },
@@ -5020,6 +5096,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0047d640",
+          "name": "?HasKeyframeFile@@YA_NPBD@Z"
+        },
+        {
           "address": "0x0047d870",
           "name": "?GetSplitModelPath@@YAXPBD0PAD_N@Z"
         }
@@ -5029,6 +5109,10 @@
       "source": "src/game/create_animation_groups.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x004c30f0",
+          "name": "?CreateAnimationGroups@@YAHPAVKeyframeSequence@@PBDPAPAVAnimationGroup@@@Z"
+        },
         {
           "address": "0x004c3ae0",
           "name": "?DeleteAnimationGroups@@YAXPAVAnimationGroup@@@Z"
@@ -5082,6 +5166,16 @@
       ]
     },
     {
+      "source": "src/game/data_loader_save_records.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004c54c0",
+          "name": "?LoadSaveGameRecords@DataLoader@@QAEX_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/landscape.cpp",
       "module": "game",
       "functions": [
@@ -5100,6 +5194,10 @@
         {
           "address": "0x004caf40",
           "name": "?LoadSquares@Landscape@@QAE_NPAPAUShort3@@PAPAUSignedByte3@@PAPAUPackedColor@@@Z"
+        },
+        {
+          "address": "0x004cb5e0",
+          "name": "?SaveRecordSpecific@Landscape@@UAE_NPAVTES3File@@@Z"
         },
         {
           "address": "0x004cbba0",
@@ -5194,8 +5292,22 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00586c80",
+          "name": "?UpdateClipRect@Element@@QAEXXZ"
+        },
+        {
           "address": "0x00587730",
           "name": "?CheckMouseEventInElement@Element@@QAE_NHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_element_links.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00587e20",
+          "name": "?FindLinkAt@Element@@QAEPAV1@HH@Z"
         }
       ]
     },
@@ -5214,6 +5326,10 @@
         {
           "address": "0x0057b740",
           "name": "?AttachChild@Element@@QAEPAPAV1@PAV1@PAPAV1@@Z"
+        },
+        {
+          "address": "0x0058c3d0",
+          "name": "?Compact@CompactingArray@@QAEXXZ"
         }
       ]
     },
@@ -5256,6 +5372,10 @@
         {
           "address": "0x0058af10",
           "name": "?SetFilename@Element@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+        },
+        {
+          "address": "0x00589680",
+          "name": "?SetMenuID@Element@@QAEXF@Z"
         }
       ]
     },
@@ -5332,6 +5452,10 @@
         {
           "address": "0x00588140",
           "name": "?CreateWidget@Element@@QAEPAV1@FP6AXPAV1@@Z_N@Z"
+        },
+        {
+          "address": "0x00589090",
+          "name": "?insert@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@std@@QAE?AU?$pair@Viterator@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@_N@2@ABU?$pair@$$CBFUPropertyEntry@@@2@@Z"
         }
       ]
     },
@@ -5356,6 +5480,16 @@
         {
           "address": "0x0058ee90",
           "name": "?InvalidateElementReferences@MenuInputController@@QAEXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_input_events.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0058f060",
+          "name": "?ProcessEvents@MenuInputController@@QAEXXZ"
         }
       ]
     },
@@ -5488,6 +5622,14 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x00478600",
+          "name": "??0InfixToPostfix@@QAE@XZ"
+        },
+        {
+          "address": "0x00478620",
+          "name": "?Parse@InfixToPostfix@@QAEPADPBD_N@Z"
+        },
+        {
           "address": "0x00478e90",
           "name": "?ReadToken@InfixToPostfix@@QAEXPAPBDPAD_N@Z"
         },
@@ -5608,6 +5750,10 @@
           "name": "?Unmark@ShadowManager@@QAEXXZ"
         },
         {
+          "address": "0x00435110",
+          "name": "?Update@ShadowManager@@QAEXXZ"
+        },
+        {
           "address": "0x004360f0",
           "name": "?SetUseRealtimeShadows@ShadowManager@@QAEX_N@Z"
         },
@@ -5661,6 +5807,10 @@
       "source": "src/game/skill.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x004a8680",
+          "name": "??0Skill@@QAE@XZ"
+        },
         {
           "address": "0x004a8730",
           "name": "?Clear@Skill@@QAEXXZ"
@@ -5768,6 +5918,10 @@
         {
           "address": "0x00511500",
           "name": "?SaveRecordSpecific@SoundGenerator@@UAE_NPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x005115f0",
+          "name": "?LoadObjectSpecific@SoundGenerator@@UAE_NPAVTES3File@@@Z"
         }
       ]
     },
@@ -5848,6 +6002,14 @@
         {
           "address": "0x004ac8f0",
           "name": "?Save@SpellList@@QAEXPAVTES3File@@@Z"
+        },
+        {
+          "address": "0x004ac980",
+          "name": "?ResolveIDs@SpellList@@QAEXPAVNonDynamicData@@H@Z"
+        },
+        {
+          "address": "0x004aca60",
+          "name": "?CopyFrom@SpellList@@QAEXPAV1@@Z"
         },
         {
           "address": "0x004acb50",
@@ -6010,6 +6172,16 @@
       ]
     },
     {
+      "source": "src/game/tes3_file_masters.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b5bb0",
+          "name": "?CollectActiveMods2@TES3File@@QAE_NPAVStlList@@_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/tes3_file.cpp",
       "module": "game",
       "functions": [
@@ -6024,6 +6196,10 @@
         {
           "address": "0x004b48f0",
           "name": "?Delete@TES3File@@QAE_NXZ"
+        },
+        {
+          "address": "0x004b4940",
+          "name": "?ReadHeader@TES3File@@QAEHXZ"
         },
         {
           "address": "0x004b5440",
@@ -6198,6 +6374,16 @@
       ]
     },
     {
+      "source": "src/game/ui_element_lookup.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00581440",
+          "name": "?GetProperty@Element@@QAE?ATPropertyValue@@FEPAV1@_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_element.cpp",
       "module": "game",
       "functions": [
@@ -6240,6 +6426,10 @@
         {
           "address": "0x00582a70",
           "name": "?RemoveProperty@Element@@QAEXF@Z"
+        },
+        {
+          "address": "0x00589a50",
+          "name": "?erase@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@QAE?AViterator@12@V312@@Z"
         },
         {
           "address": "0x00582ad0",
@@ -6400,6 +6590,10 @@
           "name": "?UI_AudioDetailSlider@@YA_NXZ"
         },
         {
+          "address": "0x005a20e0",
+          "name": "?UI_AudioMusicSlider@@YA_NXZ"
+        },
+        {
           "address": "0x005a2170",
           "name": "?UI_Audio3DButton@@YA_NXZ"
         }
@@ -6452,6 +6646,16 @@
         {
           "address": "0x00602170",
           "name": "?UI_PrefsAISlider@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_prefs_help_slider.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00595f30",
+          "name": "?UI_PrefsHelpSlider@@YA_NPAVElement@@@Z"
         }
       ]
     },
@@ -6924,6 +7128,16 @@
         {
           "address": "0x005b2370",
           "name": "?UI_SaveMenuPositionIfAny@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_save_position.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00596fa0",
+          "name": "?UI_SaveMenuPosition@@YAXPAVElement@@H@Z"
         }
       ]
     },
@@ -7834,6 +8048,16 @@
       ]
     },
     {
+      "source": "src/game/menu_help_width.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0063fcb0",
+          "name": "?UI_SizeHelpMenu@@YAXH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_open_statreview.cpp",
       "module": "game",
       "functions": [
@@ -7920,6 +8144,10 @@
         {
           "address": "0x005fcda0",
           "name": "?UI_OptionsNewButtonReset@@YA_NXZ"
+        },
+        {
+          "address": "0x005fdfa0",
+          "name": "?UI_OptionsQuitConfirmEvent@@YA_NPAVElement@@HHH0@Z"
         }
       ]
     },
@@ -7940,6 +8168,10 @@
         {
           "address": "0x00647970",
           "name": "?UI_HoldScrollButton@@YA_NPAVElement@@HHH0@Z"
+        },
+        {
+          "address": "0x00647230",
+          "name": "?UI_DragScrollBar@@YA_NPAVElement@@HHH0@Z"
         }
       ]
     },
@@ -7980,6 +8212,10 @@
         {
           "address": "0x005f06d0",
           "name": "?UI_BuildMapNoteEditMenu@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x00635d00",
+          "name": "?UI_BuildTopicMenu@@YAXPAVElement@@@Z"
         }
       ]
     },
@@ -8676,6 +8912,16 @@
       ]
     },
     {
+      "source": "src/game/menu_window_drag.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0063d300",
+          "name": "?UI_DragWindow@@YA_NPAVElement@@HHH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_close_misc.cpp",
       "module": "game",
       "functions": [
@@ -8770,8 +9016,15 @@
         {
           "address": "0x00626220",
           "name": "?UI_OpenStatMenu@@YAXXZ"
+        },
+        {
+          "address": "0x005fa950",
+          "name": "_$E28"
         }
-      ]
+      ],
+      "data": {
+        "_g_spOptionsBackground": "0x007d4f48"
+      }
     },
     {
       "source": "src/game/menu_quick_slots_misc.cpp",
@@ -9390,6 +9643,16 @@
       ]
     },
     {
+      "source": "src/game/menu_focus_update.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005958e0",
+          "name": "?UpdateMenuFocus@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_manager.cpp",
       "module": "game",
       "functions": [
@@ -9562,6 +9825,10 @@
         {
           "address": "0x0043eb20",
           "name": "?SetBackgroundToFog@WeatherController@@QAEXV?$NiPointer@VNiRenderer@@@@@Z"
+        },
+        {
+          "address": "0x0043eb80",
+          "name": "?SetFogColour@WeatherController@@QAEXV?$NiPointer@VNiFogProperty@@@@@Z"
         },
         {
           "address": "0x00440820",
@@ -117030,6 +117297,10 @@
           "name": "??0IteratedList@@QAE@XZ"
         },
         {
+          "address": "0x0047e360",
+          "name": "?AddTail@IteratedList@@QAEXPAX@Z"
+        },
+        {
           "address": "0x0047e6a0",
           "name": "?RemoveData@IteratedList@@QAEXPAX@Z"
         },
@@ -120343,6 +120614,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x0042d410",
+          "name": "?Clear@WorldControllerRenderTarget@@QAEXXZ"
+        },
+        {
           "address": "0x0042f6f0",
           "name": "?UpdateReadback@WorldControllerRenderTarget@@QAEX_N@Z"
         },
@@ -120492,6 +120767,10 @@
       "source": "src/game/vfx_manager_save.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x00469cc0",
+          "name": "?Save@VFXManager@@QAEXPAVTES3File@@@Z"
+        },
         {
           "address": "0x00469f00",
           "name": "?Load@VFXManager@@QAEXPAVTES3File@@@Z"
@@ -120736,6 +121015,10 @@
       "source": "src/game/render_target_fog.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x0042fa50",
+          "name": "?DrawFogSquare@WorldControllerRenderTarget@@QAEXURenderedTexturePointer@@FFM@Z"
+        },
         {
           "address": "0x0042fc60",
           "name": "?DrawFogOfWar@WorldControllerRenderTarget@@QAEXURenderedTexturePointer@@PBI_N@Z"
@@ -121455,8 +121738,16 @@
           "name": "?GetPlacePositionNear@@YAPAVNiPoint3@@PAV1@PAVMobileObject@@PAVPhysicalObject@@MH@Z"
         },
         {
+          "address": "0x0045d7a0",
+          "name": "?GetPlaceOnSideOfMobile@@YA_NPAVMobileObject@@PAUNiPick@@MMHPAVNiPoint3@@@Z"
+        },
+        {
           "address": "0x0045d960",
           "name": "?GetPlacePosition@@YAPAVNiPoint3@@PAV1@PAVReference@@PAVPhysicalObject@@MH@Z"
+        },
+        {
+          "address": "0x0045dc60",
+          "name": "?GetPlaceOnSideOfReference@@YA_NPAVReference@@PAUNiPick@@MMHPAVNiPoint3@@@Z"
         }
       ]
     },
@@ -121667,10 +121958,6 @@
           "name": "?ReleaseKeyframes@MeshData@@QAE_NPAUKeyframeDefinition@@@Z"
         },
         {
-          "address": "0x004eef50",
-          "name": "??1PhysicalObject@@UAE@XZ"
-        },
-        {
           "address": "0x004eefc0",
           "name": "?UpdateBoundingBox@PhysicalObject@@QAEXXZ"
         },
@@ -121713,6 +122000,20 @@
         {
           "address": "0x004f1380",
           "name": "?LoadMesh@Object@@UAE_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/scene_object_dtor.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004eef50",
+          "name": "??1PhysicalObject@@UAE@XZ"
+        },
+        {
+          "address": "0x004f0140",
+          "name": "??1SceneObject@@UAE@XZ"
         }
       ]
     },
@@ -121831,6 +122132,16 @@
       ]
     },
     {
+      "source": "src/game/path_grid_node_show.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004f32b0",
+          "name": "?Show@PathGridNode@@QAEXPAVNiNode@@_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/non_dynamic_data_moved_reference.cpp",
       "module": "game",
       "functions": [
@@ -121912,6 +122223,10 @@
       "source": "src/game/water_controller_delete.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x0051b880",
+          "name": "??1WaterController@@QAE@XZ"
+        },
         {
           "address": "0x0051c480",
           "name": "??_ERipple@WaterController@@QAEPAXI@Z"
@@ -122445,6 +122760,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x005be3d0",
+          "name": "?UI_OpenDialogueMenu@@YAXPAVMobileActor@@@Z"
+        },
+        {
           "address": "0x005bf7c0",
           "name": "?UI_DialogueByeClick@@YA_NPAVElement@@HHH0@Z"
         },
@@ -122751,6 +123070,10 @@
           "name": "??0WorldControllerRenderCamera@@QAE@XZ"
         },
         {
+          "address": "0x00432f10",
+          "name": "??1WorldControllerRenderCamera@@UAE@XZ"
+        },
+        {
           "address": "0x00433030",
           "name": "?Initialize@WorldControllerRenderCamera@@UAEXPBURenderView@@@Z"
         },
@@ -122811,6 +123134,10 @@
       "module": "game",
       "functions": [
         {
+          "address": "0x004046b0",
+          "name": "?Create@SetupCamera@@QAEXV?$NiPointer@VNiCamera@@@@V?$NiPointer@VNiRenderer@@@@HH@Z"
+        },
+        {
           "address": "0x00404ce0",
           "name": "?SetViewFrustum@DrawingCamera@@QAEXABVNiFrustum@@@Z"
         }
@@ -122823,6 +123150,10 @@
         {
           "address": "0x005d3e70",
           "name": "?UI_FillInventorySelectMenu@@YAHXZ"
+        },
+        {
+          "address": "0x005d4e70",
+          "name": "?_Sort@std@@YAXPAPAVElement@@0P6A_NPAV2@1@Z0@Z"
         }
       ]
     },
@@ -123001,6 +123332,46 @@
       ]
     },
     {
+      "source": "src/game/landscape_geometry.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ca3c0",
+          "name": "?CreateLandGeometry@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/landscape_blending.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004cbf10",
+          "name": "?SetNeighbours@Landscape@@QAEXPAPAV1@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/landscape_normal_at.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ccc30",
+          "name": "?GetNormalAtPosition@Landscape@@QAE_NPBVNiPoint3@@PAV2@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/landscape_borders.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ce0e0",
+          "name": "?ShowBorders@Landscape@@QAEXE@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/landscape_world_map.cpp",
       "module": "game",
       "functions": [
@@ -123057,6 +123428,10 @@
         {
           "address": "0x00455070",
           "name": "?RetireMagicBySerial@MagicInstanceController@@QAEXI@Z"
+        },
+        {
+          "address": "0x00456d10",
+          "name": "?erase@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$multimap@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@QAE?AViterator@12@V312@@Z"
         }
       ]
     },
@@ -123709,6 +124084,10 @@
           "name": "?SetCentralPosition@DataHandler@@QAEXPBM_N@Z"
         },
         {
+          "address": "0x00485680",
+          "name": "?UpdateCentralPosition@DataHandler@@QAEXPBM@Z"
+        },
+        {
           "address": "0x00485820",
           "name": "?GetExteriorCell@DataHandler@@QAEPAVCell@@HH@Z"
         },
@@ -123885,6 +124264,10 @@
           "name": "?UpdateAllIdles@DataHandler@@QAEXXZ"
         },
         {
+          "address": "0x00485c50",
+          "name": "?UpdateAllLights@DataHandler@@QAEXXZ"
+        },
+        {
           "address": "0x00485e40",
           "name": "?UpdateLightingForReference@DataHandler@@QAEXPAVReference@@@Z"
         }
@@ -123906,7 +124289,7 @@
       "functions": [
         {
           "address": "0x00485a70",
-          "name": "?UpdateCellLighting@DataHandler@@SGXPAVCell@@0@Z"
+          "name": "?UpdateCellLighting@DataHandler@@QAEXPAVCell@@0@Z"
         }
       ]
     },
@@ -123917,6 +124300,16 @@
         {
           "address": "0x004c7d90",
           "name": "?UI_UpdateLoadingMenu@@YA_NM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_hud_magic_text.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005f4e70",
+          "name": "?UI_SetHudMagicText@@YAXPBD0H@Z"
         }
       ]
     },
@@ -124489,6 +124882,16 @@
         {
           "address": "0x004ff700",
           "name": "?LoadObjectSpecific@Script@@UAE_NPAVTES3File@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/script_reload.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ff9d0",
+          "name": "?ReloadMachineCode@Script@@QAE_NXZ"
         }
       ]
     },
@@ -125513,6 +125916,10 @@
         {
           "address": "0x0052e890",
           "name": "?SetHitTarget@ActionData@@QAEXPAVMobileActor@@H@Z"
+        },
+        {
+          "address": "0x00532170",
+          "name": "?UnpackDirection@@YA?AUVector3@@UQuantizedDirection@@@Z"
         }
       ]
     },
@@ -126901,6 +127308,10 @@
           "name": "?erase@?$vector@UWords12@@V?$allocator@UWords12@@@std@@@std@@QAEPAUWords12@@PAU3@0@Z"
         },
         {
+          "address": "0x0065a3f0",
+          "name": "?_Xran@?$vector@UPathGridPoint@@V?$allocator@UPathGridPoint@@@std@@@std@@IBEXXZ"
+        },
+        {
           "address": "0x0065a4e0",
           "name": "?insert@?$vector@UWords16@@V?$allocator@UWords16@@@std@@@std@@QAEPAUWords16@@PAU3@ABU3@@Z"
         },
@@ -127081,6 +127492,10 @@
           "name": "?_Insert@?$_Tree@PAVReference@@U?$pair@QAVReference@@I@std@@U_Kfn@?$map@PAVReference@@IU?$less@PAVReference@@@std@@V?$allocator@I@3@@3@U?$less@PAVReference@@@3@V?$allocator@I@3@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@QAVReference@@I@2@@Z"
         },
         {
+          "address": "0x00589800",
+          "name": "?insert@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@_N@2@ABU?$pair@$$CBFUPropertyEntry@@@2@@Z"
+        },
+        {
           "address": "0x0058b0c0",
           "name": "?lower_bound@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@QAE?AViterator@12@ABF@Z"
         },
@@ -127159,6 +127574,10 @@
         {
           "address": "0x00422bf0",
           "name": "?_Ufill@?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@IAEXPAURecord36@@IABU3@@Z"
+        },
+        {
+          "address": "0x004235b0",
+          "name": "?copy_backward@std@@YAPAV?$vector@URecord36@@V?$allocator@URecord36@@@std@@@1@PAV21@00@Z"
         },
         {
           "address": "0x00424080",
@@ -127253,6 +127672,24 @@
           "name": "?EndSceneAndPresent@@YAXPAUD3DDevice@@@Z"
         }
       ]
+    },
+    {
+      "source": "src/game/menu_save_scene_release.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0060ad80",
+          "name": "?UI_ReleaseMenuScene@@YAXH@Z"
+        }
+      ],
+      "data": {
+        "_g_spMenuSceneRoot": "0x007d5854",
+        "_g_spUnknown7D5860": "0x007d5860",
+        "_g_spUnknown7D57A0": "0x007d57a0",
+        "_g_spUnknown7D5800": "0x007d5800",
+        "_g_spUnknown7D57D0": "0x007d57d0",
+        "_g_spUnknown7D58F4": "0x007d58f4"
+      }
     },
     {
       "source": "src/game/cleanup_helpers.cpp",
@@ -127613,6 +128050,24 @@
       ]
     },
     {
+      "source": "src/game/menu_scene_shutdown.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0060b5a0",
+          "name": "?UI_RaceSexReleaseHead@@YAXXZ"
+        },
+        {
+          "address": "0x0060b670",
+          "name": "?UI_RaceSexReleaseHair@@YAXXZ"
+        }
+      ],
+      "data": {
+        "_g_spRaceSexHead": "0x007d580c",
+        "_g_spRaceSexHair": "0x007d57f8"
+      }
+    },
+    {
       "source": "src/game/menu_map_race_and_video_handlers.cpp",
       "module": "game",
       "functions": [
@@ -127635,6 +128090,16 @@
         {
           "address": "0x00638140",
           "name": "?UI_UpdateRenderDistance@@YA_NPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_race_select.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0060bb60",
+          "name": "?UI_RaceSexSelectRace@@YA_NPAVElement@@HHH0@Z"
         }
       ]
     },
@@ -128017,6 +128482,26 @@
       ]
     },
     {
+      "source": "src/game/ui_name_map_insert.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0058b570",
+          "name": "?_Insert@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@F@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@FU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@F@2@@2@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@F@2@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@F@2@@Z"
+        }
+      ],
+      "flags": [
+        "/O2",
+        "/Ob2",
+        "/G6",
+        "/MD",
+        "/W3",
+        "/DWIN32",
+        "/DNDEBUG",
+        "/D_WINDOWS"
+      ]
+    },
+    {
       "source": "src/game/ui_lookup_maps.cpp",
       "module": "game",
       "functions": [
@@ -128055,6 +128540,10 @@
         {
           "address": "0x0058c360",
           "name": "?_Inc@const_iterator@?$_Tree@FU?$pair@$$CBFH@std@@U_Kfn@?$map@FHU?$less@F@std@@V?$allocator@H@2@@2@U?$less@F@2@V?$allocator@H@2@@std@@QAEXXZ"
+        },
+        {
+          "address": "0x0058c4e0",
+          "name": "?_Construct@std@@YAXPAU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@F@1@ABU21@@Z"
         },
         {
           "address": "0x0064e560",
@@ -128105,6 +128594,10 @@
         {
           "address": "0x005f4830",
           "name": "?UI_SaveLastMenu@@YAXPAVElement@@@Z"
+        },
+        {
+          "address": "0x00647130",
+          "name": "?UI_ScrollBarEvent@@YA_NPAVElement@@FHE@Z"
         }
       ]
     },
@@ -128589,6 +129082,16 @@
       ]
     },
     {
+      "source": "src/game/menu_map_pane_show.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005e9890",
+          "name": "?UI_UpdateMapMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_map_frame_update.cpp",
       "module": "game",
       "functions": [
@@ -128649,6 +129152,10 @@
         {
           "address": "0x005dd4f0",
           "name": "?UI_LoadChosenSave@@YA_NXZ"
+        },
+        {
+          "address": "0x00611a60",
+          "name": "?UI_OverwriteChosenSave@@YA_NXZ"
         }
       ]
     },
@@ -128669,6 +129176,20 @@
         {
           "address": "0x005ca900",
           "name": "?UI_RefreshInventoryMenu@@YAXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_save_list_sort.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005ddb90",
+          "name": "?UI_SortLoadList@@YAXXZ"
+        },
+        {
+          "address": "0x006120f0",
+          "name": "?UI_SortSaveList@@YAXXZ"
         }
       ]
     },
@@ -128743,6 +129264,10 @@
         {
           "address": "0x00640c50",
           "name": "?UI_HyperTextSetColour@@YA_NPAVElement@@FFE@Z"
+        },
+        {
+          "address": "0x00640fb0",
+          "name": "?UI_HyperTextMouseMove@@YA_NPAVElement@@HHH0@Z"
         },
         {
           "address": "0x00641250",
@@ -128981,6 +129506,10 @@
         {
           "address": "0x005f0ab0",
           "name": "?UI_SaveMapNote@@YA_NXZ"
+        },
+        {
+          "address": "0x0063db70",
+          "name": "?UI_KeepMenuPosition@@YA_NPAVElement@@@Z"
         }
       ]
     },
@@ -129133,6 +129662,10 @@
         {
           "address": "0x0040b090",
           "name": "??1Font@@QAE@XZ"
+        },
+        {
+          "address": "0x0040b190",
+          "name": "?GetTextExtent@Font@@QAEXPBDPAM1HH_N@Z"
         }
       ]
     },
@@ -129417,6 +129950,16 @@
       ]
     },
     {
+      "source": "src/game/data_handler_background_grid.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0048eff0",
+          "name": "?ClearBackgroundLoadGrid@DataHandler@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/data_handler_grid_search.cpp",
       "module": "game",
       "functions": [
@@ -129427,12 +129970,32 @@
       ]
     },
     {
+      "source": "src/game/data_handler_grid_prepare.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00490350",
+          "name": "?PrepareGridAroundCell@DataHandler@@QAEXPAVCell@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/data_handler_grid_shift.cpp",
       "module": "game",
       "functions": [
         {
           "address": "0x004873d0",
           "name": "?ShiftExteriorGrid@DataHandler@@QAEXHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_handler_land_neighbours.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0048e150",
+          "name": "?UpdateLandscapeNeighbours@DataHandler@@QAEXXZ"
         }
       ]
     },
@@ -129503,6 +130066,16 @@
         {
           "address": "0x0048f5f0",
           "name": "?WaitForBackgroundThread@DataHandler@@QAEXHH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/data_handler_cell_release.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0048fa00",
+          "name": "?ReleaseOldestExteriorCell@DataHandler@@QAE_N_N@Z"
         }
       ]
     },
@@ -130075,6 +130648,16 @@
       ]
     },
     {
+      "source": "src/game/music_select.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00410ea0",
+          "name": "?SelectNextMusicTrack@WorldController@@QAE_NH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/magic_spell_vfx.cpp",
       "module": "game",
       "functions": [
@@ -130241,6 +130824,61 @@
         {
           "address": "0x005c32f0",
           "name": "?UI_CancelEnchantment@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/water_shader_initialize.cpp",
+      "module": "game",
+      "data": {
+        "??_7WaterSurfaceAttributesBase@@6B@": "0x0074b6e8",
+        "??_7WaterSurfaceAttributes@@6B@": "0x0074b6e0",
+        "?g_acWaterCouplerHeader@@3QBDB": "0x007be954"
+      },
+      "functions": [
+        {
+          "address": "0x0065bf80",
+          "name": "?Initialize@WaterShader@@QAEJPAVWaterController@@IIM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/active_file_write_header.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004b54a0",
+          "name": "?WriteHeader@ActiveFile@@QAEHXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/font_text_macros.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0040be50",
+          "name": "?SubstituteTextMacros@Font@@QAEXPAVActor@@PAD@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/inventory_add_items.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00633510",
+          "name": "?AddInventoryItems@InventoryData@@QAEHPAVInventory@@H@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/reference_search_filter.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005ecff0",
+          "name": "?UI_ReferenceMatchesDetect@@YA_NPAVReference@@H@Z"
         }
       ]
     }

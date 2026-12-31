@@ -62,13 +62,6 @@ void UnpackByteVector(Vector3* pResult, SignedByte3 kPacked) {
     pResult->z = kPacked.z * 0.007874016f;
 }
 
-// NOT MATCHING YET (0x00532170): unpacks three shorts scaled by 1/16384. The
-// original sends z through a stack temporary (a 4-byte spill that is moved
-// into the result with an integer mov) while x and y are stored straight from
-// the FPU stack. Copying through a Vector3 local gets within 5 bytes (the
-// order of the last two fstp); locals per component, Set() and a returned
-// struct are further off.
-
 // True for an optional minus sign followed by digits only.
 int IsIntegerString(const char* pcString) {
     int iLength = strlen(pcString);

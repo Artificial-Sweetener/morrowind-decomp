@@ -10,7 +10,6 @@
 #include <game/fader.h>
 #include <game/faction.h>
 #include <game/iterated_list.h>
-#include <game/loaded_records.h>
 #include <game/loading_bar.h>
 #include <game/magic_instance.h>
 #include <game/mob_manager.h>
@@ -35,15 +34,6 @@
 enum SaveGameSetting {
     GMST_sLoadingMessage4 = 0x256,
     GMST_sLoadingErrorsMsg = 0x25D
-};
-
-// These have methods of the classes that they derive from; see data_loader.h
-// for why they are not there. Working names.
-struct LoadedWorld : public WorldController {
-    void InitGlobals();                     // 0x0040e920 (MWSE)
-};
-struct LoadedProjectiles : public ProjectileManager {
-    void InitProjectiles(NonDynamicData* pData);   // 0x00575710
 };
 
 void UI_SetLoadingText(const char* pcText);   // 0x005deef0
@@ -99,13 +89,6 @@ static inline bool WasInThirdPerson(MobilePlayer* pPlayer) {
     return pPlayer->m_pad5BF != 0;
 }
 
-// NOT MATCHING YET (0x004c54c0): 4431 bytes, the original 4430. The original has
-// this in ebp and the zero in ebx, ours the other way round; without uiCount they
-// are right, but then the next pointer loads use the wrong registers. The splash
-// code of the FACTION and default cases is also merged one push later than in the
-// original (at +0x382). Tried: the count from inline getters, its type and place,
-// the order of the locals and of the cases, if chains, and the loading step
-// written with and without iPercent.
 void DataLoader::LoadSaveGameRecords(bool bUnused) {   // 0x004c54c0
     if (!m_pSaveGameDuringLoadSave) return;
     int iPercent;
@@ -266,7 +249,7 @@ void DataLoader::LoadSaveGameRecords(bool bUnused) {   // 0x004c54c0
         && g_pWorldController->GetMobilePlayer()->m_kActionData.m_pNockedProjectile) {
         g_pWorldController->GetMobilePlayer()->LoadReadiedAmmo();
     }
-    ((LoadedWorld*)g_pWorldController)->InitGlobals();
+    g_pWorldController->InitGlobals();
     g_pWorldController->ResolveScriptReferences();
 
     LogProgramFlow("Loading...Initializing Loaded References...");
@@ -287,7 +270,7 @@ void DataLoader::LoadSaveGameRecords(bool bUnused) {   // 0x004c54c0
     MoveLoadingBar(iPercent);
 
     LogProgramFlow("Loading...Resetting projectiles...");
-    ((LoadedProjectiles*)g_pWorldController->m_pMobManager->m_pProjectileManager)->InitProjectiles(this);
+    g_pWorldController->m_pMobManager->m_pProjectileManager->InitProjectiles(this);
     LogProgramFlow("Loading...Resetting Spellmanager...");
     g_pWorldController->m_pMagicInstanceController->ProcessInstances(0.0f);
     iPercent = CountRecords(5);

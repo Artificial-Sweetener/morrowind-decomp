@@ -7,30 +7,33 @@ static inline void Clamp(int& iValue, int iMin, int iMax) {
     if (iValue > iMax) iValue = iMax;
 }
 
+// A getter takes the value before a call later in the same expression; the plain
+// member is read after it.
+static inline int GetPositionX(const Element* pElement) { return pElement->m_iPositionX; }
+static inline int GetPositionY(const Element* pElement) { return pElement->m_iPositionY; }
+static inline int GetClipMinX(const Element* pElement) { return pElement->m_iClipMinX; }
+static inline int GetClipMaxX(const Element* pElement) { return pElement->m_iClipMaxX; }
+static inline int GetClipMinY(const Element* pElement) { return pElement->m_iClipMinY; }
+static inline int GetClipMaxY(const Element* pElement) { return pElement->m_iClipMaxY; }
+
 // The part of the element that can be seen, inside its parent's own; the
 // children are clipped to what the padding leaves of it. The branch for an
 // element without a parent never runs: the function has returned by then.
-//
-// NOT MATCHING YET (0x00586c80): the size is right (858 bytes) but the registers
-// of the four limits and the four edges are not. Tried: the order of the
-// declarations and of the clamps, the parent read again or kept, limits by
-// reference or copied, and Clamp by value, by reference and with the test
-// turned round.
 void Element::UpdateClipRect() {   // 0x00586c80
     if (!m_bVisible || !m_pParent) return;
     Element* pParent = m_pParent;
     int iLeft = m_iAbsoluteX;
     int iTop = m_iAbsoluteY;
-    int iClipMinX = pParent->m_iClipMinX;
-    int iClipMaxX = pParent->m_iClipMaxX;
-    int iClipMinY = pParent->m_iClipMinY;
-    int iClipMaxY = pParent->m_iClipMaxY;
+    int iClipMinX = GetClipMinX(pParent);
+    int iClipMaxX = GetClipMaxX(pParent);
+    int iClipMinY = GetClipMinY(pParent);
+    int iClipMaxY = GetClipMaxY(pParent);
     int iMinX, iMaxX, iMinY, iMaxY;
     if (!pParent) {
-        iMinX = m_iPositionX;
-        iMaxX = m_iPositionX + GetResolvedWidth();
-        iMinY = m_iPositionY - GetResolvedHeight();
-        iMaxY = m_iPositionY;
+        iMinX = GetPositionX(this);
+        iMaxX = GetPositionX(this) + GetResolvedWidth();
+        iMinY = GetPositionY(this) - GetResolvedHeight();
+        iMaxY = GetPositionY(this);
     } else {
         iMinX = iLeft;
         iMaxX = iLeft + GetResolvedWidth();
@@ -60,7 +63,7 @@ void Element::UpdateClipRect() {   // 0x00586c80
     m_iClipMinY = iMinY;
     if (m_iClipMaxY != iMaxY) m_bFlagVisibilityChanged = true;
     m_iClipMaxY = iMaxY;
-    if (m_iClipMaxX - m_iClipMinX >= GetResolvedWidth() && m_iClipMaxY - m_iClipMinY >= GetResolvedHeight()) m_bFlagClippingChanged = false;
+    if (GetClipMaxX(this) - GetClipMinX(this) >= GetResolvedWidth() && GetClipMaxY(this) - GetClipMinY(this) >= GetResolvedHeight()) m_bFlagClippingChanged = false;
     else m_bFlagClippingChanged = true;
 }
 
