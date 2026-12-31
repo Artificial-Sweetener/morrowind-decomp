@@ -3960,6 +3960,27 @@
     "??1FileStream@@UAE@XZ": "0x00694090",
     "??1EmptyNode@@UAE@XZ": "0x006c82c0",
     "___CxxFrameHandler": "0x00727698",
-    "?CopyMembers@NiGeometry@@QAEXPAVNiObject@@@Z": "0x006f45c0"
+    "?CopyMembers@NiGeometry@@QAEXPAVNiObject@@@Z": "0x006f45c0",
+    "??0AnimatedSceneRoot@@QAE@XZ": "0x006ee1d0",
+    "??0EarlyPropertyPointer@@QAE@PAVNiProperty@@@Z": "0x0040a840",
+    "??0StartupAmbientLight@@QAE@XZ": "0x006d0520",
+    "??0StartupColor@@QAE@MMM@Z": "0x004057e0",
+    "??0StartupFlagProperty@@QAE@XZ": "0x00405990",
+    "??0StartupWeather@@QAE@H@Z": "0x00439f60",
+    "?Add@EarlyPropertyList@@QAEXVEarlyPropertyPointer@@@Z": "0x00405840",
+    "?GetCamera@EarlyCameraData@@QAE?AV?$EarlyScenePointer@VNiCamera@@@@XZ": "0x00430f70",
+    "?GetCameraRoot@StartupCamera@@QAEPAVNiNode@@XZ": "0x004195d0",
+    "?GetRoot@EarlyVfxManager@@QAE?AV?$EarlyScenePointer@VNiNode@@@@XZ": "0x00439790",
+    "?GetSkyPosition@StartupNode@@QAEABUStartupPosition@@XZ": "0x004195e0",
+    "?InitPlatformOptions@@YAXXZ": "0x0047cc90",
+    "?InitializeRenderer@StartupGame@@QAE_NPAXUStartupColor@@PBD@Z": "0x00429780",
+    "?InitializeTarget@StartupRenderTarget@@QAEXPBURenderView@@H_N@Z": "0x0042d4f0",
+    "?IsKindOf@StartupKindOfObject@@QBE_NPBVNiRTTI@@@Z": "0x004113d0",
+    "?LoadAllPlugins@Game@@QAE_NXZ": "0x00419ce0",
+    "?Release@EarlySceneReference@@QAEXXZ": "0x00404630",
+    "?SetField@StartupFlagProperty@@QAEXHHG@Z": "0x00408a10",
+    "?SetFlag@StartupFlagProperty@@QAEX_NE@Z": "0x00405960",
+    "?SetSkyDomePosition@StartupWeather@@QAEXUStartupPosition@@@Z": "0x0043b8e0",
+    "?g_iInitializingScene@@3HA": "0x007dea4c"
   }
 }
