@@ -5,6 +5,7 @@
 
 #include <game/iterated_list.h>
 #include <ni/NiNode.h>
+#include <ni/NiPoint3.h>
 
 class NiCamera;
 
@@ -26,23 +27,29 @@ public:
     NiNode* m_pParent;                  // +0x04: of m_pShape
     NiPointer<NiAVObject> m_spSource;   // +0x08: what casts the shadow
     NiNode* m_pNode;                    // +0x0C: the part of the model the source belongs to
-    char m_pad10[0x20 - 0x10];
+    bool m_bTriangleStrips;             // +0x10
+    char m_pad11[3];
+    NiPoint3 m_kLightDirection;          // +0x14: direction for extruding the volume
     int m_iUnknown20;                   // +0x20
     bool m_bMarked;                     // +0x24: found in the model by the last update
-    char m_pad25[0x2C - 0x25];
+    char m_pad25[3];
+    unsigned int m_uiSilhouetteEdges;   // +0x28
     TriShape* m_pShape;                 // +0x2C
     short m_sUnknown30;                 // +0x30
-    char* m_pcUnknown34;                // +0x34
+    NiPoint3* m_pSourceVertices;        // +0x34
     unsigned short m_usTriangles;       // +0x38: of the source
-    int m_iUnknown3C;                   // +0x3C
-    char* m_pcUnknown40;                // +0x40
-    bool m_bOwnsBuffers;                // +0x44: m_pcUnknown34 and m_pcUnknown48
+    unsigned short* m_pusSourceIndices; // +0x3C
+    unsigned short* m_pusSilhouetteEdges; // +0x40: pairs of source vertex indices
+    bool m_bOwnsBuffers;                // +0x44: m_pSourceVertices and m_pcUnknown48
     char* m_pcUnknown48;                // +0x48
     IteratedList* m_pUnknown4C;         // +0x4C
-    void* m_pUnknown50;                 // +0x50
+    unsigned char* m_pucFacingTriangles; // +0x50: which source faces close the volume
     NiPointer<NiNode> m_spOldParent;    // +0x54: where the part was before the shadows took it
 };
+MW_ASSERT_OFFSET(ShadowVolume, m_kLightDirection, 0x14);
+MW_ASSERT_OFFSET(ShadowVolume, m_uiSilhouetteEdges, 0x28);
 MW_ASSERT_OFFSET(ShadowVolume, m_usTriangles, 0x38);
+MW_ASSERT_OFFSET(ShadowVolume, m_pucFacingTriangles, 0x50);
 MW_ASSERT_SIZE(ShadowVolume, 0x58);
 
 // The shadow of one model: a volume for each of its meshes. Working names.

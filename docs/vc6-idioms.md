@@ -4231,6 +4231,16 @@ the menu had 135 and the frame 132, and the original has the frame first. What t
 - **Two neighbouring instructions change places after a tidy-up that removes a declaration**: try it without
   the headers that the file does not use, before keeping a declaration that nothing needs.
 
+## Lessons from UI_MapDragStep (0x005eefe0)
+
+- **Which variable gets the last register can hang on one point.** VC6 weighs each use of a variable by the
+  number of variables in the same block. Naming a pointer that is used once (`Element* pLocal = FindChild(...)`)
+  adds one in that block, which was enough for the menu pointer to keep `ebp` over the nearest marker.
+- **The order of two loads before a call follows the locals they are read into.** Reading Y and then X into
+  locals in each arm gives `mov eax, [Y]` before `mov ecx, [X]`, also after VC6 merges the arms.
+- `mov cl, [eax+N]; test cl, cl` right after a call that returned `eax` is a direct test of the member. A
+  `bool` local gives `al`.
+
 ## Lessons from rounds 252 to 256
 
 - **A call written in both branches of an `if` is merged**, which changes registers. An early `break` in
@@ -4257,3 +4267,120 @@ the menu had 135 and the frame 132, and the original has the frame first. What t
   integer into a float local first (`float fDivisor = (float)i;`).
 - An early `return 0` kept as its own block can come from testing the values
   through a small inline bool helper.
+
+## Lessons from the archive search (`TES3Archive::FindFile`, 0x00493b20)
+
+- **A three-way comparison result that is tested again after the inlined code** (-1,   or 1 in a
+  register, then `test`) can be a field of a small struct. Written to a plain `int`, VC6 jumps straight
+  from the inlined comparison to the right branch. Written to `kProbe.iOrder`, next to the index it
+  belongs to, the value survives and is tested again.
+- **A cached result has its own copy of the struct.** `const Probe kLast = {index, Compare(...)}`, copied
+  to the shared result only when it is a hit, keeps the cached index and the loop's index in different
+  registers. One variable for both gives them the same one.
+## Lessons from the cell loader (`DataHandler::UpdateCellThreadLoader`, 0x00486620)
+
+- **A loop whose pointer and counter are set up in the other order** can have a constant that was a
+  variable. `1 << ((2 - i) * 3 + 2)` and `int iColumn = 2; ... 1 << ((2 - i) * 3 + iColumn)` give the same
+  instructions, but the counter is set before the array pointer in the first and after it in the second.
+  Every other spelling of the constant (`8 - i * 3`, an inline helper, a two-dimensional array) gives the
+  first order.
+- **`fld` of a constant between the two halves of an `abs`** means that the first difference was already
+  stored before the second value was worked out: write the two axes one after the other.
+## Lessons from Script::FetchInstruction (0x00500510)
+
+An 8,814-byte `switch` whose cases mostly repeat the same few reads. The
+compiler folds the repeated endings together, so the emitted code shows
+neither how many copies the source has nor the order they were written in.
+
+- **Write every case out in full.** Natural repeated copies matched; `goto`s,
+  fall-throughs and invented branches that imitate the folded layout did not.
+- **The order of the source cases can differ from the emitted order.** A case
+  whose body folds away completely leaves no trace: even its jump-table entry
+  becomes that of the surviving copy. The trace is in the registers. Temporaries
+  rotate `eax`, `ecx`, `edx` in source order, and an inlined text `memcpy`
+  restarts the rotation. A case that is one step off has a vanished body ahead
+  of it. Here `Face` belongs after `CenterOnExterior` and `AITravel` after
+  `AIFollowCell`.
+- **Endings fold only above a minimum size.** Identical endings are joined when
+  their instructions, plus the weight of the exit jump, come to more than 20;
+  exactly 20 stays separate. Identical whole blocks always join. An earlier
+  fold adds weight to the exit jump, so the order of folding matters.
+- **`break` and `return` differ even when both only leave the function.** They
+  put the exit at a different place in the folding order. One group using
+  `break` among cases using `return` kept its own copy.
+- **Terminator before or after the advance.** `text[length] = 0` ahead of
+  `counter += length` in some cases and behind it in others is a real
+  difference in the source, and it stops the two families from folding.
+- **Read a global directly before testing it.** Copying
+  `g_pScriptLocalVariables` into a local let the compiler store the tested
+  zero register; reading the global gave the original `mov [x], 0`.
+- **A float returned through a local** is copied as an integer. Returned
+  directly from the member it goes through the floating-point stack.
+## Lessons from `ScriptCompiler::GetVariableType` (0x004fc090)
+
+- **Shared code in the assembly is often repeated code in the source.** The
+  branches for a script, a cell, a faction, a race and a dialogue all jump to
+  one `inc [count]` followed by one copy of the name. Written that way, with
+  `goto` or with the name after the `if` chain, 7 to 150 lines differ. Written
+  out in full in every branch (`ENCODE_BYTE('c') ENCODE_STRING(name)`), VC6
+  merges the copies itself and the function matches.
+- **Where the merged code is entered shows what each branch contained.** The
+  branch for objects has its own `inc [count]` and enters one instruction later
+  than the others. Its letter is written inside a `switch` and its name after
+  that `switch`, so the end of the `switch` keeps its increments separate.
+- Repeating the code also decides the scratch registers of the instructions
+  before the merge (`mov ecx, [count]` instead of `mov edx, [count]`).
+## Lessons from `Element::GetMemberProperty` (0x005816c0)
+
+- **A flag that is stored, reloaded and returned at the end of every case is
+  set once, after the `switch`.** `mov [flag],1; mov al,[flag]; ...; ret` in
+  each of 45 cases looks like `flag = true; return flag;` repeated, or like a
+  `volatile` read. It is `break;` in the cases and `bFound = true;` after the
+  `switch`. VC6 copies that ending and the `return` into every case after it
+  has assigned the registers, too late to replace the reload with the constant.
+- **The same thing decides the registers.** Set in every case, the flag has 48
+  uses and takes `ebx`. Set after the `switch`, it has a few and stays on the
+  stack, and `ebx` goes to the parameter that the original keeps there.
+- **Which of two equal endings is kept depends on where they go next.** With one
+  `bFound = true` after three `switch`es the first copy was kept and the later
+  case jumped back to it. With one after each `switch` it is the other way
+  round, as in the original. Compare jump targets too: everything else can be
+  equal while they differ.
+- A float member that is copied with `fld`/`fstp` instead of through an integer
+  register was passed to an inline function as a `float`.
+## Lessons from Game::Initialize (0x00417880)
+
+- **A scene member that must be loaded before the object its child is attached to** is a smart pointer in the
+  original. `root->AttachChild(m_spChild, true)` runs the conversion first; a raw member is loaded last. Many
+  odd-looking locals in a draft disappear with this.
+- **A value read before the pointer it is stored through** comes from an inline getter or setter
+  (`SetVolumeVoice(pAudio, m_ucVolumeVoice)`), not from a local.
+- **One right change near the end moves registers and the stack frame from the middle on**: look for the cause
+  in the other long-lived variables, not near the change. A variable's priority for a register grows with its
+  uses in a block times the number of variables and repeated constants in that block. Here a local for the
+  render target before `InitPicking()` raised the inventory camera above the font material, and all
+  registers fell into place.
+## Lessons from the shadow volume's mesh (`ShadowVolume::FillMesh`, 0x00436f80)
+
+- A stack slot that is written once per group and read many times can be a
+  repeated expression rather than a variable. The slot at `[esp+14h]` holds
+  `usFirst + 1`. The source writes that expression at every use:
+
+  ```cpp
+  usFirst = usVertices;
+  pVertices[usVertices++] = kA;
+  pVertices[usVertices++] = kB;
+  pusIndices[usIndices++] = usFirst + 2;
+  pusIndices[usIndices++] = usFirst + 1;
+  ```
+
+  `usFirst` is a copy of `usVertices`, so VC6 sees `usFirst + 1` and the
+  first `usVertices++` as the same value. It keeps one temporary for all of
+  them, in every loop of the function.
+- With a `usSecond` variable the uses are split between the variable and
+  VC6's temporary. The code can then match instruction for instruction and
+  still have its stack slots in the wrong order, because VC6 orders the
+  slots by how often each one is used.
+- The neighbouring offsets give it away: when the function computes
+  `usFirst + 2` and `usFirst + 3` from the same base, try `usFirst + 1`
+  before adding a variable for it.
