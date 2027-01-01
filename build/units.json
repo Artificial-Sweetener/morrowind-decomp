@@ -25,6 +25,16 @@
       ]
     },
     {
+      "source": "src/game/menu_map_drag.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005eefe0",
+          "name": "?UI_MapDragStep@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/ni/ni_point3.cpp",
       "module": "game",
       "functions": [

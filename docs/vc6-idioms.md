@@ -4231,6 +4231,16 @@ the menu had 135 and the frame 132, and the original has the frame first. What t
 - **Two neighbouring instructions change places after a tidy-up that removes a declaration**: try it without
   the headers that the file does not use, before keeping a declaration that nothing needs.
 
+## Lessons from UI_MapDragStep (0x005eefe0)
+
+- **Which variable gets the last register can hang on one point.** VC6 weighs each use of a variable by the
+  number of variables in the same block. Naming a pointer that is used once (`Element* pLocal = FindChild(...)`)
+  adds one in that block, which was enough for the menu pointer to keep `ebp` over the nearest marker.
+- **The order of two loads before a call follows the locals they are read into.** Reading Y and then X into
+  locals in each arm gives `mov eax, [Y]` before `mov ecx, [X]`, also after VC6 merges the arms.
+- `mov cl, [eax+N]; test cl, cl` right after a call that returned `eax` is a direct test of the member. A
+  `bool` local gives `al`.
+
 ## Lessons from rounds 252 to 256
 
 - **A call written in both branches of an `if` is merged**, which changes registers. An early `break` in
