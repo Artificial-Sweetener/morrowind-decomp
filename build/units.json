@@ -65,6 +65,16 @@
       ]
     },
     {
+      "source": "src/game/shadow_fill_mesh.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00436f80",
+          "name": "?FillMesh@ShadowVolume@@QAEXH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/ni/ni_point3.cpp",
       "module": "game",
       "functions": [

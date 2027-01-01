@@ -2993,7 +2993,6 @@
     "?g_pTrackerGame@@3PAUTrackerGame@@A": "0x007c67dc",
     "?SetSource@ShadowVolume@@QAEXPAVNiAVObject@@PAVNiNode@@PAVTriShape@@H@Z": "0x00436310",
     "?UpdateShadows@ShadowManager@@QAEXHPAXH@Z": "0x00435de0",
-    "?FillMesh@ShadowVolume@@QAEXH@Z": "0x00436f80",
     "?g_kNodeRTTI@@3UWalkRTTI@@B": "0x007ddeb8",
     "??1ChainData@@QAE@XZ": "0x0040a880",
     "?GetMobile@RestReference@@QAEPAXXZ": "0x004e5750",
