@@ -55,6 +55,16 @@
       ]
     },
     {
+      "source": "src/game/game_initialize.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00417880",
+          "name": "?Initialize@Game@@QAE_NXZ"
+        }
+      ]
+    },
+    {
       "source": "src/ni/ni_point3.cpp",
       "module": "game",
       "functions": [

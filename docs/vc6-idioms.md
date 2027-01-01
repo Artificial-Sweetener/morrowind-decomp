@@ -4348,3 +4348,15 @@ neither how many copies the source has nor the order they were written in.
   equal while they differ.
 - A float member that is copied with `fld`/`fstp` instead of through an integer
   register was passed to an inline function as a `float`.
+## Lessons from Game::Initialize (0x00417880)
+
+- **A scene member that must be loaded before the object its child is attached to** is a smart pointer in the
+  original. `root->AttachChild(m_spChild, true)` runs the conversion first; a raw member is loaded last. Many
+  odd-looking locals in a draft disappear with this.
+- **A value read before the pointer it is stored through** comes from an inline getter or setter
+  (`SetVolumeVoice(pAudio, m_ucVolumeVoice)`), not from a local.
+- **One right change near the end moves registers and the stack frame from the middle on**: look for the cause
+  in the other long-lived variables, not near the change. A variable's priority for a register grows with its
+  uses in a block times the number of variables and repeated constants in that block. Here a local for the
+  render target before `InitPicking()` raised the inventory camera above the font material, and all
+  registers fell into place.
