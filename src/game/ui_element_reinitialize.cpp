@@ -18,13 +18,6 @@ struct ElementPairVector : public std::vector<Pair> {
 
 namespace {
 
-struct ElementResetImage {
-    UI_ID m_idUnknown138;
-    char m_pad13A[2];
-    int m_iUnknown13C;
-    int m_iUnknown140;
-};
-
 static inline void ResetNodeBounds(Element& kElement) {
     ElementNodeBox& kBox = *reinterpret_cast<ElementNodeBox*>(kElement.m_pad09C);
     int* piLimits = reinterpret_cast<int*>(kElement.m_pad09C);
@@ -32,9 +25,8 @@ static inline void ResetNodeBounds(Element& kElement) {
     piLimits[1] = INT_MAX;
     kBox.m_iMinY = INT_MIN;
     piLimits[3] = INT_MAX;
-    int* piCachedOffsets = reinterpret_cast<int*>(kElement.m_pad09C + sizeof(ElementNodeBox));
-    piCachedOffsets[0] = 0;
-    piCachedOffsets[1] = 0;
+    kBox.m_iCachedOffsetX = 0;
+    kBox.m_iCachedOffsetY = 0;
 }
 
 } // namespace
@@ -120,9 +112,9 @@ void Element::Reinitialize() {
     m_iClipMinX = 0;
     m_iClipMinY = 0;
 
-    reinterpret_cast<ElementResetImage*>(m_pad138)->m_idUnknown138 = UI_PROPERTY_FALSE;
-    reinterpret_cast<ElementResetImage*>(m_pad138)->m_iUnknown13C = 0;
-    reinterpret_cast<ElementResetImage*>(m_pad138)->m_iUnknown140 = 0;
+    reinterpret_cast<ElementNodePlace*>(m_pad138)->m_eScale = UI_PROPERTY_FALSE;
+    reinterpret_cast<ElementNodePlace*>(m_pad138)->m_iOffsetX = 0;
+    reinterpret_cast<ElementNodePlace*>(m_pad138)->m_iOffsetY = 0;
     m_fImageScaleX = 0.0f;
     m_fImageScaleY = 0.0f;
     m_fRed = 0.0f;

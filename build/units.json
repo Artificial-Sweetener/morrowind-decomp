@@ -7894,6 +7894,10 @@
         {
           "address": "0x00581440",
           "name": "?GetProperty@Element@@QAE?ATPropertyValue@@FEPAV1@_N@Z"
+        },
+        {
+          "address": "0x005816c0",
+          "name": "?GetMemberProperty@Element@@QAE_NFEPAV1@PATPropertyValue@@@Z"
         }
       ]
     },
