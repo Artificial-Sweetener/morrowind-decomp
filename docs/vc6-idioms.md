@@ -4316,3 +4316,17 @@ neither how many copies the source has nor the order they were written in.
   zero register; reading the global gave the original `mov [x], 0`.
 - **A float returned through a local** is copied as an integer. Returned
   directly from the member it goes through the floating-point stack.
+## Lessons from `ScriptCompiler::GetVariableType` (0x004fc090)
+
+- **Shared code in the assembly is often repeated code in the source.** The
+  branches for a script, a cell, a faction, a race and a dialogue all jump to
+  one `inc [count]` followed by one copy of the name. Written that way, with
+  `goto` or with the name after the `if` chain, 7 to 150 lines differ. Written
+  out in full in every branch (`ENCODE_BYTE('c') ENCODE_STRING(name)`), VC6
+  merges the copies itself and the function matches.
+- **Where the merged code is entered shows what each branch contained.** The
+  branch for objects has its own `inc [count]` and enters one instruction later
+  than the others. Its letter is written inside a `switch` and its name after
+  that `switch`, so the end of the `switch` keeps its increments separate.
+- Repeating the code also decides the scratch registers of the instructions
+  before the merge (`mov ecx, [count]` instead of `mov edx, [count]`).

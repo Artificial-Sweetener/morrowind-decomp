@@ -45,6 +45,16 @@
       ]
     },
     {
+      "source": "src/game/script_variable_type.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004fc090",
+          "name": "?GetVariableType@ScriptCompiler@@QAEHPBD@Z"
+        }
+      ]
+    },
+    {
       "source": "src/ni/ni_point3.cpp",
       "module": "game",
       "functions": [
