@@ -15,6 +15,16 @@
   },
   "units": [
     {
+      "source": "src/game/data_handler_cell_thread_loader.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00486620",
+          "name": "?UpdateCellThreadLoader@DataHandler@@QAEHPBM@Z"
+        }
+      ]
+    },
+    {
       "source": "src/ni/ni_point3.cpp",
       "module": "game",
       "functions": [

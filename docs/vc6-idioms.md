@@ -4267,3 +4267,12 @@ the menu had 135 and the frame 132, and the original has the frame first. What t
 - **A cached result has its own copy of the struct.** `const Probe kLast = {index, Compare(...)}`, copied
   to the shared result only when it is a hit, keeps the cached index and the loop's index in different
   registers. One variable for both gives them the same one.
+## Lessons from the cell loader (`DataHandler::UpdateCellThreadLoader`, 0x00486620)
+
+- **A loop whose pointer and counter are set up in the other order** can have a constant that was a
+  variable. `1 << ((2 - i) * 3 + 2)` and `int iColumn = 2; ... 1 << ((2 - i) * 3 + iColumn)` give the same
+  instructions, but the counter is set before the array pointer in the first and after it in the second.
+  Every other spelling of the constant (`8 - i * 3`, an inline helper, a two-dimensional array) gives the
+  first order.
+- **`fld` of a constant between the two halves of an `abs`** means that the first difference was already
+  stored before the second value was worked out: write the two axes one after the other.
