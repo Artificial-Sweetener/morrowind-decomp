@@ -4257,3 +4257,13 @@ the menu had 135 and the frame 132, and the original has the frame first. What t
   integer into a float local first (`float fDivisor = (float)i;`).
 - An early `return 0` kept as its own block can come from testing the values
   through a small inline bool helper.
+
+## Lessons from the archive search (`TES3Archive::FindFile`, 0x00493b20)
+
+- **A three-way comparison result that is tested again after the inlined code** (-1,   or 1 in a
+  register, then `test`) can be a field of a small struct. Written to a plain `int`, VC6 jumps straight
+  from the inlined comparison to the right branch. Written to `kProbe.iOrder`, next to the index it
+  belongs to, the value survives and is tested again.
+- **A cached result has its own copy of the struct.** `const Probe kLast = {index, Compare(...)}`, copied
+  to the shared result only when it is a hit, keeps the cached index and the loop's index in different
+  registers. One variable for both gives them the same one.
