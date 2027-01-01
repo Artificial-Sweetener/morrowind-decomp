@@ -4257,3 +4257,15 @@ the menu had 135 and the frame 132, and the original has the frame first. What t
   integer into a float local first (`float fDivisor = (float)i;`).
 - An early `return 0` kept as its own block can come from testing the values
   through a small inline bool helper.
+
+## A tail jump that takes an argument is VC7.0 (`CriticalSection::Enter`, 0x00693f00)
+
+- `mov [esp+4],ecx; jmp [import]` is a call with an argument, turned into a
+  jump by reusing the caller's argument slot. VC6 pushes the argument, calls
+  and returns. VC7.0 and VC7.1 emit the jump.
+- A function in the same file without an argument slot to reuse looks the same
+  from both compilers (`push ecx; call; ret` in `CriticalSection::Leave`), so a
+  VC6 match of a neighbour does not show that the whole file is VC6.
+- Small wrapper files in the library part of the executable can carry
+  `"compiler": "vc70"` in `build/units.json`. The NiParticles and
+  NiTriBasedGeom forwarders do the same.

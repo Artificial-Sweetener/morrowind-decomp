@@ -114733,7 +114733,19 @@
     {
       "source": "src/game/critical_section.cpp",
       "module": "library",
+      "compiler": "vc70",
+      "flags": [
+        "/O2",
+        "/Ob2",
+        "/G6",
+        "/GX",
+        "/MD"
+      ],
       "functions": [
+        {
+          "address": "0x00693f00",
+          "name": "?Enter@CriticalSection@@QAEXPBD@Z"
+        },
         {
           "address": "0x00693f10",
           "name": "?Leave@CriticalSection@@QAEXXZ"
