@@ -35,6 +35,16 @@
       ]
     },
     {
+      "source": "src/game/script_fetch_instruction.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00500510",
+          "name": "?FetchInstruction@Script@@QAEX_N@Z"
+        }
+      ]
+    },
+    {
       "source": "src/ni/ni_point3.cpp",
       "module": "game",
       "functions": [

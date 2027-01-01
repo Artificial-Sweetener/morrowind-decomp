@@ -83,7 +83,7 @@ public:
     // Reads the compiled code again from the script's plugin.
     bool ReloadMachineCode();                                        // 0x004ff9d0: working name
     int EvaluateCondition();                                           // 0x004ffcc0: the current If or While. Working name.
-    void FetchInstruction(int iUnknown);                              // 0x00500510: decodes the next instruction. Working name.
+    void FetchInstruction(bool bResolveReferences);                    // 0x00500510: decodes the next instruction. Working name.
     float executeScriptOpCode(unsigned int uiOpCode, char cCharParam, BaseObject* pObjectParam);   // 0x00505770
     short GetShortValue(unsigned int uiIndex, bool bUseLocalVars);   // 0x004ffb90
     long GetLongValue(unsigned int uiIndex, bool bUseLocalVars);     // 0x004ffc00
