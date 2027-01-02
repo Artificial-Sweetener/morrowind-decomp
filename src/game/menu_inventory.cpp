@@ -14,7 +14,6 @@
 #include <game/book.h>
 #include <game/clothing.h>
 #include <game/data_handler.h>
-#include <game/ingredient.h>   // its declarations keep the compiler's load order
 #include <game/inventory_data.h>
 #include <game/item_data.h>
 #include <game/magic.h>

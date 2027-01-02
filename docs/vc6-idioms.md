@@ -553,6 +553,39 @@ is declared at the top and set to `true` only after the rejections
 assigning on the next line loads the three members straight from the object
 (`Cell::CreateLootBag`, 0x004ddc70).
 
+## Registers that are wrong far from their cause
+
+VC6 colours the variables of a function in order of a score. For each
+basic block, P is the number of variables and integer constants the
+block uses, times 2 per loop level. A block that uses the variable adds
+2 x uses x P to its score. A block that the variable only lives through
+subtracts P. One unit of P in a busy loop can therefore change the
+registers of unrelated code after it.
+
+In `AttemptPotionBrew` the registers of the last `push_back` depended on
+the score of the effect loop's counter. What raises P without adding an
+instruction:
+
+- A value that is loaded into an inline function's parameter or local
+  counts as a variable: `GetSetting(g_pWorldController, iSetting)` counts
+  one more than `g_pWorldController->GetFloatGameSetting(iSetting)`.
+- So does a local that holds part of a calculation
+  (`unsigned int ui = flags >> 2; return !(ui & 1);`).
+- A copy of a variable or of a call's result does not count.
+- A setter with a `char` parameter that gets an array element counts in
+  the block that stores it.
+
+Work out the change that is needed from the blocks first. Then choose the
+helpers that give it.
+
+## Two counters that are always equal
+
+An effect's place in the array and the number of effects are the same
+number in `AttemptPotionBrew`, but the source keeps two counters. The one
+for the array becomes a stepped pointer (`add esi, 18h`), the other stays
+in memory. With one counter for both, the increment uses `ecx`. With two,
+and the array's counter first, it uses `eax`.
+
 ## Setters that must share a file with their helper
 
 A method that opens with inlined stores before its first real call usually

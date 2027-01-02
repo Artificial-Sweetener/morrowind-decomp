@@ -15,12 +15,36 @@
   },
   "units": [
     {
+      "source": "src/game/alchemy_compare.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ac1a0",
+          "name": "?IsSamePotion@Alchemy@@QAE_NPAV1@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/data_handler_cell_thread_loader.cpp",
       "module": "game",
       "functions": [
         {
           "address": "0x00486620",
           "name": "?UpdateCellThreadLoader@DataHandler@@QAEHPBM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_alchemy_brew.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0059c010",
+          "name": "?UI_EndInvisibilityFromMenu@@YA_NXZ"
+        },
+        {
+          "address": "0x0059c030",
+          "name": "?AttemptPotionBrew@@YA_NXZ"
         }
       ]
     },
@@ -10514,10 +10538,6 @@
         {
           "address": "0x005984c0",
           "name": "?UI_PlayMenuClick@@YAXXZ"
-        },
-        {
-          "address": "0x0059c010",
-          "name": "?UI_EndInvisibilityFromMenu@@YA_NXZ"
         }
       ]
     },

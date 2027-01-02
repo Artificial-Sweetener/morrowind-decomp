@@ -2786,7 +2786,7 @@
     "?FUN_0061f490@@YAXPAVElement@@@Z": "0x0061f490",
     "?UI_SetUpQuickMenu@@YAXPAVElement@@@Z": "0x00606600",
     "?g_iQuickSlotPending@@3HA": "0x007b9ce8",
-    "?AttemptPotionBrew@@YAXXZ": "0x0059c030",
+    "?SetIcon@Alchemy@@QAEXPBD@Z": "0x004d3660",
     "?UI_RefreshAlchemyMenu@@YAXXZ": "0x0059e120",
     "?UI_AttributesChoose@@YAXXZ": "0x0059f730",
     "?g_bGoodbyeChoice@@3_NA": "0x007d3568",
