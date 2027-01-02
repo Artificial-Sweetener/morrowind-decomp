@@ -17,7 +17,7 @@
 #include <game/world_controller.h>
 #include <ni/NiNode.h>
 
-void UI_UpdateMenuMode();                        // 0x00594d80
+bool UI_UpdateMenuMode();                        // 0x00594d80
 void LoadMessageTexts();                        // 0x00476cf0
 
 extern char g_acYesText[260];           // 0x007c8b7c: the "Yes" button

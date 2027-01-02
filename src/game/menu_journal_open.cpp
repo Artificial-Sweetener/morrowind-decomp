@@ -115,7 +115,7 @@ void UI_ShowJournal() {
 }
 
 // Back to the entries when a topic or quest is shown, otherwise closes the menu.
-bool UI_CloseJournal() {
+bool UI_CloseJournal(Element* pElement, int iEvent, int iA, int iB, Element* pSource) {
     Element* pMenu = UI_FindMenu(g_idMenuJournal);
     if (!pMenu) return false;
     if (g_iJournalSavedPage != -1 && g_bJournalShowingTopic) {

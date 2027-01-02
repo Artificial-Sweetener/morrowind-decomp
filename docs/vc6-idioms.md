@@ -553,6 +553,35 @@ is declared at the top and set to `true` only after the rejections
 assigning on the next line loads the three members straight from the object
 (`Cell::CreateLootBag`, 0x004ddc70).
 
+## A point's length: member or free function
+
+The same formula compiles differently depending on where it is. In a
+member function of the point (`x * x + y * y + z * z`), the inlined copy
+saves `y` and `z` in temporaries through integer registers
+(`mov ecx,[z]; mov [t],ecx ... fld [t]; fmul [t]`) and reads `x` in
+place. A free function that takes a `const NiPoint3&` reads all three in
+place. Getters called twice make `fld`/`fstp` copies. A named sum
+(`float fSquare = ...; return (float)sqrt(fSquare);`) decides whether
+`fsqrt` comes before or after a neighbouring `mov`
+(`Game::UpdateFrame`).
+
+## Getters in the arguments of a long call
+
+In a call with many arguments a field named directly is read when it is
+pushed. An inline getter is read first, into a register or a stack slot,
+and pushed later. So fields of one object that are all loaded before the
+first inner call (`mov edi,[x+B520h]; mov ebx,[x+B51Ch]`) came through
+getters. The same goes for `fld [x]; fsubr [y]` in `y -= GetSize()` and
+for `fdivr` in `1.0f / GetTime()` (`Game::UpdateFrame`).
+
+## One variable for two temporaries
+
+Temporaries of one type share a stack slot. If two calls use a second
+slot of their own for the same kind of argument, they pass one named
+variable that is assigned again in between:
+`PackedColor kColor(...); Show(kColor); kColor = PackedColor(...);
+Show(kColor);` (`Game::UpdateFrame`).
+
 ## Setters that must share a file with their helper
 
 A method that opens with inlined stores before its first real call usually

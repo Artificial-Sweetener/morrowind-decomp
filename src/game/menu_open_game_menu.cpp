@@ -7,7 +7,7 @@
 #include <game/world_controller.h>
 
 // Opens or closes the menus after a change of menu mode. Working name.
-void UI_UpdateMenuMode();                       // 0x00594d80
+bool UI_UpdateMenuMode();                       // 0x00594d80
 
 // 0 loads the last saved game; 1, or no game to load, opens the game menu.
 bool UI_OnDeathMessageAnswer() {
