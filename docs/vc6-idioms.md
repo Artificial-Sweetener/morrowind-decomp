@@ -4384,3 +4384,17 @@ neither how many copies the source has nor the order they were written in.
 - The neighbouring offsets give it away: when the function computes
   `usFirst + 2` and `usFirst + 3` from the same base, try `usFirst + 1`
   before adding a variable for it.
+## An address computed before the next call comes from an accessor
+
+In `UI_BuildStatMenu` (0x006241c0) two statistics of the player are compared:
+
+```
+call GetMobilePlayer
+lea  ebx, [eax+26Ch]      ; the address of the first statistic
+call GetMobilePlayer      ; only then the second player
+```
+
+With `GetMobilePlayer()->m_akAttributes[2].GetCurrent()` VC6 keeps the player and
+adds the offset later. The original calls inline accessors that return a pointer,
+`GetMobilePlayer()->GetAttribute(2)->GetCurrent()`. The same accessors decide whether
+a member's address is made with one `lea ecx, [eax+2B4h]` or with `mov` and `add`.
