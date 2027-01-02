@@ -4384,3 +4384,10 @@ neither how many copies the source has nor the order they were written in.
 - The neighbouring offsets give it away: when the function computes
   `usFirst + 2` and `usFirst + 3` from the same base, try `usFirst + 1`
   before adding a variable for it.
+## A parameter loaded at the entry, long before its first use, was copied
+
+`UI_BuildBarterMenu` (0x005a2f00) loads its parameter into `esi` in the fourth
+instruction and uses it 80 instructions later. Used directly, the parameter stays
+in its stack slot until then, other values take `esi`, and VC6 cannot reuse the slot
+for temporaries, so the frame grows by one slot. `Element* pMenu = pExisting;` as the
+first statement gives the early load, the registers and the frame.

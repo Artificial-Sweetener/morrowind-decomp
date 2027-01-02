@@ -25,6 +25,16 @@
       ]
     },
     {
+      "source": "src/game/menu_barter_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a2f00",
+          "name": "?UI_BuildBarterMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_map_drag.cpp",
       "module": "game",
       "functions": [
