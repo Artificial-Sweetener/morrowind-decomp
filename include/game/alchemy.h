@@ -26,6 +26,9 @@ public:
     virtual bool SaveRecordSpecific(TES3File* pFile);        // 0x08 (override): 0x004abc10
     Alchemy();                         // 0x004aba40
     virtual ~Alchemy();                // 0x004abb70
+    void SetIcon(const char* pcPath);  // 0x004d3660
+    // Whether the other potion has the same value, weight and effects. Working name.
+    bool IsSamePotion(Alchemy* pOther);   // 0x004ac1a0
 
     IteratedList m_kStolenList;        // +0x30
     char* m_pcName;                    // +0x44
