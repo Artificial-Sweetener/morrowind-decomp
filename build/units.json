@@ -35,6 +35,16 @@
       ]
     },
     {
+      "source": "src/game/menu_world_pointer.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0058f810",
+          "name": "?UpdateWorldPointer@MenuInputController@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_fetch_instruction.cpp",
       "module": "game",
       "functions": [
