@@ -25,6 +25,16 @@
       ]
     },
     {
+      "source": "src/game/menu_birthsign_select.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a9330",
+          "name": "?UI_SelectBirthSign@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_map_drag.cpp",
       "module": "game",
       "functions": [
