@@ -9,7 +9,9 @@
 #include <ni/NiRefObject.h>
 
 class DataHandler;
+class NiAVObject;
 class NiFogProperty;
+class NiLight;
 class NiNode;
 class NiRenderer;
 class Region;
@@ -68,6 +70,7 @@ struct WeatherColor {
     WeatherColor() {}
     WeatherColor(float fR, float fG, float fB) { r = fR; g = fG; b = fB; }   // 0x004057e0 out of line
     WeatherColor(const WeatherColor& kColor) { r = kColor.r; g = kColor.g; b = kColor.b; }
+    operator const NiColor&() const { return *(const NiColor*)this; }
     WeatherColor(const NiColor& kColor) { r = kColor.r; g = kColor.g; b = kColor.b; }
     WeatherColor& operator=(const WeatherColor& kColor) {
         r = kColor.r;
@@ -334,6 +337,8 @@ public:
 
 class WeatherController {
 public:
+    WeatherController(int iWeather);       // 0x00439f60: with the weather it starts with
+    ~WeatherController();                  // 0x0043b1c0
     float GetWindSpeed();                  // 0x004420e0: working name
     // How strongly the sun burns now: 0 indoors or under cloud (MWSE).
     float CalcSunDamageScalar();           // 0x00440630
@@ -382,10 +387,17 @@ public:
     // hour: most at noon, none at night.
     float GetSunGlareFade(float fGameHour);             // 0x00442570
     // The sky dome's gradient, between two colours.
-    void SetSkyColors(NiColor kColor0, NiColor kColor1);   // 0x0043ba40
+    void SetSkyColors(WeatherColor kColor0, WeatherColor kColor1);   // 0x0043ba40
     void SetCloudLayerAlpha(class SkyShape* pShape, float fAlpha);   // 0x0043d400
     void CreateSkyLight();                 // 0x0043bb50
     void LoadMoons();                      // 0x0043ce50
+    // The parts of the sky that the constructor makes. Working names.
+    void LoadAtmosphere();                 // 0x0043bc90
+    void LoadClouds();                     // 0x0043bde0
+    void LoadPrecipitation();              // 0x0043c030: the raindrop and the snowflake
+    void LoadStormClouds();                // 0x0043c9d0
+    void LoadNightSky();                   // 0x0043d780
+    void CreateSun();                      // 0x0043d890
     // Whether the camera is under water: starts or stops the underwater sound.
     void UpdateUnderwater(float fCameraHeight, float fWaterLevel);   // 0x00440af0
     // Working names for the next five. Moves the sky along with the camera,
@@ -415,9 +427,9 @@ public:
     float GetSunsetHour() const { return m_fSunsetHour; }
     float GetFogDepthChangeSpeed() const { return m_fFogDepthChangeSpeed; }
 
-    NiNode* m_pSunVis;                     // +0x000
-    NiNode* m_pSunBase;                    // +0x004
-    NiNode* m_pSunGlare;                   // +0x008
+    NiPointer<NiNode> m_spSunVis;          // +0x000
+    NiPointer<NiNode> m_spSunBase;         // +0x004
+    NiPointer<NiNode> m_spSunGlare;        // +0x008
     int m_iDaysRemaining;                  // +0x00C
     bool m_bUnknown010;                    // +0x010
     char m_pad011[3];
@@ -432,19 +444,24 @@ public:
     NiPointer<NiNode> m_spSkyClouds;       // +0x058
     NiPointer<NiNode> m_spRainRoot;        // +0x05C
     NiPointer<NiNode> m_spSnowRoot;        // +0x060
-    void* m_pTriRain;                      // +0x064: NiPointer<NiTriShape>
+    NiPointer<NiAVObject> m_spRaindrop;    // +0x064: NiTriShape
     NiPointer<NiNode> m_spSnowflake;       // +0x068
     NiPointer<NiNode> m_spStormRoot;       // +0x06C
     NiPointer<NiNode> m_spAshCloud;        // +0x070
     NiPointer<NiNode> m_spBlightCloud;     // +0x074
     NiPointer<NiNode> m_spBlizzard;        // +0x078
-    void* m_apTriShapes[5];                // +0x07C: atmosphere, clouds now/next, sun base, sun glare
-    NiColor m_kCurrentSkyColor;            // +0x090
-    NiColor m_kCurrentFogColor;            // +0x09C
-    void* m_pPickSunglare;                 // +0x0A8: NiPick
-    void* m_pSkyLight;                     // +0x0AC: NiPointer<NiDirectionalLight>
-    int m_iUnknown0B0;                     // +0x0B0
-    int m_iUnknown0B4;                     // +0x0B4
+    // The sky's meshes, each an NiTriShape.
+    NiPointer<NiAVObject> m_spAtmosphereShape;   // +0x07C
+    NiPointer<NiAVObject> m_spCloudShape;        // +0x080: of the current weather
+    NiPointer<NiAVObject> m_spNextCloudShape;    // +0x084: of the next weather
+    NiPointer<NiAVObject> m_spSunBaseShape;      // +0x088
+    NiPointer<NiAVObject> m_spSunGlareShape;     // +0x08C
+    WeatherColor m_kCurrentSkyColor;            // +0x090
+    WeatherColor m_kCurrentFogColor;            // +0x09C
+    struct NiPick* m_pPickSunglare;        // +0x0A8
+    NiPointer<NiLight> m_spSkyLight;       // +0x0AC: NiDirectionalLight
+    NiPointer<NiLight> m_spUnknown0B0;     // +0x0B0: never set
+    NiPointer<NiLight> m_spUnknown0B4;     // +0x0B4: never set
     float m_afWindVelocityCurrWeather[3];  // +0x0B8
     float m_afWindVelocityNextWeather[3];  // +0x0C4
     float m_fSmoothedSunglareVis;          // +0x0D0
@@ -481,13 +498,13 @@ public:
     float m_afUnderwaterFog[5];            // +0x1A0: sunrise, day, sunset, night, indoor
     WeatherColor m_kUnderwaterColor;       // +0x1B4
     float m_fUnderwaterColorWeight;        // +0x1C0
-    NiColor m_kSunglareFaderColor;         // +0x1C4
+    WeatherColor m_kSunglareFaderColor;         // +0x1C4
     Region* m_pLastActiveRegion;           // +0x1D0
     DataHandler* m_pDataHandler;           // +0x1D4
     Sound* m_pSoundUnderwater;             // +0x1D8
     float m_afSkyDomePosition[3];          // +0x1DC
     int m_iSunGlareRayTestLoadBalancer;    // +0x1E8
-    int m_iUnknown1EC;                     // +0x1EC
+    bool m_bUnknown1EC;                    // +0x1EC
 };
 MW_ASSERT_OFFSET(Weather, m_kSunDiscSunset, 0xD4);
 MW_ASSERT_OFFSET(Weather, m_fWindSpeed, 0x100);

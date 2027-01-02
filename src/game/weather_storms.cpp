@@ -114,10 +114,10 @@ static inline NiPoint3 GetWindVelocity(const NiPoint2& kDirection, float fSpeed)
     if (!(kDirection.x < 0.0f)) fAngle *= -1.0f;                                                \
     TURN_NODE((NiNode*)m_pController->spStorm, fAngle)                                          \
     if (m_pController->m_pCurrentWeather->m_iIndex == iWeather) {                               \
-        TURN_NODE(m_pController->m_apTriShapes[1], fAngle)                                      \
+        TURN_NODE((NiAVObject*)m_pController->m_spCloudShape, fAngle)                           \
         CURRENT_WIND = kVelocity;                                                               \
     } else {                                                                                    \
-        TURN_NODE(m_pController->m_apTriShapes[2], fAngle)                                      \
+        TURN_NODE((NiAVObject*)m_pController->m_spNextCloudShape, fAngle)                       \
         NEXT_WIND = kVelocity;                                                                  \
     }
 

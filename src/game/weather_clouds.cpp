@@ -3,10 +3,10 @@
 #include <ni/NiNode.h>
 
 void WeatherController::UpdateClouds(float fDeltaTime) {
-    NiNode* pNextShape = (NiNode*)m_apTriShapes[2];
+    NiNode* pNextShape = (NiNode*)(NiAVObject*)m_spNextCloudShape;
     if (m_fTransitionScalar == 0.0f) {
         pNextShape->SetAppCulled(true);
-        UpdateCloudLayer(fDeltaTime, m_apTriShapes[1], m_pCurrentWeather->m_fCloudSpeed, 1.0f);
+        UpdateCloudLayer(fDeltaTime, m_spCloudShape, m_pCurrentWeather->m_fCloudSpeed, 1.0f);
     } else {
         pNextShape->SetAppCulled(false);
         float fPercent;
@@ -15,7 +15,7 @@ void WeatherController::UpdateClouds(float fDeltaTime) {
         } else {
             fPercent = 1.0f;
         }
-        UpdateCloudLayer(fDeltaTime, m_apTriShapes[1], m_pCurrentWeather->m_fCloudSpeed, 1.0f - fPercent);
-        UpdateCloudLayer(fDeltaTime, m_apTriShapes[2], m_pNextWeather->m_fCloudSpeed, fPercent);
+        UpdateCloudLayer(fDeltaTime, m_spCloudShape, m_pCurrentWeather->m_fCloudSpeed, 1.0f - fPercent);
+        UpdateCloudLayer(fDeltaTime, m_spNextCloudShape, m_pNextWeather->m_fCloudSpeed, fPercent);
     }
 }

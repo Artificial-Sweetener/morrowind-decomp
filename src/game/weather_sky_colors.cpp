@@ -9,8 +9,8 @@ static inline unsigned int PackColor(const NiColor& kColor) {
              FloatToInt(kColor.g * 255.0f)) << 8) | FloatToInt(kColor.b * 255.0f);
 }
 
-void WeatherController::SetSkyColors(NiColor kColor0, NiColor kColor1) {   // 0x0043ba40
-    SkyVertexColor* pColors = ((SkyShape*)m_apTriShapes[0])->m_pData->m_pColors;
+void WeatherController::SetSkyColors(WeatherColor kColor0, WeatherColor kColor1) {   // 0x0043ba40
+    SkyVertexColor* pColors = ((SkyShape*)(NiAVObject*)m_spAtmosphereShape)->m_pData->m_pColors;
     unsigned int uiColor0 = PackColor(kColor0);
     unsigned int uiColor1 = PackColor(kColor1);
     for (int i = 0; i < 16; ++i) {
@@ -18,6 +18,6 @@ void WeatherController::SetSkyColors(NiColor kColor0, NiColor kColor1) {   // 0x
         pColors[1].m_uiColor = uiColor1;
         pColors += 2;
     }
-    ((SkyShape*)m_apTriShapes[0])->Slot3C();
-    ((SkyShape*)m_apTriShapes[0])->m_pData->MarkAsChanged();
+    ((SkyShape*)(NiAVObject*)m_spAtmosphereShape)->Slot3C();
+    ((SkyShape*)(NiAVObject*)m_spAtmosphereShape)->m_pData->MarkAsChanged();
 }

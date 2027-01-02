@@ -60,10 +60,8 @@ struct StartupPosition {
 
 class StartupWeather : public WeatherController {
 public:
-    StartupWeather(int iOptions);   // 0x00439f60
     void SetSkyDomePosition(StartupPosition kPosition);
 };
-MW_ASSERT_SIZE(StartupWeather, 0x1F0);
 
 void __cdecl InitPlatformOptions();   // 0x0047cc90
 extern int g_iInitializingScene;   // 0x007dea4c
@@ -407,7 +405,7 @@ bool Game::Initialize() {   // 0x00417880
     g_pWorldController->m_pAudioController->SetMusicVolume(m_fMusicVolume);
     g_pWorldController->m_pAudioController->SetUnknown18(m_ucUnknown58);
 
-    g_pWorldController->m_pWeatherController = new StartupWeather(0);
+    g_pWorldController->m_pWeatherController = new WeatherController(0);
     g_pWorldController->m_kWorldCamera.m_spRoot->AttachChild(g_pWorldController->m_pWeatherController->m_spSkyRoot, true);
 
     ReplaceEarlySceneObject(m_pWorldRoot, new EmptyNode);
@@ -497,7 +495,7 @@ bool Game::Initialize() {   // 0x00417880
     EmptyNode* pGlareRoot = new EmptyNode;
     NODE_PROPERTIES(pGlareRoot)->SetName("glareRoot");
     ResetSceneTransform(pGlareRoot);
-    pGlareRoot->AttachChild(AsPointer(g_pWorldController->m_pWeatherController->m_pSunGlare), true);
+    pGlareRoot->AttachChild(g_pWorldController->m_pWeatherController->m_spSunGlare, true);
     g_pWorldController->m_kArmCamera.m_spRoot->AttachChild(pGlareRoot, true);
 
     TES3::Stream kCenterTargetStream;

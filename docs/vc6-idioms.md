@@ -553,6 +553,100 @@ is declared at the top and set to `true` only after the rejections
 assigning on the next line loads the three members straight from the object
 (`Cell::CreateLootBag`, 0x004ddc70).
 
+## A point's length: member or free function
+
+The same formula compiles differently depending on where it is. In a
+member function of the point (`x * x + y * y + z * z`), the inlined copy
+saves `y` and `z` in temporaries through integer registers
+(`mov ecx,[z]; mov [t],ecx ... fld [t]; fmul [t]`) and reads `x` in
+place. A free function that takes a `const NiPoint3&` reads all three in
+place. Getters called twice make `fld`/`fstp` copies. A named sum
+(`float fSquare = ...; return (float)sqrt(fSquare);`) decides whether
+`fsqrt` comes before or after a neighbouring `mov`
+(`Game::UpdateFrame`).
+
+## Getters in the arguments of a long call
+
+In a call with many arguments a field named directly is read when it is
+pushed. An inline getter is read first, into a register or a stack slot,
+and pushed later. So fields of one object that are all loaded before the
+first inner call (`mov edi,[x+B520h]; mov ebx,[x+B51Ch]`) came through
+getters. The same goes for `fld [x]; fsubr [y]` in `y -= GetSize()` and
+for `fdivr` in `1.0f / GetTime()` (`Game::UpdateFrame`).
+
+## One variable for two temporaries
+
+Temporaries of one type share a stack slot. If two calls use a second
+slot of their own for the same kind of argument, they pass one named
+variable that is assigned again in between:
+`PackedColor kColor(...); Show(kColor); kColor = PackedColor(...);
+Show(kColor);` (`Game::UpdateFrame`).
+## A call's float result that is used late
+
+`WeatherController`'s constructor reads dozens of settings. After most of
+the `atof` calls the result is used at once. Two times it is used four
+pushes later, because there the reading is part of a larger expression:
+
+```cpp
+#define FLOAT_SETTING(pcSection, pcKey, pcDefault) \
+    (READ_SETTING(pcSection, pcKey, pcDefault), (float)atof(pcValue))
+
+m_fStarsPostSunsetStart = m_fSunsetHour + FLOAT_SETTING("Weather", "Stars Post-Sunset Start", "1");
+```
+
+The comma expression leaves an internal copy of the result that the
+scheduler waits for. An inline function that does the same, or a local
+for the result, uses it at once.
+
+## `test eax, eax` or `cmp eax, ebx` after a call
+
+With zero kept in `ebx`, a call's result that is compared directly gives
+`test eax, eax` (`m_b = atoi(pc) != 0;`). A result that is first put in a
+local gives `cmp eax, ebx` (`int i = atoi(pc); m_b = i != 0;`).
+
+## More source, more inlining
+
+The share of the budget that a nested callee gets grows with the
+caller's own front-end size, so code that adds no instructions can bring
+a call back inline. In `~WeatherController` these forms do it: testing a
+pointer before its `delete`, clearing a local after the `delete`, and a
+getter in place of a field. Dead assignments in a probe show how much is
+missing: count how many it takes before the code is right. In the
+constructor the same share must be smaller, and two more inline setters
+after the place do that.
+## Registers that are wrong far from their cause
+
+VC6 colours the variables of a function in order of a score. For each
+basic block, P is the number of variables and integer constants the
+block uses, times 2 per loop level. A block that uses the variable adds
+2 x uses x P to its score. A block that the variable only lives through
+subtracts P. One unit of P in a busy loop can therefore change the
+registers of unrelated code after it.
+
+In `AttemptPotionBrew` the registers of the last `push_back` depended on
+the score of the effect loop's counter. What raises P without adding an
+instruction:
+
+- A value that is loaded into an inline function's parameter or local
+  counts as a variable: `GetSetting(g_pWorldController, iSetting)` counts
+  one more than `g_pWorldController->GetFloatGameSetting(iSetting)`.
+- So does a local that holds part of a calculation
+  (`unsigned int ui = flags >> 2; return !(ui & 1);`).
+- A copy of a variable or of a call's result does not count.
+- A setter with a `char` parameter that gets an array element counts in
+  the block that stores it.
+
+Work out the change that is needed from the blocks first. Then choose the
+helpers that give it.
+
+## Two counters that are always equal
+
+An effect's place in the array and the number of effects are the same
+number in `AttemptPotionBrew`, but the source keeps two counters. The one
+for the array becomes a stepped pointer (`add esi, 18h`), the other stays
+in memory. With one counter for both, the increment uses `ecx`. With two,
+and the array's counter first, it uses `eax`.
+
 ## Setters that must share a file with their helper
 
 A method that opens with inlined stores before its first real call usually
@@ -1706,6 +1800,35 @@ and compare the slot of each variable with the original's. In
   slot that is too large or too small is a structure of the wrong size.
 - The locals of an inlined function go with the compiler's own temporaries. An
   object in their slot was made in a small helper, not in the function.
+
+### Which variables share a slot, and in what order
+
+`UI_SelectBirthSign` (0x005a9330) had every instruction right and its slots wrong.
+Seen there and in a few other functions of the menus, for variables of one size:
+
+- The variables are ranked by their number of uses in memory. Of two with the same
+  number, the one that reaches it first in the function goes first.
+- Each one in turn looks at the slots given out so far, the newest first, and takes
+  the first whose variables are never in use at the same time as it. If there is
+  none it gets a new slot.
+- So a slot near `esp` that several blocks use for the same kind of value is one
+  variable declared for the whole function, with the uses of all those blocks. Here
+  the row and the icon of an effect are two such variables, and the first of the
+  three lists uses them the other way round.
+- To swap two variables that are one use apart, look for a use that a later merge
+  removes. Each list makes its label in both arms of the last `if`:
+
+  ```cpp
+  if (pSpell->m_cCastType != SPELL_CAST_ABILITY) {
+      ...
+      pRow->CreateLabel(UI_PROPERTY_NULL, pcText, false, false);
+  } else {
+      pRow->CreateLabel(UI_PROPERTY_NULL, pcText, false, false);
+  }
+  ```
+
+  VC6 joins the two calls after it has ranked the variables. With one call after the
+  `if` the code is the same and two slots are swapped.
 
 ### Equal objects in a different stack order
 
@@ -4384,3 +4507,61 @@ neither how many copies the source has nor the order they were written in.
 - The neighbouring offsets give it away: when the function computes
   `usFirst + 2` and `usFirst + 3` from the same base, try `usFirst + 1`
   before adding a variable for it.
+
+## Lessons from the UI layout (`Element::PlaceChildren`, 0x00584850)
+
+- **All stack slots in the wrong order, with every instruction right:** look for variables that are declared
+  once for the whole function. VC6 orders the slots by how often each variable is used in memory, and a
+  variable that several loops share collects all of their uses. Declaring the share, the alignment and the
+  loop pointer once took the difference from 191 instructions to 10. Loop variables that look local are the
+  first ones to try. One of them was still local to its block here, and had a slot of its own.
+- **A loop pointer that each branch advances itself:** in a `for` loop, the value tested at the top of the
+  body was loaded again at every test. The original loads it once, with a `jmp` over that load on the way in.
+  What gives this is a `while` loop with a `pp++` at the end of every branch:
+
+  ```cpp
+  while (pp != m_vChildren.end()) {
+      Element* pChild = *pp;
+      if (!IsPlacedInFlow(pChild)) {
+          pp++;
+      } else {
+          ...
+          pp++;
+      }
+  }
+  ```
+
+  VC6 joins the equal ends late, after it has chosen the registers. Other signs of it: the pointer's slot is
+  loaded, increased and stored back in a register that a `for` loop would not use, or it is increased in
+  memory (`add dword ptr [pp],4`).
+- **A variable is kept in a register over a range of blocks only if its uses there outweigh the other
+  variables used in the blocks between.** Each use adds twice the number of variables in its block, and each
+  block without a use subtracts its number, all times two per loop level. So a value that is loaded again at
+  every use is a few points short; fewer or lighter blocks in between, not more uses, can be the answer.
+- **A float member compared with -1.0f:** read directly it becomes an integer compare with 0BF800000h.
+  `fcomp` with the constant means that an inline function returned the `float`.
+- **`x <= 0 ? all : x` and `x > 0 ? x : all` are laid out differently:** the first gives `jg` over the load
+  of `all`.
+- **A named `const float` is not the same as the literal.** `x == NOT_ALIGNED` with a `const float` changed
+  registers and the inlining further on; a macro or the literal did not.
+- **A total that is taken from the size of the whole** (`iSpace = Inner - iSpace`) can be added up in the
+  result's own variable. With a separate total the order of the subtractions differs.
+- **The order of two commuting operands** (`iOffsetX + iSize`) follows the order in which the variables are
+  declared, not the order in the source. To swap the two loads, move a declaration.
+- **A load with no use** (`mov dx,[esi+14h]`, the child's id) is left when the comparison it was for is
+  removed late: an `if` on a global whose body comes to nothing, such as reading the same pointer again. An
+  empty body, or a comparison with a constant, leaves nothing.
+## Lessons from the stats menu's layout (`UI_BuildStatMenuLayout`, 0x00624dc0)
+
+- **Right size, right calls, and only the order of a few instructions wrong at
+  regular distances** (here about every 0x115 bytes) means that one cause near
+  the first difference shifts all of them. VC6 appears to schedule long straight
+  code in pieces of a fixed number of instructions, so one internal instruction too few
+  moves every later piece. Look for the cause before the first difference and
+  leave the later ones alone.
+- The form that passes a float to `SetProperty` changes that number without
+  changing the code. `pBar->SetProperty(id, FloatValue(UI_GetColorGreen(c)), 2)`
+  counts one more than a local `PropertyValue` whose `m_fFloat` is set from the
+  call. With a constant both forms count the same. Converting the sites one by
+  one shows which form each of them needs: here the red part takes the local,
+  green and blue take `FloatValue`.

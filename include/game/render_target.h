@@ -26,6 +26,7 @@ public:
     void Clear();                                                                     // 0x0042d410
     NiPointer<NiNode>& GetSceneRoot() { return m_spRoot; }
     void SetScene(NiNode* pScene);                                                    // 0x0042ed30: null for m_spRoot
+    void TakeScreenshot();                                                            // 0x0042e620: to a file; working name
     void Draw(bool bSkipReadback);                                                    // 0x0042e320
     void SetView(const RenderView* pView, int iSize);                                 // 0x0042eb30: working name
     // Copies a texture to memory; null for this target's own. MWSE names.

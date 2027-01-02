@@ -15,6 +15,16 @@
   },
   "units": [
     {
+      "source": "src/game/alchemy_compare.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004ac1a0",
+          "name": "?IsSamePotion@Alchemy@@QAE_NPAV1@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/data_handler_cell_thread_loader.cpp",
       "module": "game",
       "functions": [
@@ -25,12 +35,66 @@
       ]
     },
     {
+      "source": "src/game/menu_alchemy_brew.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0059c010",
+          "name": "?UI_EndInvisibilityFromMenu@@YA_NXZ"
+        },
+        {
+          "address": "0x0059c030",
+          "name": "?AttemptPotionBrew@@YA_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/game_update_frame.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0041aaf0",
+          "name": "?UpdateFrame@Game@@QAEXXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_birthsign_select.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005a9330",
+          "name": "?UI_SelectBirthSign@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_map_drag.cpp",
       "module": "game",
       "functions": [
         {
           "address": "0x005eefe0",
           "name": "?UI_MapDragStep@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_stat_review_layout.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0062ba10",
+          "name": "?UI_BuildStatReviewMenuLayout@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_stat_layout.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00624dc0",
+          "name": "?UI_BuildStatMenuLayout@@YAXPAVElement@@@Z"
         }
       ]
     },
@@ -71,6 +135,30 @@
         {
           "address": "0x00436f80",
           "name": "?FillMesh@ShadowVolume@@QAEXH@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/weather_controller_constructor.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00439f60",
+          "name": "??0WeatherController@@QAE@H@Z"
+        },
+        {
+          "address": "0x0043b1c0",
+          "name": "??1WeatherController@@QAE@XZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/ui_element_place.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00584850",
+          "name": "?PlaceChildren@Element@@QAEXXZ"
         }
       ]
     },
@@ -10514,10 +10602,6 @@
         {
           "address": "0x005984c0",
           "name": "?UI_PlayMenuClick@@YAXXZ"
-        },
-        {
-          "address": "0x0059c010",
-          "name": "?UI_EndInvisibilityFromMenu@@YA_NXZ"
         }
       ]
     },
@@ -10744,6 +10828,10 @@
       "source": "src/game/menu_statreview_back.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x0062f4a0",
+          "name": "?UI_StatReviewBackToName@@YA_NXZ"
+        },
         {
           "address": "0x0062f4e0",
           "name": "?UI_StatReviewBackA@@YA_NXZ"
@@ -129503,7 +129591,7 @@
         },
         {
           "address": "0x005d6a10",
-          "name": "?UI_CloseJournal@@YA_NXZ"
+          "name": "?UI_CloseJournal@@YA_NPAVElement@@HHH0@Z"
         }
       ]
     },
@@ -130448,7 +130536,7 @@
       "functions": [
         {
           "address": "0x0043ba40",
-          "name": "?SetSkyColors@WeatherController@@QAEXVNiColor@@0@Z"
+          "name": "?SetSkyColors@WeatherController@@QAEXUWeatherColor@@0@Z"
         }
       ]
     },

@@ -17,11 +17,6 @@ void UI_SetPartSelectState1(Element* pElement, int iUnknown);    // 0x0064caa0
 void UI_SetPartSelectState4(Element* pElement, int iUnknown);    // 0x0064cb20
 void UpdateTextSelectColorForState(Element* pElement, Property eProperty, int iA, int iB, Element* pSource);   // 0x0064cb60
 
-class VideoGame : public Game {
-public:
-    void ChangeResolution(int iWidth, int iHeight, int iBitDepth);   // 0x0041a700: working name
-};
-
 bool UI_VideoConfirmEvent(Element* pElement, int iEvent, int iA, int iB, Element* pSource) {   // 0x006383e0
     if (!UI_GetMessageBoxButton()) {
         Element* pMenu = UI_FindMenu(g_idMenuVideo);
@@ -39,7 +34,7 @@ bool UI_VideoConfirmEvent(Element* pElement, int iEvent, int iA, int iB, Element
             g_pWorldController->m_iViewWidth = iWidth;
             g_pWorldController->m_iBitDepth = 32;
             g_pGame->m_pLoadScreenManager->LockMovie();
-            ((VideoGame*)g_pGame)->ChangeResolution(g_pWorldController->m_iViewWidth,
+            g_pGame->ChangeResolution(g_pWorldController->m_iViewWidth,
                 g_pWorldController->m_iViewHeight, g_pWorldController->m_iBitDepth);
             if (!((g_pWorldController->m_pRenderer->GetCapabilityFlags() & 0x80) > 0)) {
                 g_pWorldController->m_pad0E4[0] = 0;
