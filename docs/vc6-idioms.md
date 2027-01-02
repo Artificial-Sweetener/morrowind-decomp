@@ -4384,3 +4384,29 @@ neither how many copies the source has nor the order they were written in.
 - The neighbouring offsets give it away: when the function computes
   `usFirst + 2` and `usFirst + 3` from the same base, try `usFirst + 1`
   before adding a variable for it.
+## Lessons from the preferences menu (`UI_BuildPrefsMenu`, 0x00600fd0)
+
+- **In a long straight stretch VC6 reorders 81 instructions at a time.** Its
+  last pass takes a block without jumps in groups of 81 instructions, counted
+  from the start of the block. A `push`/`mov` pair that is split by the end of
+  a group stays in the order it was written. So one `push 0x20; push fn; xor;
+  mov cx` among many `xor; mov cx; push 0x20; push fn` is not a different
+  statement: it marks the end of a group.
+- **Two or more such places that are wrong together mean one instruction too
+  many or too few before them**, even when every instruction is there. To
+  measure it, add `n` plain stores at the start of the block and try each `n`.
+  The `n` that puts the places right gives the difference: 81 less the
+  instructions added, including the load of the stored constant.
+- **The invisible one is a rounding step.** `(f + 1.0f) * 90.0f` written in
+  one expression keeps a step between `fadd` and `fmul` that emits nothing but
+  is counted. An inline function that returns the sum has no such step:
+
+  ```cpp
+  static inline float DifficultyAboveMinimum() {
+      return g_pWorldController->m_fDifficulty + 1.0f;
+  }
+  (int)(DifficultyAboveMinimum() * 90.0f)
+  ```
+
+  The reverse also happens: `(fDelay / 2.0f) * 100.0f` in one expression has
+  the step, and a local for the first half removes it.
