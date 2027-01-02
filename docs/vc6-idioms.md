@@ -4384,3 +4384,12 @@ neither how many copies the source has nor the order they were written in.
 - The neighbouring offsets give it away: when the function computes
   `usFirst + 2` and `usFirst + 3` from the same base, try `usFirst + 1`
   before adding a variable for it.
+## Lessons from the quick keys menu (`UI_BuildQuickMenu`, 0x006067b0)
+
+- **The same constant stored to two members, with the next call's `push`
+  between the stores,** comes from two inline setters
+  (`SetWidthProportional(pMenu, -1.0f); SetHeightProportional(pMenu, -1.0f);`).
+  Two plain assignments, a chained one or one setter for both keep the stores
+  together after the `push`.
+- **A parameter that is loaded before the first call although it is first
+  tested after it** was copied to a local at the top of the function.
