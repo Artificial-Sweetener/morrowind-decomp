@@ -25,6 +25,16 @@
       ]
     },
     {
+      "source": "src/game/game_update_frame.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0041aaf0",
+          "name": "?UpdateFrame@Game@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/menu_map_drag.cpp",
       "module": "game",
       "functions": [
@@ -129503,7 +129513,7 @@
         },
         {
           "address": "0x005d6a10",
-          "name": "?UI_CloseJournal@@YA_NXZ"
+          "name": "?UI_CloseJournal@@YA_NPAVElement@@HHH0@Z"
         }
       ]
     },

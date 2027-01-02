@@ -42,7 +42,7 @@ extern bool g_bJournalShowingTopic;                                 // 0x007d3e2
 extern char g_szTextures[];                                         // 0x00775a58
 
 void UI_BuildBookMenu(Element* pMenu);              // 0x005ab6c0
-bool UI_CloseJournal();                             // 0x005d6a10
+bool UI_CloseJournal(Element* pElement, int iEvent, int iA, int iB, Element* pSource);   // 0x005d6a10
 bool __cdecl UI_JournalPageBack(int iA, int iB, int iC, int iD);      // 0x005d6e20
 bool __cdecl UI_JournalPageForward(int iA, int iB, int iC, int iD);   // 0x005d6f60
 bool UI_JournalBookmarkClick();                     // 0x005d6cc0

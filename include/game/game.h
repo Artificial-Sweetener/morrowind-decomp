@@ -16,6 +16,13 @@ public:
     LoadScreenManager* GetLoadScreenManager() { return m_pLoadScreenManager; }   // 0x0050f8d0 out of line
     void RenderNextFrame(int iRenderType);   // 0x0041be90
     void ClearTarget();                      // 0x0041cd00
+    void UpdateFrame();                      // 0x0041aaf0: one frame of the main loop; working name
+    void CheckPlayerActivationTarget();      // 0x0041ca50 (MWSE)
+    void ChangeResolution(int iWidth, int iHeight, int iBitDepth);   // 0x0041a700: working name
+    // Replaces a text below m_pDebugRoot if it is not the same. Aligned left (1), centred (2)
+    // or right (3). Working name.
+    void SetDebugText(NiNode*& pText, int iFont, float fX, float fY, const char* pcText, int iAlignment,
+                      const struct PackedColor& kColor);   // 0x004169e0
     // Writes the options (volumes, difficulty, sensitivity, screen size...) to the registry. Working name.
     // Copies the audio options to the controller (null: nothing). Working name.
     void ApplyAudioOptions(class AudioController* pAudio);   // 0x0042a220
@@ -92,13 +99,20 @@ public:
     NiLight* m_pActivationLight;             // +0xB4
     NiNode* m_pGridString;                  // +0xB8: ToggleGrid's
     NiNode* m_pCollideString;               // +0xBC: ToggleCollisionGrid's
-    char m_pad0C0[0xC8 - 0xC0];
+    NiNode* m_pPositionString;              // +0xC0: these texts are working names
+    char m_pad0C4[0xC8 - 0xC4];
     NiNode* m_pTextureString;               // +0xC8
-    char m_pad0CC[0xE4 - 0xCC];
+    NiNode* m_pTimeString;                  // +0xCC: the frame rate and the game's clock
+    NiNode* m_apAnimationStrings[3];        // +0xD0: by ANIM_PART_*
+    char m_pad0DC[0xE0 - 0xDC];
+    NiNode* m_pThreadString;                // +0xE0: the background loading
     void* m_pPlayerTargetPick;               // +0xE4: NiPick
     Reference* m_pPlayerTarget;              // +0xE8
     Reference* m_pTooltipTarget;             // +0xEC
-    char m_pad0F0[0x108 - 0xF0];
+    char m_pad0F0[4];
+    int m_iCompassHeading;                   // +0xF4: in degrees, as m_pCompassString shows it
+    NiNode* m_pCompassString;               // +0xF8
+    char m_pad0FC[0x108 - 0xFC];
     LoadScreenManager* m_pLoadScreenManager;   // +0x108
     bool m_bInitialized;                     // +0x10C
 };

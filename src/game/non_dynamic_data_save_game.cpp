@@ -37,7 +37,7 @@
 void CellChange(PointArgument kPosition, PointArgument kOrientation, Cell* pCell, int iUnknown);   // 0x0045cef0
 void UI_CloseContentsMenu();                            // 0x005b46b0
 void UI_LayoutMultiMenu(int iUnknown);                  // 0x005f43a0
-void UI_UpdateMenuMode();                               // 0x00594d80
+bool UI_UpdateMenuMode();                               // 0x00594d80
 void UpdateActiveMagicEffectIcons();                    // 0x005e2480
 bool UI_SelectMagicSpell(Spell* pSpell);                // 0x005e4200
 void UI_SelectMagicItem(BaseObject* pObject, ItemData* pItemData);   // 0x005e4300: working name
