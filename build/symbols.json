@@ -2456,6 +2456,7 @@
     "?g_akLandShapeVertices@@3PAULandShapeVertex@@A": "0x007cabd8",
     "?g_apusLandSquareVertices@@3PAPAGA": "0x007cae30",
     "?UI_SetCurrentMagicIcon@@YAXPAUEquipmentStack@@@Z": "0x005f48a0",
+    "?UI_ShowStatReviewCharacterHelp@@YA_NHHHHPAVElement@@@Z": "0x0062e2a0",
     "?UI_BuildStatReviewMenu@@YAXPAVElement@@@Z": "0x0062af20",
     "?g_akQuickKeys@@3PAUQuickKeySlot@@A": "0x007d56a0",
     "?GetNameOrEmpty@Cell@@QAEPBDXZ": "0x004b3120",

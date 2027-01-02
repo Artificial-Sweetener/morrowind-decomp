@@ -3,6 +3,17 @@
 
 extern UI_ID g_idMenuService;                   // 0x007d5f92
 
+bool UI_StatReviewBackToName() {
+    Element* pMenu = UI_FindMenu(g_idMenuStatReview);
+    if (pMenu) {
+        pMenu->TimingUpdate();
+        pMenu->SetFlag57F2(0);
+        pMenu->PerformLayout(1);
+    }
+    UI_OpenNameMenu();
+    return true;
+}
+
 bool UI_StatReviewBackA() {
     Element* pMenu = UI_FindMenu(g_idMenuStatReview);
     if (pMenu) {
