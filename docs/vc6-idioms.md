@@ -4565,3 +4565,16 @@ neither how many copies the source has nor the order they were written in.
   call. With a constant both forms count the same. Converting the sites one by
   one shows which form each of them needs: here the red part takes the local,
   green and blue take `FloatValue`.
+
+## Lessons from the race and sex menu (`UI_BuildRaceSexMenu`, 0x00609890)
+
+- **A late local that goes to a slot of its own, while the original puts it in an
+  earlier one (here the parameter's)**, is the same variable as an earlier local
+  that was spilled there. One `pButton` holds the arrows beside the head and the
+  OK button; with a second variable for OK, its slot and those of the string
+  temporaries after it change places.
+- **Three strings built at different depths**, each later one expanded further, are
+  decided by the inline calls between them, not only by those ahead of the first.
+  Here one is needed between the texts of the Back and OK buttons, an inline getter
+  for the setting's text, and a few after the list of races, the setters for the
+  proportional size.
