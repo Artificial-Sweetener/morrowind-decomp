@@ -35,6 +35,16 @@
       ]
     },
     {
+      "source": "src/game/menu_options_build.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005fb660",
+          "name": "?UI_BuildOptionsMenu@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_fetch_instruction.cpp",
       "module": "game",
       "functions": [
@@ -10579,7 +10589,7 @@
         }
       ],
       "data": {
-        "_g_spOptionsBackground": "0x007d4f48"
+        "_g_spVersionText": "0x007d4f48"
       }
     },
     {
