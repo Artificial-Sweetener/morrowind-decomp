@@ -35,6 +35,16 @@
       ]
     },
     {
+      "source": "src/game/menu_stat_pane_help.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00627d70",
+          "name": "?UI_StatPaneHelpEvent@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_fetch_instruction.cpp",
       "module": "game",
       "functions": [
