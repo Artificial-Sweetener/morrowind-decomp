@@ -170,7 +170,7 @@ void Script::Execute(Reference* pReference, ScriptVariables* pVariables, Dialogu
             g_pScriptReference = pSavedReference;
             bOtherReference = false;
         }
-        FetchInstruction(0);
+        FetchInstruction(false);
         if (g_iScriptOpCode == SCRIPT_OP_REFERENCE) bOtherReference = true;
         if (g_iScriptSkipCount) {
             if (g_iScriptOpCode != SCRIPT_OP_REFERENCE) g_iScriptSkipCount--;

@@ -14,10 +14,23 @@ struct ElementNodeBox {
     int m_iMaxX;   // +0xA0
     int m_iMinY;   // +0xA4
     int m_iMaxY;   // +0xA8
+    int m_iCachedOffsetX;   // +0xAC: working names
+    int m_iCachedOffsetY;   // +0xB0
 };
 
 static inline const ElementNodeBox& GetNodeBox(const Element* pElement) {
     return *(const ElementNodeBox*)pElement->m_pad09C;
+}
+
+// How an element places its scene node. ui.h still has it as m_pad138.
+struct ElementNodePlace {
+    Property m_eScale;   // +0x138: UI_PROPERTY_SCALE
+    int m_iOffsetX;      // +0x13C: UI_PROPERTY_NODE_OFFSET_X
+    int m_iOffsetY;      // +0x140
+};
+
+static inline ElementNodePlace& GetNodePlace(Element* pElement) {
+    return *(ElementNodePlace*)pElement->m_pad138;
 }
 
 // The members the game expands in place where an element reads its own size and

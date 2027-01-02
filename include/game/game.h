@@ -5,11 +5,14 @@
 #include <mw/common.h>
 #include <game/load_screen_manager.h>
 
+class NiLight;
 class NiNode;
 class Reference;
 
 class Game {
 public:
+    bool Initialize();                         // 0x00417880
+    bool LoadAllPlugins();                     // 0x00419ce0
     LoadScreenManager* GetLoadScreenManager() { return m_pLoadScreenManager; }   // 0x0050f8d0 out of line
     void RenderNextFrame(int iRenderType);   // 0x0041be90
     void ClearTarget();                      // 0x0041cd00
@@ -79,10 +82,14 @@ public:
     unsigned char m_ucUnknown58;             // +0x58: passed to AudioController::SetUnknown18
     char m_pad059[0x94 - 0x59];              // MWSE Game; not declared yet
     class TreeWindow* m_pSceneGraphWindow;   // +0x94: ShowScenegraph's
-    char m_pad098[0xAC - 0x98];
+    char m_pad098[4];
+    NiNode* m_pWorldRoot;                   // +0x9C
+    NiNode* m_pWorldObjectRoot;             // +0xA0
+    NiNode* m_pWorldPickObjectRoot;         // +0xA4
+    NiNode* m_pWorldLandscapeRoot;          // +0xA8
     NiNode* m_pDebugRoot;                   // +0xAC: the debug text
     class NiWireframeProperty* m_pWireframeProperty;   // +0xB0
-    char m_pad0B4[0xB8 - 0xB4];
+    NiLight* m_pActivationLight;             // +0xB4
     NiNode* m_pGridString;                  // +0xB8: ToggleGrid's
     NiNode* m_pCollideString;               // +0xBC: ToggleCollisionGrid's
     char m_pad0C0[0xC8 - 0xC0];
@@ -93,6 +100,7 @@ public:
     Reference* m_pTooltipTarget;             // +0xEC
     char m_pad0F0[0x108 - 0xF0];
     LoadScreenManager* m_pLoadScreenManager;   // +0x108
+    bool m_bInitialized;                     // +0x10C
 };
 MW_ASSERT_OFFSET(Game, m_fGamma, 0x3C);
 MW_ASSERT_OFFSET(Game, m_pPlayerTarget, 0xE8);

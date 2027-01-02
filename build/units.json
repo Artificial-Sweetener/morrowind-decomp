@@ -15,6 +15,66 @@
   },
   "units": [
     {
+      "source": "src/game/data_handler_cell_thread_loader.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00486620",
+          "name": "?UpdateCellThreadLoader@DataHandler@@QAEHPBM@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/menu_map_drag.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x005eefe0",
+          "name": "?UI_MapDragStep@@YA_NPAVElement@@HHH0@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/script_fetch_instruction.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00500510",
+          "name": "?FetchInstruction@Script@@QAEX_N@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/script_variable_type.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x004fc090",
+          "name": "?GetVariableType@ScriptCompiler@@QAEHPBD@Z"
+        }
+      ]
+    },
+    {
+      "source": "src/game/game_initialize.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00417880",
+          "name": "?Initialize@Game@@QAE_NXZ"
+        }
+      ]
+    },
+    {
+      "source": "src/game/shadow_fill_mesh.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00436f80",
+          "name": "?FillMesh@ShadowVolume@@QAEXH@Z"
+        }
+      ]
+    },
+    {
       "source": "src/ni/ni_point3.cpp",
       "module": "game",
       "functions": [
@@ -6074,6 +6134,10 @@
           "name": "??1TES3Archive@@UAE@XZ"
         },
         {
+          "address": "0x00493b20",
+          "name": "?FindFile@TES3Archive@@QAE_NABVFileNameHash@@PAIPBD@Z"
+        },
+        {
           "address": "0x00493cd0",
           "name": "?GetArchiveFile@TES3Archive@@QAEPAVTES3ArchiveFile@@I@Z"
         },
@@ -7850,6 +7914,10 @@
         {
           "address": "0x00581440",
           "name": "?GetProperty@Element@@QAE?ATPropertyValue@@FEPAV1@_N@Z"
+        },
+        {
+          "address": "0x005816c0",
+          "name": "?GetMemberProperty@Element@@QAE_NFEPAV1@PATPropertyValue@@@Z"
         }
       ]
     },
@@ -127178,6 +127246,10 @@
           "name": "?erase@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@QAE?AViterator@12@V312@0@Z"
         },
         {
+          "address": "0x0058b140",
+          "name": "?_Init@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@IAEXXZ"
+        },
+        {
           "address": "0x0058b440",
           "name": "?_Lrotate@?$_Tree@FU?$pair@$$CBFUPropertyEntry@@@std@@U_Kfn@?$map@FUPropertyEntry@@U?$less@F@std@@V?$allocator@UPropertyEntry@@@3@@2@U?$less@F@2@V?$allocator@UPropertyEntry@@@2@@std@@IAEXPAU_Node@12@@Z"
         },
@@ -127305,7 +127377,11 @@
         },
         {
           "address": "0x00421f00",
-          "name": "?insert@?$vector@URecord16@@V?$allocator@URecord16@@@std@@@std@@QAEPAURecord16@@PAU3@ABU3@@Z"
+          "name": "?insert@?$vector@V?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@V?$allocator@V?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@@2@@std@@QAEPAV?$vector@URecord36@@V?$allocator@URecord36@@@std@@@2@PAV32@ABV32@@Z"
+        },
+        {
+          "address": "0x00422280",
+          "name": "?_Destroy@?$vector@V?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@V?$allocator@V?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@@2@@std@@IAEXPAV?$vector@URecord36@@V?$allocator@URecord36@@@std@@@2@0@Z"
         },
         {
           "address": "0x004222e0",
@@ -127317,11 +127393,11 @@
         },
         {
           "address": "0x00422ad0",
-          "name": "?_Ucopy@?$vector@URecord16@@V?$allocator@URecord16@@@std@@@std@@IAEPAURecord16@@PBU3@0PAU3@@Z"
+          "name": "?_Ucopy@?$vector@V?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@V?$allocator@V?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@@2@@std@@IAEPAV?$vector@URecord36@@V?$allocator@URecord36@@@std@@@2@PBV32@0PAV32@@Z"
         },
         {
           "address": "0x00422b30",
-          "name": "?_Ufill@?$vector@URecord16@@V?$allocator@URecord16@@@std@@@std@@IAEXPAURecord16@@IABU3@@Z"
+          "name": "?_Ufill@?$vector@V?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@V?$allocator@V?$vector@URecord36@@V?$allocator@URecord36@@@std@@@std@@@2@@std@@IAEXPAV?$vector@URecord36@@V?$allocator@URecord36@@@std@@@2@IABV32@@Z"
         },
         {
           "address": "0x00422b80",
