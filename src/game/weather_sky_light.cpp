@@ -30,7 +30,7 @@ public:
 MW_ASSERT_SIZE(SkyLight, 0xDC);
 
 void WeatherController::CreateSkyLight() {   // 0x0043bb50
-    NiPointer<SkyLight>& spSkyLight = *(NiPointer<SkyLight>*)&m_pSkyLight;
+    NiPointer<SkyLight>& spSkyLight = *(NiPointer<SkyLight>*)&m_spSkyLight;
     spSkyLight = new SkyLight;
     spSkyLight->SetName("sky directionalLight");
     spSkyLight->SetDiffuseColor(GetSunDayColor());

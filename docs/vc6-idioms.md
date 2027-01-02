@@ -581,6 +581,39 @@ slot of their own for the same kind of argument, they pass one named
 variable that is assigned again in between:
 `PackedColor kColor(...); Show(kColor); kColor = PackedColor(...);
 Show(kColor);` (`Game::UpdateFrame`).
+## A call's float result that is used late
+
+`WeatherController`'s constructor reads dozens of settings. After most of
+the `atof` calls the result is used at once. Two times it is used four
+pushes later, because there the reading is part of a larger expression:
+
+```cpp
+#define FLOAT_SETTING(pcSection, pcKey, pcDefault) \
+    (READ_SETTING(pcSection, pcKey, pcDefault), (float)atof(pcValue))
+
+m_fStarsPostSunsetStart = m_fSunsetHour + FLOAT_SETTING("Weather", "Stars Post-Sunset Start", "1");
+```
+
+The comma expression leaves an internal copy of the result that the
+scheduler waits for. An inline function that does the same, or a local
+for the result, uses it at once.
+
+## `test eax, eax` or `cmp eax, ebx` after a call
+
+With zero kept in `ebx`, a call's result that is compared directly gives
+`test eax, eax` (`m_b = atoi(pc) != 0;`). A result that is first put in a
+local gives `cmp eax, ebx` (`int i = atoi(pc); m_b = i != 0;`).
+
+## More source, more inlining
+
+The share of the budget that a nested callee gets grows with the
+caller's own front-end size, so code that adds no instructions can bring
+a call back inline. In `~WeatherController` these forms do it: testing a
+pointer before its `delete`, clearing a local after the `delete`, and a
+getter in place of a field. Dead assignments in a probe show how much is
+missing: count how many it takes before the code is right. In the
+constructor the same share must be smaller, and two more inline setters
+after the place do that.
 
 ## Setters that must share a file with their helper
 

@@ -115,6 +115,20 @@
       ]
     },
     {
+      "source": "src/game/weather_controller_constructor.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00439f60",
+          "name": "??0WeatherController@@QAE@H@Z"
+        },
+        {
+          "address": "0x0043b1c0",
+          "name": "??1WeatherController@@QAE@XZ"
+        }
+      ]
+    },
+    {
       "source": "src/game/ui_element_place.cpp",
       "module": "game",
       "functions": [
@@ -130502,7 +130516,7 @@
       "functions": [
         {
           "address": "0x0043ba40",
-          "name": "?SetSkyColors@WeatherController@@QAEXVNiColor@@0@Z"
+          "name": "?SetSkyColors@WeatherController@@QAEXUWeatherColor@@0@Z"
         }
       ]
     },
