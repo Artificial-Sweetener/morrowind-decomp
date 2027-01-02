@@ -4385,14 +4385,17 @@ neither how many copies the source has nor the order they were written in.
   `usFirst + 2` and `usFirst + 3` from the same base, try `usFirst + 1`
   before adding a variable for it.
 
-## A tail jump that takes an argument is VC7.0 (`CriticalSection::Enter`, 0x00693f00)
+## A jump that passes an argument is the Processor Pack (`CriticalSection::Enter`, 0x00693f00)
 
 - `mov [esp+4],ecx; jmp [import]` is a call with an argument, turned into a
-  jump by reusing the caller's argument slot. VC6 pushes the argument, calls
-  and returns. VC7.0 and VC7.1 emit the jump.
+  jump by reusing the caller's argument slot. Plain VC6, with or without
+  Service Pack 5, pushes the argument, calls and returns.
+- Service Pack 5 with the Processor Pack emits the jump from the same source.
+  VC7.0 and VC7.1 do too, but the executable has no objects from either (see
+  "The Rich header" in [toolchain.md](toolchain.md)).
 - A function in the same file without an argument slot to reuse looks the same
   from both compilers (`push ecx; call; ret` in `CriticalSection::Leave`), so a
-  VC6 match of a neighbour does not show that the whole file is VC6.
-- Small wrapper files in the library part of the executable can carry
-  `"compiler": "vc70"` in `build/units.json`. The NiParticles and
-  NiTriBasedGeom forwarders do the same.
+  match of a neighbour does not show which compiler built the file.
+- NetImmerse code, `CriticalSection` included, was built with the Processor
+  Pack and without `/G6`. Give its units `"compiler": "vc6pp"` and flags
+  without `/G6` in `build/units.json`.

@@ -114801,11 +114801,10 @@
     {
       "source": "src/game/critical_section.cpp",
       "module": "library",
-      "compiler": "vc70",
+      "compiler": "vc6pp",
       "flags": [
         "/O2",
         "/Ob2",
-        "/G6",
         "/GX",
         "/MD"
       ],

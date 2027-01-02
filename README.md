@@ -59,6 +59,7 @@ The full list (Wine, Ghidra, reference material, and a `.env.sh` for your paths)
 ```sh
 export MW_IMAGE="$HOME/.local/share/Steam/steamapps/common/Morrowind/Morrowind.exe"
 export MW_MSVC_ROOT=/path/to/VC98        # VC6, game code and libjpeg adapters; holds Bin/CL.EXE
+export MW_MSVC_ROOT_VC6PP=/path/to/VC98pp # VC6 SP5 + Processor Pack, NetImmerse; holds Bin/CL.EXE
 export MW_MSVC_ROOT_VC70=/path/to/vc70   # VC7.0, most linked libjpeg; holds Bin/CL.EXE
 export MW_MSVC_ROOT_VC71=/path/to/vc71   # VC7.1, zlib; holds bin/CL.EXE
 
