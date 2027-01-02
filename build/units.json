@@ -45,6 +45,16 @@
       ]
     },
     {
+      "source": "src/game/menu_stat_layout.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00624dc0",
+          "name": "?UI_BuildStatMenuLayout@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_fetch_instruction.cpp",
       "module": "game",
       "functions": [

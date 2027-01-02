@@ -4457,3 +4457,17 @@ neither how many copies the source has nor the order they were written in.
 - **A load with no use** (`mov dx,[esi+14h]`, the child's id) is left when the comparison it was for is
   removed late: an `if` on a global whose body comes to nothing, such as reading the same pointer again. An
   empty body, or a comparison with a constant, leaves nothing.
+## Lessons from the stats menu's layout (`UI_BuildStatMenuLayout`, 0x00624dc0)
+
+- **Right size, right calls, and only the order of a few instructions wrong at
+  regular distances** (here about every 0x115 bytes) means that one cause near
+  the first difference shifts all of them. VC6 appears to schedule long straight
+  code in pieces of a fixed number of instructions, so one internal instruction too few
+  moves every later piece. Look for the cause before the first difference and
+  leave the later ones alone.
+- The form that passes a float to `SetProperty` changes that number without
+  changing the code. `pBar->SetProperty(id, FloatValue(UI_GetColorGreen(c)), 2)`
+  counts one more than a local `PropertyValue` whose `m_fFloat` is set from the
+  call. With a constant both forms count the same. Converting the sites one by
+  one shows which form each of them needs: here the red part takes the local,
+  green and blue take `FloatValue`.
