@@ -75,6 +75,16 @@
       ]
     },
     {
+      "source": "src/game/ui_element_place.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x00584850",
+          "name": "?PlaceChildren@Element@@QAEXXZ"
+        }
+      ]
+    },
+    {
       "source": "src/ni/ni_point3.cpp",
       "module": "game",
       "functions": [

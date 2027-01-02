@@ -70,7 +70,6 @@
     "?SetProperty@Element@@QAEXFTPropertyValue@@H@Z": "0x00581f30",
     "?PerformLayout@Element@@QAEXH@Z": "0x00583b70",
     "?UpdateSizes@Element@@QAE?AUElementSize@@XZ": "0x00583e60",
-    "?PlaceChildren@Element@@QAEXXZ": "0x00584850",
     "?AlignChildren@Element@@QAEXXZ": "0x00586460",
     "?AlignMenu@Element@@QAEXXZ": "0x00586720",
     "?UI_UpdateEncumbrance@@YAXXZ": "0x005cd1b0",
