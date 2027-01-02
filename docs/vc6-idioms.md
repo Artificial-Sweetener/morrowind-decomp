@@ -4384,3 +4384,47 @@ neither how many copies the source has nor the order they were written in.
 - The neighbouring offsets give it away: when the function computes
   `usFirst + 2` and `usFirst + 3` from the same base, try `usFirst + 1`
   before adding a variable for it.
+
+## Lessons from the UI layout (`Element::PlaceChildren`, 0x00584850)
+
+- **All stack slots in the wrong order, with every instruction right:** look for variables that are declared
+  once for the whole function. VC6 orders the slots by how often each variable is used in memory, and a
+  variable that several loops share collects all of their uses. Declaring the share, the alignment and the
+  loop pointer once took the difference from 191 instructions to 10. Loop variables that look local are the
+  first ones to try. One of them was still local to its block here, and had a slot of its own.
+- **A loop pointer that each branch advances itself:** in a `for` loop, the value tested at the top of the
+  body was loaded again at every test. The original loads it once, with a `jmp` over that load on the way in.
+  What gives this is a `while` loop with a `pp++` at the end of every branch:
+
+  ```cpp
+  while (pp != m_vChildren.end()) {
+      Element* pChild = *pp;
+      if (!IsPlacedInFlow(pChild)) {
+          pp++;
+      } else {
+          ...
+          pp++;
+      }
+  }
+  ```
+
+  VC6 joins the equal ends late, after it has chosen the registers. Other signs of it: the pointer's slot is
+  loaded, increased and stored back in a register that a `for` loop would not use, or it is increased in
+  memory (`add dword ptr [pp],4`).
+- **A variable is kept in a register over a range of blocks only if its uses there outweigh the other
+  variables used in the blocks between.** Each use adds twice the number of variables in its block, and each
+  block without a use subtracts its number, all times two per loop level. So a value that is loaded again at
+  every use is a few points short; fewer or lighter blocks in between, not more uses, can be the answer.
+- **A float member compared with -1.0f:** read directly it becomes an integer compare with 0BF800000h.
+  `fcomp` with the constant means that an inline function returned the `float`.
+- **`x <= 0 ? all : x` and `x > 0 ? x : all` are laid out differently:** the first gives `jg` over the load
+  of `all`.
+- **A named `const float` is not the same as the literal.** `x == NOT_ALIGNED` with a `const float` changed
+  registers and the inlining further on; a macro or the literal did not.
+- **A total that is taken from the size of the whole** (`iSpace = Inner - iSpace`) can be added up in the
+  result's own variable. With a separate total the order of the subtractions differs.
+- **The order of two commuting operands** (`iOffsetX + iSize`) follows the order in which the variables are
+  declared, not the order in the source. To swap the two loads, move a declaration.
+- **A load with no use** (`mov dx,[esi+14h]`, the child's id) is left when the comparison it was for is
+  removed late: an `if` on a global whose body comes to nothing, such as reading the same pointer again. An
+  empty body, or a comparison with a constant, leaves nothing.
