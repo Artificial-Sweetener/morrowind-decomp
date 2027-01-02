@@ -4384,3 +4384,18 @@ neither how many copies the source has nor the order they were written in.
 - The neighbouring offsets give it away: when the function computes
   `usFirst + 2` and `usFirst + 3` from the same base, try `usFirst + 1`
   before adding a variable for it.
+
+## Lessons from the stats menu's layout (`UI_BuildStatMenuLayout`, 0x00624dc0)
+
+- **Right size, right calls, and only the order of a few instructions wrong at
+  regular distances** (here about every 0x115 bytes) means that one cause near
+  the first difference shifts all of them. VC6 appears to schedule long straight
+  code in pieces of a fixed number of instructions, so one internal instruction too few
+  moves every later piece. Look for the cause before the first difference and
+  leave the later ones alone.
+- The form that passes a float to `SetProperty` changes that number without
+  changing the code. `pBar->SetProperty(id, FloatValue(UI_GetColorGreen(c)), 2)`
+  counts one more than a local `PropertyValue` whose `m_fFloat` is set from the
+  call. With a constant both forms count the same. Converting the sites one by
+  one shows which form each of them needs: here the red part takes the local,
+  green and blue take `FloatValue`.
