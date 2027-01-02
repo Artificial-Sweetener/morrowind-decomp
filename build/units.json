@@ -35,6 +35,16 @@
       ]
     },
     {
+      "source": "src/game/menu_stat_review_layout.cpp",
+      "module": "game",
+      "functions": [
+        {
+          "address": "0x0062ba10",
+          "name": "?UI_BuildStatReviewMenuLayout@@YAXPAVElement@@@Z"
+        }
+      ]
+    },
+    {
       "source": "src/game/script_fetch_instruction.cpp",
       "module": "game",
       "functions": [
@@ -10744,6 +10754,10 @@
       "source": "src/game/menu_statreview_back.cpp",
       "module": "game",
       "functions": [
+        {
+          "address": "0x0062f4a0",
+          "name": "?UI_StatReviewBackToName@@YA_NXZ"
+        },
         {
           "address": "0x0062f4e0",
           "name": "?UI_StatReviewBackA@@YA_NXZ"
