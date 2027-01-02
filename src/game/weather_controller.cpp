@@ -26,7 +26,7 @@ void WeatherController::EnableSky() {
     m_spRainRoot->SetAppCulled(false);
     m_spSnowRoot->SetAppCulled(false);
     m_spStormRoot->SetAppCulled(false);
-    m_pSunGlare->SetAppCulled(false);
+    m_spSunGlare->SetAppCulled(false);
     m_fSmoothedSunglareVis = 1.0f;
 }
 
@@ -38,7 +38,7 @@ void WeatherController::DisableSky() {
     m_spSnowRoot->SetAppCulled(true);
     if (g_pDataHandler && g_pDataHandler->m_pWaterController) g_pDataHandler->m_pWaterController->SetRainAmount(0.0f);
     m_spStormRoot->SetAppCulled(true);
-    m_pSunGlare->SetAppCulled(true);
+    m_spSunGlare->SetAppCulled(true);
     m_fSmoothedSunglareVis = 0.0f;
 }
 

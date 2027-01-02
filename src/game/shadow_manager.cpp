@@ -73,7 +73,7 @@ void ShadowManager::Unmark() {   // 0x004350a0
             ((ShadowEntry*)p->m_pData)->MarkVolumes(false);
         }
     }
-    UpdateShadows(m_iUnknown10, g_pWorldController->m_pWeatherController->m_pSkyLight, 0);
+    UpdateShadows(m_iUnknown10, g_pWorldController->m_pWeatherController->m_spSkyLight, 0);
     m_bRefresh = false;
 }
 

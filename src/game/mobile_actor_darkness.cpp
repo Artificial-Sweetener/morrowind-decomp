@@ -21,7 +21,7 @@ bool MobileActor::IsInDarkness() {   // 0x00524d00
     float fHour = g_pWorldController->m_pGvarGameHour->m_fValue;
     float fNightEye = g_pWorldController->GetMobilePlayer()->GetNightEye() * 3.0f;
     if (!g_pDataHandler->m_pCurrentInteriorCell) {
-        NiColor* pSkyLight = &((NiLight*)g_pWorldController->m_pWeatherController->m_pSkyLight)->m_kAmbient;
+        NiColor* pSkyLight = &((NiLight*)g_pWorldController->m_pWeatherController->m_spSkyLight)->m_kAmbient;
         kLight.r = pSkyLight->r;
         kLight.g = pSkyLight->g;
         kLight.b = pSkyLight->b;

@@ -78,12 +78,12 @@ void WeatherController::UpdateSun(float fGameHour) {   // 0x0043ff80
     SetEntry(kRotation, 0, 0, fX);
     SetEntry(kRotation, 1, 0, m_afSunTransitConstants[1]);
     SetEntry(kRotation, 2, 0, m_afSunTransitConstants[2]);
-    ((NodeTransform*)m_pSkyLight)->SetLocalRotation(kRotation);
-    ((NiAVObject*)m_pSkyLight)->Update(0.0f, false, true);
+    ((NodeTransform*)(NiLight*)m_spSkyLight)->SetLocalRotation(kRotation);
+    ((NiAVObject*)(NiLight*)m_spSkyLight)->Update(0.0f, false, true);
     // The sun stands against the light's direction, highest in the middle.
-    *(SunPoint*)&NODE_TRANSFORM(m_pSunVis)->m_kLocalPosition =
+    *(SunPoint*)&NODE_TRANSFORM(m_spSunVis)->m_kLocalPosition =
         SunPoint(-fX, -m_afSunTransitConstants[1], -AbsoluteValue(fX) + AbsoluteValue(m_afSunTransitConstants[0]));
-    m_pSunVis->Update(0.0f, false, true);
+    m_spSunVis->Update(0.0f, false, true);
 
     if (!g_pWorldController->GetMobilePlayer() || !g_pWorldController->GetMobilePlayer()->GetAnimationController()) return;
     float fGlare = GetSunViewAngle();

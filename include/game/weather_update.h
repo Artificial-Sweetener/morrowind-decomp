@@ -82,13 +82,13 @@ static inline void SlowSoundUnderwater(WeatherController* pController, Sound*& p
 // Straightens the clouds of the weather that is on, and sends the wind along Y.
 #define BLOW_ALONG_Y_IF(iWeather, iCurrentWeather)                                                 \
     if (iCurrentWeather == iWeather) {                                                             \
-        WeatherNodeTransform* pClouds = (WeatherNodeTransform*)m_pController->m_apTriShapes[1];    \
+        WeatherNodeTransform* pClouds = (WeatherNodeTransform*)(NiAVObject*)m_pController->m_spCloudShape;    \
         NiMatrix3 kRotation;                                                                       \
         kRotation.MakeRotation(0.0f, 0.0f, 0.0f, 1.0f);                                            \
         pClouds->m_kLocalRotation.Assign(kRotation);                                               \
         CURRENT_WIND = NiPoint3(0.0f, fWind, 0.0f);                                                \
     } else {                                                                                       \
-        WeatherNodeTransform* pClouds = (WeatherNodeTransform*)m_pController->m_apTriShapes[2];    \
+        WeatherNodeTransform* pClouds = (WeatherNodeTransform*)(NiAVObject*)m_pController->m_spNextCloudShape;    \
         NiMatrix3 kRotation;                                                                       \
         kRotation.MakeRotation(0.0f, 0.0f, 0.0f, 1.0f);                                            \
         pClouds->m_kLocalRotation.Assign(kRotation);                                               \

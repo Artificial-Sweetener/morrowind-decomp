@@ -37,9 +37,9 @@ void WeatherController::SetSkyDomePosition(NiPoint3 kCamera) {   // 0x0043b8e0
     kDome = kCamera;
     *(SkyRootPoint*)&NODE_TRANSFORM(m_spSkyRoot)->m_kLocalPosition = *(SkyRootPoint*)&kDome;
     m_spSkyRoot->Update(0.0f, false, true);
-    *(SkyPoint*)&NODE_TRANSFORM(m_pSunGlare)->m_kLocalPosition =
-        *(SkyPoint*)&kCamera + *(SkyPoint*)&NODE_TRANSFORM(m_pSunVis)->m_kLocalPosition;
-    m_pSunGlare->Update(0.0f, false, true);
+    *(SkyPoint*)&NODE_TRANSFORM(m_spSunGlare)->m_kLocalPosition =
+        *(SkyPoint*)&kCamera + *(SkyPoint*)&NODE_TRANSFORM(m_spSunVis)->m_kLocalPosition;
+    m_spSunGlare->Update(0.0f, false, true);
     if (g_pWorldController->GetMobilePlayer()) {
         NODE_TRANSFORM(m_spAshCloud)->m_kLocalPosition = PLAYER_POSITION();
         NODE_TRANSFORM(m_spBlightCloud)->m_kLocalPosition = PLAYER_POSITION();
