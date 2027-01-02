@@ -1707,6 +1707,35 @@ and compare the slot of each variable with the original's. In
 - The locals of an inlined function go with the compiler's own temporaries. An
   object in their slot was made in a small helper, not in the function.
 
+### Which variables share a slot, and in what order
+
+`UI_SelectBirthSign` (0x005a9330) had every instruction right and its slots wrong.
+Seen there and in a few other functions of the menus, for variables of one size:
+
+- The variables are ranked by their number of uses in memory. Of two with the same
+  number, the one that reaches it first in the function goes first.
+- Each one in turn looks at the slots given out so far, the newest first, and takes
+  the first whose variables are never in use at the same time as it. If there is
+  none it gets a new slot.
+- So a slot near `esp` that several blocks use for the same kind of value is one
+  variable declared for the whole function, with the uses of all those blocks. Here
+  the row and the icon of an effect are two such variables, and the first of the
+  three lists uses them the other way round.
+- To swap two variables that are one use apart, look for a use that a later merge
+  removes. Each list makes its label in both arms of the last `if`:
+
+  ```cpp
+  if (pSpell->m_cCastType != SPELL_CAST_ABILITY) {
+      ...
+      pRow->CreateLabel(UI_PROPERTY_NULL, pcText, false, false);
+  } else {
+      pRow->CreateLabel(UI_PROPERTY_NULL, pcText, false, false);
+  }
+  ```
+
+  VC6 joins the two calls after it has ranked the variables. With one call after the
+  `if` the code is the same and two slots are swapped.
+
 ### Equal objects in a different stack order
 
 `MobileActor::ProcessCrimes` (0x00522040) builds a `CrimeEvent` in each of six

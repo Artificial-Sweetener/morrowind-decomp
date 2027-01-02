@@ -3478,6 +3478,7 @@
     "?GetLipsyncLevel@AnimationData@@QAEMXZ": "0x0050f560",
     "?GetShowSubtitles@WorldController@@QAE_NXZ": "0x0050f8f0",
     "?GetSpellsList@Birthsign@@QAEPAVIteratedList@@XZ": "0x0050fcd0",
+    "?GetTexturePath@Birthsign@@QAEPBDXZ": "0x00474d10",
     "?ReportScriptError@@YAXPAVScript@@PBDZZ": "0x004fd9c0",
     "?UI_UpdatePowersList@@YAXPAVSpell@@@Z": "0x005e3d00",
     "??0ActiveMagicEffectIterator@@QAE@XZ": "0x0050f440",
